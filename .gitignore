@@ -1,0 +1,28 @@
+# Salidas compiladas y cachés de Quarto
+/_book/
+/.quarto/
+*_files/
+*_cache/
+/_freeze/
+
+# Copias de seguridad locales
+/_backup/
+
+# Archivos de R y RStudio
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Archivos intermedios de LaTeX
+*.log
+*.aux
+*.tex
+*.toc
+*.out
+*.synctex.gz
+
+# Otros
+/.luarc.json
+.DS_Store
+Thumbs.db

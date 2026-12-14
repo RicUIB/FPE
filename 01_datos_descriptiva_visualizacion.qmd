@@ -1,0 +1,748 @@
+# Datos, estadística descriptiva y visualización
+
+<!-- Fuente: crear de nuevo. Apoyo en código de talleres: apuntes_base_MAT3/Notas_clase_probabilidad/Talleres/Taller_FIFA, Talleres/loterias; PARTE2/datasets (p. ej. mtcars.csv, Mall_Customers.csv); PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd (descriptiva de muestras, gráficos). -->
+
+## Un primer análisis exploratorio: los números primos
+
+Los números primos ($2, 3, 5, 7, 11, 13, \ldots$) son los ladrillos con los que se construyen todos los demás números enteros, y a primera vista parecen repartidos sin ningún orden: a veces aparecen dos muy juntos, a veces hay tramos largos sin ninguno. Sin embargo, cuando se miran *muchos* primos a la vez, aparecen regularidades muy claras. En esta sección usaremos los primos como primer ejemplo de **análisis exploratorio de datos**: generaremos los primos hasta $10^7$ con R, los resumiremos con tablas, gráficos y medidas numéricas, y veremos qué preguntas matemáticas sugieren los datos. Todas las herramientas que aparecen aquí (tablas de frecuencias, diagramas de barras, histogramas, diagramas de caja, medias, medianas, cuantiles y tablas de doble entrada) se explican con detalle en el resto del capítulo; aquí solo queremos verlas en acción.
+
+### Generar los primos con la criba de Eratóstenes
+
+Para saber qué números menores o iguales que $N$ son primos, la **criba de Eratóstenes** parte de una lista con todos ellos marcados como «posibles primos». Empezando por $2$, cada vez que encuentra un número que sigue marcado, lo declara primo y tacha todos sus múltiplos a partir de su cuadrado. Al terminar, los números que siguen marcados son exactamente los primos. La siguiente función implementa esta idea en R de forma eficiente: solo guarda los números impares y marca los múltiplos de golpe, con operaciones vectorizadas.
+
+```{r}
+#| label: primos-criba
+criba <- function(N) {
+  m  <- (N - 1) %/% 2          # número de impares entre 3 y N
+  marcado <- rep(TRUE, m)      # el índice k representa el impar 2k + 1
+  k <- 1L
+  while ((2 * k + 1)^2 <= N) {
+    p <- 2 * k + 1
+    if (marcado[k]) {          # p sigue marcado: es primo; tachamos p^2, p^2+2p, ...
+      marcado[seq.int((p^2 - 1) %/% 2, m, by = p)] <- FALSE
+    }
+    k <- k + 1L
+  }
+  c(2L, 2L * which(marcado) + 1L)
+}
+
+N <- 10^7
+system.time(primos <- criba(N))
+length(primos)      # cuántos primos hay hasta 10^7
+head(primos, 15)
+tail(primos, 5)
+```
+
+::: {.callout-tip}
+## ¿Y el paquete `primes`?
+Si tienes instalado el paquete `primes`, puedes obtener los mismos primos con `primes::generate_primes(min = 2, max = 10^7)`. Aquí usamos una criba propia para no depender de paquetes adicionales.
+```{r}
+#| label: primos-paquete
+#| eval: !expr requireNamespace("primes", quietly = TRUE)
+all.equal(primos, primes::generate_primes(min = 2, max = N))
+```
+:::
+
+### ¿Cuántos primos hay hasta $x$? La función $\pi(x)$
+
+Llamamos $\pi(x)$ al **número de primos menores o iguales que $x$**. Por ejemplo, $\pi(10) = 4$, porque hay cuatro primos hasta $10$: $2, 3, 5, 7$. Es una función escalonada: se mantiene constante y sube un escalón de altura $1$ cada vez que $x$ pasa por un número primo. En R es muy fácil de calcular: como `primos` está ordenado, `findInterval(x, primos)` devuelve cuántos primos son $\le x$.
+
+```{r}
+#| label: fig-pi-escalera
+#| fig-cap: "La función π(x) para x ≤ 100: una escalera que sube un peldaño en cada primo."
+#| fig-width: 7
+#| fig-height: 4
+xs <- 0:100
+plot(xs, findInterval(xs, primos), type = "s", lwd = 2, col = "steelblue",
+     xlab = "x", ylab = expression(pi(x)))
+rug(primos[primos <= 100], col = "firebrick", lwd = 2)
+```
+
+Mirando la escalera en un rango pequeño no se aprecia ningún patrón, pero si nos alejamos y miramos hasta $10^7$, la escalera parece una curva suave que crece cada vez más despacio: los primos se van espaciando. El **teorema de los números primos** (demostrado en 1896 por Hadamard y, de forma independiente, por de la Vallée Poussin) afirma precisamente eso, y lo cuantifica:
+
+$$
+\frac{\pi(x)}{x/\log x} \longrightarrow 1 \quad \text{cuando } x \to \infty ,
+$$
+
+donde $\log$ es el logaritmo natural. Dicho de forma sencilla: **alrededor de $x$, la proporción de números primos es aproximadamente $1/\log x$**, así que un número «típico» cercano a $x$ es primo con una frecuencia de más o menos $1$ de cada $\log x$. Por eso $x/\log x$ es una buena estimación de $\pi(x)$, y por eso la distancia media entre primos cerca de $x$ es del orden de $\log x$.
+
+Una aproximación todavía mejor es el **logaritmo integral**
+
+$$
+\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}.
+$$
+
+La idea es sumar (integrar) la proporción esperada de primos, $1/\log t$, desde $2$ hasta $x$: si en torno a $t$ uno de cada $\log t$ números es primo, el total esperado hasta $x$ es esa integral. Como $\log t$ es el «tamaño» del denominador, $\operatorname{Li}(x)$ es del mismo orden que $x/\log x$, pero afina más la estimación. (En teoría de números también se usa $\operatorname{li}(x)$, que integra desde $0$ y difiere de $\operatorname{Li}(x)$ en la constante $\operatorname{li}(2) \approx 1{,}045$; la diferencia es irrelevante para lo que veremos.)
+
+```{r}
+#| label: primos-Li
+Li <- function(x) {
+  vapply(x, function(z) integrate(function(t) 1 / log(t), 2, z,
+                                 rel.tol = 1e-10)$value, numeric(1))
+}
+li2 <- integrate(function(t) 1 / log(t), 0, 1 - 1e-9)$value +
+       integrate(function(t) 1 / log(t), 1 + 1e-9, 2)$value   # li(2), valor principal
+li <- function(x) Li(x) + li2
+round(li2, 6)
+```
+
+En la práctica, `Li(x)` se calcula con integración numérica (`integrate`). Comparemos las tres funciones.
+
+```{r}
+#| label: fig-pi-aproximaciones
+#| fig-cap: "A la izquierda, π(x) frente a sus dos aproximaciones, x/log x y Li(x). A la derecha, el error relativo de cada aproximación, que tiende a 0 mucho más deprisa en el caso de Li(x)."
+#| fig-width: 9
+#| fig-height: 4.2
+#| layout-ncol: 2
+#| fig-subcap:
+#|   - "Las tres curvas"
+#|   - "Error relativo"
+xg  <- unique(round(10^seq(1, 7, length.out = 300)))
+pix <- findInterval(xg, primos)
+plot(xg, pix, type = "s", log = "x", lwd = 2, col = "black",
+     xlab = "x (escala logarítmica)", ylab = "número de primos")
+lines(xg, xg / log(xg), col = "firebrick", lwd = 2, lty = 2)
+lines(xg, Li(xg), col = "steelblue", lwd = 2, lty = 3)
+legend("topleft", legend = c(expression(pi(x)), expression(x / log(x)),
+                             expression(Li(x))),
+       col = c("black", "firebrick", "steelblue"), lwd = 2, lty = 1:3, bty = "n")
+
+plot(xg, (xg / log(xg) - pix) / pix, type = "l", log = "x", lwd = 2,
+     col = "firebrick", lty = 2, ylim = c(-0.25, 0.3),
+     xlab = "x (escala logarítmica)", ylab = "error relativo")
+lines(xg, (Li(xg) - pix) / pix, col = "steelblue", lwd = 2, lty = 3)
+abline(h = 0, col = "grey60")
+legend("bottomright", legend = c(expression(x / log(x)), expression(Li(x))),
+       col = c("firebrick", "steelblue"), lwd = 2, lty = 2:3, bty = "n")
+```
+
+Las tres curvas casi se confunden en el gráfico de la izquierda, pero el de la derecha y la tabla siguiente permiten ver las diferencias con más detalle. Añadimos el **error relativo** de cada aproximación, es decir, el error dividido por el valor verdadero, $(\text{aproximación} - \pi(x))/\pi(x)$.
+
+```{r}
+#| label: tbl-pi-errores
+#| tbl-cap: "π(x) y sus aproximaciones, con el error relativo de cada una."
+xt  <- 10^(2:7)
+tab <- data.frame(
+  x            = xt,
+  pi_x         = findInterval(xt, primos),
+  x_log_x      = xt / log(xt),
+  Li_x         = Li(xt)
+)
+tab$err_rel_x_log_x <- (tab$x_log_x - tab$pi_x) / tab$pi_x
+tab$err_rel_Li      <- (tab$Li_x  - tab$pi_x) / tab$pi_x
+tab$x <- format(tab$x, scientific = FALSE, big.mark = " ")
+knitr::kable(tab, digits = c(0, 0, 1, 1, 4, 5),
+             col.names = c("x", "π(x)", "x/log x", "Li(x)",
+                           "error rel. x/log x", "error rel. Li(x)"),
+             format.args = list(big.mark = " "))
+```
+
+Se observa que $x/\log x$ se queda siempre por debajo de $\pi(x)$ en este rango y que su error relativo disminuye despacio, mientras que $\operatorname{Li}(x)$ se acerca mucho más: para $x = 10^7$, $\operatorname{Li}(x)$ se equivoca en unos pocos cientos de primos sobre más de $660\,000$. El teorema de los números primos garantiza que ambos errores relativos tienden a $0$, pero no dice *cómo de rápido*. Esa pregunta nos llevará a la hipótesis de Riemann, al final de esta sección.
+
+### Ajustar $\pi(x)$ por mínimos cuadrados
+
+En la subsección anterior hemos comparado $\pi(x)$ con dos fórmulas conocidas, $x/\log x$ y $\operatorname{Li}(x)$. Ahora cambiaremos el punto de vista: en lugar de comparar $\pi(x)$ con una fórmula dada, **buscaremos la fórmula que mejor se ajusta a los datos**. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el **método de mínimos cuadrados**.
+
+La idea no es nueva. En 1798, y de nuevo en 1808, Adrien-Marie Legendre propuso la aproximación
+
+$$
+\pi(x) \approx \frac{x}{\log x - 1{,}08366},
+$$
+
+y obtuvo la constante $1{,}08366$ comparando la fórmula con las tablas de primos disponibles en su época. Es decir, Legendre **ajustó una fórmula a unos datos**, que es exactamente lo que vamos a hacer nosotros con R.
+
+¿Qué constante deberíamos esperar? El teorema de los números primos dice que $\pi(x) \approx x/\log x$. Pero hay una versión más fina: también se cumple que
+
+$$
+\frac{x}{\pi(x)} - \log x \longrightarrow -1 \qquad \text{cuando } x \to \infty ,
+$$
+
+o, dicho de otro modo, $x/\pi(x) \approx \log x - 1$. Esta forma es muy cómoda porque es **lineal en $\log x$**: la cantidad $x/\pi(x)$, que se calcula directamente a partir de los datos, debería parecerse a una recta de pendiente $1$ y ordenada en el origen $-1$ cuando la dibujamos frente a $\log x$. Por tanto, la constante que acompaña a $\log x$ debería acercarse a $1$ para $x$ grande, y no a la $1{,}08366$ de Legendre. Comprobémoslo con los datos.
+
+Para los ajustes usamos la misma rejilla de valores de $x$ que en la figura anterior, quedándonos con los valores $x \ge 100$ (para $x$ pequeño las aproximaciones asintóticas todavía no son buenas). Como la rejilla es logarítmica, los puntos quedan repartidos de manera uniforme en la escala de $\log x$.
+
+#### Legendre con un solo parámetro
+
+Empecemos por el caso más sencillo. Suponemos que la pendiente es $1$, como dice la teoría, y buscamos la constante $A$ tal que
+
+$$
+\frac{x}{\pi(x)} \approx \log x - A .
+$$
+
+Tenemos $n$ valores $x_1, \ldots, x_n$ de la rejilla. Para cada uno, la diferencia entre el dato y la fórmula es $\log x_i - x_i/\pi(x_i) - A$. El método de **mínimos cuadrados** elige la $A$ que hace mínima la suma de los cuadrados de esas diferencias:
+
+$$
+S(A) = \sum_{i=1}^{n} \left( \log x_i - \frac{x_i}{\pi(x_i)} - A \right)^2 .
+$$
+
+¿Por qué los cuadrados? Porque así los errores positivos y negativos no se compensan, y porque $S$ es una función suave, fácil de minimizar con derivadas.
+
+::: {.callout-note collapse="true"}
+## Cálculo de $\hat A$
+Llamemos $z_i = \log x_i - x_i/\pi(x_i)$, de modo que $S(A) = \sum_{i=1}^n (z_i - A)^2$. Derivando respecto de $A$:
+
+$$
+S'(A) = -2 \sum_{i=1}^{n} (z_i - A) = -2 \left( \sum_{i=1}^{n} z_i - n A \right).
+$$
+
+Igualando a cero, $\sum_{i=1}^n z_i - n A = 0$, es decir,
+
+$$
+\hat A = \frac{1}{n} \sum_{i=1}^{n} z_i = \frac{1}{n} \sum_{i=1}^{n} \left( \log x_i - \frac{x_i}{\pi(x_i)} \right).
+$$
+
+Como $S''(A) = 2n > 0$, se trata de un mínimo. Así pues, la mejor constante es simplemente **la media** de los valores $\log x_i - x_i/\pi(x_i)$.
+:::
+
+El resultado es muy intuitivo: si para cada $x_i$ calculamos qué constante «pediría» ese punto, $\log x_i - x_i/\pi(x_i)$, la mejor constante común a todos es la media de esas constantes.
+
+```{r}
+#| label: mc-un-parametro
+# Rejilla y valores de π(x) ya calculados antes (xg, pix)
+sel  <- xg >= 100
+x_aj <- xg[sel]
+p_aj <- pix[sel]
+
+y_aj <- x_aj / p_aj          # x / π(x)
+lx   <- log(x_aj)            # log x
+
+A1 <- mean(lx - y_aj)
+round(A1, 4)
+```
+
+Con nuestros datos obtenemos $\hat A \approx$ `r formatC(A1, format = "f", digits = 3, decimal.mark = ",")`. Es un valor cercano a $1$, como predice la teoría, aunque no igual. No hay que darle demasiada importancia a la cifra exacta: como veremos, $\hat A$ depende del rango de $x$ que se utilice, porque la convergencia de $x/\pi(x) - \log x$ hacia $-1$ es muy lenta.
+
+#### Una recta: dos parámetros y las ecuaciones normales
+
+Ahora no fijamos la pendiente y ajustamos una recta general,
+
+$$
+\frac{x}{\pi(x)} \approx a + b \log x .
+$$
+
+Si la teoría es correcta, esperamos $b \approx 1$ y $a \approx -1$. La suma de cuadrados es ahora una función de dos variables:
+
+$$
+S(a, b) = \sum_{i=1}^{n} \left( y_i - a - b\, l_i \right)^2 ,
+\qquad y_i = \frac{x_i}{\pi(x_i)}, \quad l_i = \log x_i .
+$$
+
+Para minimizarla, igualamos a cero las dos derivadas parciales:
+
+$$
+\frac{\partial S}{\partial a} = -2 \sum_{i=1}^{n} \left( y_i - a - b\, l_i \right) = 0,
+\qquad
+\frac{\partial S}{\partial b} = -2 \sum_{i=1}^{n} l_i \left( y_i - a - b\, l_i \right) = 0 .
+$$
+
+Reordenando, se obtienen las **ecuaciones normales**:
+
+$$
+\begin{aligned}
+n\, a + \Big(\sum_{i=1}^{n} l_i\Big) b &= \sum_{i=1}^{n} y_i , \\
+\Big(\sum_{i=1}^{n} l_i\Big) a + \Big(\sum_{i=1}^{n} l_i^2\Big) b &= \sum_{i=1}^{n} l_i\, y_i .
+\end{aligned}
+$$
+
+Es un sistema lineal $2 \times 2$ que sabemos resolver desde primero. Escrito con matrices queda más compacto. Si colocamos los datos en un vector $\mathbf{y} = (y_1, \ldots, y_n)^{\mathsf T}$ y formamos la **matriz de diseño** $X$, cuya primera columna es de unos y cuya segunda columna contiene los valores $l_i$, entonces
+
+$$
+X^{\mathsf T} X
+\begin{pmatrix} a \\ b \end{pmatrix}
+= X^{\mathsf T} \mathbf{y} .
+$$
+
+::: {.callout-note collapse="true"}
+## Comprobación de la forma matricial
+La matriz $X$ es de tamaño $n \times 2$, con filas $(1, l_i)$. Entonces
+
+$$
+X^{\mathsf T} X =
+\begin{pmatrix} n & \sum l_i \\ \sum l_i & \sum l_i^2 \end{pmatrix},
+\qquad
+X^{\mathsf T} \mathbf{y} =
+\begin{pmatrix} \sum y_i \\ \sum l_i y_i \end{pmatrix},
+$$
+
+y el producto $X^{\mathsf T} X (a, b)^{\mathsf T} = X^{\mathsf T} \mathbf{y}$ reproduce exactamente las dos ecuaciones normales.
+:::
+
+**La interpretación geométrica.** Hay otra manera de ver lo mismo, con proyecciones. El vector de valores ajustados es
+
+$$
+X \begin{pmatrix} a \\ b \end{pmatrix} = a \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} + b \begin{pmatrix} l_1 \\ \vdots \\ l_n \end{pmatrix},
+$$
+
+es decir, una combinación lineal de las dos columnas de $X$. Por tanto, cuando $(a, b)$ varía, $X(a, b)^{\mathsf T}$ recorre el **plano** (el subespacio) generado por las columnas de $X$ dentro de $\mathbb{R}^n$. Minimizar $S(a, b)$ es minimizar la distancia entre $\mathbf{y}$ y un punto de ese plano. Y el punto del plano más cercano a $\mathbf{y}$ es su **proyección ortogonal**. En consecuencia:
+
+- el vector ajustado $\hat{\mathbf{y}} = X \hat\beta$, con $\hat\beta = (\hat a, \hat b)^{\mathsf T}$, es la proyección ortogonal de $\mathbf{y}$ sobre el espacio generado por las columnas de $X$;
+- el **vector de residuos** $\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}$ es perpendicular a ese plano, es decir, perpendicular a cada columna de $X$: $X^{\mathsf T} \mathbf{e} = \mathbf{0}$.
+
+La segunda afirmación es precisamente $X^{\mathsf T}(\mathbf{y} - X\hat\beta) = \mathbf{0}$, que son otra vez las ecuaciones normales. Así, mínimos cuadrados es, geométricamente, una proyección ortogonal.
+
+```{r}
+#| label: mc-recta
+y <- y_aj
+X <- cbind(1, lx)                               # matriz de diseño
+beta <- solve(crossprod(X), crossprod(X, y))    # ecuaciones normales
+beta
+
+ajuste_recta <- lm(y ~ lx)                      # la función de R para la regresión lineal
+coef(ajuste_recta)
+
+# el residuo es ortogonal a las columnas de X
+crossprod(X, y - X %*% beta)
+```
+
+Las ecuaciones normales y `lm()` dan el mismo resultado. La recta ajustada es
+
+$$
+\frac{x}{\pi(x)} \approx `r formatC(beta[1], format = "f", digits = 3, decimal.mark = ",")` + `r formatC(beta[2], format = "f", digits = 3, decimal.mark = ",")`\, \log x .
+$$
+
+La pendiente, `r formatC(beta[2], format = "f", digits = 3, decimal.mark = ",")`, está muy cerca de $1$, y la ordenada en el origen, `r formatC(beta[1], format = "f", digits = 3, decimal.mark = ",")`, es negativa y del orden de $-1$, aunque algo menor en valor absoluto. Los datos son, pues, compatibles con la aproximación teórica $x/\pi(x) \approx \log x - 1$, y las pequeñas diferencias se explican porque estamos en un rango finito de $x$ y la convergencia es lenta. Además, el producto $X^{\mathsf T}\mathbf{e}$ es prácticamente cero (las diferencias con cero son errores de redondeo del ordenador), como exige la ortogonalidad.
+
+```{r}
+#| label: fig-mc-recta
+#| fig-cap: "x/π(x) frente a log x, con la recta ajustada por mínimos cuadrados y la recta teórica log x − 1."
+#| fig-width: 7
+#| fig-height: 4.2
+plot(lx, y, pch = 19, cex = 0.5, col = "grey40",
+     xlab = expression(log(x)), ylab = expression(x / pi(x)))
+abline(beta, col = "firebrick", lwd = 2)
+abline(-1, 1, col = "steelblue", lwd = 2, lty = 2)
+legend("topleft", legend = c("datos", "recta ajustada",
+                             expression(log(x) - 1)),
+       col = c("grey40", "firebrick", "steelblue"),
+       pch = c(19, NA, NA), lty = c(NA, 1, 2), lwd = 2, bty = "n")
+```
+
+En la figura, los puntos parecen estar perfectamente alineados y las dos rectas casi se confunden. Una medida habitual de lo bien que se ajusta una recta es el **coeficiente de determinación** $R^2$, que es la proporción de la variabilidad de $y$ que explica la recta: vale $0$ si la recta no explica nada y $1$ si pasa exactamente por todos los puntos. (Lo estudiaremos con más detalle en la parte de descripción conjunta.)
+
+```{r}
+#| label: mc-r2
+R2 <- summary(ajuste_recta)$r.squared
+formatC(R2, format = "f", digits = 6, decimal.mark = ",")
+```
+
+Obtenemos $R^2 \approx$ `r formatC(R2, format = "f", digits = 5, decimal.mark = ",")`, un valor altísimo. ¿Significa que el modelo de la recta es el correcto? Para responder, miremos los **residuos**, es decir, las diferencias entre cada dato y el valor que le asigna la recta, $e_i = y_i - \hat a - \hat b\, l_i$.
+
+```{r}
+#| label: fig-mc-residuos
+#| fig-cap: "Residuos de la recta ajustada a x/π(x) frente a log x. Aunque son pequeños, no se reparten al azar alrededor de cero: muestran una forma curva."
+#| fig-width: 7
+#| fig-height: 4
+res <- y - X %*% beta
+plot(lx, res, pch = 19, cex = 0.6, col = "steelblue",
+     xlab = expression(log(x)), ylab = "residuo")
+abline(h = 0, col = "firebrick", lwd = 2, lty = 2)
+```
+
+Los residuos son pequeños, pero **no se reparten al azar** alrededor de cero: son positivos para $x$ pequeño, negativos en la zona intermedia y vuelven a ser positivos al final. Hay una forma curva muy clara. Esto nos enseña una lección importante de la estadística descriptiva: **un $R^2$ muy alto no garantiza que el modelo sea el correcto**. Aquí $R^2$ es alto porque $x/\pi(x)$ crece casi como $\log x$ y varía muchísimo en el rango estudiado, de modo que cualquier desviación pequeña pesa poco en proporción. El gráfico de residuos, en cambio, revela esa desviación sistemática. Por eso, después de ajustar un modelo, conviene mirar siempre los residuos.
+
+#### Varios términos de la expansión
+
+El logaritmo integral admite un desarrollo en potencias de $1/\log x$:
+
+$$
+\operatorname{Li}(x) \approx \frac{x}{\log x} + \frac{x}{\log^2 x} + \frac{2x}{\log^3 x} + \cdots
+$$
+
+Esto sugiere ajustar $\pi(x)$ mediante una combinación lineal de los regresores $x/\log x$, $x/\log^2 x$ y $x/\log^3 x$:
+
+$$
+\pi(x) \approx c_1 \frac{x}{\log x} + c_2 \frac{x}{\log^2 x} + c_3 \frac{x}{\log^3 x} .
+$$
+
+El modelo sigue siendo **lineal en los parámetros** $c_1, c_2, c_3$, así que se resuelve igual que la recta, con unas ecuaciones normales de tamaño $3 \times 3$. No hace falta escribirlas: `lm()` las resuelve por nosotros. Como la fórmula no tiene término constante, lo indicamos con `0 +` en la fórmula de R.
+
+```{r}
+#| label: tbl-mc-expansion
+#| tbl-cap: "Ajuste de π(x) con uno, dos y tres términos de la expansión, y raíz del error cuadrático relativo medio de cada ajuste."
+aj1 <- lm(p_aj ~ 0 + I(x_aj / log(x_aj)))
+aj2 <- lm(p_aj ~ 0 + I(x_aj / log(x_aj)) + I(x_aj / log(x_aj)^2))
+aj3 <- lm(p_aj ~ 0 + I(x_aj / log(x_aj)) + I(x_aj / log(x_aj)^2) +
+                   I(x_aj / log(x_aj)^3))
+
+rmse_rel <- function(ajuste) sqrt(mean(((p_aj - fitted(ajuste)) / p_aj)^2))
+
+t_exp <- data.frame(
+  terminos = 1:3,
+  c1 = c(coef(aj1)[1], coef(aj2)[1], coef(aj3)[1]),
+  c2 = c(NA, coef(aj2)[2], coef(aj3)[2]),
+  c3 = c(NA, NA, coef(aj3)[3]),
+  rmse_rel = c(rmse_rel(aj1), rmse_rel(aj2), rmse_rel(aj3))
+)
+knitr::kable(t_exp, digits = 4, row.names = FALSE,
+             col.names = c("términos", "c1", "c2", "c3",
+                           "error relativo (RMSE)"))
+```
+
+Al añadir cada término, el error relativo disminuye: el ajuste mejora. Los coeficientes estimados, en cambio, no tienen por qué coincidir con los valores $1$, $1$ y $2$ del desarrollo. Esos valores describen lo que ocurre cuando $x \to \infty$, y además los tres regresores crecen de forma muy parecida, así que en un rango finito de $x$ el ajuste puede repartir los coeficientes de otra manera (incluso con algún signo distinto) y aun así aproximar muy bien $\pi(x)$. Lo que importa aquí es la calidad de la aproximación, no el valor de cada coeficiente por separado.
+
+#### Un ajuste no lineal en la escala original
+
+Hasta ahora hemos trabajado con $x/\pi(x)$, porque así el modelo es lineal. Pero también podemos ajustar directamente la fórmula de Legendre en la escala original,
+
+$$
+\pi(x) \approx \frac{x}{\log x - A},
+$$
+
+minimizando
+
+$$
+S(A) = \sum_{i=1}^{n} \left( \pi(x_i) - \frac{x_i}{\log x_i - A} \right)^2 .
+$$
+
+Ahora $A$ aparece en el denominador, así que el modelo **no es lineal** en $A$ y derivar e igualar a cero no da una fórmula sencilla. En este caso usamos `optimize()`, una función de R que **busca numéricamente** el mínimo de una función de una variable en un intervalo. No necesitamos saber cómo lo hace: la tratamos como una caja negra que recibe la función y devuelve dónde está su mínimo. También se puede usar `nls()`, la función de R para mínimos cuadrados no lineales, que da el mismo resultado.
+
+```{r}
+#| label: mc-no-lineal
+SC <- function(A) sum((p_aj - x_aj / (log(x_aj) - A))^2)
+opt <- optimize(SC, interval = c(0, 2))
+A_nl <- opt$minimum
+
+A_nls <- coef(nls(p_aj ~ x_aj / (log(x_aj) - A), start = list(A = 1)))
+
+# alternativa: minimizar los errores relativos al cuadrado
+SC_rel <- function(A) sum(((p_aj - x_aj / (log(x_aj) - A)) / p_aj)^2)
+A_rel <- optimize(SC_rel, interval = c(0, 2))$minimum
+
+round(c(A_escala_x_pi = A1, A_escala_original = A_nl,
+        A_nls = A_nls, A_errores_relativos = A_rel), 4)
+```
+
+En la escala original obtenemos $\hat A \approx$ `r formatC(A_nl, format = "f", digits = 3, decimal.mark = ",")`, mientras que en la escala $x/\pi(x)$ habíamos obtenido $\hat A \approx$ `r formatC(A1, format = "f", digits = 3, decimal.mark = ",")`. ¿Por qué no coinciden? Porque **no estamos minimizando lo mismo**. En la escala original, los errores $\pi(x_i) - x_i/(\log x_i - A)$ se miden en número de primos, y $\pi(x)$ pasa de unas decenas, para $x = 100$, a más de $600\,000$, para $x = 10^7$. Un error de $100$ primos es enorme cerca de $100$ y casi nada cerca de $10^7$, pero en la suma de cuadrados los dos cuentan igual. Por eso el ajuste en la escala original queda **dominado por los valores grandes de $x$**, mientras que en la escala $x/\pi(x)$ los errores son de tamaño parecido en todo el rango.
+
+Una forma de dar el mismo peso relativo a todos los puntos es minimizar los **errores relativos** al cuadrado, $\sum_i \big((\pi(x_i) - f(x_i))/\pi(x_i)\big)^2$. Con este criterio sale $\hat A \approx$ `r formatC(A_rel, format = "f", digits = 3, decimal.mark = ",")`. La moraleja es que, antes de ajustar, hay que decidir **en qué escala** se miden los errores, porque la respuesta depende de esa decisión. Como curiosidad, el valor en la escala original es el más parecido a la constante $1{,}08366$ de Legendre.
+
+#### Un adelanto: contar primos con un modelo de Poisson
+
+Terminamos con otro tipo de ajuste, que mira los primos de forma más local. Dividimos el intervalo $[0, 10^7]$ en intervalos de longitud $h = 10\,000$ y contamos cuántos primos hay en cada uno. Según el teorema de los números primos, en un intervalo de longitud $h$ alrededor de $x$ esperamos unos $h/\log x$ primos. Si llamamos $N_j$ al número de primos en el intervalo $j$, centrado en $x_j$, esto se escribe
+
+$$
+N_j \approx \frac{h}{\log x_j}, \qquad \text{es decir,} \qquad \log N_j \approx \log h - \log(\log x_j).
+$$
+
+Un **modelo de Poisson** sirve para datos de conteo, y con la opción `family = poisson` ajusta precisamente una relación lineal para el logaritmo del conteo medio. El término `offset(log(h))` indica a R que $\log h$ entra en la fórmula con coeficiente $1$, sin estimarlo. Así, el coeficiente de $\log(\log x_j)$ debería salir cercano a $-1$.
+
+```{r}
+#| label: mc-poisson
+h      <- 10000
+bordes <- seq(0, N, by = h)
+cuenta <- diff(findInterval(bordes, primos))   # primos en cada intervalo
+xmedio <- bordes[-length(bordes)] + h / 2      # centro de cada intervalo
+usar   <- xmedio >= 100
+
+mod_pois <- glm(cuenta[usar] ~ log(log(xmedio[usar])) + offset(rep(log(h), sum(usar))),
+                family = poisson)
+round(coef(mod_pois), 4)
+```
+
+El coeficiente de $\log(\log x)$ es `r formatC(coef(mod_pois)[2], format = "f", digits = 3, decimal.mark = ",")`, muy próximo a $-1$, y el término independiente es casi cero. Los conteos de primos se ajustan, pues, muy bien a la densidad $1/\log x$. Esta idea de tratar los primos como si aparecieran «al azar» con frecuencia $1/\log n$ es la base del modelo probabilístico de Cramér [@cramer1936]. Aquí solo lo presentamos como un ajuste descriptivo; en el capítulo 6 volveremos a él desde el punto de vista de la simulación y de la inferencia.
+
+### Las distancias entre primos consecutivos
+
+Si $p_1 < p_2 < p_3 < \cdots$ son los primos en orden, la **distancia** (o *gap*) entre dos primos consecutivos es $d_n = p_{n+1} - p_n$. Estudiar estas distancias es estudiar una variable cuantitativa discreta: cada par de primos consecutivos es una «observación».
+
+```{r}
+#| label: primos-gaps
+d <- diff(primos)        # d[n] = primos[n+1] - primos[n]
+head(d, 20)
+```
+
+La primera distancia vale $1$ (entre $2$ y $3$); todas las demás son pares, porque a partir de $3$ todos los primos son impares.
+
+```{r}
+#| label: tbl-gaps-frecuencias
+#| tbl-cap: "Frecuencias de las distancias entre primos consecutivos hasta 10^7 (distancias ≤ 30)."
+frec <- table(d)
+frec_peq <- frec[as.numeric(names(frec)) <= 30]
+tf <- data.frame(distancia = as.numeric(names(frec_peq)),
+                 frecuencia = as.integer(frec_peq))
+tf$frec_relativa <- tf$frecuencia / length(d)
+tf$frec_acumulada <- cumsum(tf$frec_relativa)
+knitr::kable(tf, digits = 4, row.names = FALSE,
+             col.names = c("distancia", "frecuencia absoluta",
+                           "frecuencia relativa", "frecuencia relativa acumulada"),
+             format.args = list(big.mark = " "))
+cat("Proporción de distancias mayores que 30:",
+    round(mean(d > 30), 4), "\n")
+```
+
+Como la variable toma pocos valores distintos, un **diagrama de barras** es más adecuado que un histograma con clases. Además, representamos la distribución con un **diagrama de caja**.
+
+```{r}
+#| label: fig-gaps-barras
+#| fig-cap: "Diagrama de barras de las distancias entre primos consecutivos hasta 10^7 (distancias ≤ 40) y diagrama de caja de todas las distancias."
+#| fig-width: 8
+#| fig-height: 4
+#| layout-ncol: 2
+#| fig-subcap:
+#|   - "Diagrama de barras (distancias ≤ 40)"
+#|   - "Diagrama de caja (todas las distancias)"
+fp <- frec[as.numeric(names(frec)) <= 40]
+barplot(fp, col = "steelblue", border = NA,
+        xlab = "distancia entre primos consecutivos", ylab = "frecuencia")
+boxplot(d, horizontal = TRUE, col = "lightsteelblue",
+        xlab = "distancia entre primos consecutivos")
+```
+
+Resumamos la distribución con medidas de posición y de dispersión.
+
+```{r}
+#| label: tbl-gaps-resumen
+#| tbl-cap: "Resumen numérico de las distancias entre primos consecutivos hasta 10^7."
+moda <- as.numeric(names(frec)[which.max(frec)])
+resumen <- data.frame(
+  medida = c("número de distancias", "mínimo", "primer cuartil", "mediana",
+             "media", "tercer cuartil", "máximo", "moda",
+             "desviación típica", "rango intercuartílico"),
+  valor = c(length(d), min(d), quantile(d, 0.25), median(d), mean(d),
+            quantile(d, 0.75), max(d), moda, sd(d), IQR(d))
+)
+v <- resumen$valor
+resumen$valor <- ifelse(v == round(v),
+                        formatC(v, format = "d", big.mark = " "),
+                        formatC(v, format = "f", digits = 2, decimal.mark = ","))
+knitr::kable(resumen, row.names = FALSE, align = "lr")
+```
+
+La distribución es **asimétrica a la derecha**: hay muchas distancias pequeñas y una cola de distancias grandes, por lo que la media es mayor que la mediana. El diagrama de caja muestra muchos puntos aislados a la derecha, que corresponden a esas distancias grandes.
+
+**La distancia media crece como $\log p$.** Según el teorema de los números primos, cerca de $p$ la distancia típica entre primos es del orden de $\log p$. Para comprobarlo con los datos, agrupamos los primos por tramos $[10^k, 10^{k+1}]$ y comparamos la distancia media en cada tramo con el valor de $\log p$ en el centro del tramo.
+
+```{r}
+#| label: tbl-gaps-tramos
+p_izq  <- primos[-length(primos)]          # primo que inicia cada distancia
+k      <- floor(log10(p_izq))
+tramos <- sort(unique(k[p_izq >= 100]))
+media_tramo <- sapply(tramos, function(kk) mean(d[k == kk]))
+centro <- 10^(tramos + 0.5)
+comparacion <- data.frame(tramo = paste0("[10^", tramos, ", 10^", tramos + 1, "]"),
+                          distancia_media = media_tramo,
+                          log_centro = log(centro))
+knitr::kable(comparacion, digits = 2, row.names = FALSE,
+             caption = "Distancia media entre primos consecutivos por tramos.",
+             col.names = c("tramo", "distancia media", "log(centro del tramo)"))
+```
+
+```{r}
+#| label: fig-gaps-log
+#| fig-cap: "Distancia media entre primos consecutivos en cada tramo [10^k, 10^{k+1}] frente a log p evaluado en el centro (geométrico) del tramo."
+#| fig-width: 7
+#| fig-height: 4
+plot(centro, media_tramo, log = "x", pch = 19, col = "steelblue",
+     xlab = "centro del tramo (escala logarítmica)",
+     ylab = "distancia media", ylim = c(0, max(media_tramo) + 1))
+lines(centro, log(centro), col = "firebrick", lwd = 2, lty = 2)
+legend("topleft", legend = c("distancia media observada", expression(log(p))),
+       pch = c(19, NA), lty = c(NA, 2), lwd = 2,
+       col = c("steelblue", "firebrick"), bty = "n")
+```
+
+**Primos gemelos.** Dos primos que se diferencian en $2$, como $(3, 5)$, $(11, 13)$ o $(17, 19)$, se llaman **primos gemelos**. En nuestros datos son las distancias iguales a $2$.
+
+```{r}
+#| label: primos-gemelos
+gemelos <- sum(d == 2)
+cat("Parejas de primos gemelos hasta 10^7: ", format(gemelos, big.mark = " "),
+    " (", round(100 * gemelos / length(d), 2), " % de las distancias)\n", sep = "")
+```
+
+Los datos muestran decenas de miles de parejas de gemelos hasta $10^7$, pero ¿siguen apareciendo indefinidamente? La **conjetura de los primos gemelos** afirma que sí, que hay infinitas parejas; es una conjetura abierta. Lo que sí se sabe es que las distancias no pueden crecer siempre: en 2013 Yitang Zhang demostró que existen infinitas parejas de primos consecutivos a distancia acotada, concretamente $\liminf_{n\to\infty}(p_{n+1} - p_n) < 7 \times 10^7$ [@zhang2014], y poco después James Maynard, con un método distinto, rebajó esa cota a $600$ [@maynard2015]. Esto está todavía muy lejos del $2$ de la conjetura de los gemelos.
+
+### El último dígito de los primos
+
+Miremos ahora una variable **cualitativa**: el último dígito de cada primo, es decir, el resto de dividir el primo entre $10$. A partir de $7$, ningún primo puede acabar en $0, 2, 4, 5, 6$ ni $8$ (sería divisible por $2$ o por $5$), así que solo quedan los dígitos $1, 3, 7$ y $9$.
+
+```{r}
+#| label: tbl-ultimo-digito
+#| tbl-cap: "Último dígito de los primos entre 7 y 10^7."
+u <- primos[primos > 5] %% 10
+tu <- data.frame(digito = as.numeric(names(table(u))),
+                 frecuencia = as.integer(table(u)),
+                 proporcion = as.numeric(prop.table(table(u))))
+knitr::kable(tu, digits = 4, row.names = FALSE,
+             format.args = list(big.mark = " "))
+```
+
+Los cuatro dígitos aparecen prácticamente con la misma frecuencia, alrededor del 25 %. Esto concuerda con el teorema de los números primos en progresiones aritméticas, que afirma que los primos se reparten por igual entre las clases de restos compatibles con ser primo. Pero ¿qué ocurre si miramos **parejas de primos consecutivos**?
+
+### Descripción conjunta: el último dígito de un primo y el del siguiente
+
+Consideremos dos variables cualitativas observadas sobre cada pareja de primos consecutivos: $U_n$, el último dígito de $p_n$, y $U_{n+1}$, el último dígito de $p_{n+1}$. Su **descripción conjunta** se hace con una tabla de doble entrada (tabla de contingencia) que cuenta cuántas veces aparece cada combinación.
+
+```{r}
+#| label: tbl-transiciones
+#| tbl-cap: "Tabla de contingencia del último dígito de p_n (filas) y de p_{n+1} (columnas), para primos entre 7 y 10^7."
+u1 <- u[-length(u)]
+u2 <- u[-1]
+T  <- table(u1, u2)
+knitr::kable(addmargins(T), format.args = list(big.mark = " "),
+             caption = NULL)
+```
+
+Como cada fila tiene un número parecido de casos, es más informativo mirar las **frecuencias relativas por filas**: la proporción de veces que, tras un primo acabado en cierto dígito, el siguiente acaba en cada uno de los dígitos.
+
+```{r}
+#| label: tbl-transiciones-rel
+#| tbl-cap: "Frecuencias relativas por filas: proporción de cada último dígito del primo siguiente según el último dígito del primo anterior."
+knitr::kable(round(prop.table(T, margin = 1), 4))
+```
+
+Si los últimos dígitos de primos consecutivos fueran independientes, esperaríamos proporciones parecidas en todas las casillas, cercanas a $1/4 = 0{,}25$. Sin embargo, la tabla tiene una diagonal claramente más baja: **un primo tiende a no repetir el último dígito del primo anterior**.
+
+```{r}
+#| label: fig-transiciones
+#| fig-cap: "Mapa de calor de las frecuencias relativas por filas de la tabla de transiciones. Los tonos oscuros indican combinaciones más frecuentes."
+#| fig-width: 5.5
+#| fig-height: 5
+P <- prop.table(T, margin = 1)
+P <- P[nrow(P):1, ]                    # invierte el orden de las filas
+cols <- colorRampPalette(c("white", "steelblue", "midnightblue"))(100)
+image(seq_len(ncol(P)), seq_len(nrow(P)), t(P), col = cols,
+      axes = FALSE, xlab = "último dígito de p[n+1]",
+      ylab = "último dígito de p[n]")
+axis(1, at = seq_len(ncol(P)), labels = colnames(P))
+axis(2, at = seq_len(nrow(P)), labels = rownames(P))
+for (i in seq_len(nrow(P))) for (j in seq_len(ncol(P)))
+  text(j, i, sprintf("%.3f", P[i, j]),
+       col = if (P[i, j] > 0.28) "white" else "black")
+box()
+```
+
+Este fenómeno fue descrito en 2016 por Robert Lemke Oliver y Kannan Soundararajan [@lemkeoliver2016], que propusieron una explicación basada en las conjeturas de Hardy–Littlewood. Según su análisis, el sesgo disminuye muy despacio al considerar primos cada vez mayores. Es un buen ejemplo de cómo una tabla de contingencia puede revelar una relación entre dos variables que no se ve estudiándolas por separado.
+
+### Los primos y la hipótesis de Riemann
+
+El error de la aproximación $\operatorname{Li}(x) \approx \pi(x)$ esconde una de las ideas más profundas de las matemáticas. En 1859, Bernhard Riemann publicó una memoria sobre cuántos primos hay hasta una cantidad dada [@riemann1859]. Su punto de partida fue una identidad descubierta por Euler, el **producto de Euler**, que relaciona una suma sobre todos los enteros con un producto sobre todos los primos:
+
+$$
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ primo}} \frac{1}{1 - p^{-s}}, \qquad s > 1 .
+$$
+
+La igualdad se entiende mirando cada factor como una suma geométrica, $\frac{1}{1-p^{-s}} = 1 + p^{-s} + p^{-2s} + \cdots$: al multiplicar todos los factores y desarrollar, cada entero $n$ aparece exactamente una vez, escrito como producto de primos. Riemann extendió la **función zeta** $\zeta(s)$ a valores complejos de $s$ y descubrió que la posición de sus ceros (los valores de $s$ donde $\zeta(s) = 0$) controla las oscilaciones de $\pi(x)$ alrededor de $\operatorname{Li}(x)$. La **hipótesis de Riemann** (HR) afirma que todos los ceros «no triviales» de $\zeta$ tienen parte real igual a $1/2$.
+
+¿Qué tiene que ver esto con nuestros datos? La HR se puede traducir a una afirmación sobre el tamaño del error $\pi(x) - \operatorname{Li}(x)$, sin hablar de números complejos: la HR equivale a la **cota de von Koch**
+
+$$
+\bigl|\pi(x) - \operatorname{Li}(x)\bigr| = O\!\left(\sqrt{x}\,\log x\right),
+$$
+
+es decir, el error no crece más deprisa que un múltiplo de $\sqrt{x}\log x$. Schoenfeld dio una versión explícita [@schoenfeld1976]: si la HR es cierta, entonces, para todo $x \ge 2657$,
+
+$$
+\bigl|\pi(x) - \operatorname{li}(x)\bigr| < \frac{\sqrt{x}\,\log x}{8\pi}.
+$$
+
+Para hacernos una idea: $\sqrt{x}$ es muchísimo menor que $x$, así que la cota dice que el error es muy pequeño comparado con $\pi(x)$, que es del orden de $x/\log x$.
+
+```{r}
+#| label: fig-error-riemann
+#| fig-cap: "Error π(x) − li(x) para 2657 ≤ x ≤ 10^7, junto con las cotas ±√x·log x/(8π) de Schoenfeld."
+#| fig-width: 7.5
+#| fig-height: 4.5
+xe   <- unique(round(10^seq(log10(2657), 7, length.out = 600)))
+err  <- findInterval(xe, primos) - li(xe)
+cota <- sqrt(xe) * log(xe) / (8 * pi)
+plot(xe, err, type = "s", log = "x", col = "black", lwd = 1.5,
+     ylim = range(-cota, cota),
+     xlab = "x (escala logarítmica)", ylab = expression(pi(x) - li(x)))
+lines(xe,  cota, col = "firebrick", lwd = 2, lty = 2)
+lines(xe, -cota, col = "firebrick", lwd = 2, lty = 2)
+abline(h = 0, col = "grey60")
+legend("topleft", legend = c(expression(pi(x) - li(x)),
+                             expression(paste("±", sqrt(x) * log(x) / (8 * pi)))),
+       col = c("black", "firebrick"), lwd = c(1.5, 2), lty = c(1, 2), bty = "n")
+```
+
+En el rango que podemos calcular, el error se mantiene dentro de las cotas y, además, es negativo: $\operatorname{li}(x)$ sobreestima a $\pi(x)$. El gráfico *ilustra* la desigualdad, pero no la demuestra: que se cumpla hasta $10^7$ no dice nada sobre lo que ocurre para valores de $x$ mucho mayores.
+
+<!-- Estado de la HR -->
+En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre de 2026, Levent Alpöge (Anthropic) anunció una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y formalizada en Lean. Andrew Sutherland (MIT), entre otros, la verificó de forma independiente, y la Lean FRO y Mathlib publicaron el 21 de noviembre un comunicado que certifica el enunciado y la prueba [@moskowitz2026]. El mismo 20 de noviembre apareció una prueba distinta, escrita solo por humanos, de Alessandro Masullo, anunciada por Ravi Vakil (Stanford) [@castelvecchi2026]. La comunidad matemática todavía está digiriendo estos resultados, así que conviene seguir su evolución con prudencia.
+
+### El mismo análisis en Python (opcional)
+
+Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de $\pi(x)$ y la tabla de distancias. Queda marcado como no ejecutable porque en este equipo Quarto no dispone de Jupyter; si lo tienes instalado, basta con cambiar `eval: false` por `eval: true`.
+
+```{python}
+#| label: primos-python
+#| eval: false
+from math import isqrt, log
+from collections import Counter
+
+def criba(N):
+    es_primo = bytearray([1]) * (N + 1)
+    es_primo[0] = es_primo[1] = 0
+    for p in range(2, isqrt(N) + 1):
+        if es_primo[p]:
+            es_primo[p * p :: p] = bytearray(len(es_primo[p * p :: p]))
+    return [n for n in range(2, N + 1) if es_primo[n]]
+
+primos_py = criba(10**7)
+print("Número de primos hasta 10^7:", len(primos_py))
+
+for x in [10**k for k in range(2, 8)]:
+    pi_x = sum(1 for p in primos_py if p <= x)   # suficiente para una tabla pequeña
+    print(x, pi_x, round(x / log(x), 1))
+
+distancias = [b - a for a, b in zip(primos_py, primos_py[1:])]
+frecuencias = Counter(distancias)
+for g in sorted(frecuencias)[:10]:
+    print("distancia", g, ":", frecuencias[g])
+
+ultimos = Counter(p % 10 for p in primos_py if p > 5)
+print("Último dígito:", sorted(ultimos.items()))
+```
+
+### Ejercicios propuestos
+
+1. **Primos en progresiones.** Clasifica los primos entre $7$ y $10^7$ según su resto al dividir entre $4$ (solo pueden dar resto $1$ o $3$). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?
+2. **Distancias por tramos.** Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos $[10^k, 10^{k+1}]$ (en R, `boxplot(d ~ floor(log10(primos[-length(primos)])))`). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de $\log p$.
+3. **El error relativo de $\operatorname{Li}(x)$.** Calcula el error relativo de $\operatorname{Li}(x)$ para $x = 10^2, 10^3, \ldots, 10^7$ y represéntalo junto con la cota de Schoenfeld dividida por $\pi(x)$. ¿Qué observas?
+
+4. **La constante de Legendre a mano.** Considera el ajuste $\frac{x}{\pi(x)} \approx \log x - A$. Escribe la suma de cuadrados $S(A) = \sum_{i=1}^{n} (z_i - A)^2$, con $z_i = \log x_i - x_i/\pi(x_i)$, deriva respecto de $A$ e iguala a cero. Comprueba que se obtiene $\hat A = \bar z$, la media de los $z_i$. Después calcula $\hat A$ con R usando los valores de la rejilla $x_i$ entre $10^2$ y $10^5$, y entre $10^2$ y $10^6$, y compáralos con el valor obtenido hasta $10^7$. ¿Cómo cambia $\hat A$ al ampliar el rango de $x$?
+5. **Ortogonalidad de los residuos.** Sea $\hat\beta = (\hat a, \hat b)^{\mathsf T}$ la solución de las ecuaciones normales $X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}$, y sea $\mathbf{e} = \mathbf{y} - X\hat\beta$ el vector de residuos. Demuestra que $X^{\mathsf T}\mathbf{e} = \mathbf{0}$, es decir, que el residuo es ortogonal a las dos columnas de $X$. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a $x/\pi(x)$.
+6. **Errores relativos.** Repite el ajuste no lineal $\pi(x) \approx x/(\log x - A)$ minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con $x \le 10^5$ y con $x \le 10^6$. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos $\hat A$ del rango de $x$?
+
+### Para saber más
+
+- B. Mazur y W. Stein, *Prime Numbers and the Riemann Hypothesis* (Cambridge University Press, 2016) [@mazurstein2016]: una introducción directa a los primos y a la hipótesis de Riemann, con muchas gráficas calculadas por ordenador y con muy pocos prerrequisitos.
+- J. Derbyshire, *Prime Obsession* (Joseph Henry Press, 2003) [@derbyshire2003], y D. Rockmore, *Stalking the Riemann Hypothesis* (Vintage, 2006) [@rockmore2005]: dos libros divulgativos, con contenido histórico y matemático, sobre Riemann y su hipótesis.
+- H. Cramér, «On the order of magnitude of the difference between consecutive prime numbers» (*Acta Arithmetica*, 1936) [@cramer1936]: el trabajo clásico que propone pensar los primos mediante un modelo aleatorio, en el que cada entero $n$ es «primo» con probabilidad $1/\log n$. Es un puente natural entre los primos y la probabilidad que estudiaremos en los capítulos siguientes.
+- T. Tao, «Probabilistic models and heuristics for the primes» (notas del curso 254A, 2015) [@tao2015]: notas de nivel avanzado sobre los modelos probabilísticos de los primos.
+- S. Boca, «The prime number theorem: Explorations in R» (blog, 2019) [@boca2019], y T. C. Petersen, «Calculate Prime Numbers and Plot Them» (cuaderno de Python del curso Applied Statistics, Niels Bohr Institute, 2023) [@petersen2023]: dos ejemplos breves de cómo explorar el teorema de los números primos con R y con Python.
+
+## Tipos de datos: cualitativos, cuantitativos, discretos y continuos
+<!-- Fuente: nuevo -->
+
+## Tablas de frecuencias
+<!-- Fuente: nuevo; posible apoyo PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+
+## Representaciones gráficas: barras, histogramas, diagramas de caja y nubes de puntos
+<!-- Fuente: nuevo; gráficos de PARTE2/Teoria_2026/*.qmd y talleres -->
+
+## Medidas de posición: media, mediana, moda y cuantiles
+<!-- Fuente: nuevo; cuantiles: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+
+## Medidas de dispersión: rango, varianza, desviación típica y rango intercuartílico
+<!-- Fuente: nuevo -->
+
+## Descripción conjunta de dos variables
+<!-- Fuente: nuevo; tablas de contingencia: PARTE2/Teoria_2026/Tema_6_Independencia_Homogeneidad_2026.qmd (solo la parte descriptiva) -->
+
+## Covarianza y correlación empírica
+<!-- Fuente: nuevo; apoyo PARTE2/Teoria_2026/Tema_8_1_Regresion_Simple_2026.qmd (solo la parte descriptiva) -->
+
+## Introducción al análisis exploratorio de datos
+<!-- Fuente: nuevo -->
+
+## Visualización con R
+<!-- Fuente: nuevo; código de gráficos de talleres y PARTE2/Teoria_2026 -->
+
+## Informes reproducibles con RMarkdown o Quarto
+<!-- Fuente: nuevo -->
+
+## Práctica de R asociada
+<!-- P1 RStudio, Quarto e informes; P2 descriptiva y visualización -->

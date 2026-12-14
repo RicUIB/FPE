@@ -1,0 +1,36 @@
+# Variables aleatorias conjuntas, dependencia y correlación
+
+<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd y Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd; versiones amplias: PARTE1/teoria/Old_Rmd/Tema_5_Varias_Variables.Rmd, Tema_6_Varias_Variables.Rmd, Tema_3_VA_Discretas_multidimensionales.Rmd, Tema_4_VA_Continuas_multidimensionales.Rmd -->
+
+## Pares de variables aleatorias
+<!-- Fuente: PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd -->
+
+## Distribuciones conjuntas sencillas
+<!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+
+## Distribuciones marginales
+<!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+
+## Independencia de variables aleatorias
+<!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd -->
+
+## Esperanza de funciones de variables aleatorias
+<!-- Fuente: Old_Rmd/Tema_5_Varias_Variables.Rmd; Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd -->
+
+## Covarianza
+<!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+
+## Correlación
+<!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+
+## Interpretación matemática y estadística de la correlación
+<!-- Fuente: Old_Rmd/Tema_5_Varias_Variables.Rmd; PARTE1/DatosyTablas/contra_ejemplo_correlacion_0_no_implica_independencia.Rmd -->
+
+## Correlación y causalidad
+<!-- Fuente: nuevo -->
+
+## Ejemplos simulados y datos reales
+<!-- Fuente: nuevo; datasets PARTE2/datasets -->
+
+## Práctica de R asociada
+<!-- P5 variables conjuntas y correlación -->

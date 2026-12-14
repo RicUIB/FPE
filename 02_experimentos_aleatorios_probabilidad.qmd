@@ -1,0 +1,493 @@
+# Experimentos aleatorios y probabilidad elemental
+
+¿Qué significa que algo tenga probabilidad $1/2$ o $0{,}05$? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.
+
+Como en los apuntes de MAT3, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es **entender las ideas**. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en *Probabilidad*.
+
+## Bloque introductorio: álgebras, $\sigma$-álgebras, medida e integrales
+
+En MAT3, un suceso era «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y $2^6=64$ subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en $[0,1]$? ¿Podemos seguir diciendo que *cualquier* subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir **de qué sucesos podemos hablar**.
+
+### Álgebras de Boole de sucesos
+
+**Motivación.** Con los sucesos hacemos operaciones: «ocurre $A$ o $B$», «ocurren $A$ y $B$», «no ocurre $A$». Si $A$ y $B$ son sucesos de los que sabemos hablar, queremos poder hablar también de esos sucesos combinados. Una *álgebra de sucesos* es precisamente una colección de sucesos que no se sale de sí misma al hacer estas operaciones.
+
+**Ejemplo.** Lanzamos un dado y solo nos interesa si sale par o impar. Los sucesos de los que podemos hablar son: «nada», «par», «impar» y «cualquier resultado»:
+$$
+\mathcal{A}=\bigl\{\emptyset,\ \{2,4,6\},\ \{1,3,5\},\ \Omega\bigr\},\qquad \Omega=\{1,2,3,4,5,6\}.
+$$
+El complementario de «par» es «impar», la unión de «par» e «impar» es $\Omega$, y su intersección es $\emptyset$. La colección está cerrada: operando con sus elementos nunca salimos de ella. En cambio, no podemos hablar de «sale un 2», porque esa información no la tenemos.
+
+::: {#def-algebra-boole}
+## Álgebra de Boole de sucesos
+Sea $\Omega$ un espacio muestral. Un **álgebra de sucesos** (o álgebra de Boole) sobre $\Omega$ es una familia $\mathcal{A}$ de subconjuntos de $\Omega$ tal que:
+
+1. $\Omega\in\mathcal{A}$;
+2. si $A\in\mathcal{A}$, entonces $A^c\in\mathcal{A}$;
+3. si $A,B\in\mathcal{A}$, entonces $A\cup B\in\mathcal{A}$.
+:::
+
+**Por qué importa.** Un álgebra es la lista de sucesos a los que tiene sentido asignar probabilidades cuando la información es finita. Si conocemos $P(A)$, conocemos $P(A^c)=1-P(A)$, y si conocemos $P(A)$ y $P(B)$ podemos combinarlas.
+
+Las operaciones son las de MAT3: si $A,B\subseteq\Omega$,
+
+- $A\cup B$: suceso *unión*; ocurre $A$ **o** $B$;
+- $A\cap B$: suceso *intersección*; ocurre $A$ **y** $B$;
+- $A^c$: suceso *complementario*; **no** ocurre $A$;
+- $A-B=A\cap B^c$: suceso *diferencia*; ocurre $A$ y **no** $B$.
+
+De la definición se deduce que un álgebra contiene $\emptyset=\Omega^c$ y es cerrada por intersecciones y diferencias, porque $A\cap B=(A^c\cup B^c)^c$.
+
+Propiedades de las operaciones (MAT3, Tema 0):
+
+- **Conmutativas:** $A\cup B=B\cup A$, $A\cap B=B\cap A$.
+- **Asociativas:** $A\cup(B\cup C)=(A\cup B)\cup C$, $A\cap(B\cap C)=(A\cap B)\cap C$.
+- **Distributivas:** $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$, $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$.
+- **Doble complementario:** $(A^c)^c=A$.
+- **Leyes de De Morgan:**
+$$
+(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c .
+$$
+
+::: {.callout-tip}
+## Intuición: De Morgan
+«No ocurre (A o B)» significa «no ocurre A **y** no ocurre B». «No ocurre (A y B)» significa «falla A **o** falla B». Al negar, la «o» se convierte en «y», y la «y» en «o».
+:::
+
+**Ejemplo.** En el dado, $A=\{2,4,6\}$ (par) y $B=\{4,5,6\}$ (mayor que 3). «No es par ni mayor que 3» es $(A\cup B)^c=\{1,3\}$, que coincide con $A^c\cap B^c=\{1,3,5\}\cap\{1,2,3\}$.
+
+```{r cap2-demorgan}
+Omega <- 1:6
+A <- c(2, 4, 6)
+B <- c(4, 5, 6)
+setdiff(Omega, union(A, B))                        # (A ∪ B)^c
+intersect(setdiff(Omega, A), setdiff(Omega, B))    # A^c ∩ B^c
+```
+
+::: {.callout-note collapse="true"}
+## Demostración
+Sea $\omega\in\Omega$. Entonces $\omega\in(A\cup B)^c$ si y solo si $\omega\notin A\cup B$, es decir, $\omega\notin A$ y $\omega\notin B$, es decir, $\omega\in A^c\cap B^c$. La segunda ley se obtiene aplicando la primera a $A^c$ y $B^c$ y tomando complementarios.
+:::
+
+### Álgebra frente a $\sigma$-álgebra
+
+**Motivación.** Imaginemos que lanzamos una moneda hasta que sale cara y anotamos cuántos lanzamientos hacen falta. El espacio muestral es $\Omega=\{1,2,3,\ldots\}$, infinito. Sucesos como «hacen falta más de 10 lanzamientos» o «el número de lanzamientos es par» se describen juntando *infinitos* resultados. Un álgebra solo garantiza que podemos juntar un número finito de sucesos; necesitamos poder juntar también infinitos (numerables).
+
+::: {#def-sigma-algebra}
+## $\sigma$-álgebra
+Una **$\sigma$-álgebra** sobre $\Omega$ es un álgebra $\mathcal{F}$ que además es cerrada por uniones **numerables**: si $A_1,A_2,A_3,\ldots\in\mathcal{F}$, entonces
+$$
+\bigcup_{n=1}^{\infty}A_n\in\mathcal{F}.
+$$
+:::
+
+::: {.callout-tip}
+## Idea clave: ¿para qué sirve una $\sigma$-álgebra?
+Una $\sigma$-álgebra es el **catálogo de sucesos** del experimento: la lista de preguntas del tipo «¿ha ocurrido esto?» a las que podremos responder con una probabilidad. Si $\Omega$ es finito o numerable, el catálogo puede ser todo $2^\Omega$ (todos los subconjuntos). Si $\Omega$ es continuo, como $[0,1]$, hay subconjuntos tan raros que no se les puede asignar una probabilidad coherente, y el catálogo tiene que ser más pequeño.
+:::
+
+**Ejemplos pequeños.** Sea $\Omega=\{1,2,3,4\}$.
+
+- **Trivial:** $\mathcal{F}_0=\{\emptyset,\Omega\}$. No observamos nada; solo sabemos que el experimento se ha hecho.
+- **Generada por un suceso:** si solo observamos si ocurre $A=\{1,2\}$, el catálogo es
+$$
+\sigma(A)=\{\emptyset,\ \{1,2\},\ \{3,4\},\ \Omega\}.
+$$
+- **Generada por una partición:** si distinguimos tres bloques $\{1\}$, $\{2,3\}$ y $\{4\}$, el catálogo son todas las uniones de algunos bloques: $2^3=8$ sucesos.
+- **Conjunto de partes:** $2^\Omega$, con $2^4=16$ sucesos, el catálogo completo.
+
+```{r cap2-sigma-finita, fig.width=8, fig.height=2.4}
+# Catálogos de sucesos en Ω = {1,2,3,4}: cada fila es un suceso; un cuadro oscuro indica que el resultado pertenece al suceso
+dibujar_catalogo <- function(sucesos, titulo) {
+  m <- sapply(sucesos, function(S) as.integer(1:4 %in% S))
+  image(1:4, seq_along(sucesos), m, col = c("grey92", "steelblue"), axes = FALSE,
+        xlab = "", ylab = "", main = titulo)
+  axis(1, at = 1:4, labels = 1:4, tick = FALSE)
+  box()
+}
+op <- par(mfrow = c(1, 3), mar = c(2, 1, 3, 1))
+dibujar_catalogo(list(integer(0), 1:4), "Trivial (2 sucesos)")
+dibujar_catalogo(list(integer(0), c(1, 2), c(3, 4), 1:4), "Generada por {1,2} (4)")
+dibujar_catalogo(as.list(0:15) |> lapply(function(k) which(as.logical(intToBits(k)[1:4]))),
+                 "Conjunto de partes (16)")
+par(op)
+```
+
+Si $\Omega$ es finito, álgebra y $\sigma$-álgebra son lo mismo: solo hay un número finito de subconjuntos, y cualquier unión numerable se reduce a una finita. La diferencia solo aparece con infinitos sucesos.
+
+::: {#def-sigma-generada}
+## $\sigma$-álgebra generada
+Dada una familia $\mathcal{C}$ de subconjuntos de $\Omega$, la **$\sigma$-álgebra generada por $\mathcal{C}$**, $\sigma(\mathcal{C})$, es el catálogo más pequeño que contiene a $\mathcal{C}$ y es una $\sigma$-álgebra: lo que se obtiene partiendo de $\mathcal{C}$ y añadiendo complementarios y uniones numerables tantas veces como haga falta.
+:::
+
+### La $\sigma$-álgebra de Borel
+
+**Motivación.** Elegimos un punto al azar en $[0,1]$. Las preguntas naturales son del tipo «¿cae entre $a$ y $b$?», es decir, sucesos que son intervalos. Queremos un catálogo que contenga todos los intervalos y que sea una $\sigma$-álgebra.
+
+::: {#def-borel}
+## $\sigma$-álgebra de Borel en $\mathbb{R}$
+La **$\sigma$-álgebra de Borel** de $\mathbb{R}$, $\mathcal{B}(\mathbb{R})$, es la $\sigma$-álgebra generada por los intervalos abiertos. Sus elementos se llaman **borelianos**.
+:::
+
+::: {.callout-tip}
+## Intuición
+Los borelianos son los conjuntos que se pueden construir a partir de intervalos pegando, cortando y quitando trozos, incluso infinitas veces. En este curso, todos los subconjuntos de $\mathbb{R}$ que encontraremos son borelianos: intervalos de cualquier tipo, puntos, $\mathbb{Q}$, $\mathbb{Z}$, uniones de intervalos...
+:::
+
+Por ejemplo, $[a,b]$ se obtiene como intersección de los intervalos abiertos $\bigl(a-\tfrac1n,\,b+\tfrac1n\bigr)$, cada vez más ajustados, y $\{a\}=[a,a]$.
+
+En $\mathbb{R}^2$ la idea es la misma cambiando intervalos por rectángulos: $\mathcal{B}(\mathbb{R}^2)$ se genera a partir de los rectángulos abiertos y contiene discos, polígonos y regiones delimitadas por curvas sencillas. Igual en $\mathbb{R}^n$.
+
+### Medida de Lebesgue y conjuntos Lebesgue-medibles
+
+**Motivación.** Si elegimos un punto al azar en $[0,1]$, la probabilidad de caer en un intervalo debería ser su **longitud**: caer en $(0{,}2;\,0{,}7)$ tiene probabilidad $0{,}5$. La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.
+
+::: {#def-lebesgue}
+## Medida de Lebesgue (idea)
+La **medida de Lebesgue** $\lambda$ asigna a cada boreliano su longitud, área o volumen. En $\mathbb{R}$:
+$$
+\lambda\bigl((a,b)\bigr)=\lambda\bigl([a,b]\bigr)=b-a .
+$$
+:::
+
+Ideas básicas:
+
+- un punto tiene longitud cero, y cualquier conjunto numerable, como $\mathbb{Q}$, también: $\lambda(\mathbb{Q})=0$, aunque los racionales estén por todas partes;
+- si juntamos trozos que no se solapan, la longitud total es la suma de las longitudes;
+- mover un conjunto no cambia su longitud.
+
+**Conjuntos no medibles.** ¿Se puede asignar una longitud a *todos* los subconjuntos de $\mathbb{R}$ respetando estas ideas? No. Existen subconjuntos tan extraños que no tienen una longitud coherente; el ejemplo clásico es el **conjunto de Vitali**, que solo mencionamos.
+
+**Por qué no tomamos $2^\Omega$ en $[0,1]$.** Si $\Omega=[0,1]$, no podemos considerar sucesos todos los subconjuntos, porque a algunos no se les puede asignar una probabilidad que se comporte como la longitud. Por eso nos quedamos con los borelianos, $\mathcal{F}=\mathcal{B}([0,1])$: un catálogo suficientemente grande para todo lo que necesitamos y en el que la longitud funciona bien.
+
+<!-- TODO: referencia de teoría de la medida -->
+
+### Relación con la teoría de la medida
+
+En teoría de la medida se estudian funciones que asignan un «tamaño» a los conjuntos de una $\sigma$-álgebra: longitudes, áreas, masas... Una probabilidad es un caso particular: un **tamaño normalizado**, de modo que el total vale 1.
+
+::: {.callout-tip}
+## Idea clave
+Un espacio de probabilidad $(\Omega,\mathcal{F},P)$ es un espacio de medida en el que $P(\Omega)=1$. La medida de Lebesgue en $[0,1]$ es, precisamente, la probabilidad de elegir un punto al azar en $[0,1]$.
+:::
+
+<!-- TODO: referencia de teoría de la medida -->
+
+### Integral de Riemann frente a integral de Lebesgue
+
+**Motivación.** El área bajo una curva se puede calcular de dos maneras: cortándola en **franjas verticales** o en **franjas horizontales**.
+
+```{r cap2-riemann-lebesgue, echo=FALSE, fig.width=8, fig.height=3.6, fig.cap="Izquierda: Riemann, franjas verticales (se parte el eje x). Derecha: Lebesgue, franjas horizontales (se parte el eje y). En ambos casos el área total es la suma de las franjas."}
+f <- function(x) x^2
+n <- 8
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+# Riemann: franjas verticales
+curve(f, 0, 1, main = "Riemann: franjas verticales", ylab = "f(x)", lwd = 2)
+h <- 1 / n
+xm <- (seq_len(n) - 0.5) * h
+rect((seq_len(n) - 1) * h, 0, seq_len(n) * h, f(xm), col = "lightblue", border = "steelblue4")
+curve(f, 0, 1, add = TRUE, lwd = 2)
+# Lebesgue: franjas horizontales; a la altura y, la franja va de x = sqrt(y) a x = 1
+curve(f, 0, 1, main = "Lebesgue: franjas horizontales", ylab = "f(x)", lwd = 2)
+y <- seq(0, 1, length.out = n + 1)
+for (k in seq_len(n)) {
+  polygon(c(sqrt(y[k + 1]), 1, 1, sqrt(y[k + 1])),
+          c(y[k], y[k], y[k + 1], y[k + 1]), col = "mistyrose", border = "firebrick")
+}
+curve(f, 0, 1, add = TRUE, lwd = 2)
+par(op)
+```
+
+- **Riemann** parte el **dominio** (eje $x$) en trozos pequeños y suma «altura $\times$ anchura» de cada franja vertical.
+- **Lebesgue** parte el **recorrido** (eje $y$) en niveles y suma «altura $\times$ longitud del trozo donde la función supera ese nivel» de cada franja horizontal.
+
+```{r cap2-sumas}
+n <- 8
+h <- 1 / n
+riemann <- sum(f((seq_len(n) - 0.5) * h) * h)
+y <- seq(0, 1, length.out = n + 1)
+# longitud horizontal a la altura y_k: de sqrt(y_k) a 1
+lebesgue <- sum((1 - sqrt(y[-1])) * (y[-1] - y[-(n + 1)]))
+c(Riemann = riemann, Lebesgue = lebesgue, Exacta = 1 / 3)
+```
+
+**¿Por qué otra integral?** Porque la de Riemann falla con funciones muy irregulares. La **función de Dirichlet** en $[0,1]$ vale 1 en los racionales y 0 en los irracionales. En cualquier trozo del eje $x$, por pequeño que sea, hay racionales e irracionales, así que las franjas verticales tienen siempre altura máxima 1 y mínima 0: Riemann no puede decidir el área. Con franjas horizontales sí: la función vale 1 solo en los racionales, que tienen longitud 0, y 0 en el resto. El área es 0.
+
+::: {.callout-tip}
+## Idea clave: conexión con la esperanza
+La esperanza de una variable aleatoria será un área calculada «a lo Lebesgue», midiendo con la probabilidad $P$ en lugar de con la longitud: $\mathrm{E}(X)=\int_\Omega X\,dP$. Para una variable discreta, $\mathrm{E}(X)=\sum_x x\,P(X=x)$: cada valor $x$ se multiplica por la probabilidad de los resultados donde $X$ vale $x$. Lo veremos en el capítulo 3.
+:::
+
+```{r cap2-medida-intervalo}
+# Longitud de un intervalo estimada por simulación: proporción de puntos uniformes que caen en (a, b)
+set.seed(23206)
+a <- 0.2; b <- 0.7
+for (N in c(100, 1000, 10000, 100000)) {
+  u <- runif(N)
+  cat("N =", N, "  proporción en (a,b) =", mean(u > a & u < b), "\n")
+}
+b - a   # longitud exacta
+```
+
+La proporción simulada se acerca a la longitud $0{,}5$ al aumentar $N$: es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.
+
+### Ejercicios del bloque introductorio
+
+1. En el dado, describid con palabras el catálogo de sucesos si solo observamos si el resultado es mayor que 4 o no. ¿Cuántos sucesos tiene?
+2. Sea $\Omega=\{a,b,c\}$. ¿Es $\mathcal{A}=\{\emptyset,\{a\},\{b,c\},\Omega\}$ un álgebra? ¿Y $\{\emptyset,\{a\},\{b\},\Omega\}$? Explicadlo con las operaciones.
+3. Explicad con vuestras palabras la diferencia entre un álgebra y una $\sigma$-álgebra, y por qué en un $\Omega$ finito no hay diferencia.
+4. Comprobad con el dado y $A=\{2,4,6\}$, $B=\{4,5,6\}$ la segunda ley de De Morgan.
+5. Explicad por qué $\{a\}$ y $[a,b]$ son borelianos.
+6. ¿Qué longitud tiene $\mathbb{Q}\cap[0,1]$? ¿Qué significa eso para la función de Dirichlet?
+7. Repetid el dibujo de franjas verticales y horizontales con $f(x)=x$ en $[0,1]$. ¿Dan las dos lo mismo?
+8. Estimad con `runif` el área del disco $\{(x,y):x^2+y^2\le1\}$ lanzando puntos al azar en el cuadrado $[-1,1]^2$ y comparadla con $\pi$.
+
+## Experimentos aleatorios
+
+**Pregunta.** ¿Qué tienen en común lanzar un dado, medir el tiempo de espera de un autobús o elegir un mensaje al azar? Que antes de hacerlo no sabemos el resultado, pero sí sabemos qué resultados son posibles.
+
+**Experimento aleatorio**: experimento que repetido en las mismas condiciones puede dar resultados diferentes, pero que a largo plazo son predecibles.
+
+*Ejemplo.* Tirar un dado de 6 caras y anotar el número de puntos de la cara superior.
+
+**Suceso elemental**: cada uno de los posibles resultados del experimento aleatorio.
+
+## Espacio muestral
+
+**Espacio muestral**: el conjunto $\Omega$ formado por todos los sucesos elementales del experimento aleatorio.
+
+En el dado, $\Omega=\{1,2,3,4,5,6\}$.
+
+*Ejemplo ($n$-grama).* Un $n$-grama de una palabra es un grupo de $n$ letras consecutivas (contando los blancos de inicio y final, marcados «\_»). Para la palabra «\_Baleares\_», el espacio muestral al escoger un 3-grama al azar es
+$$
+\Omega=\{\_Ba, Bal, ale, lea, ear, are, res, es\_\}.
+$$
+Los 3-gramas que contienen una $l$ forman el suceso $\{Bal, ale, lea\}$.
+
+## Sucesos y operaciones con sucesos
+
+**Suceso**: un subconjunto del espacio muestral que pertenece al catálogo $\mathcal{F}$. Si $\Omega$ es finito o numerable, el catálogo es $2^\Omega$, todos los subconjuntos, como en MAT3.
+
+- **Suceso seguro o cierto**: $\Omega$. **Suceso imposible o vacío**: $\emptyset$.
+- **Conjunto de partes** $2^\Omega$: todos los subconjuntos de $\Omega$. Si $|\Omega|=n$, tiene $2^n$ elementos.
+- **Sucesos incompatibles** (o disjuntos): $A\cap B=\emptyset$.
+
+*Ejemplo (género).* Estudiantes de la clase: $\Omega$; mujeres: $A$; zurdos: $B$. Entonces $A\cup B$ son las mujeres o los zurdos, $A\cap B$ las mujeres zurdas, $A^c$ los hombres y $A-B$ las mujeres no zurdas. $A$ y $B$ no son, en general, incompatibles.
+
+## Las $\sigma$-álgebras de sucesos: relación con los conjuntos medibles y ejemplos elementales
+
+Resumen del bloque introductorio:
+
+| Espacio $\Omega$ | Catálogo de sucesos habitual | Comentario |
+|---|---|---|
+| Finito o numerable | $2^\Omega$ | Todos los subconjuntos son sucesos |
+| Cualquiera | $\{\emptyset,\Omega\}$ | $\sigma$-álgebra trivial: no observamos nada |
+| $\mathbb{R}$ | $\mathcal{B}(\mathbb{R})$ | Generada por los intervalos |
+| $\mathbb{R}^n$ | $\mathcal{B}(\mathbb{R}^n)$ | Generada por los rectángulos |
+
+Como la longitud solo se asigna a los conjuntos medibles, la probabilidad solo se asigna a los sucesos del catálogo $\mathcal{F}$.
+
+## Axiomas de probabilidad
+
+**Motivación.** La probabilidad debe comportarse como una frecuencia a largo plazo: un número entre 0 y 1, que vale 1 para el suceso seguro, y que se suma cuando juntamos sucesos que no pueden ocurrir a la vez.
+
+```{r cap2-frecuencia, fig.width=7, fig.height=3.2}
+# Frecuencia relativa de "sale un 6" en lanzamientos sucesivos de un dado
+set.seed(6)
+lanz <- sample(1:6, 2000, replace = TRUE)
+freq <- cumsum(lanz == 6) / seq_along(lanz)
+plot(freq, type = "l", col = "steelblue4", lwd = 2, ylim = c(0, 0.5),
+     xlab = "Número de lanzamientos", ylab = "Frecuencia relativa de 6")
+abline(h = 1 / 6, col = "firebrick", lty = 2, lwd = 2)
+legend("topright", "1/6", col = "firebrick", lty = 2, lwd = 2, bty = "n")
+```
+
+::: {#def-probabilidad}
+## Axiomas de Kolmogorov
+Sea $\mathcal{F}$ una $\sigma$-álgebra de sucesos sobre $\Omega$. Una **probabilidad** es una aplicación $P:\mathcal{F}\to[0,1]$ tal que:
+
+1. $P(A)\ge 0$ para todo $A\in\mathcal{F}$;
+2. $P(\Omega)=1$;
+3. **$\sigma$-aditividad:** si $A_1,A_2,\ldots\in\mathcal{F}$ son disjuntos dos a dos,
+$$
+P\Bigl(\bigcup_{n=1}^{\infty}A_n\Bigr)=\sum_{n=1}^{\infty}P(A_n).
+$$
+La terna $(\Omega,\mathcal{F},P)$ es un **espacio de probabilidad**.
+:::
+
+En MAT3, con $\Omega$ finito, bastaba sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.
+
+Si $a\in\Omega$, escribiremos $P(a)$ en lugar de $P(\{a\})$.
+
+*Ejemplo (grupos sanguíneos).* Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): $A: 46\%$; $B: 7{,}5\%$; $AB: 3{,}5\%$; $O: 43\%$. La probabilidad de que un donante no sea del grupo $O$ es
+$$
+P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0{,}57 .
+$$
+
+## Consecuencias básicas de los axiomas
+
+De los tres axiomas salen las reglas de cálculo habituales. Todas tienen una lectura sencilla con un dibujo: el complementario es «lo que falta para llegar a 1»; la unión cuenta dos veces la intersección, y por eso hay que restarla una vez.
+
+::: {#prp-consecuencias}
+## Consecuencias de los axiomas
+Para sucesos $A,B\in\mathcal{F}$:
+
+1. $P(\emptyset)=0$.
+2. **Aditividad finita:** si $A_1,\ldots,A_n$ son disjuntos dos a dos, $P(A_1\cup\cdots\cup A_n)=P(A_1)+\cdots+P(A_n)$.
+3. $P(A^c)=1-P(A)$.
+4. $P(A-B)=P(A)-P(A\cap B)$.
+5. **Monotonía:** si $B\subseteq A$, entonces $P(B)\le P(A)$.
+6. $0\le P(A)\le 1$.
+7. $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+8. $P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(A\cap B)-P(A\cap C)-P(B\cap C)+P(A\cap B\cap C)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(3) $A$ y $A^c$ son disjuntos y su unión es $\Omega$, luego $P(A)+P(A^c)=1$.
+
+(4) $A=(A-B)\cup(A\cap B)$ es unión disjunta.
+
+(7) $A\cup B=(A-B)\cup(B-A)\cup(A\cap B)$ es unión disjunta; con (4), $P(A\cup B)=P(A)-P(A\cap B)+P(B)-P(A\cap B)+P(A\cap B)$.
+
+(1) se obtiene de (3) con $A=\Omega$; (5) de (4); (6) de (5) con $A\subseteq\Omega$. (2) y (8) siguen el mismo tipo de razonamiento que en MAT3 (Tema 1).
+:::
+
+*Ejemplo (dos controles).* El $0{,}1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1{,}05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0{,}0105=0{,}9895$ y $P(A\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005$.
+
+## Modelos equiprobables
+
+Si $\Omega$ es **finito** y todos sus resultados son **equiprobables**, basta contar (**regla de Laplace**):
+$$
+P(A)=\frac{|A|}{|\Omega|}=\frac{\text{casos favorables}}{\text{casos posibles}}.
+$$
+
+::: {.callout-note collapse="true"}
+## Demostración
+Si hay $N=|\Omega|$ resultados equiprobables, cada uno tiene probabilidad $1/N$, porque suman 1. Si $A$ tiene $k$ resultados, $P(A)=k/N$.
+:::
+
+*Ejemplo.* Dado equilibrado, «par»: $P(\{2,4,6\})=3/6=1/2$.
+
+::: {.callout-warning}
+## Cuidado
+Los resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma ($A: 18{,}7\%$; $E: 26{,}1\%$; $I: 25{,}7\%$; $O: 24{,}4\%$; $U: 5{,}1\%$), se suman sus probabilidades: $P(\{E,O\})=0{,}261+0{,}244=0{,}505$.
+:::
+
+**Versión continua.** Si elegimos un punto al azar en una región $\Omega\subset\mathbb{R}^n$, la probabilidad es «tamaño favorable partido por tamaño total»: $P(A)=\lambda(A)/\lambda(\Omega)$, con longitudes, áreas o volúmenes.
+
+## Técnicas elementales de conteo
+
+Para usar Laplace hay que contar. Antes de elegir fórmula, dos preguntas: ¿importa el orden?, ¿se permiten repeticiones?
+
+| Tipo de selección | ¿Orden? | ¿Repetición? | Número |
+|---|---|---|---|
+| Variaciones sin repetición | Sí | No | $\dfrac{n!}{(n-k)!}$ |
+| Variaciones con repetición | Sí | Sí | $n^k$ |
+| Combinaciones | No | No | $\dbinom{n}{k}=\dfrac{n!}{k!(n-k)!}$ |
+| Combinaciones con repetición | No | Sí | $\dbinom{n+k-1}{k}$ |
+| Permutaciones | Sí, se usan todos | No | $n!$ |
+| Permutaciones con repetición | Sí, se usan todos | Multiplicidades $n_1,\ldots,n_m$ | $\dfrac{n!}{n_1!\cdots n_m!}$ |
+
+```{r cap2-combinatoria}
+choose(7, 5)                     # Combinaciones: equipos de 5 entre 7 jugadores
+factorial(3) / factorial(3 - 2)  # Variaciones sin repetición
+3^2                              # Variaciones con repetición
+factorial(3)                     # Permutaciones
+```
+
+```{python cap2-combinatoria-py}
+from math import comb, perm, factorial
+print(comb(7, 5), perm(3, 2), factorial(3))
+```
+
+## Probabilidad condicionada
+
+**Motivación.** En una clase de 50 estudiantes (20 hombres y 30 mujeres), 18 mujeres llevan gafas. Si elegimos un estudiante al azar, ¿cuál es la probabilidad de que lleve gafas? ¿Y si sabemos que es mujer? La información cambia el grupo de referencia: ya no miramos los 50 estudiantes, sino solo las 30 mujeres, y $18/30$.
+
+**Probabilidad condicionada**: dados $A$ y $B$ con $P(A)>0$, la probabilidad de $B$ sabiendo que ocurre $A$ es
+$$
+P(B\mid A)=\frac{P(A\cap B)}{P(A)} .
+$$
+
+*Ejemplo (gafas).* Con $M$ «ser mujer» y $G$ «llevar gafas», si además 15 hombres llevan gafas:
+$$
+P(G\mid M)=\frac{18/50}{30/50}=\frac{18}{30},\qquad P(M\mid G)=\frac{18/50}{33/50}=\frac{18}{33}.
+$$
+Cambiar el orden cambia la pregunta: en $P(B\mid A)$ se supone ocurrido $A$.
+
+**Por qué importa.** Condicionar es «reducir el espacio muestral» a $A$. La probabilidad condicionada cumple también los axiomas de Kolmogorov, y de la definición sale la **regla del producto**: $P(A\cap B)=P(A)\,P(B\mid A)$.
+
+## Independencia de sucesos
+
+Dos sucesos $A$ y $B$ son **independientes** si saber que ocurre uno no cambia la probabilidad del otro:
+$$
+P(A\cap B)=P(A)\,P(B).
+$$
+
+::: {.callout-warning}
+## Independencia no es incompatibilidad
+Si $A$ y $B$ son incompatibles, que ocurra uno impide el otro: es mucha información, lo contrario de independencia. Solo podrían ser ambas cosas si alguno tiene probabilidad cero.
+:::
+
+## Fórmula de la probabilidad total
+
+**Motivación.** A veces la probabilidad de $B$ depende de en qué «caso» estamos: el mensaje tiene error o no, el cliente es de un tipo u otro. Si los casos forman una **partición** de $\Omega$ (lo cubren todo y no se solapan), basta promediar las probabilidades de $B$ en cada caso, pesadas por la probabilidad del caso.
+
+::: {#thm-total}
+## Teorema de la probabilidad total
+Si $A_1,\ldots,A_n$ es una partición de $\Omega$ con $P(A_i)>0$ y $B$ es un suceso,
+$$
+P(B)=\sum_{i=1}^{n}P(A_i)\,P(B\mid A_i).
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$B=\bigcup_i(B\cap A_i)$ es unión disjunta, luego $P(B)=\sum_i P(B\cap A_i)$, y cada término es $P(A_i)P(B\mid A_i)$.
+:::
+
+## Teorema de Bayes
+
+**Motivación.** Sabemos la probabilidad de que la alarma suene si hay un error, pero lo que observamos es la alarma y queremos saber si hay error. Bayes permite **invertir** el condicionamiento.
+
+::: {#thm-bayes}
+## Teorema de Bayes
+Con las mismas hipótesis y $P(B)>0$,
+$$
+P(A_j\mid B)=\frac{P(A_j)\,P(B\mid A_j)}{\sum_{i=1}^{n}P(A_i)\,P(B\mid A_i)} .
+$$
+:::
+
+*Ejemplo (alarma de error).* La probabilidad de error es $0{,}005$; la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces
+$$
+P(A)=0{,}005\cdot0{,}99+0{,}995\cdot0{,}05=0{,}0547,\qquad
+P(E\mid A)=\frac{0{,}005\cdot0{,}99}{0{,}0547}\approx0{,}0905 .
+$$
+Aunque la alarma detecta casi todos los errores, solo un 9 % de las alarmas corresponden a errores, porque los mensajes correctos son muchísimos más.
+
+```{r cap2-bayes}
+p_error <- 0.005
+p_alarma <- p_error * 0.99 + (1 - p_error) * 0.05
+p_alarma
+p_error * 0.99 / p_alarma
+```
+
+```{python cap2-bayes-py}
+p_error = 0.005
+p_alarma = p_error * 0.99 + (1 - p_error) * 0.05
+print(round(p_alarma, 4), round(p_error * 0.99 / p_alarma, 4))
+```
+
+## Aplicaciones: tests diagnósticos, fiabilidad, urnas, dados, cartas, problema del cumpleaños y paradojas
+
+<!-- Por desarrollar: reutilizar ejemplos de apuntes_base_MAT3 (T1: diagnósticos, SPAM, hipertensión; talleres de cumpleaños y probabilidad). -->
+
+## Ejercicios propuestos
+
+<!-- Por desarrollar: PARTE1/Problemas_2026/Tema1_Probabilidad, PARTE1/Propuestos/Tema-1---Probabilidad.Rmd -->
+
+## Bibliografía del capítulo
+
+Véase @blitzstein2019.
+<!-- TODO: referencia de teoría de la medida -->

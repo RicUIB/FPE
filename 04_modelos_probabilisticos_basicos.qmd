@@ -1,0 +1,36 @@
+# Modelos probabilísticos básicos
+
+<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd y Tema_3_2_Notables_continuas_2026.Rmd; resumen PARTE1/teoria/Tema3_Resúmen_distribuciones_notables.Rmd; formulario Formularios/formulario_Tema_3_distribuciones_notables_2026_beta2.tex -->
+
+## Distribución de Bernoulli
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+## Distribución binomial
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+## Distribución geométrica
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+## Distribución de Poisson y procesos de Poisson
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+## Distribución uniforme discreta y continua
+<!-- Fuente: Tema_3_1_Discretas_2026.Rmd; Tema_3_2_Notables_continuas_2026.Rmd -->
+
+## Distribución exponencial
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+
+## Distribución normal
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+
+## Aproximaciones entre distribuciones
+<!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd; TCL: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
+
+## Modelización de situaciones reales sencillas
+<!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
+
+## Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas
+<!-- Fuente: Tema_3_1_Discretas_2026.Rmd (simulaciones); nuevo en parte -->
+
+## Práctica de R asociada
+<!-- P4 distribuciones en R y Python -->

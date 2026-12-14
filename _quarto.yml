@@ -1,0 +1,46 @@
+project:
+  type: book
+  output-dir: _book
+
+lang: es
+
+website:
+  announcement:
+    icon: exclamation-triangle-fill
+    content: "🚧 Libro en construcción: apuntes de Fundamentos de la Probabilidad y de la Estadística (23206, UIB), curso 2026-27. El contenido cambia cada semana y puede contener errores."
+    dismissable: false
+    type: warning
+    position: below-navbar
+
+
+book:
+  title: "Fundamentos de la Probabilidad y de la Estadística (23206)"
+  subtitle: "Grado en Matemáticas y dobles grados GMI2/GMT5 · UIB · 2026-27"
+  author: "Ricardo Alberich"
+  date: today
+  chapters:
+    - index.qmd
+    - 01_datos_descriptiva_visualizacion.qmd
+    - 02_experimentos_aleatorios_probabilidad.qmd
+    - 03_variables_aleatorias_distribuciones.qmd
+    - 04_modelos_probabilisticos_basicos.qmd
+    - 05_variables_conjuntas_correlacion.qmd
+    - 06_simulacion_montecarlo_resultados_limite.qmd
+    - references.qmd
+
+bibliography: references.bib
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+  pdf:
+    documentclass: scrbook
+    toc: true
+    number-sections: true
+
+execute:
+  echo: true
+  warning: false
+  message: false

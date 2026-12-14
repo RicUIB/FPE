@@ -1,0 +1,49 @@
+# Presentación {.unnumbered}
+
+::: {.callout-warning}
+## Libro en construcción
+Estos apuntes de Fundamentos de la Probabilidad y de la Estadística (23206, UIB), curso 2026-27, están **en construcción**. El contenido cambia cada semana y puede contener errores.
+:::
+
+
+Apuntes de la asignatura **23206 Fundamentos de la Probabilidad y de la Estadística**
+(Grado en Matemáticas, dobles grados GMI2 y GMT5, UIB, 2.º semestre 2026-27).
+
+::: {.callout-note}
+Esqueleto del libro (Quarto book). Las secciones están vacías; los comentarios HTML
+indican qué archivos de `apuntes_base_MAT3` servirán de base para cada una.
+:::
+
+## La asignatura en la guía docente
+
+La asignatura introduce el lenguaje y los conceptos básicos para describir datos,
+modelizar fenómenos aleatorios, simular modelos probabilísticos y obtener conclusiones
+a partir de información empírica. El enfoque es matemático, computacional y aplicado,
+con R (y algo de Python) para la simulación, la visualización, el análisis exploratorio
+y la elaboración de informes.
+
+Prepara para las asignaturas de **Probabilidad** (σ-álgebras, medidas de probabilidad,
+modos de convergencia y teoremas límite de forma formal) y **Estadística**
+(estimación, intervalos de confianza, contrastes de hipótesis y modelos estadísticos).
+
+## Contenidos (partes de la guía docente)
+
+1. Datos, estadística descriptiva y visualización.
+2. Experimentos aleatorios y probabilidad elemental.
+3. Variables aleatorias y distribuciones.
+4. Modelos probabilísticos básicos.
+5. Variables aleatorias conjuntas, dependencia y correlación.
+6. Simulación, Monte Carlo e introducción a resultados límite.
+
+## Evaluación (guía docente)
+
+| Actividad | Peso | Recuperable | Nota mínima |
+|---|---|---|---|
+| Talleres y cuestionarios en clase | 10 % | No | No |
+| Proyecto guiado | 10 % | No | No |
+| Control parcial | 40 % | Sí | 4/10 |
+| Control final | 40 % | Sí | 4/10 |
+
+## Horas presenciales
+
+Clases teórico-prácticas 28 h · Resolución de problemas 12 h · Prácticas con ordenador (R) 14 h · Controles y prueba final 6 h.

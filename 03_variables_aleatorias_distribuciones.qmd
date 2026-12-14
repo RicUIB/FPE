@@ -1,0 +1,42 @@
+# Variables aleatorias y distribuciones
+
+<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; momentos: PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd. Problemas: PARTE1/Problemas_2026/Tema2_Variables_Aleatorias, PARTE1/Propuestos/Tema-2---Variables-Aleatorias_v1_0.Rmd, Tema 4 - Momentos*.Rmd -->
+
+## Variable aleatoria como función sobre el espacio muestral
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+## Definición formal de variable aleatoria real como aplicación medible
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd (comprobar si ya lo incluye); si no, nuevo -->
+
+## Interpretación de la condición de medibilidad
+<!-- Fuente: nuevo / Tema_2_VA_2026.qmd -->
+
+## Distribución de una variable aleatoria
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+## Función de distribución
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+## Variables aleatorias discretas
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+## Variables aleatorias continuas
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+## Función de probabilidad y función de densidad
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+## Esperanza matemática
+<!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd -->
+
+## Varianza y desviación típica
+<!-- Fuente: Tema_2_VA_2026.qmd; Old_Rmd/Tema_4_Momentos.Rmd -->
+
+## Cuantiles de una distribución
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd (cuantiles) -->
+
+## Transformaciones sencillas de variables aleatorias
+<!-- Fuente: Tema_2_VA_2026.qmd; PARTE1/Propuestos/Tema 2 - Variables Aleatorias_parte3_transformación.Rmd -->
+
+## Uso de R para calcular, simular y visualizar distribuciones
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
