@@ -18,6 +18,7 @@ book:
   subtitle: "Grado en Matemáticas y dobles grados GMI2/GMT5 · UIB · 2026-27"
   author: "Ricardo Alberich"
   date: today
+  downloads: [pdf]
   chapters:
     - index.qmd
     - 01_datos_descriptiva_visualizacion.qmd

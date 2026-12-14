@@ -26,3 +26,5 @@
 /.luarc.json
 .DS_Store
 Thumbs.db
+
+**/*.quarto_ipynb
