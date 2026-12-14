@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Datos, estadística descriptiva y visualización – Fundamentos de la Probabilidad y de la Estadística (23206)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02_experimentos_aleatorios_probabilidad.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-adfb2833bc15652ec5881dc6381ea988.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01_datos_descriptiva_visualizacion.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Datos, estadística descriptiva y visualización</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+  <div id="quarto-announcement" data-announcement-id="6e70a2aa4b71cba32d0e5ba17bc72ddd" class="alert alert-warning hidden"><i class="bi bi-exclamation-triangle-fill quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>🚧 Libro en construcción: apuntes de Fundamentos de la Probabilidad y de la Estadística (23206, UIB), curso 2026-27. El contenido cambia cada semana y puede contener errores.</p>
+</div></div>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Fundamentos de la Probabilidad y de la Estadística (23206)</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Fundamentos-de-la-Probabilidad-y-de-la-Estadística--23206-.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_datos_descriptiva_visualizacion.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Datos, estadística descriptiva y visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_experimentos_aleatorios_probabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Experimentos aleatorios y probabilidad elemental</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_variables_aleatorias_distribuciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables aleatorias y distribuciones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_modelos_probabilisticos_basicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos probabilísticos básicos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_variables_conjuntas_correlacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Variables aleatorias conjuntas, dependencia y correlación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_simulacion_montecarlo_resultados_limite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Simulación, Monte Carlo e introducción a resultados límite</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#un-primer-análisis-exploratorio-los-números-primos" id="toc-un-primer-análisis-exploratorio-los-números-primos" class="nav-link active" data-scroll-target="#un-primer-análisis-exploratorio-los-números-primos"><span class="header-section-number">1.1</span> Un primer análisis exploratorio: los números primos</a>
+  <ul class="collapse">
+  <li><a href="#generar-los-primos-con-la-criba-de-eratóstenes" id="toc-generar-los-primos-con-la-criba-de-eratóstenes" class="nav-link" data-scroll-target="#generar-los-primos-con-la-criba-de-eratóstenes"><span class="header-section-number">1.1.1</span> Generar los primos con la criba de Eratóstenes</a></li>
+  <li><a href="#cuántos-primos-hay-hasta-x-la-función-pix" id="toc-cuántos-primos-hay-hasta-x-la-función-pix" class="nav-link" data-scroll-target="#cuántos-primos-hay-hasta-x-la-función-pix"><span class="header-section-number">1.1.2</span> ¿Cuántos primos hay hasta <span class="math inline">\(x\)</span>? La función <span class="math inline">\(\pi(x)\)</span></a></li>
+  <li><a href="#ajustar-pix-por-mínimos-cuadrados" id="toc-ajustar-pix-por-mínimos-cuadrados" class="nav-link" data-scroll-target="#ajustar-pix-por-mínimos-cuadrados"><span class="header-section-number">1.1.3</span> Ajustar <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados</a></li>
+  <li><a href="#las-distancias-entre-primos-consecutivos" id="toc-las-distancias-entre-primos-consecutivos" class="nav-link" data-scroll-target="#las-distancias-entre-primos-consecutivos"><span class="header-section-number">1.1.4</span> Las distancias entre primos consecutivos</a></li>
+  <li><a href="#el-último-dígito-de-los-primos" id="toc-el-último-dígito-de-los-primos" class="nav-link" data-scroll-target="#el-último-dígito-de-los-primos"><span class="header-section-number">1.1.5</span> El último dígito de los primos</a></li>
+  <li><a href="#descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente" id="toc-descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente" class="nav-link" data-scroll-target="#descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente"><span class="header-section-number">1.1.6</span> Descripción conjunta: el último dígito de un primo y el del siguiente</a></li>
+  <li><a href="#los-primos-y-la-hipótesis-de-riemann" id="toc-los-primos-y-la-hipótesis-de-riemann" class="nav-link" data-scroll-target="#los-primos-y-la-hipótesis-de-riemann"><span class="header-section-number">1.1.7</span> Los primos y la hipótesis de Riemann</a></li>
+  <li><a href="#el-mismo-análisis-en-python-opcional" id="toc-el-mismo-análisis-en-python-opcional" class="nav-link" data-scroll-target="#el-mismo-análisis-en-python-opcional"><span class="header-section-number">1.1.8</span> El mismo análisis en Python (opcional)</a></li>
+  <li><a href="#ejercicios-propuestos" id="toc-ejercicios-propuestos" class="nav-link" data-scroll-target="#ejercicios-propuestos"><span class="header-section-number">1.1.9</span> Ejercicios propuestos</a></li>
+  <li><a href="#para-saber-más" id="toc-para-saber-más" class="nav-link" data-scroll-target="#para-saber-más"><span class="header-section-number">1.1.10</span> Para saber más</a></li>
+  </ul></li>
+  <li><a href="#tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos" id="toc-tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos" class="nav-link" data-scroll-target="#tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos"><span class="header-section-number">1.2</span> Tipos de datos: cualitativos, cuantitativos, discretos y continuos</a></li>
+  <li><a href="#tablas-de-frecuencias" id="toc-tablas-de-frecuencias" class="nav-link" data-scroll-target="#tablas-de-frecuencias"><span class="header-section-number">1.3</span> Tablas de frecuencias</a></li>
+  <li><a href="#representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos" id="toc-representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos" class="nav-link" data-scroll-target="#representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos"><span class="header-section-number">1.4</span> Representaciones gráficas: barras, histogramas, diagramas de caja y nubes de puntos</a></li>
+  <li><a href="#medidas-de-posición-media-mediana-moda-y-cuantiles" id="toc-medidas-de-posición-media-mediana-moda-y-cuantiles" class="nav-link" data-scroll-target="#medidas-de-posición-media-mediana-moda-y-cuantiles"><span class="header-section-number">1.5</span> Medidas de posición: media, mediana, moda y cuantiles</a></li>
+  <li><a href="#medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico" id="toc-medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico" class="nav-link" data-scroll-target="#medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico"><span class="header-section-number">1.6</span> Medidas de dispersión: rango, varianza, desviación típica y rango intercuartílico</a></li>
+  <li><a href="#descripción-conjunta-de-dos-variables" id="toc-descripción-conjunta-de-dos-variables" class="nav-link" data-scroll-target="#descripción-conjunta-de-dos-variables"><span class="header-section-number">1.7</span> Descripción conjunta de dos variables</a></li>
+  <li><a href="#covarianza-y-correlación-empírica" id="toc-covarianza-y-correlación-empírica" class="nav-link" data-scroll-target="#covarianza-y-correlación-empírica"><span class="header-section-number">1.8</span> Covarianza y correlación empírica</a></li>
+  <li><a href="#introducción-al-análisis-exploratorio-de-datos" id="toc-introducción-al-análisis-exploratorio-de-datos" class="nav-link" data-scroll-target="#introducción-al-análisis-exploratorio-de-datos"><span class="header-section-number">1.9</span> Introducción al análisis exploratorio de datos</a></li>
+  <li><a href="#visualización-con-r" id="toc-visualización-con-r" class="nav-link" data-scroll-target="#visualización-con-r"><span class="header-section-number">1.10</span> Visualización con R</a></li>
+  <li><a href="#informes-reproducibles-con-rmarkdown-o-quarto" id="toc-informes-reproducibles-con-rmarkdown-o-quarto" class="nav-link" data-scroll-target="#informes-reproducibles-con-rmarkdown-o-quarto"><span class="header-section-number">1.11</span> Informes reproducibles con RMarkdown o Quarto</a></li>
+  <li><a href="#práctica-de-r-asociada" id="toc-práctica-de-r-asociada" class="nav-link" data-scroll-target="#práctica-de-r-asociada"><span class="header-section-number">1.12</span> Práctica de R asociada</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Datos, estadística descriptiva y visualización</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Fuente: crear de nuevo. Apoyo en código de talleres: apuntes_base_MAT3/Notas_clase_probabilidad/Talleres/Taller_FIFA, Talleres/loterias; PARTE2/datasets (p. ej. mtcars.csv, Mall_Customers.csv); PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd (descriptiva de muestras, gráficos). -->
+<section id="un-primer-análisis-exploratorio-los-números-primos" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="un-primer-análisis-exploratorio-los-números-primos"><span class="header-section-number">1.1</span> Un primer análisis exploratorio: los números primos</h2>
+<p>Los números primos (<span class="math inline">\(2, 3, 5, 7, 11, 13, \ldots\)</span>) son los ladrillos con los que se construyen todos los demás números enteros, y a primera vista parecen repartidos sin ningún orden: a veces aparecen dos muy juntos, a veces hay tramos largos sin ninguno. Sin embargo, cuando se miran <em>muchos</em> primos a la vez, aparecen regularidades muy claras. En esta sección usaremos los primos como primer ejemplo de <strong>análisis exploratorio de datos</strong>: generaremos los primos hasta <span class="math inline">\(10^7\)</span> con R, los resumiremos con tablas, gráficos y medidas numéricas, y veremos qué preguntas matemáticas sugieren los datos. Todas las herramientas que aparecen aquí (tablas de frecuencias, diagramas de barras, histogramas, diagramas de caja, medias, medianas, cuantiles y tablas de doble entrada) se explican con detalle en el resto del capítulo; aquí solo queremos verlas en acción.</p>
+<section id="generar-los-primos-con-la-criba-de-eratóstenes" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="generar-los-primos-con-la-criba-de-eratóstenes"><span class="header-section-number">1.1.1</span> Generar los primos con la criba de Eratóstenes</h3>
+<p>Para saber qué números menores o iguales que <span class="math inline">\(N\)</span> son primos, la <strong>criba de Eratóstenes</strong> parte de una lista con todos ellos marcados como «posibles primos». Empezando por <span class="math inline">\(2\)</span>, cada vez que encuentra un número que sigue marcado, lo declara primo y tacha todos sus múltiplos a partir de su cuadrado. Al terminar, los números que siguen marcados son exactamente los primos. La siguiente función implementa esta idea en R de forma eficiente: solo guarda los números impares y marca los múltiplos de golpe, con operaciones vectorizadas.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>criba <span class="ot">&lt;-</span> <span class="cf">function</span>(N) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  m  <span class="ot">&lt;-</span> (N <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%/%</span> <span class="dv">2</span>          <span class="co"># número de impares entre 3 y N</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  marcado <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="cn">TRUE</span>, m)      <span class="co"># el índice k representa el impar 2k + 1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="dv">1</span>L</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> ((<span class="dv">2</span> <span class="sc">*</span> k <span class="sc">+</span> <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">&lt;=</span> N) {</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> k <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (marcado[k]) {          <span class="co"># p sigue marcado: es primo; tachamos p^2, p^2+2p, ...</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>      marcado[<span class="fu">seq.int</span>((p<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">%/%</span> <span class="dv">2</span>, m, <span class="at">by =</span> p)] <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> k <span class="sc">+</span> <span class="dv">1</span>L</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">2</span>L, <span class="dv">2</span>L <span class="sc">*</span> <span class="fu">which</span>(marcado) <span class="sc">+</span> <span class="dv">1</span>L)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span><span class="dv">7</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(primos <span class="ot">&lt;-</span> <span class="fu">criba</span>(N))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   user  system elapsed 
+   0.32    0.04    0.39 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(primos)      <span class="co"># cuántos primos hay hasta 10^7</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 664579</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(primos, <span class="dv">15</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1]  2  3  5  7 11 13 17 19 23 29 31 37 41 43 47</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(primos, <span class="dv">5</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9999937 9999943 9999971 9999973 9999991</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>¿Y el paquete <code>primes</code>?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si tienes instalado el paquete <code>primes</code>, puedes obtener los mismos primos con <code>primes::generate_primes(min = 2, max = 10^7)</code>. Aquí usamos una criba propia para no depender de paquetes adicionales.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">all.equal</span>(primos, primes<span class="sc">::</span><span class="fu">generate_primes</span>(<span class="at">min =</span> <span class="dv">2</span>, <span class="at">max =</span> N))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="cuántos-primos-hay-hasta-x-la-función-pix" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="cuántos-primos-hay-hasta-x-la-función-pix"><span class="header-section-number">1.1.2</span> ¿Cuántos primos hay hasta <span class="math inline">\(x\)</span>? La función <span class="math inline">\(\pi(x)\)</span></h3>
+<p>Llamamos <span class="math inline">\(\pi(x)\)</span> al <strong>número de primos menores o iguales que <span class="math inline">\(x\)</span></strong>. Por ejemplo, <span class="math inline">\(\pi(10) = 4\)</span>, porque hay cuatro primos hasta <span class="math inline">\(10\)</span>: <span class="math inline">\(2, 3, 5, 7\)</span>. Es una función escalonada: se mantiene constante y sube un escalón de altura <span class="math inline">\(1\)</span> cada vez que <span class="math inline">\(x\)</span> pasa por un número primo. En R es muy fácil de calcular: como <code>primos</code> está ordenado, <code>findInterval(x, primos)</code> devuelve cuántos primos son <span class="math inline">\(\le x\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">100</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(xs, <span class="fu">findInterval</span>(xs, primos), <span class="at">type =</span> <span class="st">"s"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"x"</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="fu">pi</span>(x)))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rug</span>(primos[primos <span class="sc">&lt;=</span> <span class="dv">100</span>], <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-pi-escalera" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-escalera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-pi-escalera-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-escalera-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.1: La función π(x) para x ≤ 100: una escalera que sube un peldaño en cada primo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Mirando la escalera en un rango pequeño no se aprecia ningún patrón, pero si nos alejamos y miramos hasta <span class="math inline">\(10^7\)</span>, la escalera parece una curva suave que crece cada vez más despacio: los primos se van espaciando. El <strong>teorema de los números primos</strong> (demostrado en 1896 por Hadamard y, de forma independiente, por de la Vallée Poussin) afirma precisamente eso, y lo cuantifica:</p>
+<p><span class="math display">\[
+\frac{\pi(x)}{x/\log x} \longrightarrow 1 \quad \text{cuando } x \to \infty ,
+\]</span></p>
+<p>donde <span class="math inline">\(\log\)</span> es el logaritmo natural. Dicho de forma sencilla: <strong>alrededor de <span class="math inline">\(x\)</span>, la proporción de números primos es aproximadamente <span class="math inline">\(1/\log x\)</span></strong>, así que un número «típico» cercano a <span class="math inline">\(x\)</span> es primo con una frecuencia de más o menos <span class="math inline">\(1\)</span> de cada <span class="math inline">\(\log x\)</span>. Por eso <span class="math inline">\(x/\log x\)</span> es una buena estimación de <span class="math inline">\(\pi(x)\)</span>, y por eso la distancia media entre primos cerca de <span class="math inline">\(x\)</span> es del orden de <span class="math inline">\(\log x\)</span>.</p>
+<p>Una aproximación todavía mejor es el <strong>logaritmo integral</strong></p>
+<p><span class="math display">\[
+\operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}.
+\]</span></p>
+<p>La idea es sumar (integrar) la proporción esperada de primos, <span class="math inline">\(1/\log t\)</span>, desde <span class="math inline">\(2\)</span> hasta <span class="math inline">\(x\)</span>: si en torno a <span class="math inline">\(t\)</span> uno de cada <span class="math inline">\(\log t\)</span> números es primo, el total esperado hasta <span class="math inline">\(x\)</span> es esa integral. Como <span class="math inline">\(\log t\)</span> es el «tamaño» del denominador, <span class="math inline">\(\operatorname{Li}(x)\)</span> es del mismo orden que <span class="math inline">\(x/\log x\)</span>, pero afina más la estimación. (En teoría de números también se usa <span class="math inline">\(\operatorname{li}(x)\)</span>, que integra desde <span class="math inline">\(0\)</span> y difiere de <span class="math inline">\(\operatorname{Li}(x)\)</span> en la constante <span class="math inline">\(\operatorname{li}(2) \approx 1{,}045\)</span>; la diferencia es irrelevante para lo que veremos.)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>Li <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vapply</span>(x, <span class="cf">function</span>(z) <span class="fu">integrate</span>(<span class="cf">function</span>(t) <span class="dv">1</span> <span class="sc">/</span> <span class="fu">log</span>(t), <span class="dv">2</span>, z,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">rel.tol =</span> <span class="fl">1e-10</span>)<span class="sc">$</span>value, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>li2 <span class="ot">&lt;-</span> <span class="fu">integrate</span>(<span class="cf">function</span>(t) <span class="dv">1</span> <span class="sc">/</span> <span class="fu">log</span>(t), <span class="dv">0</span>, <span class="dv">1</span> <span class="sc">-</span> <span class="fl">1e-9</span>)<span class="sc">$</span>value <span class="sc">+</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>       <span class="fu">integrate</span>(<span class="cf">function</span>(t) <span class="dv">1</span> <span class="sc">/</span> <span class="fu">log</span>(t), <span class="dv">1</span> <span class="sc">+</span> <span class="fl">1e-9</span>, <span class="dv">2</span>)<span class="sc">$</span>value   <span class="co"># li(2), valor principal</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>li <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">Li</span>(x) <span class="sc">+</span> li2</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(li2, <span class="dv">6</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.045162</code></pre>
+</div>
+</div>
+<p>En la práctica, <code>Li(x)</code> se calcula con integración numérica (<code>integrate</code>). Comparemos las tres funciones.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>xg  <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">round</span>(<span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">7</span>, <span class="at">length.out =</span> <span class="dv">300</span>)))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>pix <span class="ot">&lt;-</span> <span class="fu">findInterval</span>(xg, primos)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(xg, pix, <span class="at">type =</span> <span class="st">"s"</span>, <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"black"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"x (escala logarítmica)"</span>, <span class="at">ylab =</span> <span class="st">"número de primos"</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xg, xg <span class="sc">/</span> <span class="fu">log</span>(xg), <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xg, <span class="fu">Li</span>(xg), <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="fu">expression</span>(<span class="fu">pi</span>(x)), <span class="fu">expression</span>(x <span class="sc">/</span> <span class="fu">log</span>(x)),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                             <span class="fu">expression</span>(<span class="fu">Li</span>(x))),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"firebrick"</span>, <span class="st">"steelblue"</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(xg, (xg <span class="sc">/</span> <span class="fu">log</span>(xg) <span class="sc">-</span> pix) <span class="sc">/</span> pix, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.25</span>, <span class="fl">0.3</span>),</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"x (escala logarítmica)"</span>, <span class="at">ylab =</span> <span class="st">"error relativo"</span>)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xg, (<span class="fu">Li</span>(xg) <span class="sc">-</span> pix) <span class="sc">/</span> pix, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">3</span>)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"grey60"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="fu">expression</span>(x <span class="sc">/</span> <span class="fu">log</span>(x)), <span class="fu">expression</span>(<span class="fu">Li</span>(x))),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"firebrick"</span>, <span class="st">"steelblue"</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-pi-aproximaciones" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pi-aproximaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-pi-aproximaciones" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-pi-aproximaciones-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-pi-aproximaciones-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-pi-aproximaciones-1.png" class="img-fluid figure-img" data-ref-parent="fig-pi-aproximaciones" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-pi-aproximaciones-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Las tres curvas
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-pi-aproximaciones" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-pi-aproximaciones-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-pi-aproximaciones-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-pi-aproximaciones-2.png" class="img-fluid figure-img" data-ref-parent="fig-pi-aproximaciones" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-pi-aproximaciones-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Error relativo
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pi-aproximaciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.2: A la izquierda, π(x) frente a sus dos aproximaciones, x/log x y Li(x). A la derecha, el error relativo de cada aproximación, que tiende a 0 mucho más deprisa en el caso de Li(x).
+</figcaption>
+</figure>
+</div>
+<p>Las tres curvas casi se confunden en el gráfico de la izquierda, pero el de la derecha y la tabla siguiente permiten ver las diferencias con más detalle. Añadimos el <strong>error relativo</strong> de cada aproximación, es decir, el error dividido por el valor verdadero, <span class="math inline">\((\text{aproximación} - \pi(x))/\pi(x)\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>xt  <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">2</span><span class="sc">:</span><span class="dv">7</span>)</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>tab <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">x            =</span> xt,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pi_x         =</span> <span class="fu">findInterval</span>(xt, primos),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">x_log_x      =</span> xt <span class="sc">/</span> <span class="fu">log</span>(xt),</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Li_x         =</span> <span class="fu">Li</span>(xt)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>tab<span class="sc">$</span>err_rel_x_log_x <span class="ot">&lt;-</span> (tab<span class="sc">$</span>x_log_x <span class="sc">-</span> tab<span class="sc">$</span>pi_x) <span class="sc">/</span> tab<span class="sc">$</span>pi_x</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>tab<span class="sc">$</span>err_rel_Li      <span class="ot">&lt;-</span> (tab<span class="sc">$</span>Li_x  <span class="sc">-</span> tab<span class="sc">$</span>pi_x) <span class="sc">/</span> tab<span class="sc">$</span>pi_x</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>tab<span class="sc">$</span>x <span class="ot">&lt;-</span> <span class="fu">format</span>(tab<span class="sc">$</span>x, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">big.mark =</span> <span class="st">" "</span>)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tab, <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">5</span>),</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"π(x)"</span>, <span class="st">"x/log x"</span>, <span class="st">"Li(x)"</span>,</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"error rel. x/log x"</span>, <span class="st">"error rel. Li(x)"</span>),</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">" "</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-pi-errores" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pi-errores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.1: π(x) y sus aproximaciones, con el error relativo de cada una.
+</figcaption>
+<div aria-describedby="tbl-pi-errores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 10%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 25%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">x</th>
+<th style="text-align: right;">π(x)</th>
+<th style="text-align: right;">x/log x</th>
+<th style="text-align: right;">Li(x)</th>
+<th style="text-align: right;">error rel. x/log x</th>
+<th style="text-align: right;">error rel. Li(x)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">100</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">21.7</td>
+<td style="text-align: right;">29.1</td>
+<td style="text-align: right;">-0.1314</td>
+<td style="text-align: right;">0.16324</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1 000</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">144.8</td>
+<td style="text-align: right;">176.6</td>
+<td style="text-align: right;">-0.1383</td>
+<td style="text-align: right;">0.05098</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10 000</td>
+<td style="text-align: right;">1 229</td>
+<td style="text-align: right;">1 085.7</td>
+<td style="text-align: right;">1 245.1</td>
+<td style="text-align: right;">-0.1166</td>
+<td style="text-align: right;">0.01309</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">100 000</td>
+<td style="text-align: right;">9 592</td>
+<td style="text-align: right;">8 685.9</td>
+<td style="text-align: right;">9 628.8</td>
+<td style="text-align: right;">-0.0945</td>
+<td style="text-align: right;">0.00383</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1 000 000</td>
+<td style="text-align: right;">78 498</td>
+<td style="text-align: right;">72 382.4</td>
+<td style="text-align: right;">78 626.5</td>
+<td style="text-align: right;">-0.0779</td>
+<td style="text-align: right;">0.00164</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10 000 000</td>
+<td style="text-align: right;">664 579</td>
+<td style="text-align: right;">620 420.7</td>
+<td style="text-align: right;">664 917.4</td>
+<td style="text-align: right;">-0.0664</td>
+<td style="text-align: right;">0.00051</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Se observa que <span class="math inline">\(x/\log x\)</span> se queda siempre por debajo de <span class="math inline">\(\pi(x)\)</span> en este rango y que su error relativo disminuye despacio, mientras que <span class="math inline">\(\operatorname{Li}(x)\)</span> se acerca mucho más: para <span class="math inline">\(x = 10^7\)</span>, <span class="math inline">\(\operatorname{Li}(x)\)</span> se equivoca en unos pocos cientos de primos sobre más de <span class="math inline">\(660\,000\)</span>. El teorema de los números primos garantiza que ambos errores relativos tienden a <span class="math inline">\(0\)</span>, pero no dice <em>cómo de rápido</em>. Esa pregunta nos llevará a la hipótesis de Riemann, al final de esta sección.</p>
+</section>
+<section id="ajustar-pix-por-mínimos-cuadrados" class="level3" data-number="1.1.3">
+<h3 data-number="1.1.3" class="anchored" data-anchor-id="ajustar-pix-por-mínimos-cuadrados"><span class="header-section-number">1.1.3</span> Ajustar <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados</h3>
+<p>En la subsección anterior hemos comparado <span class="math inline">\(\pi(x)\)</span> con dos fórmulas conocidas, <span class="math inline">\(x/\log x\)</span> y <span class="math inline">\(\operatorname{Li}(x)\)</span>. Ahora cambiaremos el punto de vista: en lugar de comparar <span class="math inline">\(\pi(x)\)</span> con una fórmula dada, <strong>buscaremos la fórmula que mejor se ajusta a los datos</strong>. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el <strong>método de mínimos cuadrados</strong>.</p>
+<p>La idea no es nueva. En 1798, y de nuevo en 1808, Adrien-Marie Legendre propuso la aproximación</p>
+<p><span class="math display">\[
+\pi(x) \approx \frac{x}{\log x - 1{,}08366},
+\]</span></p>
+<p>y obtuvo la constante <span class="math inline">\(1{,}08366\)</span> comparando la fórmula con las tablas de primos disponibles en su época. Es decir, Legendre <strong>ajustó una fórmula a unos datos</strong>, que es exactamente lo que vamos a hacer nosotros con R.</p>
+<p>¿Qué constante deberíamos esperar? El teorema de los números primos dice que <span class="math inline">\(\pi(x) \approx x/\log x\)</span>. Pero hay una versión más fina: también se cumple que</p>
+<p><span class="math display">\[
+\frac{x}{\pi(x)} - \log x \longrightarrow -1 \qquad \text{cuando } x \to \infty ,
+\]</span></p>
+<p>o, dicho de otro modo, <span class="math inline">\(x/\pi(x) \approx \log x - 1\)</span>. Esta forma es muy cómoda porque es <strong>lineal en <span class="math inline">\(\log x\)</span></strong>: la cantidad <span class="math inline">\(x/\pi(x)\)</span>, que se calcula directamente a partir de los datos, debería parecerse a una recta de pendiente <span class="math inline">\(1\)</span> y ordenada en el origen <span class="math inline">\(-1\)</span> cuando la dibujamos frente a <span class="math inline">\(\log x\)</span>. Por tanto, la constante que acompaña a <span class="math inline">\(\log x\)</span> debería acercarse a <span class="math inline">\(1\)</span> para <span class="math inline">\(x\)</span> grande, y no a la <span class="math inline">\(1{,}08366\)</span> de Legendre. Comprobémoslo con los datos.</p>
+<p>Para los ajustes usamos la misma rejilla de valores de <span class="math inline">\(x\)</span> que en la figura anterior, quedándonos con los valores <span class="math inline">\(x \ge 100\)</span> (para <span class="math inline">\(x\)</span> pequeño las aproximaciones asintóticas todavía no son buenas). Como la rejilla es logarítmica, los puntos quedan repartidos de manera uniforme en la escala de <span class="math inline">\(\log x\)</span>.</p>
+<section id="legendre-con-un-solo-parámetro" class="level4" data-number="1.1.3.1">
+<h4 data-number="1.1.3.1" class="anchored" data-anchor-id="legendre-con-un-solo-parámetro"><span class="header-section-number">1.1.3.1</span> Legendre con un solo parámetro</h4>
+<p>Empecemos por el caso más sencillo. Suponemos que la pendiente es <span class="math inline">\(1\)</span>, como dice la teoría, y buscamos la constante <span class="math inline">\(A\)</span> tal que</p>
+<p><span class="math display">\[
+\frac{x}{\pi(x)} \approx \log x - A .
+\]</span></p>
+<p>Tenemos <span class="math inline">\(n\)</span> valores <span class="math inline">\(x_1, \ldots, x_n\)</span> de la rejilla. Para cada uno, la diferencia entre el dato y la fórmula es <span class="math inline">\(\log x_i - x_i/\pi(x_i) - A\)</span>. El método de <strong>mínimos cuadrados</strong> elige la <span class="math inline">\(A\)</span> que hace mínima la suma de los cuadrados de esas diferencias:</p>
+<p><span class="math display">\[
+S(A) = \sum_{i=1}^{n} \left( \log x_i - \frac{x_i}{\pi(x_i)} - A \right)^2 .
+\]</span></p>
+<p>¿Por qué los cuadrados? Porque así los errores positivos y negativos no se compensan, y porque <span class="math inline">\(S\)</span> es una función suave, fácil de minimizar con derivadas.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Cálculo de <span class="math inline">\(\hat A\)</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Llamemos <span class="math inline">\(z_i = \log x_i - x_i/\pi(x_i)\)</span>, de modo que <span class="math inline">\(S(A) = \sum_{i=1}^n (z_i - A)^2\)</span>. Derivando respecto de <span class="math inline">\(A\)</span>:</p>
+<p><span class="math display">\[
+S'(A) = -2 \sum_{i=1}^{n} (z_i - A) = -2 \left( \sum_{i=1}^{n} z_i - n A \right).
+\]</span></p>
+<p>Igualando a cero, <span class="math inline">\(\sum_{i=1}^n z_i - n A = 0\)</span>, es decir,</p>
+<p><span class="math display">\[
+\hat A = \frac{1}{n} \sum_{i=1}^{n} z_i = \frac{1}{n} \sum_{i=1}^{n} \left( \log x_i - \frac{x_i}{\pi(x_i)} \right).
+\]</span></p>
+<p>Como <span class="math inline">\(S''(A) = 2n &gt; 0\)</span>, se trata de un mínimo. Así pues, la mejor constante es simplemente <strong>la media</strong> de los valores <span class="math inline">\(\log x_i - x_i/\pi(x_i)\)</span>.</p>
+</div>
+</div>
+</div>
+<p>El resultado es muy intuitivo: si para cada <span class="math inline">\(x_i\)</span> calculamos qué constante «pediría» ese punto, <span class="math inline">\(\log x_i - x_i/\pi(x_i)\)</span>, la mejor constante común a todos es la media de esas constantes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rejilla y valores de π(x) ya calculados antes (xg, pix)</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>sel  <span class="ot">&lt;-</span> xg <span class="sc">&gt;=</span> <span class="dv">100</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>x_aj <span class="ot">&lt;-</span> xg[sel]</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>p_aj <span class="ot">&lt;-</span> pix[sel]</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>y_aj <span class="ot">&lt;-</span> x_aj <span class="sc">/</span> p_aj          <span class="co"># x / π(x)</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>lx   <span class="ot">&lt;-</span> <span class="fu">log</span>(x_aj)            <span class="co"># log x</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>A1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(lx <span class="sc">-</span> y_aj)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(A1, <span class="dv">4</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.0246</code></pre>
+</div>
+</div>
+<p>Con nuestros datos obtenemos <span class="math inline">\(\hat A \approx\)</span> 1,025. Es un valor cercano a <span class="math inline">\(1\)</span>, como predice la teoría, aunque no igual. No hay que darle demasiada importancia a la cifra exacta: como veremos, <span class="math inline">\(\hat A\)</span> depende del rango de <span class="math inline">\(x\)</span> que se utilice, porque la convergencia de <span class="math inline">\(x/\pi(x) - \log x\)</span> hacia <span class="math inline">\(-1\)</span> es muy lenta.</p>
+</section>
+<section id="una-recta-dos-parámetros-y-las-ecuaciones-normales" class="level4" data-number="1.1.3.2">
+<h4 data-number="1.1.3.2" class="anchored" data-anchor-id="una-recta-dos-parámetros-y-las-ecuaciones-normales"><span class="header-section-number">1.1.3.2</span> Una recta: dos parámetros y las ecuaciones normales</h4>
+<p>Ahora no fijamos la pendiente y ajustamos una recta general,</p>
+<p><span class="math display">\[
+\frac{x}{\pi(x)} \approx a + b \log x .
+\]</span></p>
+<p>Si la teoría es correcta, esperamos <span class="math inline">\(b \approx 1\)</span> y <span class="math inline">\(a \approx -1\)</span>. La suma de cuadrados es ahora una función de dos variables:</p>
+<p><span class="math display">\[
+S(a, b) = \sum_{i=1}^{n} \left( y_i - a - b\, l_i \right)^2 ,
+\qquad y_i = \frac{x_i}{\pi(x_i)}, \quad l_i = \log x_i .
+\]</span></p>
+<p>Para minimizarla, igualamos a cero las dos derivadas parciales:</p>
+<p><span class="math display">\[
+\frac{\partial S}{\partial a} = -2 \sum_{i=1}^{n} \left( y_i - a - b\, l_i \right) = 0,
+\qquad
+\frac{\partial S}{\partial b} = -2 \sum_{i=1}^{n} l_i \left( y_i - a - b\, l_i \right) = 0 .
+\]</span></p>
+<p>Reordenando, se obtienen las <strong>ecuaciones normales</strong>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+n\, a + \Big(\sum_{i=1}^{n} l_i\Big) b &amp;= \sum_{i=1}^{n} y_i , \\
+\Big(\sum_{i=1}^{n} l_i\Big) a + \Big(\sum_{i=1}^{n} l_i^2\Big) b &amp;= \sum_{i=1}^{n} l_i\, y_i .
+\end{aligned}
+\]</span></p>
+<p>Es un sistema lineal <span class="math inline">\(2 \times 2\)</span> que sabemos resolver desde primero. Escrito con matrices queda más compacto. Si colocamos los datos en un vector <span class="math inline">\(\mathbf{y} = (y_1, \ldots, y_n)^{\mathsf T}\)</span> y formamos la <strong>matriz de diseño</strong> <span class="math inline">\(X\)</span>, cuya primera columna es de unos y cuya segunda columna contiene los valores <span class="math inline">\(l_i\)</span>, entonces</p>
+<p><span class="math display">\[
+X^{\mathsf T} X
+\begin{pmatrix} a \\ b \end{pmatrix}
+= X^{\mathsf T} \mathbf{y} .
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Comprobación de la forma matricial
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La matriz <span class="math inline">\(X\)</span> es de tamaño <span class="math inline">\(n \times 2\)</span>, con filas <span class="math inline">\((1, l_i)\)</span>. Entonces</p>
+<p><span class="math display">\[
+X^{\mathsf T} X =
+\begin{pmatrix} n &amp; \sum l_i \\ \sum l_i &amp; \sum l_i^2 \end{pmatrix},
+\qquad
+X^{\mathsf T} \mathbf{y} =
+\begin{pmatrix} \sum y_i \\ \sum l_i y_i \end{pmatrix},
+\]</span></p>
+<p>y el producto <span class="math inline">\(X^{\mathsf T} X (a, b)^{\mathsf T} = X^{\mathsf T} \mathbf{y}\)</span> reproduce exactamente las dos ecuaciones normales.</p>
+</div>
+</div>
+</div>
+<p><strong>La interpretación geométrica.</strong> Hay otra manera de ver lo mismo, con proyecciones. El vector de valores ajustados es</p>
+<p><span class="math display">\[
+X \begin{pmatrix} a \\ b \end{pmatrix} = a \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} + b \begin{pmatrix} l_1 \\ \vdots \\ l_n \end{pmatrix},
+\]</span></p>
+<p>es decir, una combinación lineal de las dos columnas de <span class="math inline">\(X\)</span>. Por tanto, cuando <span class="math inline">\((a, b)\)</span> varía, <span class="math inline">\(X(a, b)^{\mathsf T}\)</span> recorre el <strong>plano</strong> (el subespacio) generado por las columnas de <span class="math inline">\(X\)</span> dentro de <span class="math inline">\(\mathbb{R}^n\)</span>. Minimizar <span class="math inline">\(S(a, b)\)</span> es minimizar la distancia entre <span class="math inline">\(\mathbf{y}\)</span> y un punto de ese plano. Y el punto del plano más cercano a <span class="math inline">\(\mathbf{y}\)</span> es su <strong>proyección ortogonal</strong>. En consecuencia:</p>
+<ul>
+<li>el vector ajustado <span class="math inline">\(\hat{\mathbf{y}} = X \hat\beta\)</span>, con <span class="math inline">\(\hat\beta = (\hat a, \hat b)^{\mathsf T}\)</span>, es la proyección ortogonal de <span class="math inline">\(\mathbf{y}\)</span> sobre el espacio generado por las columnas de <span class="math inline">\(X\)</span>;</li>
+<li>el <strong>vector de residuos</strong> <span class="math inline">\(\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}\)</span> es perpendicular a ese plano, es decir, perpendicular a cada columna de <span class="math inline">\(X\)</span>: <span class="math inline">\(X^{\mathsf T} \mathbf{e} = \mathbf{0}\)</span>.</li>
+</ul>
+<p>La segunda afirmación es precisamente <span class="math inline">\(X^{\mathsf T}(\mathbf{y} - X\hat\beta) = \mathbf{0}\)</span>, que son otra vez las ecuaciones normales. Así, mínimos cuadrados es, geométricamente, una proyección ortogonal.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> y_aj</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, lx)                               <span class="co"># matriz de diseño</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(X), <span class="fu">crossprod</span>(X, y))    <span class="co"># ecuaciones normales</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>beta</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         [,1]
+   -0.8042456
+lx  0.9787459</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>ajuste_recta <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> lx)                      <span class="co"># la función de R para la regresión lineal</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(ajuste_recta)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(Intercept)          lx 
+ -0.8042456   0.9787459 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># el residuo es ortogonal a las columnas de X</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">crossprod</span>(X, y <span class="sc">-</span> X <span class="sc">%*%</span> beta)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            [,1]
+   -3.876899e-13
+lx -1.565637e-11</code></pre>
+</div>
+</div>
+<p>Las ecuaciones normales y <code>lm()</code> dan el mismo resultado. La recta ajustada es</p>
+<p><span class="math display">\[
+\frac{x}{\pi(x)} \approx -0,804 + 0,979\, \log x .
+\]</span></p>
+<p>La pendiente, 0,979, está muy cerca de <span class="math inline">\(1\)</span>, y la ordenada en el origen, -0,804, es negativa y del orden de <span class="math inline">\(-1\)</span>, aunque algo menor en valor absoluto. Los datos son, pues, compatibles con la aproximación teórica <span class="math inline">\(x/\pi(x) \approx \log x - 1\)</span>, y las pequeñas diferencias se explican porque estamos en un rango finito de <span class="math inline">\(x\)</span> y la convergencia es lenta. Además, el producto <span class="math inline">\(X^{\mathsf T}\mathbf{e}\)</span> es prácticamente cero (las diferencias con cero son errores de redondeo del ordenador), como exige la ortogonalidad.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lx, y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">col =</span> <span class="st">"grey40"</span>,</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="fu">expression</span>(<span class="fu">log</span>(x)), <span class="at">ylab =</span> <span class="fu">expression</span>(x <span class="sc">/</span> <span class="fu">pi</span>(x)))</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(beta, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"datos"</span>, <span class="st">"recta ajustada"</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>                             <span class="fu">expression</span>(<span class="fu">log</span>(x) <span class="sc">-</span> <span class="dv">1</span>)),</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey40"</span>, <span class="st">"firebrick"</span>, <span class="st">"steelblue"</span>),</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>       <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="cn">NA</span>, <span class="cn">NA</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">1</span>, <span class="dv">2</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-mc-recta" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mc-recta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-mc-recta-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-recta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.3: x/π(x) frente a log x, con la recta ajustada por mínimos cuadrados y la recta teórica log x − 1.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En la figura, los puntos parecen estar perfectamente alineados y las dos rectas casi se confunden. Una medida habitual de lo bien que se ajusta una recta es el <strong>coeficiente de determinación</strong> <span class="math inline">\(R^2\)</span>, que es la proporción de la variabilidad de <span class="math inline">\(y\)</span> que explica la recta: vale <span class="math inline">\(0\)</span> si la recta no explica nada y <span class="math inline">\(1\)</span> si pasa exactamente por todos los puntos. (Lo estudiaremos con más detalle en la parte de descripción conjunta.)</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> <span class="fu">summary</span>(ajuste_recta)<span class="sc">$</span>r.squared</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">formatC</span>(R2, <span class="at">format =</span> <span class="st">"f"</span>, <span class="at">digits =</span> <span class="dv">6</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "0,999680"</code></pre>
+</div>
+</div>
+<p>Obtenemos <span class="math inline">\(R^2 \approx\)</span> 0,99968, un valor altísimo. ¿Significa que el modelo de la recta es el correcto? Para responder, miremos los <strong>residuos</strong>, es decir, las diferencias entre cada dato y el valor que le asigna la recta, <span class="math inline">\(e_i = y_i - \hat a - \hat b\, l_i\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> y <span class="sc">-</span> X <span class="sc">%*%</span> beta</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(lx, res, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">0.6</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="fu">expression</span>(<span class="fu">log</span>(x)), <span class="at">ylab =</span> <span class="st">"residuo"</span>)</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-mc-residuos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mc-residuos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-mc-residuos-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mc-residuos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.4: Residuos de la recta ajustada a x/π(x) frente a log x. Aunque son pequeños, no se reparten al azar alrededor de cero: muestran una forma curva.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Los residuos son pequeños, pero <strong>no se reparten al azar</strong> alrededor de cero: son positivos para <span class="math inline">\(x\)</span> pequeño, negativos en la zona intermedia y vuelven a ser positivos al final. Hay una forma curva muy clara. Esto nos enseña una lección importante de la estadística descriptiva: <strong>un <span class="math inline">\(R^2\)</span> muy alto no garantiza que el modelo sea el correcto</strong>. Aquí <span class="math inline">\(R^2\)</span> es alto porque <span class="math inline">\(x/\pi(x)\)</span> crece casi como <span class="math inline">\(\log x\)</span> y varía muchísimo en el rango estudiado, de modo que cualquier desviación pequeña pesa poco en proporción. El gráfico de residuos, en cambio, revela esa desviación sistemática. Por eso, después de ajustar un modelo, conviene mirar siempre los residuos.</p>
+</section>
+<section id="varios-términos-de-la-expansión" class="level4" data-number="1.1.3.3">
+<h4 data-number="1.1.3.3" class="anchored" data-anchor-id="varios-términos-de-la-expansión"><span class="header-section-number">1.1.3.3</span> Varios términos de la expansión</h4>
+<p>El logaritmo integral admite un desarrollo en potencias de <span class="math inline">\(1/\log x\)</span>:</p>
+<p><span class="math display">\[
+\operatorname{Li}(x) \approx \frac{x}{\log x} + \frac{x}{\log^2 x} + \frac{2x}{\log^3 x} + \cdots
+\]</span></p>
+<p>Esto sugiere ajustar <span class="math inline">\(\pi(x)\)</span> mediante una combinación lineal de los regresores <span class="math inline">\(x/\log x\)</span>, <span class="math inline">\(x/\log^2 x\)</span> y <span class="math inline">\(x/\log^3 x\)</span>:</p>
+<p><span class="math display">\[
+\pi(x) \approx c_1 \frac{x}{\log x} + c_2 \frac{x}{\log^2 x} + c_3 \frac{x}{\log^3 x} .
+\]</span></p>
+<p>El modelo sigue siendo <strong>lineal en los parámetros</strong> <span class="math inline">\(c_1, c_2, c_3\)</span>, así que se resuelve igual que la recta, con unas ecuaciones normales de tamaño <span class="math inline">\(3 \times 3\)</span>. No hace falta escribirlas: <code>lm()</code> las resuelve por nosotros. Como la fórmula no tiene término constante, lo indicamos con <code>0 +</code> en la fórmula de R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>aj1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(p_aj <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">I</span>(x_aj <span class="sc">/</span> <span class="fu">log</span>(x_aj)))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>aj2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(p_aj <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">I</span>(x_aj <span class="sc">/</span> <span class="fu">log</span>(x_aj)) <span class="sc">+</span> <span class="fu">I</span>(x_aj <span class="sc">/</span> <span class="fu">log</span>(x_aj)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>aj3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(p_aj <span class="sc">~</span> <span class="dv">0</span> <span class="sc">+</span> <span class="fu">I</span>(x_aj <span class="sc">/</span> <span class="fu">log</span>(x_aj)) <span class="sc">+</span> <span class="fu">I</span>(x_aj <span class="sc">/</span> <span class="fu">log</span>(x_aj)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">I</span>(x_aj <span class="sc">/</span> <span class="fu">log</span>(x_aj)<span class="sc">^</span><span class="dv">3</span>))</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>rmse_rel <span class="ot">&lt;-</span> <span class="cf">function</span>(ajuste) <span class="fu">sqrt</span>(<span class="fu">mean</span>(((p_aj <span class="sc">-</span> <span class="fu">fitted</span>(ajuste)) <span class="sc">/</span> p_aj)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>t_exp <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">terminos =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">c1 =</span> <span class="fu">c</span>(<span class="fu">coef</span>(aj1)[<span class="dv">1</span>], <span class="fu">coef</span>(aj2)[<span class="dv">1</span>], <span class="fu">coef</span>(aj3)[<span class="dv">1</span>]),</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">c2 =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="fu">coef</span>(aj2)[<span class="dv">2</span>], <span class="fu">coef</span>(aj3)[<span class="dv">2</span>]),</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">c3 =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="fu">coef</span>(aj3)[<span class="dv">3</span>]),</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">rmse_rel =</span> <span class="fu">c</span>(<span class="fu">rmse_rel</span>(aj1), <span class="fu">rmse_rel</span>(aj2), <span class="fu">rmse_rel</span>(aj3))</span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(t_exp, <span class="at">digits =</span> <span class="dv">4</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"términos"</span>, <span class="st">"c1"</span>, <span class="st">"c2"</span>, <span class="st">"c3"</span>,</span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"error relativo (RMSE)"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-mc-expansion" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mc-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.2: Ajuste de π(x) con uno, dos y tres términos de la expansión, y raíz del error cuadrático relativo medio de cada ajuste.
+</figcaption>
+<div aria-describedby="tbl-mc-expansion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">términos</th>
+<th style="text-align: right;">c1</th>
+<th style="text-align: right;">c2</th>
+<th style="text-align: right;">c3</th>
+<th style="text-align: right;">error relativo (RMSE)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.0741</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.0527</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.9895</td>
+<td style="text-align: right;">1.3178</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">0.0189</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.9857</td>
+<td style="text-align: right;">1.4309</td>
+<td style="text-align: right;">-0.8409</td>
+<td style="text-align: right;">0.0148</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Al añadir cada término, el error relativo disminuye: el ajuste mejora. Los coeficientes estimados, en cambio, no tienen por qué coincidir con los valores <span class="math inline">\(1\)</span>, <span class="math inline">\(1\)</span> y <span class="math inline">\(2\)</span> del desarrollo. Esos valores describen lo que ocurre cuando <span class="math inline">\(x \to \infty\)</span>, y además los tres regresores crecen de forma muy parecida, así que en un rango finito de <span class="math inline">\(x\)</span> el ajuste puede repartir los coeficientes de otra manera (incluso con algún signo distinto) y aun así aproximar muy bien <span class="math inline">\(\pi(x)\)</span>. Lo que importa aquí es la calidad de la aproximación, no el valor de cada coeficiente por separado.</p>
+</section>
+<section id="un-ajuste-no-lineal-en-la-escala-original" class="level4" data-number="1.1.3.4">
+<h4 data-number="1.1.3.4" class="anchored" data-anchor-id="un-ajuste-no-lineal-en-la-escala-original"><span class="header-section-number">1.1.3.4</span> Un ajuste no lineal en la escala original</h4>
+<p>Hasta ahora hemos trabajado con <span class="math inline">\(x/\pi(x)\)</span>, porque así el modelo es lineal. Pero también podemos ajustar directamente la fórmula de Legendre en la escala original,</p>
+<p><span class="math display">\[
+\pi(x) \approx \frac{x}{\log x - A},
+\]</span></p>
+<p>minimizando</p>
+<p><span class="math display">\[
+S(A) = \sum_{i=1}^{n} \left( \pi(x_i) - \frac{x_i}{\log x_i - A} \right)^2 .
+\]</span></p>
+<p>Ahora <span class="math inline">\(A\)</span> aparece en el denominador, así que el modelo <strong>no es lineal</strong> en <span class="math inline">\(A\)</span> y derivar e igualar a cero no da una fórmula sencilla. En este caso usamos <code>optimize()</code>, una función de R que <strong>busca numéricamente</strong> el mínimo de una función de una variable en un intervalo. No necesitamos saber cómo lo hace: la tratamos como una caja negra que recibe la función y devuelve dónde está su mínimo. También se puede usar <code>nls()</code>, la función de R para mínimos cuadrados no lineales, que da el mismo resultado.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>SC <span class="ot">&lt;-</span> <span class="cf">function</span>(A) <span class="fu">sum</span>((p_aj <span class="sc">-</span> x_aj <span class="sc">/</span> (<span class="fu">log</span>(x_aj) <span class="sc">-</span> A))<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>opt <span class="ot">&lt;-</span> <span class="fu">optimize</span>(SC, <span class="at">interval =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>))</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>A_nl <span class="ot">&lt;-</span> opt<span class="sc">$</span>minimum</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>A_nls <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">nls</span>(p_aj <span class="sc">~</span> x_aj <span class="sc">/</span> (<span class="fu">log</span>(x_aj) <span class="sc">-</span> A), <span class="at">start =</span> <span class="fu">list</span>(<span class="at">A =</span> <span class="dv">1</span>)))</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a><span class="co"># alternativa: minimizar los errores relativos al cuadrado</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>SC_rel <span class="ot">&lt;-</span> <span class="cf">function</span>(A) <span class="fu">sum</span>(((p_aj <span class="sc">-</span> x_aj <span class="sc">/</span> (<span class="fu">log</span>(x_aj) <span class="sc">-</span> A)) <span class="sc">/</span> p_aj)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>A_rel <span class="ot">&lt;-</span> <span class="fu">optimize</span>(SC_rel, <span class="at">interval =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>))<span class="sc">$</span>minimum</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">A_escala_x_pi =</span> A1, <span class="at">A_escala_original =</span> A_nl,</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        <span class="at">A_nls =</span> A_nls, <span class="at">A_errores_relativos =</span> A_rel), <span class="dv">4</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>      A_escala_x_pi   A_escala_original             A_nls.A A_errores_relativos 
+             1.0246              1.0750              1.0750              0.9442 </code></pre>
+</div>
+</div>
+<p>En la escala original obtenemos <span class="math inline">\(\hat A \approx\)</span> 1,075, mientras que en la escala <span class="math inline">\(x/\pi(x)\)</span> habíamos obtenido <span class="math inline">\(\hat A \approx\)</span> 1,025. ¿Por qué no coinciden? Porque <strong>no estamos minimizando lo mismo</strong>. En la escala original, los errores <span class="math inline">\(\pi(x_i) - x_i/(\log x_i - A)\)</span> se miden en número de primos, y <span class="math inline">\(\pi(x)\)</span> pasa de unas decenas, para <span class="math inline">\(x = 100\)</span>, a más de <span class="math inline">\(600\,000\)</span>, para <span class="math inline">\(x = 10^7\)</span>. Un error de <span class="math inline">\(100\)</span> primos es enorme cerca de <span class="math inline">\(100\)</span> y casi nada cerca de <span class="math inline">\(10^7\)</span>, pero en la suma de cuadrados los dos cuentan igual. Por eso el ajuste en la escala original queda <strong>dominado por los valores grandes de <span class="math inline">\(x\)</span></strong>, mientras que en la escala <span class="math inline">\(x/\pi(x)\)</span> los errores son de tamaño parecido en todo el rango.</p>
+<p>Una forma de dar el mismo peso relativo a todos los puntos es minimizar los <strong>errores relativos</strong> al cuadrado, <span class="math inline">\(\sum_i \big((\pi(x_i) - f(x_i))/\pi(x_i)\big)^2\)</span>. Con este criterio sale <span class="math inline">\(\hat A \approx\)</span> 0,944. La moraleja es que, antes de ajustar, hay que decidir <strong>en qué escala</strong> se miden los errores, porque la respuesta depende de esa decisión. Como curiosidad, el valor en la escala original es el más parecido a la constante <span class="math inline">\(1{,}08366\)</span> de Legendre.</p>
+</section>
+<section id="un-adelanto-contar-primos-con-un-modelo-de-poisson" class="level4" data-number="1.1.3.5">
+<h4 data-number="1.1.3.5" class="anchored" data-anchor-id="un-adelanto-contar-primos-con-un-modelo-de-poisson"><span class="header-section-number">1.1.3.5</span> Un adelanto: contar primos con un modelo de Poisson</h4>
+<p>Terminamos con otro tipo de ajuste, que mira los primos de forma más local. Dividimos el intervalo <span class="math inline">\([0, 10^7]\)</span> en intervalos de longitud <span class="math inline">\(h = 10\,000\)</span> y contamos cuántos primos hay en cada uno. Según el teorema de los números primos, en un intervalo de longitud <span class="math inline">\(h\)</span> alrededor de <span class="math inline">\(x\)</span> esperamos unos <span class="math inline">\(h/\log x\)</span> primos. Si llamamos <span class="math inline">\(N_j\)</span> al número de primos en el intervalo <span class="math inline">\(j\)</span>, centrado en <span class="math inline">\(x_j\)</span>, esto se escribe</p>
+<p><span class="math display">\[
+N_j \approx \frac{h}{\log x_j}, \qquad \text{es decir,} \qquad \log N_j \approx \log h - \log(\log x_j).
+\]</span></p>
+<p>Un <strong>modelo de Poisson</strong> sirve para datos de conteo, y con la opción <code>family = poisson</code> ajusta precisamente una relación lineal para el logaritmo del conteo medio. El término <code>offset(log(h))</code> indica a R que <span class="math inline">\(\log h\)</span> entra en la fórmula con coeficiente <span class="math inline">\(1\)</span>, sin estimarlo. Así, el coeficiente de <span class="math inline">\(\log(\log x_j)\)</span> debería salir cercano a <span class="math inline">\(-1\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>h      <span class="ot">&lt;-</span> <span class="dv">10000</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>bordes <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, N, <span class="at">by =</span> h)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>cuenta <span class="ot">&lt;-</span> <span class="fu">diff</span>(<span class="fu">findInterval</span>(bordes, primos))   <span class="co"># primos en cada intervalo</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>xmedio <span class="ot">&lt;-</span> bordes[<span class="sc">-</span><span class="fu">length</span>(bordes)] <span class="sc">+</span> h <span class="sc">/</span> <span class="dv">2</span>      <span class="co"># centro de cada intervalo</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>usar   <span class="ot">&lt;-</span> xmedio <span class="sc">&gt;=</span> <span class="dv">100</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>mod_pois <span class="ot">&lt;-</span> <span class="fu">glm</span>(cuenta[usar] <span class="sc">~</span> <span class="fu">log</span>(<span class="fu">log</span>(xmedio[usar])) <span class="sc">+</span> <span class="fu">offset</span>(<span class="fu">rep</span>(<span class="fu">log</span>(h), <span class="fu">sum</span>(usar))),</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>                <span class="at">family =</span> poisson)</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">coef</span>(mod_pois), <span class="dv">4</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           (Intercept) log(log(xmedio[usar])) 
+                0.0145                -1.0055 </code></pre>
+</div>
+</div>
+<p>El coeficiente de <span class="math inline">\(\log(\log x)\)</span> es -1,005, muy próximo a <span class="math inline">\(-1\)</span>, y el término independiente es casi cero. Los conteos de primos se ajustan, pues, muy bien a la densidad <span class="math inline">\(1/\log x\)</span>. Esta idea de tratar los primos como si aparecieran «al azar» con frecuencia <span class="math inline">\(1/\log n\)</span> es la base del modelo probabilístico de Cramér <span class="citation" data-cites="cramer1936">(<a href="references.html#ref-cramer1936" role="doc-biblioref">Cramér 1936</a>)</span>. Aquí solo lo presentamos como un ajuste descriptivo; en el capítulo 6 volveremos a él desde el punto de vista de la simulación y de la inferencia.</p>
+</section>
+</section>
+<section id="las-distancias-entre-primos-consecutivos" class="level3" data-number="1.1.4">
+<h3 data-number="1.1.4" class="anchored" data-anchor-id="las-distancias-entre-primos-consecutivos"><span class="header-section-number">1.1.4</span> Las distancias entre primos consecutivos</h3>
+<p>Si <span class="math inline">\(p_1 &lt; p_2 &lt; p_3 &lt; \cdots\)</span> son los primos en orden, la <strong>distancia</strong> (o <em>gap</em>) entre dos primos consecutivos es <span class="math inline">\(d_n = p_{n+1} - p_n\)</span>. Estudiar estas distancias es estudiar una variable cuantitativa discreta: cada par de primos consecutivos es una «observación».</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">diff</span>(primos)        <span class="co"># d[n] = primos[n+1] - primos[n]</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d, <span class="dv">20</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 1 2 2 4 2 4 2 4 6 2 6 4 2 4 6 6 2 6 4 2</code></pre>
+</div>
+</div>
+<p>La primera distancia vale <span class="math inline">\(1\)</span> (entre <span class="math inline">\(2\)</span> y <span class="math inline">\(3\)</span>); todas las demás son pares, porque a partir de <span class="math inline">\(3\)</span> todos los primos son impares.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>frec <span class="ot">&lt;-</span> <span class="fu">table</span>(d)</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>frec_peq <span class="ot">&lt;-</span> frec[<span class="fu">as.numeric</span>(<span class="fu">names</span>(frec)) <span class="sc">&lt;=</span> <span class="dv">30</span>]</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>tf <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">distancia =</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(frec_peq)),</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">frecuencia =</span> <span class="fu">as.integer</span>(frec_peq))</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>tf<span class="sc">$</span>frec_relativa <span class="ot">&lt;-</span> tf<span class="sc">$</span>frecuencia <span class="sc">/</span> <span class="fu">length</span>(d)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>tf<span class="sc">$</span>frec_acumulada <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(tf<span class="sc">$</span>frec_relativa)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tf, <span class="at">digits =</span> <span class="dv">4</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"distancia"</span>, <span class="st">"frecuencia absoluta"</span>,</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"frecuencia relativa"</span>, <span class="st">"frecuencia relativa acumulada"</span>),</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">" "</span>))</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Proporción de distancias mayores que 30:"</span>,</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">round</span>(<span class="fu">mean</span>(d <span class="sc">&gt;</span> <span class="dv">30</span>), <span class="dv">4</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Proporción de distancias mayores que 30: 0.0969 </code></pre>
+</div>
+<div id="tbl-gaps-frecuencias" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gaps-frecuencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.3: Frecuencias de las distancias entre primos consecutivos hasta 10^7 (distancias ≤ 30).
+</figcaption>
+<div aria-describedby="tbl-gaps-frecuencias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">distancia</th>
+<th style="text-align: right;">frecuencia absoluta</th>
+<th style="text-align: right;">frecuencia relativa</th>
+<th style="text-align: right;">frecuencia relativa acumulada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0000</td>
+<td style="text-align: right;">0.0000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">58 980</td>
+<td style="text-align: right;">0.0887</td>
+<td style="text-align: right;">0.0887</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">58 621</td>
+<td style="text-align: right;">0.0882</td>
+<td style="text-align: right;">0.1770</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">99 987</td>
+<td style="text-align: right;">0.1505</td>
+<td style="text-align: right;">0.3274</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">42 352</td>
+<td style="text-align: right;">0.0637</td>
+<td style="text-align: right;">0.3911</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">54 431</td>
+<td style="text-align: right;">0.0819</td>
+<td style="text-align: right;">0.4730</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">65 513</td>
+<td style="text-align: right;">0.0986</td>
+<td style="text-align: right;">0.5716</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">35 394</td>
+<td style="text-align: right;">0.0533</td>
+<td style="text-align: right;">0.6249</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">25 099</td>
+<td style="text-align: right;">0.0378</td>
+<td style="text-align: right;">0.6626</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">43 851</td>
+<td style="text-align: right;">0.0660</td>
+<td style="text-align: right;">0.7286</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">22 084</td>
+<td style="text-align: right;">0.0332</td>
+<td style="text-align: right;">0.7619</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">19 451</td>
+<td style="text-align: right;">0.0293</td>
+<td style="text-align: right;">0.7911</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">27 170</td>
+<td style="text-align: right;">0.0409</td>
+<td style="text-align: right;">0.8320</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">12 249</td>
+<td style="text-align: right;">0.0184</td>
+<td style="text-align: right;">0.8504</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">13 255</td>
+<td style="text-align: right;">0.0199</td>
+<td style="text-align: right;">0.8704</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">21 741</td>
+<td style="text-align: right;">0.0327</td>
+<td style="text-align: right;">0.9031</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Como la variable toma pocos valores distintos, un <strong>diagrama de barras</strong> es más adecuado que un histograma con clases. Además, representamos la distribución con un <strong>diagrama de caja</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>fp <span class="ot">&lt;-</span> frec[<span class="fu">as.numeric</span>(<span class="fu">names</span>(frec)) <span class="sc">&lt;=</span> <span class="dv">40</span>]</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(fp, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">border =</span> <span class="cn">NA</span>,</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"distancia entre primos consecutivos"</span>, <span class="at">ylab =</span> <span class="st">"frecuencia"</span>)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(d, <span class="at">horizontal =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"lightsteelblue"</span>,</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"distancia entre primos consecutivos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-gaps-barras" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gaps-barras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-gaps-barras" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-gaps-barras-1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-gaps-barras-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-gaps-barras-1.png" class="img-fluid figure-img" data-ref-parent="fig-gaps-barras" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-gaps-barras-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Diagrama de barras (distancias ≤ 40)
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-gaps-barras" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div id="fig-gaps-barras-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-gaps-barras-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-gaps-barras-2.png" class="img-fluid figure-img" data-ref-parent="fig-gaps-barras" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-gaps-barras-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b) Diagrama de caja (todas las distancias)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gaps-barras-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.5: Diagrama de barras de las distancias entre primos consecutivos hasta 10^7 (distancias ≤ 40) y diagrama de caja de todas las distancias.
+</figcaption>
+</figure>
+</div>
+<p>Resumamos la distribución con medidas de posición y de dispersión.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>moda <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(frec)[<span class="fu">which.max</span>(frec)])</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>resumen <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">medida =</span> <span class="fu">c</span>(<span class="st">"número de distancias"</span>, <span class="st">"mínimo"</span>, <span class="st">"primer cuartil"</span>, <span class="st">"mediana"</span>,</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">"media"</span>, <span class="st">"tercer cuartil"</span>, <span class="st">"máximo"</span>, <span class="st">"moda"</span>,</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>             <span class="st">"desviación típica"</span>, <span class="st">"rango intercuartílico"</span>),</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">valor =</span> <span class="fu">c</span>(<span class="fu">length</span>(d), <span class="fu">min</span>(d), <span class="fu">quantile</span>(d, <span class="fl">0.25</span>), <span class="fu">median</span>(d), <span class="fu">mean</span>(d),</span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>            <span class="fu">quantile</span>(d, <span class="fl">0.75</span>), <span class="fu">max</span>(d), moda, <span class="fu">sd</span>(d), <span class="fu">IQR</span>(d))</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>v <span class="ot">&lt;-</span> resumen<span class="sc">$</span>valor</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>resumen<span class="sc">$</span>valor <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(v <span class="sc">==</span> <span class="fu">round</span>(v),</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">formatC</span>(v, <span class="at">format =</span> <span class="st">"d"</span>, <span class="at">big.mark =</span> <span class="st">" "</span>),</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>                        <span class="fu">formatC</span>(v, <span class="at">format =</span> <span class="st">"f"</span>, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>))</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resumen, <span class="at">row.names =</span> <span class="cn">FALSE</span>, <span class="at">align =</span> <span class="st">"lr"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-gaps-resumen" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gaps-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.4: Resumen numérico de las distancias entre primos consecutivos hasta 10^7.
+</figcaption>
+<div aria-describedby="tbl-gaps-resumen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">medida</th>
+<th style="text-align: right;">valor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">número de distancias</td>
+<td style="text-align: right;">664 578</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mínimo</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">primer cuartil</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mediana</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">media</td>
+<td style="text-align: right;">15,05</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tercer cuartil</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">máximo</td>
+<td style="text-align: right;">154</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">moda</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">desviación típica</td>
+<td style="text-align: right;">12,57</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rango intercuartílico</td>
+<td style="text-align: right;">14</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>La distribución es <strong>asimétrica a la derecha</strong>: hay muchas distancias pequeñas y una cola de distancias grandes, por lo que la media es mayor que la mediana. El diagrama de caja muestra muchos puntos aislados a la derecha, que corresponden a esas distancias grandes.</p>
+<p><strong>La distancia media crece como <span class="math inline">\(\log p\)</span>.</strong> Según el teorema de los números primos, cerca de <span class="math inline">\(p\)</span> la distancia típica entre primos es del orden de <span class="math inline">\(\log p\)</span>. Para comprobarlo con los datos, agrupamos los primos por tramos <span class="math inline">\([10^k, 10^{k+1}]\)</span> y comparamos la distancia media en cada tramo con el valor de <span class="math inline">\(\log p\)</span> en el centro del tramo.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>p_izq  <span class="ot">&lt;-</span> primos[<span class="sc">-</span><span class="fu">length</span>(primos)]          <span class="co"># primo que inicia cada distancia</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>k      <span class="ot">&lt;-</span> <span class="fu">floor</span>(<span class="fu">log10</span>(p_izq))</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>tramos <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(k[p_izq <span class="sc">&gt;=</span> <span class="dv">100</span>]))</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>media_tramo <span class="ot">&lt;-</span> <span class="fu">sapply</span>(tramos, <span class="cf">function</span>(kk) <span class="fu">mean</span>(d[k <span class="sc">==</span> kk]))</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>centro <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(tramos <span class="sc">+</span> <span class="fl">0.5</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>comparacion <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">tramo =</span> <span class="fu">paste0</span>(<span class="st">"[10^"</span>, tramos, <span class="st">", 10^"</span>, tramos <span class="sc">+</span> <span class="dv">1</span>, <span class="st">"]"</span>),</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>                          <span class="at">distancia_media =</span> media_tramo,</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>                          <span class="at">log_centro =</span> <span class="fu">log</span>(centro))</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(comparacion, <span class="at">digits =</span> <span class="dv">2</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="st">"Distancia media entre primos consecutivos por tramos."</span>,</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>             <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"tramo"</span>, <span class="st">"distancia media"</span>, <span class="st">"log(centro del tramo)"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-gaps-tramos" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gaps-tramos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.5: Distancia media entre primos consecutivos por tramos.
+</figcaption>
+<div aria-describedby="tbl-gaps-tramos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">tramo</th>
+<th style="text-align: right;">distancia media</th>
+<th style="text-align: right;">log(centro del tramo)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">[10^2, 10^3]</td>
+<td style="text-align: right;">6.35</td>
+<td style="text-align: right;">5.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[10^3, 10^4]</td>
+<td style="text-align: right;">8.48</td>
+<td style="text-align: right;">8.06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[10^4, 10^5]</td>
+<td style="text-align: right;">10.76</td>
+<td style="text-align: right;">10.36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[10^5, 10^6]</td>
+<td style="text-align: right;">13.06</td>
+<td style="text-align: right;">12.66</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[10^6, 10^7]</td>
+<td style="text-align: right;">15.36</td>
+<td style="text-align: right;">14.97</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(centro, media_tramo, <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"centro del tramo (escala logarítmica)"</span>,</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"distancia media"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(media_tramo) <span class="sc">+</span> <span class="dv">1</span>))</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(centro, <span class="fu">log</span>(centro), <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"distancia media observada"</span>, <span class="fu">expression</span>(<span class="fu">log</span>(p))),</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">19</span>, <span class="cn">NA</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="dv">2</span>), <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"firebrick"</span>), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-gaps-log" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gaps-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-gaps-log-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gaps-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.6: Distancia media entre primos consecutivos en cada tramo [10^k, 10^{k+1}] frente a log p evaluado en el centro (geométrico) del tramo.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Primos gemelos.</strong> Dos primos que se diferencian en <span class="math inline">\(2\)</span>, como <span class="math inline">\((3, 5)\)</span>, <span class="math inline">\((11, 13)\)</span> o <span class="math inline">\((17, 19)\)</span>, se llaman <strong>primos gemelos</strong>. En nuestros datos son las distancias iguales a <span class="math inline">\(2\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>gemelos <span class="ot">&lt;-</span> <span class="fu">sum</span>(d <span class="sc">==</span> <span class="dv">2</span>)</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Parejas de primos gemelos hasta 10^7: "</span>, <span class="fu">format</span>(gemelos, <span class="at">big.mark =</span> <span class="st">" "</span>),</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">" ("</span>, <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> gemelos <span class="sc">/</span> <span class="fu">length</span>(d), <span class="dv">2</span>), <span class="st">" % de las distancias)</span><span class="sc">\n</span><span class="st">"</span>, <span class="at">sep =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Parejas de primos gemelos hasta 10^7: 58 980 (8.87 % de las distancias)</code></pre>
+</div>
+</div>
+<p>Los datos muestran decenas de miles de parejas de gemelos hasta <span class="math inline">\(10^7\)</span>, pero ¿siguen apareciendo indefinidamente? La <strong>conjetura de los primos gemelos</strong> afirma que sí, que hay infinitas parejas; es una conjetura abierta. Lo que sí se sabe es que las distancias no pueden crecer siempre: en 2013 Yitang Zhang demostró que existen infinitas parejas de primos consecutivos a distancia acotada, concretamente <span class="math inline">\(\liminf_{n\to\infty}(p_{n+1} - p_n) &lt; 7 \times 10^7\)</span> <span class="citation" data-cites="zhang2014">(<a href="references.html#ref-zhang2014" role="doc-biblioref">Zhang 2014</a>)</span>, y poco después James Maynard, con un método distinto, rebajó esa cota a <span class="math inline">\(600\)</span> <span class="citation" data-cites="maynard2015">(<a href="references.html#ref-maynard2015" role="doc-biblioref">Maynard 2015</a>)</span>. Esto está todavía muy lejos del <span class="math inline">\(2\)</span> de la conjetura de los gemelos.</p>
+</section>
+<section id="el-último-dígito-de-los-primos" class="level3" data-number="1.1.5">
+<h3 data-number="1.1.5" class="anchored" data-anchor-id="el-último-dígito-de-los-primos"><span class="header-section-number">1.1.5</span> El último dígito de los primos</h3>
+<p>Miremos ahora una variable <strong>cualitativa</strong>: el último dígito de cada primo, es decir, el resto de dividir el primo entre <span class="math inline">\(10\)</span>. A partir de <span class="math inline">\(7\)</span>, ningún primo puede acabar en <span class="math inline">\(0, 2, 4, 5, 6\)</span> ni <span class="math inline">\(8\)</span> (sería divisible por <span class="math inline">\(2\)</span> o por <span class="math inline">\(5\)</span>), así que solo quedan los dígitos <span class="math inline">\(1, 3, 7\)</span> y <span class="math inline">\(9\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> primos[primos <span class="sc">&gt;</span> <span class="dv">5</span>] <span class="sc">%%</span> <span class="dv">10</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>tu <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">digito =</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(<span class="fu">table</span>(u))),</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">frecuencia =</span> <span class="fu">as.integer</span>(<span class="fu">table</span>(u)),</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">proporcion =</span> <span class="fu">as.numeric</span>(<span class="fu">prop.table</span>(<span class="fu">table</span>(u))))</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tu, <span class="at">digits =</span> <span class="dv">4</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">" "</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-ultimo-digito" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ultimo-digito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.6: Último dígito de los primos entre 7 y 10^7.
+</figcaption>
+<div aria-describedby="tbl-ultimo-digito-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">digito</th>
+<th style="text-align: right;">frecuencia</th>
+<th style="text-align: right;">proporcion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">166 104</td>
+<td style="text-align: right;">0.2499</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">166 229</td>
+<td style="text-align: right;">0.2501</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">166 211</td>
+<td style="text-align: right;">0.2501</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">166 032</td>
+<td style="text-align: right;">0.2498</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Los cuatro dígitos aparecen prácticamente con la misma frecuencia, alrededor del 25 %. Esto concuerda con el teorema de los números primos en progresiones aritméticas, que afirma que los primos se reparten por igual entre las clases de restos compatibles con ser primo. Pero ¿qué ocurre si miramos <strong>parejas de primos consecutivos</strong>?</p>
+</section>
+<section id="descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente" class="level3" data-number="1.1.6">
+<h3 data-number="1.1.6" class="anchored" data-anchor-id="descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente"><span class="header-section-number">1.1.6</span> Descripción conjunta: el último dígito de un primo y el del siguiente</h3>
+<p>Consideremos dos variables cualitativas observadas sobre cada pareja de primos consecutivos: <span class="math inline">\(U_n\)</span>, el último dígito de <span class="math inline">\(p_n\)</span>, y <span class="math inline">\(U_{n+1}\)</span>, el último dígito de <span class="math inline">\(p_{n+1}\)</span>. Su <strong>descripción conjunta</strong> se hace con una tabla de doble entrada (tabla de contingencia) que cuenta cuántas veces aparece cada combinación.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>u1 <span class="ot">&lt;-</span> u[<span class="sc">-</span><span class="fu">length</span>(u)]</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>u2 <span class="ot">&lt;-</span> u[<span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>T  <span class="ot">&lt;-</span> <span class="fu">table</span>(u1, u2)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">addmargins</span>(T), <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">" "</span>),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>             <span class="at">caption =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-transiciones" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transiciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.7: Tabla de contingencia del último dígito de p_n (filas) y de p_{n+1} (columnas), para primos entre 7 y 10^7.
+</figcaption>
+<div aria-describedby="tbl-transiciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">28 312</td>
+<td style="text-align: right;">51 623</td>
+<td style="text-align: right;">53 322</td>
+<td style="text-align: right;">32 846</td>
+<td style="text-align: right;">166 103</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">38 496</td>
+<td style="text-align: right;">25 929</td>
+<td style="text-align: right;">48 656</td>
+<td style="text-align: right;">53 148</td>
+<td style="text-align: right;">166 229</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: right;">42 641</td>
+<td style="text-align: right;">45 785</td>
+<td style="text-align: right;">25 926</td>
+<td style="text-align: right;">51 859</td>
+<td style="text-align: right;">166 211</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">9</td>
+<td style="text-align: right;">56 655</td>
+<td style="text-align: right;">42 892</td>
+<td style="text-align: right;">38 306</td>
+<td style="text-align: right;">28 179</td>
+<td style="text-align: right;">166 032</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sum</td>
+<td style="text-align: right;">166 104</td>
+<td style="text-align: right;">166 229</td>
+<td style="text-align: right;">166 210</td>
+<td style="text-align: right;">166 032</td>
+<td style="text-align: right;">664 575</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Como cada fila tiene un número parecido de casos, es más informativo mirar las <strong>frecuencias relativas por filas</strong>: la proporción de veces que, tras un primo acabado en cierto dígito, el siguiente acaba en cada uno de los dígitos.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">round</span>(<span class="fu">prop.table</span>(T, <span class="at">margin =</span> <span class="dv">1</span>), <span class="dv">4</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-transiciones-rel" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transiciones-rel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabla&nbsp;1.8: Frecuencias relativas por filas: proporción de cada último dígito del primo siguiente según el último dígito del primo anterior.
+</figcaption>
+<div aria-describedby="tbl-transiciones-rel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.1704</td>
+<td style="text-align: right;">0.3108</td>
+<td style="text-align: right;">0.3210</td>
+<td style="text-align: right;">0.1977</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">0.2316</td>
+<td style="text-align: right;">0.1560</td>
+<td style="text-align: right;">0.2927</td>
+<td style="text-align: right;">0.3197</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: right;">0.2565</td>
+<td style="text-align: right;">0.2755</td>
+<td style="text-align: right;">0.1560</td>
+<td style="text-align: right;">0.3120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">9</td>
+<td style="text-align: right;">0.3412</td>
+<td style="text-align: right;">0.2583</td>
+<td style="text-align: right;">0.2307</td>
+<td style="text-align: right;">0.1697</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Si los últimos dígitos de primos consecutivos fueran independientes, esperaríamos proporciones parecidas en todas las casillas, cercanas a <span class="math inline">\(1/4 = 0{,}25\)</span>. Sin embargo, la tabla tiene una diagonal claramente más baja: <strong>un primo tiende a no repetir el último dígito del primo anterior</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(T, <span class="at">margin =</span> <span class="dv">1</span>)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>P <span class="ot">&lt;-</span> P[<span class="fu">nrow</span>(P)<span class="sc">:</span><span class="dv">1</span>, ]                    <span class="co"># invierte el orden de las filas</span></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"white"</span>, <span class="st">"steelblue"</span>, <span class="st">"midnightblue"</span>))(<span class="dv">100</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a><span class="fu">image</span>(<span class="fu">seq_len</span>(<span class="fu">ncol</span>(P)), <span class="fu">seq_len</span>(<span class="fu">nrow</span>(P)), <span class="fu">t</span>(P), <span class="at">col =</span> cols,</span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">xlab =</span> <span class="st">"último dígito de p[n+1]"</span>,</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">ylab =</span> <span class="st">"último dígito de p[n]"</span>)</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(P)), <span class="at">labels =</span> <span class="fu">colnames</span>(P))</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(P)), <span class="at">labels =</span> <span class="fu">rownames</span>(P))</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(P))) <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(P)))</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text</span>(j, i, <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, P[i, j]),</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="cf">if</span> (P[i, j] <span class="sc">&gt;</span> <span class="fl">0.28</span>) <span class="st">"white"</span> <span class="cf">else</span> <span class="st">"black"</span>)</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a><span class="fu">box</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-transiciones" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-transiciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-transiciones-1.png" class="img-fluid figure-img" width="528">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-transiciones-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.7: Mapa de calor de las frecuencias relativas por filas de la tabla de transiciones. Los tonos oscuros indican combinaciones más frecuentes.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Este fenómeno fue descrito en 2016 por Robert Lemke Oliver y Kannan Soundararajan <span class="citation" data-cites="lemkeoliver2016">(<a href="references.html#ref-lemkeoliver2016" role="doc-biblioref">Lemke Oliver y Soundararajan 2016</a>)</span>, que propusieron una explicación basada en las conjeturas de Hardy–Littlewood. Según su análisis, el sesgo disminuye muy despacio al considerar primos cada vez mayores. Es un buen ejemplo de cómo una tabla de contingencia puede revelar una relación entre dos variables que no se ve estudiándolas por separado.</p>
+</section>
+<section id="los-primos-y-la-hipótesis-de-riemann" class="level3" data-number="1.1.7">
+<h3 data-number="1.1.7" class="anchored" data-anchor-id="los-primos-y-la-hipótesis-de-riemann"><span class="header-section-number">1.1.7</span> Los primos y la hipótesis de Riemann</h3>
+<p>El error de la aproximación <span class="math inline">\(\operatorname{Li}(x) \approx \pi(x)\)</span> esconde una de las ideas más profundas de las matemáticas. En 1859, Bernhard Riemann publicó una memoria sobre cuántos primos hay hasta una cantidad dada <span class="citation" data-cites="riemann1859">(<a href="references.html#ref-riemann1859" role="doc-biblioref">Riemann 1859</a>)</span>. Su punto de partida fue una identidad descubierta por Euler, el <strong>producto de Euler</strong>, que relaciona una suma sobre todos los enteros con un producto sobre todos los primos:</p>
+<p><span class="math display">\[
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ primo}} \frac{1}{1 - p^{-s}}, \qquad s &gt; 1 .
+\]</span></p>
+<p>La igualdad se entiende mirando cada factor como una suma geométrica, <span class="math inline">\(\frac{1}{1-p^{-s}} = 1 + p^{-s} + p^{-2s} + \cdots\)</span>: al multiplicar todos los factores y desarrollar, cada entero <span class="math inline">\(n\)</span> aparece exactamente una vez, escrito como producto de primos. Riemann extendió la <strong>función zeta</strong> <span class="math inline">\(\zeta(s)\)</span> a valores complejos de <span class="math inline">\(s\)</span> y descubrió que la posición de sus ceros (los valores de <span class="math inline">\(s\)</span> donde <span class="math inline">\(\zeta(s) = 0\)</span>) controla las oscilaciones de <span class="math inline">\(\pi(x)\)</span> alrededor de <span class="math inline">\(\operatorname{Li}(x)\)</span>. La <strong>hipótesis de Riemann</strong> (HR) afirma que todos los ceros «no triviales» de <span class="math inline">\(\zeta\)</span> tienen parte real igual a <span class="math inline">\(1/2\)</span>.</p>
+<p>¿Qué tiene que ver esto con nuestros datos? La HR se puede traducir a una afirmación sobre el tamaño del error <span class="math inline">\(\pi(x) - \operatorname{Li}(x)\)</span>, sin hablar de números complejos: la HR equivale a la <strong>cota de von Koch</strong></p>
+<p><span class="math display">\[
+\bigl|\pi(x) - \operatorname{Li}(x)\bigr| = O\!\left(\sqrt{x}\,\log x\right),
+\]</span></p>
+<p>es decir, el error no crece más deprisa que un múltiplo de <span class="math inline">\(\sqrt{x}\log x\)</span>. Schoenfeld dio una versión explícita <span class="citation" data-cites="schoenfeld1976">(<a href="references.html#ref-schoenfeld1976" role="doc-biblioref">Schoenfeld 1976</a>)</span>: si la HR es cierta, entonces, para todo <span class="math inline">\(x \ge 2657\)</span>,</p>
+<p><span class="math display">\[
+\bigl|\pi(x) - \operatorname{li}(x)\bigr| &lt; \frac{\sqrt{x}\,\log x}{8\pi}.
+\]</span></p>
+<p>Para hacernos una idea: <span class="math inline">\(\sqrt{x}\)</span> es muchísimo menor que <span class="math inline">\(x\)</span>, así que la cota dice que el error es muy pequeño comparado con <span class="math inline">\(\pi(x)\)</span>, que es del orden de <span class="math inline">\(x/\log x\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>xe   <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">round</span>(<span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="fu">log10</span>(<span class="dv">2657</span>), <span class="dv">7</span>, <span class="at">length.out =</span> <span class="dv">600</span>)))</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>err  <span class="ot">&lt;-</span> <span class="fu">findInterval</span>(xe, primos) <span class="sc">-</span> <span class="fu">li</span>(xe)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>cota <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(xe) <span class="sc">*</span> <span class="fu">log</span>(xe) <span class="sc">/</span> (<span class="dv">8</span> <span class="sc">*</span> pi)</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(xe, err, <span class="at">type =</span> <span class="st">"s"</span>, <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">col =</span> <span class="st">"black"</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>,</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylim =</span> <span class="fu">range</span>(<span class="sc">-</span>cota, cota),</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"x (escala logarítmica)"</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="fu">pi</span>(x) <span class="sc">-</span> <span class="fu">li</span>(x)))</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xe,  cota, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xe, <span class="sc">-</span>cota, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">col =</span> <span class="st">"grey60"</span>)</span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="fu">expression</span>(<span class="fu">pi</span>(x) <span class="sc">-</span> <span class="fu">li</span>(x)),</span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>                             <span class="fu">expression</span>(<span class="fu">paste</span>(<span class="st">"±"</span>, <span class="fu">sqrt</span>(x) <span class="sc">*</span> <span class="fu">log</span>(x) <span class="sc">/</span> (<span class="dv">8</span> <span class="sc">*</span> pi)))),</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"firebrick"</span>), <span class="at">lwd =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">2</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div id="fig-error-riemann" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-error-riemann-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01_datos_descriptiva_visualizacion_files/figure-html/fig-error-riemann-1.png" class="img-fluid figure-img" width="720">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-error-riemann-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1.8: Error π(x) − li(x) para 2657 ≤ x ≤ 10^7, junto con las cotas ±√x·log x/(8π) de Schoenfeld.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En el rango que podemos calcular, el error se mantiene dentro de las cotas y, además, es negativo: <span class="math inline">\(\operatorname{li}(x)\)</span> sobreestima a <span class="math inline">\(\pi(x)\)</span>. El gráfico <em>ilustra</em> la desigualdad, pero no la demuestra: que se cumpla hasta <span class="math inline">\(10^7\)</span> no dice nada sobre lo que ocurre para valores de <span class="math inline">\(x\)</span> mucho mayores.</p>
+<!-- Estado de la HR -->
+<p>En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre de 2026, Levent Alpöge (Anthropic) anunció una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y formalizada en Lean. Andrew Sutherland (MIT), entre otros, la verificó de forma independiente, y la Lean FRO y Mathlib publicaron el 21 de noviembre un comunicado que certifica el enunciado y la prueba <span class="citation" data-cites="moskowitz2026">(<a href="references.html#ref-moskowitz2026" role="doc-biblioref">Moskowitz 2026</a>)</span>. El mismo 20 de noviembre apareció una prueba distinta, escrita solo por humanos, de Alessandro Masullo, anunciada por Ravi Vakil (Stanford) <span class="citation" data-cites="castelvecchi2026">(<a href="references.html#ref-castelvecchi2026" role="doc-biblioref">Castelvecchi 2026</a>)</span>. La comunidad matemática todavía está digiriendo estos resultados, así que conviene seguir su evolución con prudencia.</p>
+</section>
+<section id="el-mismo-análisis-en-python-opcional" class="level3" data-number="1.1.8">
+<h3 data-number="1.1.8" class="anchored" data-anchor-id="el-mismo-análisis-en-python-opcional"><span class="header-section-number">1.1.8</span> El mismo análisis en Python (opcional)</h3>
+<p>Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de <span class="math inline">\(\pi(x)\)</span> y la tabla de distancias. Queda marcado como no ejecutable porque en este equipo Quarto no dispone de Jupyter; si lo tienes instalado, basta con cambiar <code>eval: false</code> por <code>eval: true</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> isqrt, log</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> Counter</span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> criba(N):</span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>    es_primo <span class="op">=</span> <span class="bu">bytearray</span>([<span class="dv">1</span>]) <span class="op">*</span> (N <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>    es_primo[<span class="dv">0</span>] <span class="op">=</span> es_primo[<span class="dv">1</span>] <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, isqrt(N) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> es_primo[p]:</span>
+<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>            es_primo[p <span class="op">*</span> p :: p] <span class="op">=</span> <span class="bu">bytearray</span>(<span class="bu">len</span>(es_primo[p <span class="op">*</span> p :: p]))</span>
+<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [n <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, N <span class="op">+</span> <span class="dv">1</span>) <span class="cf">if</span> es_primo[n]]</span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>primos_py <span class="op">=</span> criba(<span class="dv">10</span><span class="op">**</span><span class="dv">7</span>)</span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Número de primos hasta 10^7:"</span>, <span class="bu">len</span>(primos_py))</span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> [<span class="dv">10</span><span class="op">**</span>k <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">8</span>)]:</span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>    pi_x <span class="op">=</span> <span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> p <span class="kw">in</span> primos_py <span class="cf">if</span> p <span class="op">&lt;=</span> x)   <span class="co"># suficiente para una tabla pequeña</span></span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(x, pi_x, <span class="bu">round</span>(x <span class="op">/</span> log(x), <span class="dv">1</span>))</span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>distancias <span class="op">=</span> [b <span class="op">-</span> a <span class="cf">for</span> a, b <span class="kw">in</span> <span class="bu">zip</span>(primos_py, primos_py[<span class="dv">1</span>:])]</span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>frecuencias <span class="op">=</span> Counter(distancias)</span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g <span class="kw">in</span> <span class="bu">sorted</span>(frecuencias)[:<span class="dv">10</span>]:</span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"distancia"</span>, g, <span class="st">":"</span>, frecuencias[g])</span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a>ultimos <span class="op">=</span> Counter(p <span class="op">%</span> <span class="dv">10</span> <span class="cf">for</span> p <span class="kw">in</span> primos_py <span class="cf">if</span> p <span class="op">&gt;</span> <span class="dv">5</span>)</span>
+<span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Último dígito:"</span>, <span class="bu">sorted</span>(ultimos.items()))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="ejercicios-propuestos" class="level3" data-number="1.1.9">
+<h3 data-number="1.1.9" class="anchored" data-anchor-id="ejercicios-propuestos"><span class="header-section-number">1.1.9</span> Ejercicios propuestos</h3>
+<ol type="1">
+<li><p><strong>Primos en progresiones.</strong> Clasifica los primos entre <span class="math inline">\(7\)</span> y <span class="math inline">\(10^7\)</span> según su resto al dividir entre <span class="math inline">\(4\)</span> (solo pueden dar resto <span class="math inline">\(1\)</span> o <span class="math inline">\(3\)</span>). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?</p></li>
+<li><p><strong>Distancias por tramos.</strong> Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos <span class="math inline">\([10^k, 10^{k+1}]\)</span> (en R, <code>boxplot(d ~ floor(log10(primos[-length(primos)])))</code>). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de <span class="math inline">\(\log p\)</span>.</p></li>
+<li><p><strong>El error relativo de <span class="math inline">\(\operatorname{Li}(x)\)</span>.</strong> Calcula el error relativo de <span class="math inline">\(\operatorname{Li}(x)\)</span> para <span class="math inline">\(x = 10^2, 10^3, \ldots, 10^7\)</span> y represéntalo junto con la cota de Schoenfeld dividida por <span class="math inline">\(\pi(x)\)</span>. ¿Qué observas?</p></li>
+<li><p><strong>La constante de Legendre a mano.</strong> Considera el ajuste <span class="math inline">\(\frac{x}{\pi(x)} \approx \log x - A\)</span>. Escribe la suma de cuadrados <span class="math inline">\(S(A) = \sum_{i=1}^{n} (z_i - A)^2\)</span>, con <span class="math inline">\(z_i = \log x_i - x_i/\pi(x_i)\)</span>, deriva respecto de <span class="math inline">\(A\)</span> e iguala a cero. Comprueba que se obtiene <span class="math inline">\(\hat A = \bar z\)</span>, la media de los <span class="math inline">\(z_i\)</span>. Después calcula <span class="math inline">\(\hat A\)</span> con R usando los valores de la rejilla <span class="math inline">\(x_i\)</span> entre <span class="math inline">\(10^2\)</span> y <span class="math inline">\(10^5\)</span>, y entre <span class="math inline">\(10^2\)</span> y <span class="math inline">\(10^6\)</span>, y compáralos con el valor obtenido hasta <span class="math inline">\(10^7\)</span>. ¿Cómo cambia <span class="math inline">\(\hat A\)</span> al ampliar el rango de <span class="math inline">\(x\)</span>?</p></li>
+<li><p><strong>Ortogonalidad de los residuos.</strong> Sea <span class="math inline">\(\hat\beta = (\hat a, \hat b)^{\mathsf T}\)</span> la solución de las ecuaciones normales <span class="math inline">\(X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}\)</span>, y sea <span class="math inline">\(\mathbf{e} = \mathbf{y} - X\hat\beta\)</span> el vector de residuos. Demuestra que <span class="math inline">\(X^{\mathsf T}\mathbf{e} = \mathbf{0}\)</span>, es decir, que el residuo es ortogonal a las dos columnas de <span class="math inline">\(X\)</span>. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a <span class="math inline">\(x/\pi(x)\)</span>.</p></li>
+<li><p><strong>Errores relativos.</strong> Repite el ajuste no lineal <span class="math inline">\(\pi(x) \approx x/(\log x - A)\)</span> minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con <span class="math inline">\(x \le 10^5\)</span> y con <span class="math inline">\(x \le 10^6\)</span>. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos <span class="math inline">\(\hat A\)</span> del rango de <span class="math inline">\(x\)</span>?</p></li>
+</ol>
+</section>
+<section id="para-saber-más" class="level3" data-number="1.1.10">
+<h3 data-number="1.1.10" class="anchored" data-anchor-id="para-saber-más"><span class="header-section-number">1.1.10</span> Para saber más</h3>
+<ul>
+<li>B. Mazur y W. Stein, <em>Prime Numbers and the Riemann Hypothesis</em> (Cambridge University Press, 2016) <span class="citation" data-cites="mazurstein2016">(<a href="references.html#ref-mazurstein2016" role="doc-biblioref">Mazur y Stein 2016</a>)</span>: una introducción directa a los primos y a la hipótesis de Riemann, con muchas gráficas calculadas por ordenador y con muy pocos prerrequisitos.</li>
+<li>J. Derbyshire, <em>Prime Obsession</em> (Joseph Henry Press, 2003) <span class="citation" data-cites="derbyshire2003">(<a href="references.html#ref-derbyshire2003" role="doc-biblioref">Derbyshire 2003</a>)</span>, y D. Rockmore, <em>Stalking the Riemann Hypothesis</em> (Vintage, 2006) <span class="citation" data-cites="rockmore2005">(<a href="references.html#ref-rockmore2005" role="doc-biblioref">Rockmore 2006</a>)</span>: dos libros divulgativos, con contenido histórico y matemático, sobre Riemann y su hipótesis.</li>
+<li>H. Cramér, «On the order of magnitude of the difference between consecutive prime numbers» (<em>Acta Arithmetica</em>, 1936) <span class="citation" data-cites="cramer1936">(<a href="references.html#ref-cramer1936" role="doc-biblioref">Cramér 1936</a>)</span>: el trabajo clásico que propone pensar los primos mediante un modelo aleatorio, en el que cada entero <span class="math inline">\(n\)</span> es «primo» con probabilidad <span class="math inline">\(1/\log n\)</span>. Es un puente natural entre los primos y la probabilidad que estudiaremos en los capítulos siguientes.</li>
+<li>T. Tao, «Probabilistic models and heuristics for the primes» (notas del curso 254A, 2015) <span class="citation" data-cites="tao2015">(<a href="references.html#ref-tao2015" role="doc-biblioref">Tao 2015</a>)</span>: notas de nivel avanzado sobre los modelos probabilísticos de los primos.</li>
+<li>S. Boca, «The prime number theorem: Explorations in R» (blog, 2019) <span class="citation" data-cites="boca2019">(<a href="references.html#ref-boca2019" role="doc-biblioref">Boca 2019</a>)</span>, y T. C. Petersen, «Calculate Prime Numbers and Plot Them» (cuaderno de Python del curso Applied Statistics, Niels Bohr Institute, 2023) <span class="citation" data-cites="petersen2023">(<a href="references.html#ref-petersen2023" role="doc-biblioref">Petersen 2023</a>)</span>: dos ejemplos breves de cómo explorar el teorema de los números primos con R y con Python.</li>
+</ul>
+</section>
+</section>
+<section id="tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos"><span class="header-section-number">1.2</span> Tipos de datos: cualitativos, cuantitativos, discretos y continuos</h2>
+<!-- Fuente: nuevo -->
+</section>
+<section id="tablas-de-frecuencias" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="tablas-de-frecuencias"><span class="header-section-number">1.3</span> Tablas de frecuencias</h2>
+<!-- Fuente: nuevo; posible apoyo PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+</section>
+<section id="representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos"><span class="header-section-number">1.4</span> Representaciones gráficas: barras, histogramas, diagramas de caja y nubes de puntos</h2>
+<!-- Fuente: nuevo; gráficos de PARTE2/Teoria_2026/*.qmd y talleres -->
+</section>
+<section id="medidas-de-posición-media-mediana-moda-y-cuantiles" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="medidas-de-posición-media-mediana-moda-y-cuantiles"><span class="header-section-number">1.5</span> Medidas de posición: media, mediana, moda y cuantiles</h2>
+<!-- Fuente: nuevo; cuantiles: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+</section>
+<section id="medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico"><span class="header-section-number">1.6</span> Medidas de dispersión: rango, varianza, desviación típica y rango intercuartílico</h2>
+<!-- Fuente: nuevo -->
+</section>
+<section id="descripción-conjunta-de-dos-variables" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="descripción-conjunta-de-dos-variables"><span class="header-section-number">1.7</span> Descripción conjunta de dos variables</h2>
+<!-- Fuente: nuevo; tablas de contingencia: PARTE2/Teoria_2026/Tema_6_Independencia_Homogeneidad_2026.qmd (solo la parte descriptiva) -->
+</section>
+<section id="covarianza-y-correlación-empírica" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="covarianza-y-correlación-empírica"><span class="header-section-number">1.8</span> Covarianza y correlación empírica</h2>
+<!-- Fuente: nuevo; apoyo PARTE2/Teoria_2026/Tema_8_1_Regresion_Simple_2026.qmd (solo la parte descriptiva) -->
+</section>
+<section id="introducción-al-análisis-exploratorio-de-datos" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="introducción-al-análisis-exploratorio-de-datos"><span class="header-section-number">1.9</span> Introducción al análisis exploratorio de datos</h2>
+<!-- Fuente: nuevo -->
+</section>
+<section id="visualización-con-r" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="visualización-con-r"><span class="header-section-number">1.10</span> Visualización con R</h2>
+<!-- Fuente: nuevo; código de gráficos de talleres y PARTE2/Teoria_2026 -->
+</section>
+<section id="informes-reproducibles-con-rmarkdown-o-quarto" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="informes-reproducibles-con-rmarkdown-o-quarto"><span class="header-section-number">1.11</span> Informes reproducibles con RMarkdown o Quarto</h2>
+<!-- Fuente: nuevo -->
+</section>
+<section id="práctica-de-r-asociada" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="práctica-de-r-asociada"><span class="header-section-number">1.12</span> Práctica de R asociada</h2>
+<!-- P1 RStudio, Quarto e informes; P2 descriptiva y visualización -->
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-boca2019" class="csl-entry" role="listitem">
+Boca, Simina. 2019. <em>The prime number theorem: Explorations in <span>R</span></em>. Simina blog. <a href="https://siminab.github.io/2019/06/22/the-prime-number-theorem-explorations-in-r/">https://siminab.github.io/2019/06/22/the-prime-number-theorem-explorations-in-r/</a>.
+</div>
+<div id="ref-castelvecchi2026" class="csl-entry" role="listitem">
+Castelvecchi, Davide. 2026. <em>Mathematicians astounded by <span>AI</span> and human-written proofs of iconic <span>R</span>iemann hypothesis</em>. Nature, 660, 13–14. <a href="https://www.nature.com/articles/d41586-026-03812-7">https://www.nature.com/articles/d41586-026-03812-7</a>.
+</div>
+<div id="ref-cramer1936" class="csl-entry" role="listitem">
+Cramér, Harald. 1936. <span>«On the order of magnitude of the difference between consecutive prime numbers»</span>. <em>Acta Arithmetica</em> 2 (1): 23-46. <a href="https://doi.org/10.4064/aa-2-1-23-46">https://doi.org/10.4064/aa-2-1-23-46</a>.
+</div>
+<div id="ref-derbyshire2003" class="csl-entry" role="listitem">
+Derbyshire, John. 2003. <em>Prime Obsession: <span>B</span>ernhard <span>R</span>iemann and the Greatest Unsolved Problem in Mathematics</em>. Joseph Henry Press.
+</div>
+<div id="ref-lemkeoliver2016" class="csl-entry" role="listitem">
+Lemke Oliver, Robert J., y Kannan Soundararajan. 2016. <span>«Unexpected biases in the distribution of consecutive primes»</span>. <em>Proceedings of the National Academy of Sciences</em> 113 (31): E4446-54. <a href="https://doi.org/10.1073/pnas.1605366113">https://doi.org/10.1073/pnas.1605366113</a>.
+</div>
+<div id="ref-maynard2015" class="csl-entry" role="listitem">
+Maynard, James. 2015. <span>«Small gaps between primes»</span>. <em>Annals of Mathematics</em> 181 (1): 383-413. <a href="https://doi.org/10.4007/annals.2015.181.1.7">https://doi.org/10.4007/annals.2015.181.1.7</a>.
+</div>
+<div id="ref-mazurstein2016" class="csl-entry" role="listitem">
+Mazur, Barry, y William Stein. 2016. <em>Prime Numbers and the <span>R</span>iemann Hypothesis</em>. Cambridge University Press. <a href="https://wstein.org/books/rh/">https://wstein.org/books/rh/</a>.
+</div>
+<div id="ref-moskowitz2026" class="csl-entry" role="listitem">
+Moskowitz, Clara. 2026. <em>The <span>AI</span> <span>R</span>iemann hypothesis proof is true, independent mathematicians confirm</em>. Scientific American. <a href="https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/">https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/</a>.
+</div>
+<div id="ref-petersen2023" class="csl-entry" role="listitem">
+Petersen, Troels C. 2023. <em>Calculate Prime Numbers and Plot Them</em>. Cuaderno de Python del curso Applied Statistics, Niels Bohr Institute. <a href="https://github.com/AppliedStatisticsNBI/AppStat2023/blob/main/Week0/CalcAndPlotPrimeNumbers_original.ipynb">https://github.com/AppliedStatisticsNBI/AppStat2023/blob/main/Week0/CalcAndPlotPrimeNumbers_original.ipynb</a>.
+</div>
+<div id="ref-riemann1859" class="csl-entry" role="listitem">
+Riemann, Bernhard. 1859. <span>«Ueber die Anzahl der Primzahlen unter einer gegebenen Gr<span>ö</span>sse»</span>. <em>Monatsberichte der K<span class="nocase">ö</span>niglichen Preussischen Akademie der Wissenschaften zu Berlin</em>, 671-80.
+</div>
+<div id="ref-rockmore2005" class="csl-entry" role="listitem">
+Rockmore, Dan. 2006. <em>Stalking the <span>R</span>iemann Hypothesis: The Quest to Find the Hidden Law of Prime Numbers</em>. Vintage.
+</div>
+<div id="ref-schoenfeld1976" class="csl-entry" role="listitem">
+Schoenfeld, Lowell. 1976. <span>«Sharper Bounds for the <span>C</span>hebyshev Functions <span class="math inline">\(\theta(x)\)</span> and <span class="math inline">\(\psi(x)\)</span>. <span>II</span>»</span>. <em>Mathematics of Computation</em> 30 (134): 337-60. <a href="https://doi.org/10.2307/2005976">https://doi.org/10.2307/2005976</a>.
+</div>
+<div id="ref-tao2015" class="csl-entry" role="listitem">
+Tao, Terence. 2015. <em>254<span>A</span>, Supplement 4: Probabilistic models and heuristics for the primes (optional)</em>. Blog What’s new. <a href="https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/">https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/</a>.
+</div>
+<div id="ref-zhang2014" class="csl-entry" role="listitem">
+Zhang, Yitang. 2014. <span>«Bounded gaps between primes»</span>. <em>Annals of Mathematics</em> 179 (3): 1121-74. <a href="https://doi.org/10.4007/annals.2014.179.3.7">https://doi.org/10.4007/annals.2014.179.3.7</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Presentación">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Presentación</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02_experimentos_aleatorios_probabilidad.html" class="pagination-link" aria-label="Experimentos aleatorios y probabilidad elemental">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Experimentos aleatorios y probabilidad elemental</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

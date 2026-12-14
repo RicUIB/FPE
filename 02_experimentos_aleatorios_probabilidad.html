@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Experimentos aleatorios y probabilidad elemental – Fundamentos de la Probabilidad y de la Estadística (23206)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03_variables_aleatorias_distribuciones.html" rel="next">
+<link href="./01_datos_descriptiva_visualizacion.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-adfb2833bc15652ec5881dc6381ea988.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_experimentos_aleatorios_probabilidad.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Experimentos aleatorios y probabilidad elemental</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+  <div id="quarto-announcement" data-announcement-id="6e70a2aa4b71cba32d0e5ba17bc72ddd" class="alert alert-warning hidden"><i class="bi bi-exclamation-triangle-fill quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>🚧 Libro en construcción: apuntes de Fundamentos de la Probabilidad y de la Estadística (23206, UIB), curso 2026-27. El contenido cambia cada semana y puede contener errores.</p>
+</div></div>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Fundamentos de la Probabilidad y de la Estadística (23206)</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Fundamentos-de-la-Probabilidad-y-de-la-Estadística--23206-.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_datos_descriptiva_visualizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Datos, estadística descriptiva y visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_experimentos_aleatorios_probabilidad.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Experimentos aleatorios y probabilidad elemental</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_variables_aleatorias_distribuciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables aleatorias y distribuciones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_modelos_probabilisticos_basicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos probabilísticos básicos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_variables_conjuntas_correlacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Variables aleatorias conjuntas, dependencia y correlación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_simulacion_montecarlo_resultados_limite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Simulación, Monte Carlo e introducción a resultados límite</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales" id="toc-bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales" class="nav-link active" data-scroll-target="#bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales"><span class="header-section-number">2.1</span> Bloque introductorio: álgebras, <span class="math inline">\(\sigma\)</span>-álgebras, medida e integrales</a>
+  <ul class="collapse">
+  <li><a href="#álgebras-de-boole-de-sucesos" id="toc-álgebras-de-boole-de-sucesos" class="nav-link" data-scroll-target="#álgebras-de-boole-de-sucesos"><span class="header-section-number">2.1.1</span> Álgebras de Boole de sucesos</a></li>
+  <li><a href="#álgebra-frente-a-sigma-álgebra" id="toc-álgebra-frente-a-sigma-álgebra" class="nav-link" data-scroll-target="#álgebra-frente-a-sigma-álgebra"><span class="header-section-number">2.1.2</span> Álgebra frente a <span class="math inline">\(\sigma\)</span>-álgebra</a></li>
+  <li><a href="#la-sigma-álgebra-de-borel" id="toc-la-sigma-álgebra-de-borel" class="nav-link" data-scroll-target="#la-sigma-álgebra-de-borel"><span class="header-section-number">2.1.3</span> La <span class="math inline">\(\sigma\)</span>-álgebra de Borel</a></li>
+  <li><a href="#medida-de-lebesgue-y-conjuntos-lebesgue-medibles" id="toc-medida-de-lebesgue-y-conjuntos-lebesgue-medibles" class="nav-link" data-scroll-target="#medida-de-lebesgue-y-conjuntos-lebesgue-medibles"><span class="header-section-number">2.1.4</span> Medida de Lebesgue y conjuntos Lebesgue-medibles</a></li>
+  <li><a href="#relación-con-la-teoría-de-la-medida" id="toc-relación-con-la-teoría-de-la-medida" class="nav-link" data-scroll-target="#relación-con-la-teoría-de-la-medida"><span class="header-section-number">2.1.5</span> Relación con la teoría de la medida</a></li>
+  <li><a href="#integral-de-riemann-frente-a-integral-de-lebesgue" id="toc-integral-de-riemann-frente-a-integral-de-lebesgue" class="nav-link" data-scroll-target="#integral-de-riemann-frente-a-integral-de-lebesgue"><span class="header-section-number">2.1.6</span> Integral de Riemann frente a integral de Lebesgue</a></li>
+  <li><a href="#ejercicios-del-bloque-introductorio" id="toc-ejercicios-del-bloque-introductorio" class="nav-link" data-scroll-target="#ejercicios-del-bloque-introductorio"><span class="header-section-number">2.1.7</span> Ejercicios del bloque introductorio</a></li>
+  </ul></li>
+  <li><a href="#experimentos-aleatorios" id="toc-experimentos-aleatorios" class="nav-link" data-scroll-target="#experimentos-aleatorios"><span class="header-section-number">2.2</span> Experimentos aleatorios</a></li>
+  <li><a href="#espacio-muestral" id="toc-espacio-muestral" class="nav-link" data-scroll-target="#espacio-muestral"><span class="header-section-number">2.3</span> Espacio muestral</a></li>
+  <li><a href="#sucesos-y-operaciones-con-sucesos" id="toc-sucesos-y-operaciones-con-sucesos" class="nav-link" data-scroll-target="#sucesos-y-operaciones-con-sucesos"><span class="header-section-number">2.4</span> Sucesos y operaciones con sucesos</a></li>
+  <li><a href="#las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales" id="toc-las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales" class="nav-link" data-scroll-target="#las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales"><span class="header-section-number">2.5</span> Las <span class="math inline">\(\sigma\)</span>-álgebras de sucesos: relación con los conjuntos medibles y ejemplos elementales</a></li>
+  <li><a href="#axiomas-de-probabilidad" id="toc-axiomas-de-probabilidad" class="nav-link" data-scroll-target="#axiomas-de-probabilidad"><span class="header-section-number">2.6</span> Axiomas de probabilidad</a></li>
+  <li><a href="#consecuencias-básicas-de-los-axiomas" id="toc-consecuencias-básicas-de-los-axiomas" class="nav-link" data-scroll-target="#consecuencias-básicas-de-los-axiomas"><span class="header-section-number">2.7</span> Consecuencias básicas de los axiomas</a></li>
+  <li><a href="#modelos-equiprobables" id="toc-modelos-equiprobables" class="nav-link" data-scroll-target="#modelos-equiprobables"><span class="header-section-number">2.8</span> Modelos equiprobables</a></li>
+  <li><a href="#técnicas-elementales-de-conteo" id="toc-técnicas-elementales-de-conteo" class="nav-link" data-scroll-target="#técnicas-elementales-de-conteo"><span class="header-section-number">2.9</span> Técnicas elementales de conteo</a></li>
+  <li><a href="#probabilidad-condicionada" id="toc-probabilidad-condicionada" class="nav-link" data-scroll-target="#probabilidad-condicionada"><span class="header-section-number">2.10</span> Probabilidad condicionada</a></li>
+  <li><a href="#independencia-de-sucesos" id="toc-independencia-de-sucesos" class="nav-link" data-scroll-target="#independencia-de-sucesos"><span class="header-section-number">2.11</span> Independencia de sucesos</a></li>
+  <li><a href="#fórmula-de-la-probabilidad-total" id="toc-fórmula-de-la-probabilidad-total" class="nav-link" data-scroll-target="#fórmula-de-la-probabilidad-total"><span class="header-section-number">2.12</span> Fórmula de la probabilidad total</a></li>
+  <li><a href="#teorema-de-bayes" id="toc-teorema-de-bayes" class="nav-link" data-scroll-target="#teorema-de-bayes"><span class="header-section-number">2.13</span> Teorema de Bayes</a></li>
+  <li><a href="#aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas" id="toc-aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas" class="nav-link" data-scroll-target="#aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas"><span class="header-section-number">2.14</span> Aplicaciones: tests diagnósticos, fiabilidad, urnas, dados, cartas, problema del cumpleaños y paradojas</a></li>
+  <li><a href="#ejercicios-propuestos" id="toc-ejercicios-propuestos" class="nav-link" data-scroll-target="#ejercicios-propuestos"><span class="header-section-number">2.15</span> Ejercicios propuestos</a></li>
+  <li><a href="#bibliografía-del-capítulo" id="toc-bibliografía-del-capítulo" class="nav-link" data-scroll-target="#bibliografía-del-capítulo"><span class="header-section-number">2.16</span> Bibliografía del capítulo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Experimentos aleatorios y probabilidad elemental</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>¿Qué significa que algo tenga probabilidad <span class="math inline">\(1/2\)</span> o <span class="math inline">\(0{,}05\)</span>? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.</p>
+<p>Como en los apuntes de MAT3, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es <strong>entender las ideas</strong>. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en <em>Probabilidad</em>.</p>
+<section id="bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales"><span class="header-section-number">2.1</span> Bloque introductorio: álgebras, <span class="math inline">\(\sigma\)</span>-álgebras, medida e integrales</h2>
+<p>En MAT3, un suceso era «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y <span class="math inline">\(2^6=64\)</span> subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en <span class="math inline">\([0,1]\)</span>? ¿Podemos seguir diciendo que <em>cualquier</em> subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir <strong>de qué sucesos podemos hablar</strong>.</p>
+<section id="álgebras-de-boole-de-sucesos" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="álgebras-de-boole-de-sucesos"><span class="header-section-number">2.1.1</span> Álgebras de Boole de sucesos</h3>
+<p><strong>Motivación.</strong> Con los sucesos hacemos operaciones: «ocurre <span class="math inline">\(A\)</span> o <span class="math inline">\(B\)</span>», «ocurren <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>», «no ocurre <span class="math inline">\(A\)</span>». Si <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son sucesos de los que sabemos hablar, queremos poder hablar también de esos sucesos combinados. Una <em>álgebra de sucesos</em> es precisamente una colección de sucesos que no se sale de sí misma al hacer estas operaciones.</p>
+<p><strong>Ejemplo.</strong> Lanzamos un dado y solo nos interesa si sale par o impar. Los sucesos de los que podemos hablar son: «nada», «par», «impar» y «cualquier resultado»: <span class="math display">\[
+\mathcal{A}=\bigl\{\emptyset,\ \{2,4,6\},\ \{1,3,5\},\ \Omega\bigr\},\qquad \Omega=\{1,2,3,4,5,6\}.
+\]</span> El complementario de «par» es «impar», la unión de «par» e «impar» es <span class="math inline">\(\Omega\)</span>, y su intersección es <span class="math inline">\(\emptyset\)</span>. La colección está cerrada: operando con sus elementos nunca salimos de ella. En cambio, no podemos hablar de «sale un 2», porque esa información no la tenemos.</p>
+<div id="def-algebra-boole" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2.1 (Álgebra de Boole de sucesos)</strong></span> Sea <span class="math inline">\(\Omega\)</span> un espacio muestral. Un <strong>álgebra de sucesos</strong> (o álgebra de Boole) sobre <span class="math inline">\(\Omega\)</span> es una familia <span class="math inline">\(\mathcal{A}\)</span> de subconjuntos de <span class="math inline">\(\Omega\)</span> tal que:</p>
+<ol type="1">
+<li><span class="math inline">\(\Omega\in\mathcal{A}\)</span>;</li>
+<li>si <span class="math inline">\(A\in\mathcal{A}\)</span>, entonces <span class="math inline">\(A^c\in\mathcal{A}\)</span>;</li>
+<li>si <span class="math inline">\(A,B\in\mathcal{A}\)</span>, entonces <span class="math inline">\(A\cup B\in\mathcal{A}\)</span>.</li>
+</ol>
+</div>
+<p><strong>Por qué importa.</strong> Un álgebra es la lista de sucesos a los que tiene sentido asignar probabilidades cuando la información es finita. Si conocemos <span class="math inline">\(P(A)\)</span>, conocemos <span class="math inline">\(P(A^c)=1-P(A)\)</span>, y si conocemos <span class="math inline">\(P(A)\)</span> y <span class="math inline">\(P(B)\)</span> podemos combinarlas.</p>
+<p>Las operaciones son las de MAT3: si <span class="math inline">\(A,B\subseteq\Omega\)</span>,</p>
+<ul>
+<li><span class="math inline">\(A\cup B\)</span>: suceso <em>unión</em>; ocurre <span class="math inline">\(A\)</span> <strong>o</strong> <span class="math inline">\(B\)</span>;</li>
+<li><span class="math inline">\(A\cap B\)</span>: suceso <em>intersección</em>; ocurre <span class="math inline">\(A\)</span> <strong>y</strong> <span class="math inline">\(B\)</span>;</li>
+<li><span class="math inline">\(A^c\)</span>: suceso <em>complementario</em>; <strong>no</strong> ocurre <span class="math inline">\(A\)</span>;</li>
+<li><span class="math inline">\(A-B=A\cap B^c\)</span>: suceso <em>diferencia</em>; ocurre <span class="math inline">\(A\)</span> y <strong>no</strong> <span class="math inline">\(B\)</span>.</li>
+</ul>
+<p>De la definición se deduce que un álgebra contiene <span class="math inline">\(\emptyset=\Omega^c\)</span> y es cerrada por intersecciones y diferencias, porque <span class="math inline">\(A\cap B=(A^c\cup B^c)^c\)</span>.</p>
+<p>Propiedades de las operaciones (MAT3, Tema 0):</p>
+<ul>
+<li><strong>Conmutativas:</strong> <span class="math inline">\(A\cup B=B\cup A\)</span>, <span class="math inline">\(A\cap B=B\cap A\)</span>.</li>
+<li><strong>Asociativas:</strong> <span class="math inline">\(A\cup(B\cup C)=(A\cup B)\cup C\)</span>, <span class="math inline">\(A\cap(B\cap C)=(A\cap B)\cap C\)</span>.</li>
+<li><strong>Distributivas:</strong> <span class="math inline">\(A\cap(B\cup C)=(A\cap B)\cup(A\cap C)\)</span>, <span class="math inline">\(A\cup(B\cap C)=(A\cup B)\cap(A\cup C)\)</span>.</li>
+<li><strong>Doble complementario:</strong> <span class="math inline">\((A^c)^c=A\)</span>.</li>
+<li><strong>Leyes de De Morgan:</strong> <span class="math display">\[
+(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c .
+\]</span></li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Intuición: De Morgan
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>«No ocurre (A o B)» significa «no ocurre A <strong>y</strong> no ocurre B». «No ocurre (A y B)» significa «falla A <strong>o</strong> falla B». Al negar, la «o» se convierte en «y», y la «y» en «o».</p>
+</div>
+</div>
+<p><strong>Ejemplo.</strong> En el dado, <span class="math inline">\(A=\{2,4,6\}\)</span> (par) y <span class="math inline">\(B=\{4,5,6\}\)</span> (mayor que 3). «No es par ni mayor que 3» es <span class="math inline">\((A\cup B)^c=\{1,3\}\)</span>, que coincide con <span class="math inline">\(A^c\cap B^c=\{1,3,5\}\cap\{1,2,3\}\)</span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">setdiff</span>(Omega, <span class="fu">union</span>(A, B))                        <span class="co"># (A ∪ B)^c</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">intersect</span>(<span class="fu">setdiff</span>(Omega, A), <span class="fu">setdiff</span>(Omega, B))    <span class="co"># A^c ∩ B^c</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 3</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sea <span class="math inline">\(\omega\in\Omega\)</span>. Entonces <span class="math inline">\(\omega\in(A\cup B)^c\)</span> si y solo si <span class="math inline">\(\omega\notin A\cup B\)</span>, es decir, <span class="math inline">\(\omega\notin A\)</span> y <span class="math inline">\(\omega\notin B\)</span>, es decir, <span class="math inline">\(\omega\in A^c\cap B^c\)</span>. La segunda ley se obtiene aplicando la primera a <span class="math inline">\(A^c\)</span> y <span class="math inline">\(B^c\)</span> y tomando complementarios.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="álgebra-frente-a-sigma-álgebra" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="álgebra-frente-a-sigma-álgebra"><span class="header-section-number">2.1.2</span> Álgebra frente a <span class="math inline">\(\sigma\)</span>-álgebra</h3>
+<p><strong>Motivación.</strong> Imaginemos que lanzamos una moneda hasta que sale cara y anotamos cuántos lanzamientos hacen falta. El espacio muestral es <span class="math inline">\(\Omega=\{1,2,3,\ldots\}\)</span>, infinito. Sucesos como «hacen falta más de 10 lanzamientos» o «el número de lanzamientos es par» se describen juntando <em>infinitos</em> resultados. Un álgebra solo garantiza que podemos juntar un número finito de sucesos; necesitamos poder juntar también infinitos (numerables).</p>
+<div id="def-sigma-algebra" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2.2 (<span class="math inline">\(\sigma\)</span>-álgebra)</strong></span> Una <strong><span class="math inline">\(\sigma\)</span>-álgebra</strong> sobre <span class="math inline">\(\Omega\)</span> es un álgebra <span class="math inline">\(\mathcal{F}\)</span> que además es cerrada por uniones <strong>numerables</strong>: si <span class="math inline">\(A_1,A_2,A_3,\ldots\in\mathcal{F}\)</span>, entonces <span class="math display">\[
+\bigcup_{n=1}^{\infty}A_n\in\mathcal{F}.
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Idea clave: ¿para qué sirve una <span class="math inline">\(\sigma\)</span>-álgebra?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una <span class="math inline">\(\sigma\)</span>-álgebra es el <strong>catálogo de sucesos</strong> del experimento: la lista de preguntas del tipo «¿ha ocurrido esto?» a las que podremos responder con una probabilidad. Si <span class="math inline">\(\Omega\)</span> es finito o numerable, el catálogo puede ser todo <span class="math inline">\(2^\Omega\)</span> (todos los subconjuntos). Si <span class="math inline">\(\Omega\)</span> es continuo, como <span class="math inline">\([0,1]\)</span>, hay subconjuntos tan raros que no se les puede asignar una probabilidad coherente, y el catálogo tiene que ser más pequeño.</p>
+</div>
+</div>
+<p><strong>Ejemplos pequeños.</strong> Sea <span class="math inline">\(\Omega=\{1,2,3,4\}\)</span>.</p>
+<ul>
+<li><strong>Trivial:</strong> <span class="math inline">\(\mathcal{F}_0=\{\emptyset,\Omega\}\)</span>. No observamos nada; solo sabemos que el experimento se ha hecho.</li>
+<li><strong>Generada por un suceso:</strong> si solo observamos si ocurre <span class="math inline">\(A=\{1,2\}\)</span>, el catálogo es <span class="math display">\[
+\sigma(A)=\{\emptyset,\ \{1,2\},\ \{3,4\},\ \Omega\}.
+\]</span></li>
+<li><strong>Generada por una partición:</strong> si distinguimos tres bloques <span class="math inline">\(\{1\}\)</span>, <span class="math inline">\(\{2,3\}\)</span> y <span class="math inline">\(\{4\}\)</span>, el catálogo son todas las uniones de algunos bloques: <span class="math inline">\(2^3=8\)</span> sucesos.</li>
+<li><strong>Conjunto de partes:</strong> <span class="math inline">\(2^\Omega\)</span>, con <span class="math inline">\(2^4=16\)</span> sucesos, el catálogo completo.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Catálogos de sucesos en Ω = {1,2,3,4}: cada fila es un suceso; un cuadro oscuro indica que el resultado pertenece al suceso</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>dibujar_catalogo <span class="ot">&lt;-</span> <span class="cf">function</span>(sucesos, titulo) {</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">sapply</span>(sucesos, <span class="cf">function</span>(S) <span class="fu">as.integer</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span> <span class="sc">%in%</span> S))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">image</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="fu">seq_along</span>(sucesos), m, <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"grey92"</span>, <span class="st">"steelblue"</span>), <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>, <span class="at">main =</span> titulo)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">labels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">tick =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">box</span>()</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">dibujar_catalogo</span>(<span class="fu">list</span>(<span class="fu">integer</span>(<span class="dv">0</span>), <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>), <span class="st">"Trivial (2 sucesos)"</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">dibujar_catalogo</span>(<span class="fu">list</span>(<span class="fu">integer</span>(<span class="dv">0</span>), <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>), <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>), <span class="st">"Generada por {1,2} (4)"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">dibujar_catalogo</span>(<span class="fu">as.list</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">15</span>) <span class="sc">|&gt;</span> <span class="fu">lapply</span>(<span class="cf">function</span>(k) <span class="fu">which</span>(<span class="fu">as.logical</span>(<span class="fu">intToBits</span>(k)[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>]))),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Conjunto de partes (16)"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_experimentos_aleatorios_probabilidad_files/figure-html/cap2-sigma-finita-1.png" class="img-fluid figure-img" width="768"></p>
+</figure>
+</div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Si <span class="math inline">\(\Omega\)</span> es finito, álgebra y <span class="math inline">\(\sigma\)</span>-álgebra son lo mismo: solo hay un número finito de subconjuntos, y cualquier unión numerable se reduce a una finita. La diferencia solo aparece con infinitos sucesos.</p>
+<div id="def-sigma-generada" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2.3 (<span class="math inline">\(\sigma\)</span>-álgebra generada)</strong></span> Dada una familia <span class="math inline">\(\mathcal{C}\)</span> de subconjuntos de <span class="math inline">\(\Omega\)</span>, la <strong><span class="math inline">\(\sigma\)</span>-álgebra generada por <span class="math inline">\(\mathcal{C}\)</span></strong>, <span class="math inline">\(\sigma(\mathcal{C})\)</span>, es el catálogo más pequeño que contiene a <span class="math inline">\(\mathcal{C}\)</span> y es una <span class="math inline">\(\sigma\)</span>-álgebra: lo que se obtiene partiendo de <span class="math inline">\(\mathcal{C}\)</span> y añadiendo complementarios y uniones numerables tantas veces como haga falta.</p>
+</div>
+</section>
+<section id="la-sigma-álgebra-de-borel" class="level3" data-number="2.1.3">
+<h3 data-number="2.1.3" class="anchored" data-anchor-id="la-sigma-álgebra-de-borel"><span class="header-section-number">2.1.3</span> La <span class="math inline">\(\sigma\)</span>-álgebra de Borel</h3>
+<p><strong>Motivación.</strong> Elegimos un punto al azar en <span class="math inline">\([0,1]\)</span>. Las preguntas naturales son del tipo «¿cae entre <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span>?», es decir, sucesos que son intervalos. Queremos un catálogo que contenga todos los intervalos y que sea una <span class="math inline">\(\sigma\)</span>-álgebra.</p>
+<div id="def-borel" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2.4 (<span class="math inline">\(\sigma\)</span>-álgebra de Borel en <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> La <strong><span class="math inline">\(\sigma\)</span>-álgebra de Borel</strong> de <span class="math inline">\(\mathbb{R}\)</span>, <span class="math inline">\(\mathcal{B}(\mathbb{R})\)</span>, es la <span class="math inline">\(\sigma\)</span>-álgebra generada por los intervalos abiertos. Sus elementos se llaman <strong>borelianos</strong>.</p>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Intuición
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los borelianos son los conjuntos que se pueden construir a partir de intervalos pegando, cortando y quitando trozos, incluso infinitas veces. En este curso, todos los subconjuntos de <span class="math inline">\(\mathbb{R}\)</span> que encontraremos son borelianos: intervalos de cualquier tipo, puntos, <span class="math inline">\(\mathbb{Q}\)</span>, <span class="math inline">\(\mathbb{Z}\)</span>, uniones de intervalos…</p>
+</div>
+</div>
+<p>Por ejemplo, <span class="math inline">\([a,b]\)</span> se obtiene como intersección de los intervalos abiertos <span class="math inline">\(\bigl(a-\tfrac1n,\,b+\tfrac1n\bigr)\)</span>, cada vez más ajustados, y <span class="math inline">\(\{a\}=[a,a]\)</span>.</p>
+<p>En <span class="math inline">\(\mathbb{R}^2\)</span> la idea es la misma cambiando intervalos por rectángulos: <span class="math inline">\(\mathcal{B}(\mathbb{R}^2)\)</span> se genera a partir de los rectángulos abiertos y contiene discos, polígonos y regiones delimitadas por curvas sencillas. Igual en <span class="math inline">\(\mathbb{R}^n\)</span>.</p>
+</section>
+<section id="medida-de-lebesgue-y-conjuntos-lebesgue-medibles" class="level3" data-number="2.1.4">
+<h3 data-number="2.1.4" class="anchored" data-anchor-id="medida-de-lebesgue-y-conjuntos-lebesgue-medibles"><span class="header-section-number">2.1.4</span> Medida de Lebesgue y conjuntos Lebesgue-medibles</h3>
+<p><strong>Motivación.</strong> Si elegimos un punto al azar en <span class="math inline">\([0,1]\)</span>, la probabilidad de caer en un intervalo debería ser su <strong>longitud</strong>: caer en <span class="math inline">\((0{,}2;\,0{,}7)\)</span> tiene probabilidad <span class="math inline">\(0{,}5\)</span>. La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.</p>
+<div id="def-lebesgue" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2.5 (Medida de Lebesgue (idea))</strong></span> La <strong>medida de Lebesgue</strong> <span class="math inline">\(\lambda\)</span> asigna a cada boreliano su longitud, área o volumen. En <span class="math inline">\(\mathbb{R}\)</span>: <span class="math display">\[
+\lambda\bigl((a,b)\bigr)=\lambda\bigl([a,b]\bigr)=b-a .
+\]</span></p>
+</div>
+<p>Ideas básicas:</p>
+<ul>
+<li>un punto tiene longitud cero, y cualquier conjunto numerable, como <span class="math inline">\(\mathbb{Q}\)</span>, también: <span class="math inline">\(\lambda(\mathbb{Q})=0\)</span>, aunque los racionales estén por todas partes;</li>
+<li>si juntamos trozos que no se solapan, la longitud total es la suma de las longitudes;</li>
+<li>mover un conjunto no cambia su longitud.</li>
+</ul>
+<p><strong>Conjuntos no medibles.</strong> ¿Se puede asignar una longitud a <em>todos</em> los subconjuntos de <span class="math inline">\(\mathbb{R}\)</span> respetando estas ideas? No.&nbsp;Existen subconjuntos tan extraños que no tienen una longitud coherente; el ejemplo clásico es el <strong>conjunto de Vitali</strong>, que solo mencionamos.</p>
+<p><strong>Por qué no tomamos <span class="math inline">\(2^\Omega\)</span> en <span class="math inline">\([0,1]\)</span>.</strong> Si <span class="math inline">\(\Omega=[0,1]\)</span>, no podemos considerar sucesos todos los subconjuntos, porque a algunos no se les puede asignar una probabilidad que se comporte como la longitud. Por eso nos quedamos con los borelianos, <span class="math inline">\(\mathcal{F}=\mathcal{B}([0,1])\)</span>: un catálogo suficientemente grande para todo lo que necesitamos y en el que la longitud funciona bien.</p>
+<!-- TODO: referencia de teoría de la medida -->
+</section>
+<section id="relación-con-la-teoría-de-la-medida" class="level3" data-number="2.1.5">
+<h3 data-number="2.1.5" class="anchored" data-anchor-id="relación-con-la-teoría-de-la-medida"><span class="header-section-number">2.1.5</span> Relación con la teoría de la medida</h3>
+<p>En teoría de la medida se estudian funciones que asignan un «tamaño» a los conjuntos de una <span class="math inline">\(\sigma\)</span>-álgebra: longitudes, áreas, masas… Una probabilidad es un caso particular: un <strong>tamaño normalizado</strong>, de modo que el total vale 1.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un espacio de probabilidad <span class="math inline">\((\Omega,\mathcal{F},P)\)</span> es un espacio de medida en el que <span class="math inline">\(P(\Omega)=1\)</span>. La medida de Lebesgue en <span class="math inline">\([0,1]\)</span> es, precisamente, la probabilidad de elegir un punto al azar en <span class="math inline">\([0,1]\)</span>.</p>
+</div>
+</div>
+<!-- TODO: referencia de teoría de la medida -->
+</section>
+<section id="integral-de-riemann-frente-a-integral-de-lebesgue" class="level3" data-number="2.1.6">
+<h3 data-number="2.1.6" class="anchored" data-anchor-id="integral-de-riemann-frente-a-integral-de-lebesgue"><span class="header-section-number">2.1.6</span> Integral de Riemann frente a integral de Lebesgue</h3>
+<p><strong>Motivación.</strong> El área bajo una curva se puede calcular de dos maneras: cortándola en <strong>franjas verticales</strong> o en <strong>franjas horizontales</strong>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="02_experimentos_aleatorios_probabilidad_files/figure-html/cap2-riemann-lebesgue-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Izquierda: Riemann, franjas verticales (se parte el eje x). Derecha: Lebesgue, franjas horizontales (se parte el eje y). En ambos casos el área total es la suma de las franjas.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Riemann</strong> parte el <strong>dominio</strong> (eje <span class="math inline">\(x\)</span>) en trozos pequeños y suma «altura <span class="math inline">\(\times\)</span> anchura» de cada franja vertical.</li>
+<li><strong>Lebesgue</strong> parte el <strong>recorrido</strong> (eje <span class="math inline">\(y\)</span>) en niveles y suma «altura <span class="math inline">\(\times\)</span> longitud del trozo donde la función supera ese nivel» de cada franja horizontal.</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> n</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>riemann <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">f</span>((<span class="fu">seq_len</span>(n) <span class="sc">-</span> <span class="fl">0.5</span>) <span class="sc">*</span> h) <span class="sc">*</span> h)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> n <span class="sc">+</span> <span class="dv">1</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># longitud horizontal a la altura y_k: de sqrt(y_k) a 1</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>lebesgue <span class="ot">&lt;-</span> <span class="fu">sum</span>((<span class="dv">1</span> <span class="sc">-</span> <span class="fu">sqrt</span>(y[<span class="sc">-</span><span class="dv">1</span>])) <span class="sc">*</span> (y[<span class="sc">-</span><span class="dv">1</span>] <span class="sc">-</span> y[<span class="sc">-</span>(n <span class="sc">+</span> <span class="dv">1</span>)]))</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Riemann =</span> riemann, <span class="at">Lebesgue =</span> lebesgue, <span class="at">Exacta =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Riemann  Lebesgue    Exacta 
+0.3320312 0.2793698 0.3333333 </code></pre>
+</div>
+</div>
+<p><strong>¿Por qué otra integral?</strong> Porque la de Riemann falla con funciones muy irregulares. La <strong>función de Dirichlet</strong> en <span class="math inline">\([0,1]\)</span> vale 1 en los racionales y 0 en los irracionales. En cualquier trozo del eje <span class="math inline">\(x\)</span>, por pequeño que sea, hay racionales e irracionales, así que las franjas verticales tienen siempre altura máxima 1 y mínima 0: Riemann no puede decidir el área. Con franjas horizontales sí: la función vale 1 solo en los racionales, que tienen longitud 0, y 0 en el resto. El área es 0.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Idea clave: conexión con la esperanza
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La esperanza de una variable aleatoria será un área calculada «a lo Lebesgue», midiendo con la probabilidad <span class="math inline">\(P\)</span> en lugar de con la longitud: <span class="math inline">\(\mathrm{E}(X)=\int_\Omega X\,dP\)</span>. Para una variable discreta, <span class="math inline">\(\mathrm{E}(X)=\sum_x x\,P(X=x)\)</span>: cada valor <span class="math inline">\(x\)</span> se multiplica por la probabilidad de los resultados donde <span class="math inline">\(X\)</span> vale <span class="math inline">\(x\)</span>. Lo veremos en el capítulo 3.</p>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Longitud de un intervalo estimada por simulación: proporción de puntos uniformes que caen en (a, b)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fl">0.2</span>; b <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (N <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">10000</span>, <span class="dv">100000</span>)) {</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  u <span class="ot">&lt;-</span> <span class="fu">runif</span>(N)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"N ="</span>, N, <span class="st">"  proporción en (a,b) ="</span>, <span class="fu">mean</span>(u <span class="sc">&gt;</span> a <span class="sc">&amp;</span> u <span class="sc">&lt;</span> b), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>N = 100   proporción en (a,b) = 0.5 
+N = 1000   proporción en (a,b) = 0.499 
+N = 10000   proporción en (a,b) = 0.5079 
+N = 1e+05   proporción en (a,b) = 0.49956 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>b <span class="sc">-</span> a   <span class="co"># longitud exacta</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.5</code></pre>
+</div>
+</div>
+<p>La proporción simulada se acerca a la longitud <span class="math inline">\(0{,}5\)</span> al aumentar <span class="math inline">\(N\)</span>: es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.</p>
+</section>
+<section id="ejercicios-del-bloque-introductorio" class="level3" data-number="2.1.7">
+<h3 data-number="2.1.7" class="anchored" data-anchor-id="ejercicios-del-bloque-introductorio"><span class="header-section-number">2.1.7</span> Ejercicios del bloque introductorio</h3>
+<ol type="1">
+<li>En el dado, describid con palabras el catálogo de sucesos si solo observamos si el resultado es mayor que 4 o no. ¿Cuántos sucesos tiene?</li>
+<li>Sea <span class="math inline">\(\Omega=\{a,b,c\}\)</span>. ¿Es <span class="math inline">\(\mathcal{A}=\{\emptyset,\{a\},\{b,c\},\Omega\}\)</span> un álgebra? ¿Y <span class="math inline">\(\{\emptyset,\{a\},\{b\},\Omega\}\)</span>? Explicadlo con las operaciones.</li>
+<li>Explicad con vuestras palabras la diferencia entre un álgebra y una <span class="math inline">\(\sigma\)</span>-álgebra, y por qué en un <span class="math inline">\(\Omega\)</span> finito no hay diferencia.</li>
+<li>Comprobad con el dado y <span class="math inline">\(A=\{2,4,6\}\)</span>, <span class="math inline">\(B=\{4,5,6\}\)</span> la segunda ley de De Morgan.</li>
+<li>Explicad por qué <span class="math inline">\(\{a\}\)</span> y <span class="math inline">\([a,b]\)</span> son borelianos.</li>
+<li>¿Qué longitud tiene <span class="math inline">\(\mathbb{Q}\cap[0,1]\)</span>? ¿Qué significa eso para la función de Dirichlet?</li>
+<li>Repetid el dibujo de franjas verticales y horizontales con <span class="math inline">\(f(x)=x\)</span> en <span class="math inline">\([0,1]\)</span>. ¿Dan las dos lo mismo?</li>
+<li>Estimad con <code>runif</code> el área del disco <span class="math inline">\(\{(x,y):x^2+y^2\le1\}\)</span> lanzando puntos al azar en el cuadrado <span class="math inline">\([-1,1]^2\)</span> y comparadla con <span class="math inline">\(\pi\)</span>.</li>
+</ol>
+</section>
+</section>
+<section id="experimentos-aleatorios" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="experimentos-aleatorios"><span class="header-section-number">2.2</span> Experimentos aleatorios</h2>
+<p><strong>Pregunta.</strong> ¿Qué tienen en común lanzar un dado, medir el tiempo de espera de un autobús o elegir un mensaje al azar? Que antes de hacerlo no sabemos el resultado, pero sí sabemos qué resultados son posibles.</p>
+<p><strong>Experimento aleatorio</strong>: experimento que repetido en las mismas condiciones puede dar resultados diferentes, pero que a largo plazo son predecibles.</p>
+<p><em>Ejemplo.</em> Tirar un dado de 6 caras y anotar el número de puntos de la cara superior.</p>
+<p><strong>Suceso elemental</strong>: cada uno de los posibles resultados del experimento aleatorio.</p>
+</section>
+<section id="espacio-muestral" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="espacio-muestral"><span class="header-section-number">2.3</span> Espacio muestral</h2>
+<p><strong>Espacio muestral</strong>: el conjunto <span class="math inline">\(\Omega\)</span> formado por todos los sucesos elementales del experimento aleatorio.</p>
+<p>En el dado, <span class="math inline">\(\Omega=\{1,2,3,4,5,6\}\)</span>.</p>
+<p><em>Ejemplo (<span class="math inline">\(n\)</span>-grama).</em> Un <span class="math inline">\(n\)</span>-grama de una palabra es un grupo de <span class="math inline">\(n\)</span> letras consecutivas (contando los blancos de inicio y final, marcados «_»). Para la palabra «_Baleares_», el espacio muestral al escoger un 3-grama al azar es <span class="math display">\[
+\Omega=\{\_Ba, Bal, ale, lea, ear, are, res, es\_\}.
+\]</span> Los 3-gramas que contienen una <span class="math inline">\(l\)</span> forman el suceso <span class="math inline">\(\{Bal, ale, lea\}\)</span>.</p>
+</section>
+<section id="sucesos-y-operaciones-con-sucesos" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sucesos-y-operaciones-con-sucesos"><span class="header-section-number">2.4</span> Sucesos y operaciones con sucesos</h2>
+<p><strong>Suceso</strong>: un subconjunto del espacio muestral que pertenece al catálogo <span class="math inline">\(\mathcal{F}\)</span>. Si <span class="math inline">\(\Omega\)</span> es finito o numerable, el catálogo es <span class="math inline">\(2^\Omega\)</span>, todos los subconjuntos, como en MAT3.</p>
+<ul>
+<li><strong>Suceso seguro o cierto</strong>: <span class="math inline">\(\Omega\)</span>. <strong>Suceso imposible o vacío</strong>: <span class="math inline">\(\emptyset\)</span>.</li>
+<li><strong>Conjunto de partes</strong> <span class="math inline">\(2^\Omega\)</span>: todos los subconjuntos de <span class="math inline">\(\Omega\)</span>. Si <span class="math inline">\(|\Omega|=n\)</span>, tiene <span class="math inline">\(2^n\)</span> elementos.</li>
+<li><strong>Sucesos incompatibles</strong> (o disjuntos): <span class="math inline">\(A\cap B=\emptyset\)</span>.</li>
+</ul>
+<p><em>Ejemplo (género).</em> Estudiantes de la clase: <span class="math inline">\(\Omega\)</span>; mujeres: <span class="math inline">\(A\)</span>; zurdos: <span class="math inline">\(B\)</span>. Entonces <span class="math inline">\(A\cup B\)</span> son las mujeres o los zurdos, <span class="math inline">\(A\cap B\)</span> las mujeres zurdas, <span class="math inline">\(A^c\)</span> los hombres y <span class="math inline">\(A-B\)</span> las mujeres no zurdas. <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> no son, en general, incompatibles.</p>
+</section>
+<section id="las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales"><span class="header-section-number">2.5</span> Las <span class="math inline">\(\sigma\)</span>-álgebras de sucesos: relación con los conjuntos medibles y ejemplos elementales</h2>
+<p>Resumen del bloque introductorio:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Espacio <span class="math inline">\(\Omega\)</span></th>
+<th>Catálogo de sucesos habitual</th>
+<th>Comentario</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Finito o numerable</td>
+<td><span class="math inline">\(2^\Omega\)</span></td>
+<td>Todos los subconjuntos son sucesos</td>
+</tr>
+<tr class="even">
+<td>Cualquiera</td>
+<td><span class="math inline">\(\{\emptyset,\Omega\}\)</span></td>
+<td><span class="math inline">\(\sigma\)</span>-álgebra trivial: no observamos nada</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+<td><span class="math inline">\(\mathcal{B}(\mathbb{R})\)</span></td>
+<td>Generada por los intervalos</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbb{R}^n\)</span></td>
+<td><span class="math inline">\(\mathcal{B}(\mathbb{R}^n)\)</span></td>
+<td>Generada por los rectángulos</td>
+</tr>
+</tbody>
+</table>
+<p>Como la longitud solo se asigna a los conjuntos medibles, la probabilidad solo se asigna a los sucesos del catálogo <span class="math inline">\(\mathcal{F}\)</span>.</p>
+</section>
+<section id="axiomas-de-probabilidad" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="axiomas-de-probabilidad"><span class="header-section-number">2.6</span> Axiomas de probabilidad</h2>
+<p><strong>Motivación.</strong> La probabilidad debe comportarse como una frecuencia a largo plazo: un número entre 0 y 1, que vale 1 para el suceso seguro, y que se suma cuando juntamos sucesos que no pueden ocurrir a la vez.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Frecuencia relativa de "sale un 6" en lanzamientos sucesivos de un dado</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">6</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>lanz <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">2000</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>freq <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(lanz <span class="sc">==</span> <span class="dv">6</span>) <span class="sc">/</span> <span class="fu">seq_along</span>(lanz)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(freq, <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"steelblue4"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Número de lanzamientos"</span>, <span class="at">ylab =</span> <span class="st">"Frecuencia relativa de 6"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="st">"1/6"</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_experimentos_aleatorios_probabilidad_files/figure-html/cap2-frecuencia-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="def-probabilidad" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2.6 (Axiomas de Kolmogorov)</strong></span> Sea <span class="math inline">\(\mathcal{F}\)</span> una <span class="math inline">\(\sigma\)</span>-álgebra de sucesos sobre <span class="math inline">\(\Omega\)</span>. Una <strong>probabilidad</strong> es una aplicación <span class="math inline">\(P:\mathcal{F}\to[0,1]\)</span> tal que:</p>
+<ol type="1">
+<li><span class="math inline">\(P(A)\ge 0\)</span> para todo <span class="math inline">\(A\in\mathcal{F}\)</span>;</li>
+<li><span class="math inline">\(P(\Omega)=1\)</span>;</li>
+<li><strong><span class="math inline">\(\sigma\)</span>-aditividad:</strong> si <span class="math inline">\(A_1,A_2,\ldots\in\mathcal{F}\)</span> son disjuntos dos a dos, <span class="math display">\[
+P\Bigl(\bigcup_{n=1}^{\infty}A_n\Bigr)=\sum_{n=1}^{\infty}P(A_n).
+\]</span> La terna <span class="math inline">\((\Omega,\mathcal{F},P)\)</span> es un <strong>espacio de probabilidad</strong>.</li>
+</ol>
+</div>
+<p>En MAT3, con <span class="math inline">\(\Omega\)</span> finito, bastaba sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.</p>
+<p>Si <span class="math inline">\(a\in\Omega\)</span>, escribiremos <span class="math inline">\(P(a)\)</span> en lugar de <span class="math inline">\(P(\{a\})\)</span>.</p>
+<p><em>Ejemplo (grupos sanguíneos).</em> Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): <span class="math inline">\(A: 46\%\)</span>; <span class="math inline">\(B: 7{,}5\%\)</span>; <span class="math inline">\(AB: 3{,}5\%\)</span>; <span class="math inline">\(O: 43\%\)</span>. La probabilidad de que un donante no sea del grupo <span class="math inline">\(O\)</span> es <span class="math display">\[
+P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0{,}57 .
+\]</span></p>
+</section>
+<section id="consecuencias-básicas-de-los-axiomas" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="consecuencias-básicas-de-los-axiomas"><span class="header-section-number">2.7</span> Consecuencias básicas de los axiomas</h2>
+<p>De los tres axiomas salen las reglas de cálculo habituales. Todas tienen una lectura sencilla con un dibujo: el complementario es «lo que falta para llegar a 1»; la unión cuenta dos veces la intersección, y por eso hay que restarla una vez.</p>
+<div id="prp-consecuencias" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 2.1 (Consecuencias de los axiomas)</strong></span> Para sucesos <span class="math inline">\(A,B\in\mathcal{F}\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(P(\emptyset)=0\)</span>.</li>
+<li><strong>Aditividad finita:</strong> si <span class="math inline">\(A_1,\ldots,A_n\)</span> son disjuntos dos a dos, <span class="math inline">\(P(A_1\cup\cdots\cup A_n)=P(A_1)+\cdots+P(A_n)\)</span>.</li>
+<li><span class="math inline">\(P(A^c)=1-P(A)\)</span>.</li>
+<li><span class="math inline">\(P(A-B)=P(A)-P(A\cap B)\)</span>.</li>
+<li><strong>Monotonía:</strong> si <span class="math inline">\(B\subseteq A\)</span>, entonces <span class="math inline">\(P(B)\le P(A)\)</span>.</li>
+<li><span class="math inline">\(0\le P(A)\le 1\)</span>.</li>
+<li><span class="math inline">\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</span>.</li>
+<li><span class="math inline">\(P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(A\cap B)-P(A\cap C)-P(B\cap C)+P(A\cap B\cap C)\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol start="3" type="1">
+<li><p><span class="math inline">\(A\)</span> y <span class="math inline">\(A^c\)</span> son disjuntos y su unión es <span class="math inline">\(\Omega\)</span>, luego <span class="math inline">\(P(A)+P(A^c)=1\)</span>.</p></li>
+<li><p><span class="math inline">\(A=(A-B)\cup(A\cap B)\)</span> es unión disjunta.</p></li>
+<li><p><span class="math inline">\(A\cup B=(A-B)\cup(B-A)\cup(A\cap B)\)</span> es unión disjunta; con (4), <span class="math inline">\(P(A\cup B)=P(A)-P(A\cap B)+P(B)-P(A\cap B)+P(A\cap B)\)</span>.</p></li>
+<li><p>se obtiene de (3) con <span class="math inline">\(A=\Omega\)</span>; (5) de (4); (6) de (5) con <span class="math inline">\(A\subseteq\Omega\)</span>. (2) y (8) siguen el mismo tipo de razonamiento que en MAT3 (Tema 1).</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p><em>Ejemplo (dos controles).</em> El <span class="math inline">\(0{,}1\%\)</span> de los conductores da positivo en cocaína (<span class="math inline">\(A\)</span>), el <span class="math inline">\(1\%\)</span> en cannabis (<span class="math inline">\(B\)</span>) y el <span class="math inline">\(1{,}05\%\)</span> en alguno de los dos. Entonces <span class="math inline">\(P((A\cup B)^c)=1-0{,}0105=0{,}9895\)</span> y <span class="math inline">\(P(A\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005\)</span>.</p>
+</section>
+<section id="modelos-equiprobables" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="modelos-equiprobables"><span class="header-section-number">2.8</span> Modelos equiprobables</h2>
+<p>Si <span class="math inline">\(\Omega\)</span> es <strong>finito</strong> y todos sus resultados son <strong>equiprobables</strong>, basta contar (<strong>regla de Laplace</strong>): <span class="math display">\[
+P(A)=\frac{|A|}{|\Omega|}=\frac{\text{casos favorables}}{\text{casos posibles}}.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Si hay <span class="math inline">\(N=|\Omega|\)</span> resultados equiprobables, cada uno tiene probabilidad <span class="math inline">\(1/N\)</span>, porque suman 1. Si <span class="math inline">\(A\)</span> tiene <span class="math inline">\(k\)</span> resultados, <span class="math inline">\(P(A)=k/N\)</span>.</p>
+</div>
+</div>
+</div>
+<p><em>Ejemplo.</em> Dado equilibrado, «par»: <span class="math inline">\(P(\{2,4,6\})=3/6=1/2\)</span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Cuidado
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma (<span class="math inline">\(A: 18{,}7\%\)</span>; <span class="math inline">\(E: 26{,}1\%\)</span>; <span class="math inline">\(I: 25{,}7\%\)</span>; <span class="math inline">\(O: 24{,}4\%\)</span>; <span class="math inline">\(U: 5{,}1\%\)</span>), se suman sus probabilidades: <span class="math inline">\(P(\{E,O\})=0{,}261+0{,}244=0{,}505\)</span>.</p>
+</div>
+</div>
+<p><strong>Versión continua.</strong> Si elegimos un punto al azar en una región <span class="math inline">\(\Omega\subset\mathbb{R}^n\)</span>, la probabilidad es «tamaño favorable partido por tamaño total»: <span class="math inline">\(P(A)=\lambda(A)/\lambda(\Omega)\)</span>, con longitudes, áreas o volúmenes.</p>
+</section>
+<section id="técnicas-elementales-de-conteo" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="técnicas-elementales-de-conteo"><span class="header-section-number">2.9</span> Técnicas elementales de conteo</h2>
+<p>Para usar Laplace hay que contar. Antes de elegir fórmula, dos preguntas: ¿importa el orden?, ¿se permiten repeticiones?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo de selección</th>
+<th>¿Orden?</th>
+<th>¿Repetición?</th>
+<th>Número</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Variaciones sin repetición</td>
+<td>Sí</td>
+<td>No</td>
+<td><span class="math inline">\(\dfrac{n!}{(n-k)!}\)</span></td>
+</tr>
+<tr class="even">
+<td>Variaciones con repetición</td>
+<td>Sí</td>
+<td>Sí</td>
+<td><span class="math inline">\(n^k\)</span></td>
+</tr>
+<tr class="odd">
+<td>Combinaciones</td>
+<td>No</td>
+<td>No</td>
+<td><span class="math inline">\(\dbinom{n}{k}=\dfrac{n!}{k!(n-k)!}\)</span></td>
+</tr>
+<tr class="even">
+<td>Combinaciones con repetición</td>
+<td>No</td>
+<td>Sí</td>
+<td><span class="math inline">\(\dbinom{n+k-1}{k}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Permutaciones</td>
+<td>Sí, se usan todos</td>
+<td>No</td>
+<td><span class="math inline">\(n!\)</span></td>
+</tr>
+<tr class="even">
+<td>Permutaciones con repetición</td>
+<td>Sí, se usan todos</td>
+<td>Multiplicidades <span class="math inline">\(n_1,\ldots,n_m\)</span></td>
+<td><span class="math inline">\(\dfrac{n!}{n_1!\cdots n_m!}\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">choose</span>(<span class="dv">7</span>, <span class="dv">5</span>)                     <span class="co"># Combinaciones: equipos de 5 entre 7 jugadores</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 21</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">factorial</span>(<span class="dv">3</span>) <span class="sc">/</span> <span class="fu">factorial</span>(<span class="dv">3</span> <span class="sc">-</span> <span class="dv">2</span>)  <span class="co"># Variaciones sin repetición</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span><span class="sc">^</span><span class="dv">2</span>                              <span class="co"># Variaciones con repetición</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">factorial</span>(<span class="dv">3</span>)                     <span class="co"># Permutaciones</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb, perm, factorial</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(comb(<span class="dv">7</span>, <span class="dv">5</span>), perm(<span class="dv">3</span>, <span class="dv">2</span>), factorial(<span class="dv">3</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>21 6 6</code></pre>
+</div>
+</div>
+</section>
+<section id="probabilidad-condicionada" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="probabilidad-condicionada"><span class="header-section-number">2.10</span> Probabilidad condicionada</h2>
+<p><strong>Motivación.</strong> En una clase de 50 estudiantes (20 hombres y 30 mujeres), 18 mujeres llevan gafas. Si elegimos un estudiante al azar, ¿cuál es la probabilidad de que lleve gafas? ¿Y si sabemos que es mujer? La información cambia el grupo de referencia: ya no miramos los 50 estudiantes, sino solo las 30 mujeres, y <span class="math inline">\(18/30\)</span>.</p>
+<p><strong>Probabilidad condicionada</strong>: dados <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> con <span class="math inline">\(P(A)&gt;0\)</span>, la probabilidad de <span class="math inline">\(B\)</span> sabiendo que ocurre <span class="math inline">\(A\)</span> es <span class="math display">\[
+P(B\mid A)=\frac{P(A\cap B)}{P(A)} .
+\]</span></p>
+<p><em>Ejemplo (gafas).</em> Con <span class="math inline">\(M\)</span> «ser mujer» y <span class="math inline">\(G\)</span> «llevar gafas», si además 15 hombres llevan gafas: <span class="math display">\[
+P(G\mid M)=\frac{18/50}{30/50}=\frac{18}{30},\qquad P(M\mid G)=\frac{18/50}{33/50}=\frac{18}{33}.
+\]</span> Cambiar el orden cambia la pregunta: en <span class="math inline">\(P(B\mid A)\)</span> se supone ocurrido <span class="math inline">\(A\)</span>.</p>
+<p><strong>Por qué importa.</strong> Condicionar es «reducir el espacio muestral» a <span class="math inline">\(A\)</span>. La probabilidad condicionada cumple también los axiomas de Kolmogorov, y de la definición sale la <strong>regla del producto</strong>: <span class="math inline">\(P(A\cap B)=P(A)\,P(B\mid A)\)</span>.</p>
+</section>
+<section id="independencia-de-sucesos" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="independencia-de-sucesos"><span class="header-section-number">2.11</span> Independencia de sucesos</h2>
+<p>Dos sucesos <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son <strong>independientes</strong> si saber que ocurre uno no cambia la probabilidad del otro: <span class="math display">\[
+P(A\cap B)=P(A)\,P(B).
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Independencia no es incompatibilidad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son incompatibles, que ocurra uno impide el otro: es mucha información, lo contrario de independencia. Solo podrían ser ambas cosas si alguno tiene probabilidad cero.</p>
+</div>
+</div>
+</section>
+<section id="fórmula-de-la-probabilidad-total" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="fórmula-de-la-probabilidad-total"><span class="header-section-number">2.12</span> Fórmula de la probabilidad total</h2>
+<p><strong>Motivación.</strong> A veces la probabilidad de <span class="math inline">\(B\)</span> depende de en qué «caso» estamos: el mensaje tiene error o no, el cliente es de un tipo u otro. Si los casos forman una <strong>partición</strong> de <span class="math inline">\(\Omega\)</span> (lo cubren todo y no se solapan), basta promediar las probabilidades de <span class="math inline">\(B\)</span> en cada caso, pesadas por la probabilidad del caso.</p>
+<div id="thm-total" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 2.1 (Teorema de la probabilidad total)</strong></span> Si <span class="math inline">\(A_1,\ldots,A_n\)</span> es una partición de <span class="math inline">\(\Omega\)</span> con <span class="math inline">\(P(A_i)&gt;0\)</span> y <span class="math inline">\(B\)</span> es un suceso, <span class="math display">\[
+P(B)=\sum_{i=1}^{n}P(A_i)\,P(B\mid A_i).
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(B=\bigcup_i(B\cap A_i)\)</span> es unión disjunta, luego <span class="math inline">\(P(B)=\sum_i P(B\cap A_i)\)</span>, y cada término es <span class="math inline">\(P(A_i)P(B\mid A_i)\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="teorema-de-bayes" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="teorema-de-bayes"><span class="header-section-number">2.13</span> Teorema de Bayes</h2>
+<p><strong>Motivación.</strong> Sabemos la probabilidad de que la alarma suene si hay un error, pero lo que observamos es la alarma y queremos saber si hay error. Bayes permite <strong>invertir</strong> el condicionamiento.</p>
+<div id="thm-bayes" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 2.2 (Teorema de Bayes)</strong></span> Con las mismas hipótesis y <span class="math inline">\(P(B)&gt;0\)</span>, <span class="math display">\[
+P(A_j\mid B)=\frac{P(A_j)\,P(B\mid A_j)}{\sum_{i=1}^{n}P(A_i)\,P(B\mid A_i)} .
+\]</span></p>
+</div>
+<p><em>Ejemplo (alarma de error).</em> La probabilidad de error es <span class="math inline">\(0{,}005\)</span>; la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces <span class="math display">\[
+P(A)=0{,}005\cdot0{,}99+0{,}995\cdot0{,}05=0{,}0547,\qquad
+P(E\mid A)=\frac{0{,}005\cdot0{,}99}{0{,}0547}\approx0{,}0905 .
+\]</span> Aunque la alarma detecta casi todos los errores, solo un 9 % de las alarmas corresponden a errores, porque los mensajes correctos son muchísimos más.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>p_error <span class="ot">&lt;-</span> <span class="fl">0.005</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>p_alarma <span class="ot">&lt;-</span> p_error <span class="sc">*</span> <span class="fl">0.99</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> p_error) <span class="sc">*</span> <span class="fl">0.05</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>p_alarma</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0547</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>p_error <span class="sc">*</span> <span class="fl">0.99</span> <span class="sc">/</span> p_alarma</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.0904936</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>p_error <span class="op">=</span> <span class="fl">0.005</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>p_alarma <span class="op">=</span> p_error <span class="op">*</span> <span class="fl">0.99</span> <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> p_error) <span class="op">*</span> <span class="fl">0.05</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(p_alarma, <span class="dv">4</span>), <span class="bu">round</span>(p_error <span class="op">*</span> <span class="fl">0.99</span> <span class="op">/</span> p_alarma, <span class="dv">4</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.0547 0.0905</code></pre>
+</div>
+</div>
+</section>
+<section id="aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas" class="level2" data-number="2.14">
+<h2 data-number="2.14" class="anchored" data-anchor-id="aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas"><span class="header-section-number">2.14</span> Aplicaciones: tests diagnósticos, fiabilidad, urnas, dados, cartas, problema del cumpleaños y paradojas</h2>
+<!-- Por desarrollar: reutilizar ejemplos de apuntes_base_MAT3 (T1: diagnósticos, SPAM, hipertensión; talleres de cumpleaños y probabilidad). -->
+</section>
+<section id="ejercicios-propuestos" class="level2" data-number="2.15">
+<h2 data-number="2.15" class="anchored" data-anchor-id="ejercicios-propuestos"><span class="header-section-number">2.15</span> Ejercicios propuestos</h2>
+<!-- Por desarrollar: PARTE1/Problemas_2026/Tema1_Probabilidad, PARTE1/Propuestos/Tema-1---Probabilidad.Rmd -->
+</section>
+<section id="bibliografía-del-capítulo" class="level2" data-number="2.16">
+<h2 data-number="2.16" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">2.16</span> Bibliografía del capítulo</h2>
+<p>Véase <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019</a>)</span>. <!-- TODO: referencia de teoría de la medida --></p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-blitzstein2019" class="csl-entry" role="listitem">
+Blitzstein, Joseph K., y Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2.ª ed. CRC Press.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./01_datos_descriptiva_visualizacion.html" class="pagination-link" aria-label="Datos, estadística descriptiva y visualización">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Datos, estadística descriptiva y visualización</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03_variables_aleatorias_distribuciones.html" class="pagination-link" aria-label="Variables aleatorias y distribuciones">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables aleatorias y distribuciones</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

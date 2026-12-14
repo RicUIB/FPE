@@ -1,0 +1,842 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Fundamentos de la Probabilidad y de la Estadística (23206)",
+    "section": "",
+    "text": "Presentación\nApuntes de la asignatura 23206 Fundamentos de la Probabilidad y de la Estadística (Grado en Matemáticas, dobles grados GMI2 y GMT5, UIB, 2.º semestre 2026-27).",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#la-asignatura-en-la-guía-docente",
+    "href": "index.html#la-asignatura-en-la-guía-docente",
+    "title": "Fundamentos de la Probabilidad y de la Estadística (23206)",
+    "section": "La asignatura en la guía docente",
+    "text": "La asignatura en la guía docente\nLa asignatura introduce el lenguaje y los conceptos básicos para describir datos, modelizar fenómenos aleatorios, simular modelos probabilísticos y obtener conclusiones a partir de información empírica. El enfoque es matemático, computacional y aplicado, con R (y algo de Python) para la simulación, la visualización, el análisis exploratorio y la elaboración de informes.\nPrepara para las asignaturas de Probabilidad (σ-álgebras, medidas de probabilidad, modos de convergencia y teoremas límite de forma formal) y Estadística (estimación, intervalos de confianza, contrastes de hipótesis y modelos estadísticos).",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#contenidos-partes-de-la-guía-docente",
+    "href": "index.html#contenidos-partes-de-la-guía-docente",
+    "title": "Fundamentos de la Probabilidad y de la Estadística (23206)",
+    "section": "Contenidos (partes de la guía docente)",
+    "text": "Contenidos (partes de la guía docente)\n\nDatos, estadística descriptiva y visualización.\nExperimentos aleatorios y probabilidad elemental.\nVariables aleatorias y distribuciones.\nModelos probabilísticos básicos.\nVariables aleatorias conjuntas, dependencia y correlación.\nSimulación, Monte Carlo e introducción a resultados límite.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#evaluación-guía-docente",
+    "href": "index.html#evaluación-guía-docente",
+    "title": "Fundamentos de la Probabilidad y de la Estadística (23206)",
+    "section": "Evaluación (guía docente)",
+    "text": "Evaluación (guía docente)\n\n\n\nActividad\nPeso\nRecuperable\nNota mínima\n\n\n\n\nTalleres y cuestionarios en clase\n10 %\nNo\nNo\n\n\nProyecto guiado\n10 %\nNo\nNo\n\n\nControl parcial\n40 %\nSí\n4/10\n\n\nControl final\n40 %\nSí\n4/10",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#horas-presenciales",
+    "href": "index.html#horas-presenciales",
+    "title": "Fundamentos de la Probabilidad y de la Estadística (23206)",
+    "section": "Horas presenciales",
+    "text": "Horas presenciales\nClases teórico-prácticas 28 h · Resolución de problemas 12 h · Prácticas con ordenador (R) 14 h · Controles y prueba final 6 h.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html",
+    "href": "01_datos_descriptiva_visualizacion.html",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "",
+    "text": "1.1 Un primer análisis exploratorio: los números primos\nLos números primos (\\(2, 3, 5, 7, 11, 13, \\ldots\\)) son los ladrillos con los que se construyen todos los demás números enteros, y a primera vista parecen repartidos sin ningún orden: a veces aparecen dos muy juntos, a veces hay tramos largos sin ninguno. Sin embargo, cuando se miran muchos primos a la vez, aparecen regularidades muy claras. En esta sección usaremos los primos como primer ejemplo de análisis exploratorio de datos: generaremos los primos hasta \\(10^7\\) con R, los resumiremos con tablas, gráficos y medidas numéricas, y veremos qué preguntas matemáticas sugieren los datos. Todas las herramientas que aparecen aquí (tablas de frecuencias, diagramas de barras, histogramas, diagramas de caja, medias, medianas, cuantiles y tablas de doble entrada) se explican con detalle en el resto del capítulo; aquí solo queremos verlas en acción.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#un-primer-análisis-exploratorio-los-números-primos",
+    "href": "01_datos_descriptiva_visualizacion.html#un-primer-análisis-exploratorio-los-números-primos",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "",
+    "text": "1.1.1 Generar los primos con la criba de Eratóstenes\nPara saber qué números menores o iguales que \\(N\\) son primos, la criba de Eratóstenes parte de una lista con todos ellos marcados como «posibles primos». Empezando por \\(2\\), cada vez que encuentra un número que sigue marcado, lo declara primo y tacha todos sus múltiplos a partir de su cuadrado. Al terminar, los números que siguen marcados son exactamente los primos. La siguiente función implementa esta idea en R de forma eficiente: solo guarda los números impares y marca los múltiplos de golpe, con operaciones vectorizadas.\n\ncriba &lt;- function(N) {\n  m  &lt;- (N - 1) %/% 2          # número de impares entre 3 y N\n  marcado &lt;- rep(TRUE, m)      # el índice k representa el impar 2k + 1\n  k &lt;- 1L\n  while ((2 * k + 1)^2 &lt;= N) {\n    p &lt;- 2 * k + 1\n    if (marcado[k]) {          # p sigue marcado: es primo; tachamos p^2, p^2+2p, ...\n      marcado[seq.int((p^2 - 1) %/% 2, m, by = p)] &lt;- FALSE\n    }\n    k &lt;- k + 1L\n  }\n  c(2L, 2L * which(marcado) + 1L)\n}\n\nN &lt;- 10^7\nsystem.time(primos &lt;- criba(N))\n\n   user  system elapsed \n   0.32    0.04    0.39 \n\nlength(primos)      # cuántos primos hay hasta 10^7\n\n[1] 664579\n\nhead(primos, 15)\n\n [1]  2  3  5  7 11 13 17 19 23 29 31 37 41 43 47\n\ntail(primos, 5)\n\n[1] 9999937 9999943 9999971 9999973 9999991\n\n\n\n\n\n\n\n\nTip¿Y el paquete primes?\n\n\n\nSi tienes instalado el paquete primes, puedes obtener los mismos primos con primes::generate_primes(min = 2, max = 10^7). Aquí usamos una criba propia para no depender de paquetes adicionales.\n\nall.equal(primos, primes::generate_primes(min = 2, max = N))\n\n\n\n\n\n1.1.2 ¿Cuántos primos hay hasta \\(x\\)? La función \\(\\pi(x)\\)\nLlamamos \\(\\pi(x)\\) al número de primos menores o iguales que \\(x\\). Por ejemplo, \\(\\pi(10) = 4\\), porque hay cuatro primos hasta \\(10\\): \\(2, 3, 5, 7\\). Es una función escalonada: se mantiene constante y sube un escalón de altura \\(1\\) cada vez que \\(x\\) pasa por un número primo. En R es muy fácil de calcular: como primos está ordenado, findInterval(x, primos) devuelve cuántos primos son \\(\\le x\\).\n\nxs &lt;- 0:100\nplot(xs, findInterval(xs, primos), type = \"s\", lwd = 2, col = \"steelblue\",\n     xlab = \"x\", ylab = expression(pi(x)))\nrug(primos[primos &lt;= 100], col = \"firebrick\", lwd = 2)\n\n\n\n\n\n\n\nFigura 1.1: La función π(x) para x ≤ 100: una escalera que sube un peldaño en cada primo.\n\n\n\n\n\nMirando la escalera en un rango pequeño no se aprecia ningún patrón, pero si nos alejamos y miramos hasta \\(10^7\\), la escalera parece una curva suave que crece cada vez más despacio: los primos se van espaciando. El teorema de los números primos (demostrado en 1896 por Hadamard y, de forma independiente, por de la Vallée Poussin) afirma precisamente eso, y lo cuantifica:\n\\[\n\\frac{\\pi(x)}{x/\\log x} \\longrightarrow 1 \\quad \\text{cuando } x \\to \\infty ,\n\\]\ndonde \\(\\log\\) es el logaritmo natural. Dicho de forma sencilla: alrededor de \\(x\\), la proporción de números primos es aproximadamente \\(1/\\log x\\), así que un número «típico» cercano a \\(x\\) es primo con una frecuencia de más o menos \\(1\\) de cada \\(\\log x\\). Por eso \\(x/\\log x\\) es una buena estimación de \\(\\pi(x)\\), y por eso la distancia media entre primos cerca de \\(x\\) es del orden de \\(\\log x\\).\nUna aproximación todavía mejor es el logaritmo integral\n\\[\n\\operatorname{Li}(x) = \\int_2^x \\frac{dt}{\\log t}.\n\\]\nLa idea es sumar (integrar) la proporción esperada de primos, \\(1/\\log t\\), desde \\(2\\) hasta \\(x\\): si en torno a \\(t\\) uno de cada \\(\\log t\\) números es primo, el total esperado hasta \\(x\\) es esa integral. Como \\(\\log t\\) es el «tamaño» del denominador, \\(\\operatorname{Li}(x)\\) es del mismo orden que \\(x/\\log x\\), pero afina más la estimación. (En teoría de números también se usa \\(\\operatorname{li}(x)\\), que integra desde \\(0\\) y difiere de \\(\\operatorname{Li}(x)\\) en la constante \\(\\operatorname{li}(2) \\approx 1{,}045\\); la diferencia es irrelevante para lo que veremos.)\n\nLi &lt;- function(x) {\n  vapply(x, function(z) integrate(function(t) 1 / log(t), 2, z,\n                                 rel.tol = 1e-10)$value, numeric(1))\n}\nli2 &lt;- integrate(function(t) 1 / log(t), 0, 1 - 1e-9)$value +\n       integrate(function(t) 1 / log(t), 1 + 1e-9, 2)$value   # li(2), valor principal\nli &lt;- function(x) Li(x) + li2\nround(li2, 6)\n\n[1] 1.045162\n\n\nEn la práctica, Li(x) se calcula con integración numérica (integrate). Comparemos las tres funciones.\nxg  &lt;- unique(round(10^seq(1, 7, length.out = 300)))\npix &lt;- findInterval(xg, primos)\nplot(xg, pix, type = \"s\", log = \"x\", lwd = 2, col = \"black\",\n     xlab = \"x (escala logarítmica)\", ylab = \"número de primos\")\nlines(xg, xg / log(xg), col = \"firebrick\", lwd = 2, lty = 2)\nlines(xg, Li(xg), col = \"steelblue\", lwd = 2, lty = 3)\nlegend(\"topleft\", legend = c(expression(pi(x)), expression(x / log(x)),\n                             expression(Li(x))),\n       col = c(\"black\", \"firebrick\", \"steelblue\"), lwd = 2, lty = 1:3, bty = \"n\")\n\nplot(xg, (xg / log(xg) - pix) / pix, type = \"l\", log = \"x\", lwd = 2,\n     col = \"firebrick\", lty = 2, ylim = c(-0.25, 0.3),\n     xlab = \"x (escala logarítmica)\", ylab = \"error relativo\")\nlines(xg, (Li(xg) - pix) / pix, col = \"steelblue\", lwd = 2, lty = 3)\nabline(h = 0, col = \"grey60\")\nlegend(\"bottomright\", legend = c(expression(x / log(x)), expression(Li(x))),\n       col = c(\"firebrick\", \"steelblue\"), lwd = 2, lty = 2:3, bty = \"n\")\n\n\n\n\n\n\n\n\n\n\n\n(a) Las tres curvas\n\n\n\n\n\n\n\n\n\n\n\n(b) Error relativo\n\n\n\n\n\n\n\nFigura 1.2: A la izquierda, π(x) frente a sus dos aproximaciones, x/log x y Li(x). A la derecha, el error relativo de cada aproximación, que tiende a 0 mucho más deprisa en el caso de Li(x).\n\n\n\nLas tres curvas casi se confunden en el gráfico de la izquierda, pero el de la derecha y la tabla siguiente permiten ver las diferencias con más detalle. Añadimos el error relativo de cada aproximación, es decir, el error dividido por el valor verdadero, \\((\\text{aproximación} - \\pi(x))/\\pi(x)\\).\n\nxt  &lt;- 10^(2:7)\ntab &lt;- data.frame(\n  x            = xt,\n  pi_x         = findInterval(xt, primos),\n  x_log_x      = xt / log(xt),\n  Li_x         = Li(xt)\n)\ntab$err_rel_x_log_x &lt;- (tab$x_log_x - tab$pi_x) / tab$pi_x\ntab$err_rel_Li      &lt;- (tab$Li_x  - tab$pi_x) / tab$pi_x\ntab$x &lt;- format(tab$x, scientific = FALSE, big.mark = \" \")\nknitr::kable(tab, digits = c(0, 0, 1, 1, 4, 5),\n             col.names = c(\"x\", \"π(x)\", \"x/log x\", \"Li(x)\",\n                           \"error rel. x/log x\", \"error rel. Li(x)\"),\n             format.args = list(big.mark = \" \"))\n\n\n\nTabla 1.1: π(x) y sus aproximaciones, con el error relativo de cada una.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nx\nπ(x)\nx/log x\nLi(x)\nerror rel. x/log x\nerror rel. Li(x)\n\n\n\n\n100\n25\n21.7\n29.1\n-0.1314\n0.16324\n\n\n1 000\n168\n144.8\n176.6\n-0.1383\n0.05098\n\n\n10 000\n1 229\n1 085.7\n1 245.1\n-0.1166\n0.01309\n\n\n100 000\n9 592\n8 685.9\n9 628.8\n-0.0945\n0.00383\n\n\n1 000 000\n78 498\n72 382.4\n78 626.5\n-0.0779\n0.00164\n\n\n10 000 000\n664 579\n620 420.7\n664 917.4\n-0.0664\n0.00051\n\n\n\n\n\n\n\n\nSe observa que \\(x/\\log x\\) se queda siempre por debajo de \\(\\pi(x)\\) en este rango y que su error relativo disminuye despacio, mientras que \\(\\operatorname{Li}(x)\\) se acerca mucho más: para \\(x = 10^7\\), \\(\\operatorname{Li}(x)\\) se equivoca en unos pocos cientos de primos sobre más de \\(660\\,000\\). El teorema de los números primos garantiza que ambos errores relativos tienden a \\(0\\), pero no dice cómo de rápido. Esa pregunta nos llevará a la hipótesis de Riemann, al final de esta sección.\n\n\n1.1.3 Ajustar \\(\\pi(x)\\) por mínimos cuadrados\nEn la subsección anterior hemos comparado \\(\\pi(x)\\) con dos fórmulas conocidas, \\(x/\\log x\\) y \\(\\operatorname{Li}(x)\\). Ahora cambiaremos el punto de vista: en lugar de comparar \\(\\pi(x)\\) con una fórmula dada, buscaremos la fórmula que mejor se ajusta a los datos. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el método de mínimos cuadrados.\nLa idea no es nueva. En 1798, y de nuevo en 1808, Adrien-Marie Legendre propuso la aproximación\n\\[\n\\pi(x) \\approx \\frac{x}{\\log x - 1{,}08366},\n\\]\ny obtuvo la constante \\(1{,}08366\\) comparando la fórmula con las tablas de primos disponibles en su época. Es decir, Legendre ajustó una fórmula a unos datos, que es exactamente lo que vamos a hacer nosotros con R.\n¿Qué constante deberíamos esperar? El teorema de los números primos dice que \\(\\pi(x) \\approx x/\\log x\\). Pero hay una versión más fina: también se cumple que\n\\[\n\\frac{x}{\\pi(x)} - \\log x \\longrightarrow -1 \\qquad \\text{cuando } x \\to \\infty ,\n\\]\no, dicho de otro modo, \\(x/\\pi(x) \\approx \\log x - 1\\). Esta forma es muy cómoda porque es lineal en \\(\\log x\\): la cantidad \\(x/\\pi(x)\\), que se calcula directamente a partir de los datos, debería parecerse a una recta de pendiente \\(1\\) y ordenada en el origen \\(-1\\) cuando la dibujamos frente a \\(\\log x\\). Por tanto, la constante que acompaña a \\(\\log x\\) debería acercarse a \\(1\\) para \\(x\\) grande, y no a la \\(1{,}08366\\) de Legendre. Comprobémoslo con los datos.\nPara los ajustes usamos la misma rejilla de valores de \\(x\\) que en la figura anterior, quedándonos con los valores \\(x \\ge 100\\) (para \\(x\\) pequeño las aproximaciones asintóticas todavía no son buenas). Como la rejilla es logarítmica, los puntos quedan repartidos de manera uniforme en la escala de \\(\\log x\\).\n\n1.1.3.1 Legendre con un solo parámetro\nEmpecemos por el caso más sencillo. Suponemos que la pendiente es \\(1\\), como dice la teoría, y buscamos la constante \\(A\\) tal que\n\\[\n\\frac{x}{\\pi(x)} \\approx \\log x - A .\n\\]\nTenemos \\(n\\) valores \\(x_1, \\ldots, x_n\\) de la rejilla. Para cada uno, la diferencia entre el dato y la fórmula es \\(\\log x_i - x_i/\\pi(x_i) - A\\). El método de mínimos cuadrados elige la \\(A\\) que hace mínima la suma de los cuadrados de esas diferencias:\n\\[\nS(A) = \\sum_{i=1}^{n} \\left( \\log x_i - \\frac{x_i}{\\pi(x_i)} - A \\right)^2 .\n\\]\n¿Por qué los cuadrados? Porque así los errores positivos y negativos no se compensan, y porque \\(S\\) es una función suave, fácil de minimizar con derivadas.\n\n\n\n\n\n\nNotaCálculo de \\(\\hat A\\)\n\n\n\n\n\nLlamemos \\(z_i = \\log x_i - x_i/\\pi(x_i)\\), de modo que \\(S(A) = \\sum_{i=1}^n (z_i - A)^2\\). Derivando respecto de \\(A\\):\n\\[\nS'(A) = -2 \\sum_{i=1}^{n} (z_i - A) = -2 \\left( \\sum_{i=1}^{n} z_i - n A \\right).\n\\]\nIgualando a cero, \\(\\sum_{i=1}^n z_i - n A = 0\\), es decir,\n\\[\n\\hat A = \\frac{1}{n} \\sum_{i=1}^{n} z_i = \\frac{1}{n} \\sum_{i=1}^{n} \\left( \\log x_i - \\frac{x_i}{\\pi(x_i)} \\right).\n\\]\nComo \\(S''(A) = 2n &gt; 0\\), se trata de un mínimo. Así pues, la mejor constante es simplemente la media de los valores \\(\\log x_i - x_i/\\pi(x_i)\\).\n\n\n\nEl resultado es muy intuitivo: si para cada \\(x_i\\) calculamos qué constante «pediría» ese punto, \\(\\log x_i - x_i/\\pi(x_i)\\), la mejor constante común a todos es la media de esas constantes.\n\n# Rejilla y valores de π(x) ya calculados antes (xg, pix)\nsel  &lt;- xg &gt;= 100\nx_aj &lt;- xg[sel]\np_aj &lt;- pix[sel]\n\ny_aj &lt;- x_aj / p_aj          # x / π(x)\nlx   &lt;- log(x_aj)            # log x\n\nA1 &lt;- mean(lx - y_aj)\nround(A1, 4)\n\n[1] 1.0246\n\n\nCon nuestros datos obtenemos \\(\\hat A \\approx\\) 1,025. Es un valor cercano a \\(1\\), como predice la teoría, aunque no igual. No hay que darle demasiada importancia a la cifra exacta: como veremos, \\(\\hat A\\) depende del rango de \\(x\\) que se utilice, porque la convergencia de \\(x/\\pi(x) - \\log x\\) hacia \\(-1\\) es muy lenta.\n\n\n1.1.3.2 Una recta: dos parámetros y las ecuaciones normales\nAhora no fijamos la pendiente y ajustamos una recta general,\n\\[\n\\frac{x}{\\pi(x)} \\approx a + b \\log x .\n\\]\nSi la teoría es correcta, esperamos \\(b \\approx 1\\) y \\(a \\approx -1\\). La suma de cuadrados es ahora una función de dos variables:\n\\[\nS(a, b) = \\sum_{i=1}^{n} \\left( y_i - a - b\\, l_i \\right)^2 ,\n\\qquad y_i = \\frac{x_i}{\\pi(x_i)}, \\quad l_i = \\log x_i .\n\\]\nPara minimizarla, igualamos a cero las dos derivadas parciales:\n\\[\n\\frac{\\partial S}{\\partial a} = -2 \\sum_{i=1}^{n} \\left( y_i - a - b\\, l_i \\right) = 0,\n\\qquad\n\\frac{\\partial S}{\\partial b} = -2 \\sum_{i=1}^{n} l_i \\left( y_i - a - b\\, l_i \\right) = 0 .\n\\]\nReordenando, se obtienen las ecuaciones normales:\n\\[\n\\begin{aligned}\nn\\, a + \\Big(\\sum_{i=1}^{n} l_i\\Big) b &= \\sum_{i=1}^{n} y_i , \\\\\n\\Big(\\sum_{i=1}^{n} l_i\\Big) a + \\Big(\\sum_{i=1}^{n} l_i^2\\Big) b &= \\sum_{i=1}^{n} l_i\\, y_i .\n\\end{aligned}\n\\]\nEs un sistema lineal \\(2 \\times 2\\) que sabemos resolver desde primero. Escrito con matrices queda más compacto. Si colocamos los datos en un vector \\(\\mathbf{y} = (y_1, \\ldots, y_n)^{\\mathsf T}\\) y formamos la matriz de diseño \\(X\\), cuya primera columna es de unos y cuya segunda columna contiene los valores \\(l_i\\), entonces\n\\[\nX^{\\mathsf T} X\n\\begin{pmatrix} a \\\\ b \\end{pmatrix}\n= X^{\\mathsf T} \\mathbf{y} .\n\\]\n\n\n\n\n\n\nNotaComprobación de la forma matricial\n\n\n\n\n\nLa matriz \\(X\\) es de tamaño \\(n \\times 2\\), con filas \\((1, l_i)\\). Entonces\n\\[\nX^{\\mathsf T} X =\n\\begin{pmatrix} n & \\sum l_i \\\\ \\sum l_i & \\sum l_i^2 \\end{pmatrix},\n\\qquad\nX^{\\mathsf T} \\mathbf{y} =\n\\begin{pmatrix} \\sum y_i \\\\ \\sum l_i y_i \\end{pmatrix},\n\\]\ny el producto \\(X^{\\mathsf T} X (a, b)^{\\mathsf T} = X^{\\mathsf T} \\mathbf{y}\\) reproduce exactamente las dos ecuaciones normales.\n\n\n\nLa interpretación geométrica. Hay otra manera de ver lo mismo, con proyecciones. El vector de valores ajustados es\n\\[\nX \\begin{pmatrix} a \\\\ b \\end{pmatrix} = a \\begin{pmatrix} 1 \\\\ \\vdots \\\\ 1 \\end{pmatrix} + b \\begin{pmatrix} l_1 \\\\ \\vdots \\\\ l_n \\end{pmatrix},\n\\]\nes decir, una combinación lineal de las dos columnas de \\(X\\). Por tanto, cuando \\((a, b)\\) varía, \\(X(a, b)^{\\mathsf T}\\) recorre el plano (el subespacio) generado por las columnas de \\(X\\) dentro de \\(\\mathbb{R}^n\\). Minimizar \\(S(a, b)\\) es minimizar la distancia entre \\(\\mathbf{y}\\) y un punto de ese plano. Y el punto del plano más cercano a \\(\\mathbf{y}\\) es su proyección ortogonal. En consecuencia:\n\nel vector ajustado \\(\\hat{\\mathbf{y}} = X \\hat\\beta\\), con \\(\\hat\\beta = (\\hat a, \\hat b)^{\\mathsf T}\\), es la proyección ortogonal de \\(\\mathbf{y}\\) sobre el espacio generado por las columnas de \\(X\\);\nel vector de residuos \\(\\mathbf{e} = \\mathbf{y} - \\hat{\\mathbf{y}}\\) es perpendicular a ese plano, es decir, perpendicular a cada columna de \\(X\\): \\(X^{\\mathsf T} \\mathbf{e} = \\mathbf{0}\\).\n\nLa segunda afirmación es precisamente \\(X^{\\mathsf T}(\\mathbf{y} - X\\hat\\beta) = \\mathbf{0}\\), que son otra vez las ecuaciones normales. Así, mínimos cuadrados es, geométricamente, una proyección ortogonal.\n\ny &lt;- y_aj\nX &lt;- cbind(1, lx)                               # matriz de diseño\nbeta &lt;- solve(crossprod(X), crossprod(X, y))    # ecuaciones normales\nbeta\n\n         [,1]\n   -0.8042456\nlx  0.9787459\n\najuste_recta &lt;- lm(y ~ lx)                      # la función de R para la regresión lineal\ncoef(ajuste_recta)\n\n(Intercept)          lx \n -0.8042456   0.9787459 \n\n# el residuo es ortogonal a las columnas de X\ncrossprod(X, y - X %*% beta)\n\n            [,1]\n   -3.876899e-13\nlx -1.565637e-11\n\n\nLas ecuaciones normales y lm() dan el mismo resultado. La recta ajustada es\n\\[\n\\frac{x}{\\pi(x)} \\approx -0,804 + 0,979\\, \\log x .\n\\]\nLa pendiente, 0,979, está muy cerca de \\(1\\), y la ordenada en el origen, -0,804, es negativa y del orden de \\(-1\\), aunque algo menor en valor absoluto. Los datos son, pues, compatibles con la aproximación teórica \\(x/\\pi(x) \\approx \\log x - 1\\), y las pequeñas diferencias se explican porque estamos en un rango finito de \\(x\\) y la convergencia es lenta. Además, el producto \\(X^{\\mathsf T}\\mathbf{e}\\) es prácticamente cero (las diferencias con cero son errores de redondeo del ordenador), como exige la ortogonalidad.\n\nplot(lx, y, pch = 19, cex = 0.5, col = \"grey40\",\n     xlab = expression(log(x)), ylab = expression(x / pi(x)))\nabline(beta, col = \"firebrick\", lwd = 2)\nabline(-1, 1, col = \"steelblue\", lwd = 2, lty = 2)\nlegend(\"topleft\", legend = c(\"datos\", \"recta ajustada\",\n                             expression(log(x) - 1)),\n       col = c(\"grey40\", \"firebrick\", \"steelblue\"),\n       pch = c(19, NA, NA), lty = c(NA, 1, 2), lwd = 2, bty = \"n\")\n\n\n\n\n\n\n\nFigura 1.3: x/π(x) frente a log x, con la recta ajustada por mínimos cuadrados y la recta teórica log x − 1.\n\n\n\n\n\nEn la figura, los puntos parecen estar perfectamente alineados y las dos rectas casi se confunden. Una medida habitual de lo bien que se ajusta una recta es el coeficiente de determinación \\(R^2\\), que es la proporción de la variabilidad de \\(y\\) que explica la recta: vale \\(0\\) si la recta no explica nada y \\(1\\) si pasa exactamente por todos los puntos. (Lo estudiaremos con más detalle en la parte de descripción conjunta.)\n\nR2 &lt;- summary(ajuste_recta)$r.squared\nformatC(R2, format = \"f\", digits = 6, decimal.mark = \",\")\n\n[1] \"0,999680\"\n\n\nObtenemos \\(R^2 \\approx\\) 0,99968, un valor altísimo. ¿Significa que el modelo de la recta es el correcto? Para responder, miremos los residuos, es decir, las diferencias entre cada dato y el valor que le asigna la recta, \\(e_i = y_i - \\hat a - \\hat b\\, l_i\\).\n\nres &lt;- y - X %*% beta\nplot(lx, res, pch = 19, cex = 0.6, col = \"steelblue\",\n     xlab = expression(log(x)), ylab = \"residuo\")\nabline(h = 0, col = \"firebrick\", lwd = 2, lty = 2)\n\n\n\n\n\n\n\nFigura 1.4: Residuos de la recta ajustada a x/π(x) frente a log x. Aunque son pequeños, no se reparten al azar alrededor de cero: muestran una forma curva.\n\n\n\n\n\nLos residuos son pequeños, pero no se reparten al azar alrededor de cero: son positivos para \\(x\\) pequeño, negativos en la zona intermedia y vuelven a ser positivos al final. Hay una forma curva muy clara. Esto nos enseña una lección importante de la estadística descriptiva: un \\(R^2\\) muy alto no garantiza que el modelo sea el correcto. Aquí \\(R^2\\) es alto porque \\(x/\\pi(x)\\) crece casi como \\(\\log x\\) y varía muchísimo en el rango estudiado, de modo que cualquier desviación pequeña pesa poco en proporción. El gráfico de residuos, en cambio, revela esa desviación sistemática. Por eso, después de ajustar un modelo, conviene mirar siempre los residuos.\n\n\n1.1.3.3 Varios términos de la expansión\nEl logaritmo integral admite un desarrollo en potencias de \\(1/\\log x\\):\n\\[\n\\operatorname{Li}(x) \\approx \\frac{x}{\\log x} + \\frac{x}{\\log^2 x} + \\frac{2x}{\\log^3 x} + \\cdots\n\\]\nEsto sugiere ajustar \\(\\pi(x)\\) mediante una combinación lineal de los regresores \\(x/\\log x\\), \\(x/\\log^2 x\\) y \\(x/\\log^3 x\\):\n\\[\n\\pi(x) \\approx c_1 \\frac{x}{\\log x} + c_2 \\frac{x}{\\log^2 x} + c_3 \\frac{x}{\\log^3 x} .\n\\]\nEl modelo sigue siendo lineal en los parámetros \\(c_1, c_2, c_3\\), así que se resuelve igual que la recta, con unas ecuaciones normales de tamaño \\(3 \\times 3\\). No hace falta escribirlas: lm() las resuelve por nosotros. Como la fórmula no tiene término constante, lo indicamos con 0 + en la fórmula de R.\n\naj1 &lt;- lm(p_aj ~ 0 + I(x_aj / log(x_aj)))\naj2 &lt;- lm(p_aj ~ 0 + I(x_aj / log(x_aj)) + I(x_aj / log(x_aj)^2))\naj3 &lt;- lm(p_aj ~ 0 + I(x_aj / log(x_aj)) + I(x_aj / log(x_aj)^2) +\n                   I(x_aj / log(x_aj)^3))\n\nrmse_rel &lt;- function(ajuste) sqrt(mean(((p_aj - fitted(ajuste)) / p_aj)^2))\n\nt_exp &lt;- data.frame(\n  terminos = 1:3,\n  c1 = c(coef(aj1)[1], coef(aj2)[1], coef(aj3)[1]),\n  c2 = c(NA, coef(aj2)[2], coef(aj3)[2]),\n  c3 = c(NA, NA, coef(aj3)[3]),\n  rmse_rel = c(rmse_rel(aj1), rmse_rel(aj2), rmse_rel(aj3))\n)\nknitr::kable(t_exp, digits = 4, row.names = FALSE,\n             col.names = c(\"términos\", \"c1\", \"c2\", \"c3\",\n                           \"error relativo (RMSE)\"))\n\n\n\nTabla 1.2: Ajuste de π(x) con uno, dos y tres términos de la expansión, y raíz del error cuadrático relativo medio de cada ajuste.\n\n\n\n\n\n\ntérminos\nc1\nc2\nc3\nerror relativo (RMSE)\n\n\n\n\n1\n1.0741\nNA\nNA\n0.0527\n\n\n2\n0.9895\n1.3178\nNA\n0.0189\n\n\n3\n0.9857\n1.4309\n-0.8409\n0.0148\n\n\n\n\n\n\n\n\nAl añadir cada término, el error relativo disminuye: el ajuste mejora. Los coeficientes estimados, en cambio, no tienen por qué coincidir con los valores \\(1\\), \\(1\\) y \\(2\\) del desarrollo. Esos valores describen lo que ocurre cuando \\(x \\to \\infty\\), y además los tres regresores crecen de forma muy parecida, así que en un rango finito de \\(x\\) el ajuste puede repartir los coeficientes de otra manera (incluso con algún signo distinto) y aun así aproximar muy bien \\(\\pi(x)\\). Lo que importa aquí es la calidad de la aproximación, no el valor de cada coeficiente por separado.\n\n\n1.1.3.4 Un ajuste no lineal en la escala original\nHasta ahora hemos trabajado con \\(x/\\pi(x)\\), porque así el modelo es lineal. Pero también podemos ajustar directamente la fórmula de Legendre en la escala original,\n\\[\n\\pi(x) \\approx \\frac{x}{\\log x - A},\n\\]\nminimizando\n\\[\nS(A) = \\sum_{i=1}^{n} \\left( \\pi(x_i) - \\frac{x_i}{\\log x_i - A} \\right)^2 .\n\\]\nAhora \\(A\\) aparece en el denominador, así que el modelo no es lineal en \\(A\\) y derivar e igualar a cero no da una fórmula sencilla. En este caso usamos optimize(), una función de R que busca numéricamente el mínimo de una función de una variable en un intervalo. No necesitamos saber cómo lo hace: la tratamos como una caja negra que recibe la función y devuelve dónde está su mínimo. También se puede usar nls(), la función de R para mínimos cuadrados no lineales, que da el mismo resultado.\n\nSC &lt;- function(A) sum((p_aj - x_aj / (log(x_aj) - A))^2)\nopt &lt;- optimize(SC, interval = c(0, 2))\nA_nl &lt;- opt$minimum\n\nA_nls &lt;- coef(nls(p_aj ~ x_aj / (log(x_aj) - A), start = list(A = 1)))\n\n# alternativa: minimizar los errores relativos al cuadrado\nSC_rel &lt;- function(A) sum(((p_aj - x_aj / (log(x_aj) - A)) / p_aj)^2)\nA_rel &lt;- optimize(SC_rel, interval = c(0, 2))$minimum\n\nround(c(A_escala_x_pi = A1, A_escala_original = A_nl,\n        A_nls = A_nls, A_errores_relativos = A_rel), 4)\n\n      A_escala_x_pi   A_escala_original             A_nls.A A_errores_relativos \n             1.0246              1.0750              1.0750              0.9442 \n\n\nEn la escala original obtenemos \\(\\hat A \\approx\\) 1,075, mientras que en la escala \\(x/\\pi(x)\\) habíamos obtenido \\(\\hat A \\approx\\) 1,025. ¿Por qué no coinciden? Porque no estamos minimizando lo mismo. En la escala original, los errores \\(\\pi(x_i) - x_i/(\\log x_i - A)\\) se miden en número de primos, y \\(\\pi(x)\\) pasa de unas decenas, para \\(x = 100\\), a más de \\(600\\,000\\), para \\(x = 10^7\\). Un error de \\(100\\) primos es enorme cerca de \\(100\\) y casi nada cerca de \\(10^7\\), pero en la suma de cuadrados los dos cuentan igual. Por eso el ajuste en la escala original queda dominado por los valores grandes de \\(x\\), mientras que en la escala \\(x/\\pi(x)\\) los errores son de tamaño parecido en todo el rango.\nUna forma de dar el mismo peso relativo a todos los puntos es minimizar los errores relativos al cuadrado, \\(\\sum_i \\big((\\pi(x_i) - f(x_i))/\\pi(x_i)\\big)^2\\). Con este criterio sale \\(\\hat A \\approx\\) 0,944. La moraleja es que, antes de ajustar, hay que decidir en qué escala se miden los errores, porque la respuesta depende de esa decisión. Como curiosidad, el valor en la escala original es el más parecido a la constante \\(1{,}08366\\) de Legendre.\n\n\n1.1.3.5 Un adelanto: contar primos con un modelo de Poisson\nTerminamos con otro tipo de ajuste, que mira los primos de forma más local. Dividimos el intervalo \\([0, 10^7]\\) en intervalos de longitud \\(h = 10\\,000\\) y contamos cuántos primos hay en cada uno. Según el teorema de los números primos, en un intervalo de longitud \\(h\\) alrededor de \\(x\\) esperamos unos \\(h/\\log x\\) primos. Si llamamos \\(N_j\\) al número de primos en el intervalo \\(j\\), centrado en \\(x_j\\), esto se escribe\n\\[\nN_j \\approx \\frac{h}{\\log x_j}, \\qquad \\text{es decir,} \\qquad \\log N_j \\approx \\log h - \\log(\\log x_j).\n\\]\nUn modelo de Poisson sirve para datos de conteo, y con la opción family = poisson ajusta precisamente una relación lineal para el logaritmo del conteo medio. El término offset(log(h)) indica a R que \\(\\log h\\) entra en la fórmula con coeficiente \\(1\\), sin estimarlo. Así, el coeficiente de \\(\\log(\\log x_j)\\) debería salir cercano a \\(-1\\).\n\nh      &lt;- 10000\nbordes &lt;- seq(0, N, by = h)\ncuenta &lt;- diff(findInterval(bordes, primos))   # primos en cada intervalo\nxmedio &lt;- bordes[-length(bordes)] + h / 2      # centro de cada intervalo\nusar   &lt;- xmedio &gt;= 100\n\nmod_pois &lt;- glm(cuenta[usar] ~ log(log(xmedio[usar])) + offset(rep(log(h), sum(usar))),\n                family = poisson)\nround(coef(mod_pois), 4)\n\n           (Intercept) log(log(xmedio[usar])) \n                0.0145                -1.0055 \n\n\nEl coeficiente de \\(\\log(\\log x)\\) es -1,005, muy próximo a \\(-1\\), y el término independiente es casi cero. Los conteos de primos se ajustan, pues, muy bien a la densidad \\(1/\\log x\\). Esta idea de tratar los primos como si aparecieran «al azar» con frecuencia \\(1/\\log n\\) es la base del modelo probabilístico de Cramér (Cramér 1936). Aquí solo lo presentamos como un ajuste descriptivo; en el capítulo 6 volveremos a él desde el punto de vista de la simulación y de la inferencia.\n\n\n\n1.1.4 Las distancias entre primos consecutivos\nSi \\(p_1 &lt; p_2 &lt; p_3 &lt; \\cdots\\) son los primos en orden, la distancia (o gap) entre dos primos consecutivos es \\(d_n = p_{n+1} - p_n\\). Estudiar estas distancias es estudiar una variable cuantitativa discreta: cada par de primos consecutivos es una «observación».\n\nd &lt;- diff(primos)        # d[n] = primos[n+1] - primos[n]\nhead(d, 20)\n\n [1] 1 2 2 4 2 4 2 4 6 2 6 4 2 4 6 6 2 6 4 2\n\n\nLa primera distancia vale \\(1\\) (entre \\(2\\) y \\(3\\)); todas las demás son pares, porque a partir de \\(3\\) todos los primos son impares.\n\nfrec &lt;- table(d)\nfrec_peq &lt;- frec[as.numeric(names(frec)) &lt;= 30]\ntf &lt;- data.frame(distancia = as.numeric(names(frec_peq)),\n                 frecuencia = as.integer(frec_peq))\ntf$frec_relativa &lt;- tf$frecuencia / length(d)\ntf$frec_acumulada &lt;- cumsum(tf$frec_relativa)\nknitr::kable(tf, digits = 4, row.names = FALSE,\n             col.names = c(\"distancia\", \"frecuencia absoluta\",\n                           \"frecuencia relativa\", \"frecuencia relativa acumulada\"),\n             format.args = list(big.mark = \" \"))\ncat(\"Proporción de distancias mayores que 30:\",\n    round(mean(d &gt; 30), 4), \"\\n\")\n\nProporción de distancias mayores que 30: 0.0969 \n\n\n\n\nTabla 1.3: Frecuencias de las distancias entre primos consecutivos hasta 10^7 (distancias ≤ 30).\n\n\n\n\n\n\n\n\n\n\n\n\ndistancia\nfrecuencia absoluta\nfrecuencia relativa\nfrecuencia relativa acumulada\n\n\n\n\n1\n1\n0.0000\n0.0000\n\n\n2\n58 980\n0.0887\n0.0887\n\n\n4\n58 621\n0.0882\n0.1770\n\n\n6\n99 987\n0.1505\n0.3274\n\n\n8\n42 352\n0.0637\n0.3911\n\n\n10\n54 431\n0.0819\n0.4730\n\n\n12\n65 513\n0.0986\n0.5716\n\n\n14\n35 394\n0.0533\n0.6249\n\n\n16\n25 099\n0.0378\n0.6626\n\n\n18\n43 851\n0.0660\n0.7286\n\n\n20\n22 084\n0.0332\n0.7619\n\n\n22\n19 451\n0.0293\n0.7911\n\n\n24\n27 170\n0.0409\n0.8320\n\n\n26\n12 249\n0.0184\n0.8504\n\n\n28\n13 255\n0.0199\n0.8704\n\n\n30\n21 741\n0.0327\n0.9031\n\n\n\n\n\n\n\n\nComo la variable toma pocos valores distintos, un diagrama de barras es más adecuado que un histograma con clases. Además, representamos la distribución con un diagrama de caja.\nfp &lt;- frec[as.numeric(names(frec)) &lt;= 40]\nbarplot(fp, col = \"steelblue\", border = NA,\n        xlab = \"distancia entre primos consecutivos\", ylab = \"frecuencia\")\nboxplot(d, horizontal = TRUE, col = \"lightsteelblue\",\n        xlab = \"distancia entre primos consecutivos\")\n\n\n\n\n\n\n\n\n\n\n\n(a) Diagrama de barras (distancias ≤ 40)\n\n\n\n\n\n\n\n\n\n\n\n(b) Diagrama de caja (todas las distancias)\n\n\n\n\n\n\n\nFigura 1.5: Diagrama de barras de las distancias entre primos consecutivos hasta 10^7 (distancias ≤ 40) y diagrama de caja de todas las distancias.\n\n\n\nResumamos la distribución con medidas de posición y de dispersión.\n\nmoda &lt;- as.numeric(names(frec)[which.max(frec)])\nresumen &lt;- data.frame(\n  medida = c(\"número de distancias\", \"mínimo\", \"primer cuartil\", \"mediana\",\n             \"media\", \"tercer cuartil\", \"máximo\", \"moda\",\n             \"desviación típica\", \"rango intercuartílico\"),\n  valor = c(length(d), min(d), quantile(d, 0.25), median(d), mean(d),\n            quantile(d, 0.75), max(d), moda, sd(d), IQR(d))\n)\nv &lt;- resumen$valor\nresumen$valor &lt;- ifelse(v == round(v),\n                        formatC(v, format = \"d\", big.mark = \" \"),\n                        formatC(v, format = \"f\", digits = 2, decimal.mark = \",\"))\nknitr::kable(resumen, row.names = FALSE, align = \"lr\")\n\n\n\nTabla 1.4: Resumen numérico de las distancias entre primos consecutivos hasta 10^7.\n\n\n\n\n\n\nmedida\nvalor\n\n\n\n\nnúmero de distancias\n664 578\n\n\nmínimo\n1\n\n\nprimer cuartil\n6\n\n\nmediana\n12\n\n\nmedia\n15,05\n\n\ntercer cuartil\n20\n\n\nmáximo\n154\n\n\nmoda\n6\n\n\ndesviación típica\n12,57\n\n\nrango intercuartílico\n14\n\n\n\n\n\n\n\n\nLa distribución es asimétrica a la derecha: hay muchas distancias pequeñas y una cola de distancias grandes, por lo que la media es mayor que la mediana. El diagrama de caja muestra muchos puntos aislados a la derecha, que corresponden a esas distancias grandes.\nLa distancia media crece como \\(\\log p\\). Según el teorema de los números primos, cerca de \\(p\\) la distancia típica entre primos es del orden de \\(\\log p\\). Para comprobarlo con los datos, agrupamos los primos por tramos \\([10^k, 10^{k+1}]\\) y comparamos la distancia media en cada tramo con el valor de \\(\\log p\\) en el centro del tramo.\n\np_izq  &lt;- primos[-length(primos)]          # primo que inicia cada distancia\nk      &lt;- floor(log10(p_izq))\ntramos &lt;- sort(unique(k[p_izq &gt;= 100]))\nmedia_tramo &lt;- sapply(tramos, function(kk) mean(d[k == kk]))\ncentro &lt;- 10^(tramos + 0.5)\ncomparacion &lt;- data.frame(tramo = paste0(\"[10^\", tramos, \", 10^\", tramos + 1, \"]\"),\n                          distancia_media = media_tramo,\n                          log_centro = log(centro))\nknitr::kable(comparacion, digits = 2, row.names = FALSE,\n             caption = \"Distancia media entre primos consecutivos por tramos.\",\n             col.names = c(\"tramo\", \"distancia media\", \"log(centro del tramo)\"))\n\n\n\nTabla 1.5: Distancia media entre primos consecutivos por tramos.\n\n\n\n\n\n\ntramo\ndistancia media\nlog(centro del tramo)\n\n\n\n\n[10^2, 10^3]\n6.35\n5.76\n\n\n[10^3, 10^4]\n8.48\n8.06\n\n\n[10^4, 10^5]\n10.76\n10.36\n\n\n[10^5, 10^6]\n13.06\n12.66\n\n\n[10^6, 10^7]\n15.36\n14.97\n\n\n\n\n\n\n\n\n\nplot(centro, media_tramo, log = \"x\", pch = 19, col = \"steelblue\",\n     xlab = \"centro del tramo (escala logarítmica)\",\n     ylab = \"distancia media\", ylim = c(0, max(media_tramo) + 1))\nlines(centro, log(centro), col = \"firebrick\", lwd = 2, lty = 2)\nlegend(\"topleft\", legend = c(\"distancia media observada\", expression(log(p))),\n       pch = c(19, NA), lty = c(NA, 2), lwd = 2,\n       col = c(\"steelblue\", \"firebrick\"), bty = \"n\")\n\n\n\n\n\n\n\nFigura 1.6: Distancia media entre primos consecutivos en cada tramo [10^k, 10^{k+1}] frente a log p evaluado en el centro (geométrico) del tramo.\n\n\n\n\n\nPrimos gemelos. Dos primos que se diferencian en \\(2\\), como \\((3, 5)\\), \\((11, 13)\\) o \\((17, 19)\\), se llaman primos gemelos. En nuestros datos son las distancias iguales a \\(2\\).\n\ngemelos &lt;- sum(d == 2)\ncat(\"Parejas de primos gemelos hasta 10^7: \", format(gemelos, big.mark = \" \"),\n    \" (\", round(100 * gemelos / length(d), 2), \" % de las distancias)\\n\", sep = \"\")\n\nParejas de primos gemelos hasta 10^7: 58 980 (8.87 % de las distancias)\n\n\nLos datos muestran decenas de miles de parejas de gemelos hasta \\(10^7\\), pero ¿siguen apareciendo indefinidamente? La conjetura de los primos gemelos afirma que sí, que hay infinitas parejas; es una conjetura abierta. Lo que sí se sabe es que las distancias no pueden crecer siempre: en 2013 Yitang Zhang demostró que existen infinitas parejas de primos consecutivos a distancia acotada, concretamente \\(\\liminf_{n\\to\\infty}(p_{n+1} - p_n) &lt; 7 \\times 10^7\\) (Zhang 2014), y poco después James Maynard, con un método distinto, rebajó esa cota a \\(600\\) (Maynard 2015). Esto está todavía muy lejos del \\(2\\) de la conjetura de los gemelos.\n\n\n1.1.5 El último dígito de los primos\nMiremos ahora una variable cualitativa: el último dígito de cada primo, es decir, el resto de dividir el primo entre \\(10\\). A partir de \\(7\\), ningún primo puede acabar en \\(0, 2, 4, 5, 6\\) ni \\(8\\) (sería divisible por \\(2\\) o por \\(5\\)), así que solo quedan los dígitos \\(1, 3, 7\\) y \\(9\\).\n\nu &lt;- primos[primos &gt; 5] %% 10\ntu &lt;- data.frame(digito = as.numeric(names(table(u))),\n                 frecuencia = as.integer(table(u)),\n                 proporcion = as.numeric(prop.table(table(u))))\nknitr::kable(tu, digits = 4, row.names = FALSE,\n             format.args = list(big.mark = \" \"))\n\n\n\nTabla 1.6: Último dígito de los primos entre 7 y 10^7.\n\n\n\n\n\n\ndigito\nfrecuencia\nproporcion\n\n\n\n\n1\n166 104\n0.2499\n\n\n3\n166 229\n0.2501\n\n\n7\n166 211\n0.2501\n\n\n9\n166 032\n0.2498\n\n\n\n\n\n\n\n\nLos cuatro dígitos aparecen prácticamente con la misma frecuencia, alrededor del 25 %. Esto concuerda con el teorema de los números primos en progresiones aritméticas, que afirma que los primos se reparten por igual entre las clases de restos compatibles con ser primo. Pero ¿qué ocurre si miramos parejas de primos consecutivos?\n\n\n1.1.6 Descripción conjunta: el último dígito de un primo y el del siguiente\nConsideremos dos variables cualitativas observadas sobre cada pareja de primos consecutivos: \\(U_n\\), el último dígito de \\(p_n\\), y \\(U_{n+1}\\), el último dígito de \\(p_{n+1}\\). Su descripción conjunta se hace con una tabla de doble entrada (tabla de contingencia) que cuenta cuántas veces aparece cada combinación.\n\nu1 &lt;- u[-length(u)]\nu2 &lt;- u[-1]\nT  &lt;- table(u1, u2)\nknitr::kable(addmargins(T), format.args = list(big.mark = \" \"),\n             caption = NULL)\n\n\n\nTabla 1.7: Tabla de contingencia del último dígito de p_n (filas) y de p_{n+1} (columnas), para primos entre 7 y 10^7.\n\n\n\n\n\n\n\n1\n3\n7\n9\nSum\n\n\n\n\n1\n28 312\n51 623\n53 322\n32 846\n166 103\n\n\n3\n38 496\n25 929\n48 656\n53 148\n166 229\n\n\n7\n42 641\n45 785\n25 926\n51 859\n166 211\n\n\n9\n56 655\n42 892\n38 306\n28 179\n166 032\n\n\nSum\n166 104\n166 229\n166 210\n166 032\n664 575\n\n\n\n\n\n\n\n\nComo cada fila tiene un número parecido de casos, es más informativo mirar las frecuencias relativas por filas: la proporción de veces que, tras un primo acabado en cierto dígito, el siguiente acaba en cada uno de los dígitos.\n\nknitr::kable(round(prop.table(T, margin = 1), 4))\n\n\n\nTabla 1.8: Frecuencias relativas por filas: proporción de cada último dígito del primo siguiente según el último dígito del primo anterior.\n\n\n\n\n\n\n\n1\n3\n7\n9\n\n\n\n\n1\n0.1704\n0.3108\n0.3210\n0.1977\n\n\n3\n0.2316\n0.1560\n0.2927\n0.3197\n\n\n7\n0.2565\n0.2755\n0.1560\n0.3120\n\n\n9\n0.3412\n0.2583\n0.2307\n0.1697\n\n\n\n\n\n\n\n\nSi los últimos dígitos de primos consecutivos fueran independientes, esperaríamos proporciones parecidas en todas las casillas, cercanas a \\(1/4 = 0{,}25\\). Sin embargo, la tabla tiene una diagonal claramente más baja: un primo tiende a no repetir el último dígito del primo anterior.\n\nP &lt;- prop.table(T, margin = 1)\nP &lt;- P[nrow(P):1, ]                    # invierte el orden de las filas\ncols &lt;- colorRampPalette(c(\"white\", \"steelblue\", \"midnightblue\"))(100)\nimage(seq_len(ncol(P)), seq_len(nrow(P)), t(P), col = cols,\n      axes = FALSE, xlab = \"último dígito de p[n+1]\",\n      ylab = \"último dígito de p[n]\")\naxis(1, at = seq_len(ncol(P)), labels = colnames(P))\naxis(2, at = seq_len(nrow(P)), labels = rownames(P))\nfor (i in seq_len(nrow(P))) for (j in seq_len(ncol(P)))\n  text(j, i, sprintf(\"%.3f\", P[i, j]),\n       col = if (P[i, j] &gt; 0.28) \"white\" else \"black\")\nbox()\n\n\n\n\n\n\n\nFigura 1.7: Mapa de calor de las frecuencias relativas por filas de la tabla de transiciones. Los tonos oscuros indican combinaciones más frecuentes.\n\n\n\n\n\nEste fenómeno fue descrito en 2016 por Robert Lemke Oliver y Kannan Soundararajan (Lemke Oliver y Soundararajan 2016), que propusieron una explicación basada en las conjeturas de Hardy–Littlewood. Según su análisis, el sesgo disminuye muy despacio al considerar primos cada vez mayores. Es un buen ejemplo de cómo una tabla de contingencia puede revelar una relación entre dos variables que no se ve estudiándolas por separado.\n\n\n1.1.7 Los primos y la hipótesis de Riemann\nEl error de la aproximación \\(\\operatorname{Li}(x) \\approx \\pi(x)\\) esconde una de las ideas más profundas de las matemáticas. En 1859, Bernhard Riemann publicó una memoria sobre cuántos primos hay hasta una cantidad dada (Riemann 1859). Su punto de partida fue una identidad descubierta por Euler, el producto de Euler, que relaciona una suma sobre todos los enteros con un producto sobre todos los primos:\n\\[\n\\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s} = \\prod_{p \\text{ primo}} \\frac{1}{1 - p^{-s}}, \\qquad s &gt; 1 .\n\\]\nLa igualdad se entiende mirando cada factor como una suma geométrica, \\(\\frac{1}{1-p^{-s}} = 1 + p^{-s} + p^{-2s} + \\cdots\\): al multiplicar todos los factores y desarrollar, cada entero \\(n\\) aparece exactamente una vez, escrito como producto de primos. Riemann extendió la función zeta \\(\\zeta(s)\\) a valores complejos de \\(s\\) y descubrió que la posición de sus ceros (los valores de \\(s\\) donde \\(\\zeta(s) = 0\\)) controla las oscilaciones de \\(\\pi(x)\\) alrededor de \\(\\operatorname{Li}(x)\\). La hipótesis de Riemann (HR) afirma que todos los ceros «no triviales» de \\(\\zeta\\) tienen parte real igual a \\(1/2\\).\n¿Qué tiene que ver esto con nuestros datos? La HR se puede traducir a una afirmación sobre el tamaño del error \\(\\pi(x) - \\operatorname{Li}(x)\\), sin hablar de números complejos: la HR equivale a la cota de von Koch\n\\[\n\\bigl|\\pi(x) - \\operatorname{Li}(x)\\bigr| = O\\!\\left(\\sqrt{x}\\,\\log x\\right),\n\\]\nes decir, el error no crece más deprisa que un múltiplo de \\(\\sqrt{x}\\log x\\). Schoenfeld dio una versión explícita (Schoenfeld 1976): si la HR es cierta, entonces, para todo \\(x \\ge 2657\\),\n\\[\n\\bigl|\\pi(x) - \\operatorname{li}(x)\\bigr| &lt; \\frac{\\sqrt{x}\\,\\log x}{8\\pi}.\n\\]\nPara hacernos una idea: \\(\\sqrt{x}\\) es muchísimo menor que \\(x\\), así que la cota dice que el error es muy pequeño comparado con \\(\\pi(x)\\), que es del orden de \\(x/\\log x\\).\n\nxe   &lt;- unique(round(10^seq(log10(2657), 7, length.out = 600)))\nerr  &lt;- findInterval(xe, primos) - li(xe)\ncota &lt;- sqrt(xe) * log(xe) / (8 * pi)\nplot(xe, err, type = \"s\", log = \"x\", col = \"black\", lwd = 1.5,\n     ylim = range(-cota, cota),\n     xlab = \"x (escala logarítmica)\", ylab = expression(pi(x) - li(x)))\nlines(xe,  cota, col = \"firebrick\", lwd = 2, lty = 2)\nlines(xe, -cota, col = \"firebrick\", lwd = 2, lty = 2)\nabline(h = 0, col = \"grey60\")\nlegend(\"topleft\", legend = c(expression(pi(x) - li(x)),\n                             expression(paste(\"±\", sqrt(x) * log(x) / (8 * pi)))),\n       col = c(\"black\", \"firebrick\"), lwd = c(1.5, 2), lty = c(1, 2), bty = \"n\")\n\n\n\n\n\n\n\nFigura 1.8: Error π(x) − li(x) para 2657 ≤ x ≤ 10^7, junto con las cotas ±√x·log x/(8π) de Schoenfeld.\n\n\n\n\n\nEn el rango que podemos calcular, el error se mantiene dentro de las cotas y, además, es negativo: \\(\\operatorname{li}(x)\\) sobreestima a \\(\\pi(x)\\). El gráfico ilustra la desigualdad, pero no la demuestra: que se cumpla hasta \\(10^7\\) no dice nada sobre lo que ocurre para valores de \\(x\\) mucho mayores.\n\nEn noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre de 2026, Levent Alpöge (Anthropic) anunció una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y formalizada en Lean. Andrew Sutherland (MIT), entre otros, la verificó de forma independiente, y la Lean FRO y Mathlib publicaron el 21 de noviembre un comunicado que certifica el enunciado y la prueba (Moskowitz 2026). El mismo 20 de noviembre apareció una prueba distinta, escrita solo por humanos, de Alessandro Masullo, anunciada por Ravi Vakil (Stanford) (Castelvecchi 2026). La comunidad matemática todavía está digiriendo estos resultados, así que conviene seguir su evolución con prudencia.\n\n\n1.1.8 El mismo análisis en Python (opcional)\nQuarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de \\(\\pi(x)\\) y la tabla de distancias. Queda marcado como no ejecutable porque en este equipo Quarto no dispone de Jupyter; si lo tienes instalado, basta con cambiar eval: false por eval: true.\n\nfrom math import isqrt, log\nfrom collections import Counter\n\ndef criba(N):\n    es_primo = bytearray([1]) * (N + 1)\n    es_primo[0] = es_primo[1] = 0\n    for p in range(2, isqrt(N) + 1):\n        if es_primo[p]:\n            es_primo[p * p :: p] = bytearray(len(es_primo[p * p :: p]))\n    return [n for n in range(2, N + 1) if es_primo[n]]\n\nprimos_py = criba(10**7)\nprint(\"Número de primos hasta 10^7:\", len(primos_py))\n\nfor x in [10**k for k in range(2, 8)]:\n    pi_x = sum(1 for p in primos_py if p &lt;= x)   # suficiente para una tabla pequeña\n    print(x, pi_x, round(x / log(x), 1))\n\ndistancias = [b - a for a, b in zip(primos_py, primos_py[1:])]\nfrecuencias = Counter(distancias)\nfor g in sorted(frecuencias)[:10]:\n    print(\"distancia\", g, \":\", frecuencias[g])\n\nultimos = Counter(p % 10 for p in primos_py if p &gt; 5)\nprint(\"Último dígito:\", sorted(ultimos.items()))\n\n\n\n1.1.9 Ejercicios propuestos\n\nPrimos en progresiones. Clasifica los primos entre \\(7\\) y \\(10^7\\) según su resto al dividir entre \\(4\\) (solo pueden dar resto \\(1\\) o \\(3\\)). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?\nDistancias por tramos. Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos \\([10^k, 10^{k+1}]\\) (en R, boxplot(d ~ floor(log10(primos[-length(primos)])))). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de \\(\\log p\\).\nEl error relativo de \\(\\operatorname{Li}(x)\\). Calcula el error relativo de \\(\\operatorname{Li}(x)\\) para \\(x = 10^2, 10^3, \\ldots, 10^7\\) y represéntalo junto con la cota de Schoenfeld dividida por \\(\\pi(x)\\). ¿Qué observas?\nLa constante de Legendre a mano. Considera el ajuste \\(\\frac{x}{\\pi(x)} \\approx \\log x - A\\). Escribe la suma de cuadrados \\(S(A) = \\sum_{i=1}^{n} (z_i - A)^2\\), con \\(z_i = \\log x_i - x_i/\\pi(x_i)\\), deriva respecto de \\(A\\) e iguala a cero. Comprueba que se obtiene \\(\\hat A = \\bar z\\), la media de los \\(z_i\\). Después calcula \\(\\hat A\\) con R usando los valores de la rejilla \\(x_i\\) entre \\(10^2\\) y \\(10^5\\), y entre \\(10^2\\) y \\(10^6\\), y compáralos con el valor obtenido hasta \\(10^7\\). ¿Cómo cambia \\(\\hat A\\) al ampliar el rango de \\(x\\)?\nOrtogonalidad de los residuos. Sea \\(\\hat\\beta = (\\hat a, \\hat b)^{\\mathsf T}\\) la solución de las ecuaciones normales \\(X^{\\mathsf T} X \\hat\\beta = X^{\\mathsf T} \\mathbf{y}\\), y sea \\(\\mathbf{e} = \\mathbf{y} - X\\hat\\beta\\) el vector de residuos. Demuestra que \\(X^{\\mathsf T}\\mathbf{e} = \\mathbf{0}\\), es decir, que el residuo es ortogonal a las dos columnas de \\(X\\). Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a \\(x/\\pi(x)\\).\nErrores relativos. Repite el ajuste no lineal \\(\\pi(x) \\approx x/(\\log x - A)\\) minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con \\(x \\le 10^5\\) y con \\(x \\le 10^6\\). Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos \\(\\hat A\\) del rango de \\(x\\)?\n\n\n\n1.1.10 Para saber más\n\nB. Mazur y W. Stein, Prime Numbers and the Riemann Hypothesis (Cambridge University Press, 2016) (Mazur y Stein 2016): una introducción directa a los primos y a la hipótesis de Riemann, con muchas gráficas calculadas por ordenador y con muy pocos prerrequisitos.\nJ. Derbyshire, Prime Obsession (Joseph Henry Press, 2003) (Derbyshire 2003), y D. Rockmore, Stalking the Riemann Hypothesis (Vintage, 2006) (Rockmore 2006): dos libros divulgativos, con contenido histórico y matemático, sobre Riemann y su hipótesis.\nH. Cramér, «On the order of magnitude of the difference between consecutive prime numbers» (Acta Arithmetica, 1936) (Cramér 1936): el trabajo clásico que propone pensar los primos mediante un modelo aleatorio, en el que cada entero \\(n\\) es «primo» con probabilidad \\(1/\\log n\\). Es un puente natural entre los primos y la probabilidad que estudiaremos en los capítulos siguientes.\nT. Tao, «Probabilistic models and heuristics for the primes» (notas del curso 254A, 2015) (Tao 2015): notas de nivel avanzado sobre los modelos probabilísticos de los primos.\nS. Boca, «The prime number theorem: Explorations in R» (blog, 2019) (Boca 2019), y T. C. Petersen, «Calculate Prime Numbers and Plot Them» (cuaderno de Python del curso Applied Statistics, Niels Bohr Institute, 2023) (Petersen 2023): dos ejemplos breves de cómo explorar el teorema de los números primos con R y con Python.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos",
+    "href": "01_datos_descriptiva_visualizacion.html#tipos-de-datos-cualitativos-cuantitativos-discretos-y-continuos",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.2 Tipos de datos: cualitativos, cuantitativos, discretos y continuos",
+    "text": "1.2 Tipos de datos: cualitativos, cuantitativos, discretos y continuos",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#tablas-de-frecuencias",
+    "href": "01_datos_descriptiva_visualizacion.html#tablas-de-frecuencias",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.3 Tablas de frecuencias",
+    "text": "1.3 Tablas de frecuencias",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos",
+    "href": "01_datos_descriptiva_visualizacion.html#representaciones-gráficas-barras-histogramas-diagramas-de-caja-y-nubes-de-puntos",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.4 Representaciones gráficas: barras, histogramas, diagramas de caja y nubes de puntos",
+    "text": "1.4 Representaciones gráficas: barras, histogramas, diagramas de caja y nubes de puntos",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#medidas-de-posición-media-mediana-moda-y-cuantiles",
+    "href": "01_datos_descriptiva_visualizacion.html#medidas-de-posición-media-mediana-moda-y-cuantiles",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.5 Medidas de posición: media, mediana, moda y cuantiles",
+    "text": "1.5 Medidas de posición: media, mediana, moda y cuantiles",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico",
+    "href": "01_datos_descriptiva_visualizacion.html#medidas-de-dispersión-rango-varianza-desviación-típica-y-rango-intercuartílico",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.6 Medidas de dispersión: rango, varianza, desviación típica y rango intercuartílico",
+    "text": "1.6 Medidas de dispersión: rango, varianza, desviación típica y rango intercuartílico",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#descripción-conjunta-de-dos-variables",
+    "href": "01_datos_descriptiva_visualizacion.html#descripción-conjunta-de-dos-variables",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.7 Descripción conjunta de dos variables",
+    "text": "1.7 Descripción conjunta de dos variables",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#covarianza-y-correlación-empírica",
+    "href": "01_datos_descriptiva_visualizacion.html#covarianza-y-correlación-empírica",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.8 Covarianza y correlación empírica",
+    "text": "1.8 Covarianza y correlación empírica",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#introducción-al-análisis-exploratorio-de-datos",
+    "href": "01_datos_descriptiva_visualizacion.html#introducción-al-análisis-exploratorio-de-datos",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.9 Introducción al análisis exploratorio de datos",
+    "text": "1.9 Introducción al análisis exploratorio de datos",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#visualización-con-r",
+    "href": "01_datos_descriptiva_visualizacion.html#visualización-con-r",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.10 Visualización con R",
+    "text": "1.10 Visualización con R",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#informes-reproducibles-con-rmarkdown-o-quarto",
+    "href": "01_datos_descriptiva_visualizacion.html#informes-reproducibles-con-rmarkdown-o-quarto",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.11 Informes reproducibles con RMarkdown o Quarto",
+    "text": "1.11 Informes reproducibles con RMarkdown o Quarto",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos_descriptiva_visualizacion.html#práctica-de-r-asociada",
+    "href": "01_datos_descriptiva_visualizacion.html#práctica-de-r-asociada",
+    "title": "1  Datos, estadística descriptiva y visualización",
+    "section": "1.12 Práctica de R asociada",
+    "text": "1.12 Práctica de R asociada\n\n\n\n\n\nBoca, Simina. 2019. The prime number theorem: Explorations in R. Simina blog. https://siminab.github.io/2019/06/22/the-prime-number-theorem-explorations-in-r/.\n\n\nCastelvecchi, Davide. 2026. Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis. Nature, 660, 13–14. https://www.nature.com/articles/d41586-026-03812-7.\n\n\nCramér, Harald. 1936. «On the order of magnitude of the difference between consecutive prime numbers». Acta Arithmetica 2 (1): 23-46. https://doi.org/10.4064/aa-2-1-23-46.\n\n\nDerbyshire, John. 2003. Prime Obsession: Bernhard Riemann and the Greatest Unsolved Problem in Mathematics. Joseph Henry Press.\n\n\nLemke Oliver, Robert J., y Kannan Soundararajan. 2016. «Unexpected biases in the distribution of consecutive primes». Proceedings of the National Academy of Sciences 113 (31): E4446-54. https://doi.org/10.1073/pnas.1605366113.\n\n\nMaynard, James. 2015. «Small gaps between primes». Annals of Mathematics 181 (1): 383-413. https://doi.org/10.4007/annals.2015.181.1.7.\n\n\nMazur, Barry, y William Stein. 2016. Prime Numbers and the Riemann Hypothesis. Cambridge University Press. https://wstein.org/books/rh/.\n\n\nMoskowitz, Clara. 2026. The AI Riemann hypothesis proof is true, independent mathematicians confirm. Scientific American. https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/.\n\n\nPetersen, Troels C. 2023. Calculate Prime Numbers and Plot Them. Cuaderno de Python del curso Applied Statistics, Niels Bohr Institute. https://github.com/AppliedStatisticsNBI/AppStat2023/blob/main/Week0/CalcAndPlotPrimeNumbers_original.ipynb.\n\n\nRiemann, Bernhard. 1859. «Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse». Monatsberichte der Königlichen Preussischen Akademie der Wissenschaften zu Berlin, 671-80.\n\n\nRockmore, Dan. 2006. Stalking the Riemann Hypothesis: The Quest to Find the Hidden Law of Prime Numbers. Vintage.\n\n\nSchoenfeld, Lowell. 1976. «Sharper Bounds for the Chebyshev Functions \\(\\theta(x)\\) and \\(\\psi(x)\\). II». Mathematics of Computation 30 (134): 337-60. https://doi.org/10.2307/2005976.\n\n\nTao, Terence. 2015. 254A, Supplement 4: Probabilistic models and heuristics for the primes (optional). Blog What’s new. https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/.\n\n\nZhang, Yitang. 2014. «Bounded gaps between primes». Annals of Mathematics 179 (3): 1121-74. https://doi.org/10.4007/annals.2014.179.3.7.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, estadística descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html",
+    "href": "02_experimentos_aleatorios_probabilidad.html",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "",
+    "text": "2.1 Bloque introductorio: álgebras, \\(\\sigma\\)-álgebras, medida e integrales\n¿Qué significa que algo tenga probabilidad \\(1/2\\) o \\(0{,}05\\)? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.\nComo en los apuntes de MAT3, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es entender las ideas. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en Probabilidad.\nEn MAT3, un suceso era «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y \\(2^6=64\\) subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en \\([0,1]\\)? ¿Podemos seguir diciendo que cualquier subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir de qué sucesos podemos hablar.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales",
+    "href": "02_experimentos_aleatorios_probabilidad.html#bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "",
+    "text": "2.1.1 Álgebras de Boole de sucesos\nMotivación. Con los sucesos hacemos operaciones: «ocurre \\(A\\) o \\(B\\)», «ocurren \\(A\\) y \\(B\\)», «no ocurre \\(A\\)». Si \\(A\\) y \\(B\\) son sucesos de los que sabemos hablar, queremos poder hablar también de esos sucesos combinados. Una álgebra de sucesos es precisamente una colección de sucesos que no se sale de sí misma al hacer estas operaciones.\nEjemplo. Lanzamos un dado y solo nos interesa si sale par o impar. Los sucesos de los que podemos hablar son: «nada», «par», «impar» y «cualquier resultado»: \\[\n\\mathcal{A}=\\bigl\\{\\emptyset,\\ \\{2,4,6\\},\\ \\{1,3,5\\},\\ \\Omega\\bigr\\},\\qquad \\Omega=\\{1,2,3,4,5,6\\}.\n\\] El complementario de «par» es «impar», la unión de «par» e «impar» es \\(\\Omega\\), y su intersección es \\(\\emptyset\\). La colección está cerrada: operando con sus elementos nunca salimos de ella. En cambio, no podemos hablar de «sale un 2», porque esa información no la tenemos.\n\nDefinición 2.1 (Álgebra de Boole de sucesos) Sea \\(\\Omega\\) un espacio muestral. Un álgebra de sucesos (o álgebra de Boole) sobre \\(\\Omega\\) es una familia \\(\\mathcal{A}\\) de subconjuntos de \\(\\Omega\\) tal que:\n\n\\(\\Omega\\in\\mathcal{A}\\);\nsi \\(A\\in\\mathcal{A}\\), entonces \\(A^c\\in\\mathcal{A}\\);\nsi \\(A,B\\in\\mathcal{A}\\), entonces \\(A\\cup B\\in\\mathcal{A}\\).\n\n\nPor qué importa. Un álgebra es la lista de sucesos a los que tiene sentido asignar probabilidades cuando la información es finita. Si conocemos \\(P(A)\\), conocemos \\(P(A^c)=1-P(A)\\), y si conocemos \\(P(A)\\) y \\(P(B)\\) podemos combinarlas.\nLas operaciones son las de MAT3: si \\(A,B\\subseteq\\Omega\\),\n\n\\(A\\cup B\\): suceso unión; ocurre \\(A\\) o \\(B\\);\n\\(A\\cap B\\): suceso intersección; ocurre \\(A\\) y \\(B\\);\n\\(A^c\\): suceso complementario; no ocurre \\(A\\);\n\\(A-B=A\\cap B^c\\): suceso diferencia; ocurre \\(A\\) y no \\(B\\).\n\nDe la definición se deduce que un álgebra contiene \\(\\emptyset=\\Omega^c\\) y es cerrada por intersecciones y diferencias, porque \\(A\\cap B=(A^c\\cup B^c)^c\\).\nPropiedades de las operaciones (MAT3, Tema 0):\n\nConmutativas: \\(A\\cup B=B\\cup A\\), \\(A\\cap B=B\\cap A\\).\nAsociativas: \\(A\\cup(B\\cup C)=(A\\cup B)\\cup C\\), \\(A\\cap(B\\cap C)=(A\\cap B)\\cap C\\).\nDistributivas: \\(A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)\\), \\(A\\cup(B\\cap C)=(A\\cup B)\\cap(A\\cup C)\\).\nDoble complementario: \\((A^c)^c=A\\).\nLeyes de De Morgan: \\[\n(A\\cup B)^c=A^c\\cap B^c,\\qquad (A\\cap B)^c=A^c\\cup B^c .\n\\]\n\n\n\n\n\n\n\nTipIntuición: De Morgan\n\n\n\n«No ocurre (A o B)» significa «no ocurre A y no ocurre B». «No ocurre (A y B)» significa «falla A o falla B». Al negar, la «o» se convierte en «y», y la «y» en «o».\n\n\nEjemplo. En el dado, \\(A=\\{2,4,6\\}\\) (par) y \\(B=\\{4,5,6\\}\\) (mayor que 3). «No es par ni mayor que 3» es \\((A\\cup B)^c=\\{1,3\\}\\), que coincide con \\(A^c\\cap B^c=\\{1,3,5\\}\\cap\\{1,2,3\\}\\).\n\nOmega &lt;- 1:6\nA &lt;- c(2, 4, 6)\nB &lt;- c(4, 5, 6)\nsetdiff(Omega, union(A, B))                        # (A ∪ B)^c\n\n[1] 1 3\n\nintersect(setdiff(Omega, A), setdiff(Omega, B))    # A^c ∩ B^c\n\n[1] 1 3\n\n\n\n\n\n\n\n\nNotaDemostración\n\n\n\n\n\nSea \\(\\omega\\in\\Omega\\). Entonces \\(\\omega\\in(A\\cup B)^c\\) si y solo si \\(\\omega\\notin A\\cup B\\), es decir, \\(\\omega\\notin A\\) y \\(\\omega\\notin B\\), es decir, \\(\\omega\\in A^c\\cap B^c\\). La segunda ley se obtiene aplicando la primera a \\(A^c\\) y \\(B^c\\) y tomando complementarios.\n\n\n\n\n\n2.1.2 Álgebra frente a \\(\\sigma\\)-álgebra\nMotivación. Imaginemos que lanzamos una moneda hasta que sale cara y anotamos cuántos lanzamientos hacen falta. El espacio muestral es \\(\\Omega=\\{1,2,3,\\ldots\\}\\), infinito. Sucesos como «hacen falta más de 10 lanzamientos» o «el número de lanzamientos es par» se describen juntando infinitos resultados. Un álgebra solo garantiza que podemos juntar un número finito de sucesos; necesitamos poder juntar también infinitos (numerables).\n\nDefinición 2.2 (\\(\\sigma\\)-álgebra) Una \\(\\sigma\\)-álgebra sobre \\(\\Omega\\) es un álgebra \\(\\mathcal{F}\\) que además es cerrada por uniones numerables: si \\(A_1,A_2,A_3,\\ldots\\in\\mathcal{F}\\), entonces \\[\n\\bigcup_{n=1}^{\\infty}A_n\\in\\mathcal{F}.\n\\]\n\n\n\n\n\n\n\nTipIdea clave: ¿para qué sirve una \\(\\sigma\\)-álgebra?\n\n\n\nUna \\(\\sigma\\)-álgebra es el catálogo de sucesos del experimento: la lista de preguntas del tipo «¿ha ocurrido esto?» a las que podremos responder con una probabilidad. Si \\(\\Omega\\) es finito o numerable, el catálogo puede ser todo \\(2^\\Omega\\) (todos los subconjuntos). Si \\(\\Omega\\) es continuo, como \\([0,1]\\), hay subconjuntos tan raros que no se les puede asignar una probabilidad coherente, y el catálogo tiene que ser más pequeño.\n\n\nEjemplos pequeños. Sea \\(\\Omega=\\{1,2,3,4\\}\\).\n\nTrivial: \\(\\mathcal{F}_0=\\{\\emptyset,\\Omega\\}\\). No observamos nada; solo sabemos que el experimento se ha hecho.\nGenerada por un suceso: si solo observamos si ocurre \\(A=\\{1,2\\}\\), el catálogo es \\[\n\\sigma(A)=\\{\\emptyset,\\ \\{1,2\\},\\ \\{3,4\\},\\ \\Omega\\}.\n\\]\nGenerada por una partición: si distinguimos tres bloques \\(\\{1\\}\\), \\(\\{2,3\\}\\) y \\(\\{4\\}\\), el catálogo son todas las uniones de algunos bloques: \\(2^3=8\\) sucesos.\nConjunto de partes: \\(2^\\Omega\\), con \\(2^4=16\\) sucesos, el catálogo completo.\n\n\n# Catálogos de sucesos en Ω = {1,2,3,4}: cada fila es un suceso; un cuadro oscuro indica que el resultado pertenece al suceso\ndibujar_catalogo &lt;- function(sucesos, titulo) {\n  m &lt;- sapply(sucesos, function(S) as.integer(1:4 %in% S))\n  image(1:4, seq_along(sucesos), m, col = c(\"grey92\", \"steelblue\"), axes = FALSE,\n        xlab = \"\", ylab = \"\", main = titulo)\n  axis(1, at = 1:4, labels = 1:4, tick = FALSE)\n  box()\n}\nop &lt;- par(mfrow = c(1, 3), mar = c(2, 1, 3, 1))\ndibujar_catalogo(list(integer(0), 1:4), \"Trivial (2 sucesos)\")\ndibujar_catalogo(list(integer(0), c(1, 2), c(3, 4), 1:4), \"Generada por {1,2} (4)\")\ndibujar_catalogo(as.list(0:15) |&gt; lapply(function(k) which(as.logical(intToBits(k)[1:4]))),\n                 \"Conjunto de partes (16)\")\n\n\n\n\n\n\n\npar(op)\n\nSi \\(\\Omega\\) es finito, álgebra y \\(\\sigma\\)-álgebra son lo mismo: solo hay un número finito de subconjuntos, y cualquier unión numerable se reduce a una finita. La diferencia solo aparece con infinitos sucesos.\n\nDefinición 2.3 (\\(\\sigma\\)-álgebra generada) Dada una familia \\(\\mathcal{C}\\) de subconjuntos de \\(\\Omega\\), la \\(\\sigma\\)-álgebra generada por \\(\\mathcal{C}\\), \\(\\sigma(\\mathcal{C})\\), es el catálogo más pequeño que contiene a \\(\\mathcal{C}\\) y es una \\(\\sigma\\)-álgebra: lo que se obtiene partiendo de \\(\\mathcal{C}\\) y añadiendo complementarios y uniones numerables tantas veces como haga falta.\n\n\n\n2.1.3 La \\(\\sigma\\)-álgebra de Borel\nMotivación. Elegimos un punto al azar en \\([0,1]\\). Las preguntas naturales son del tipo «¿cae entre \\(a\\) y \\(b\\)?», es decir, sucesos que son intervalos. Queremos un catálogo que contenga todos los intervalos y que sea una \\(\\sigma\\)-álgebra.\n\nDefinición 2.4 (\\(\\sigma\\)-álgebra de Borel en \\(\\mathbb{R}\\)) La \\(\\sigma\\)-álgebra de Borel de \\(\\mathbb{R}\\), \\(\\mathcal{B}(\\mathbb{R})\\), es la \\(\\sigma\\)-álgebra generada por los intervalos abiertos. Sus elementos se llaman borelianos.\n\n\n\n\n\n\n\nTipIntuición\n\n\n\nLos borelianos son los conjuntos que se pueden construir a partir de intervalos pegando, cortando y quitando trozos, incluso infinitas veces. En este curso, todos los subconjuntos de \\(\\mathbb{R}\\) que encontraremos son borelianos: intervalos de cualquier tipo, puntos, \\(\\mathbb{Q}\\), \\(\\mathbb{Z}\\), uniones de intervalos…\n\n\nPor ejemplo, \\([a,b]\\) se obtiene como intersección de los intervalos abiertos \\(\\bigl(a-\\tfrac1n,\\,b+\\tfrac1n\\bigr)\\), cada vez más ajustados, y \\(\\{a\\}=[a,a]\\).\nEn \\(\\mathbb{R}^2\\) la idea es la misma cambiando intervalos por rectángulos: \\(\\mathcal{B}(\\mathbb{R}^2)\\) se genera a partir de los rectángulos abiertos y contiene discos, polígonos y regiones delimitadas por curvas sencillas. Igual en \\(\\mathbb{R}^n\\).\n\n\n2.1.4 Medida de Lebesgue y conjuntos Lebesgue-medibles\nMotivación. Si elegimos un punto al azar en \\([0,1]\\), la probabilidad de caer en un intervalo debería ser su longitud: caer en \\((0{,}2;\\,0{,}7)\\) tiene probabilidad \\(0{,}5\\). La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.\n\nDefinición 2.5 (Medida de Lebesgue (idea)) La medida de Lebesgue \\(\\lambda\\) asigna a cada boreliano su longitud, área o volumen. En \\(\\mathbb{R}\\): \\[\n\\lambda\\bigl((a,b)\\bigr)=\\lambda\\bigl([a,b]\\bigr)=b-a .\n\\]\n\nIdeas básicas:\n\nun punto tiene longitud cero, y cualquier conjunto numerable, como \\(\\mathbb{Q}\\), también: \\(\\lambda(\\mathbb{Q})=0\\), aunque los racionales estén por todas partes;\nsi juntamos trozos que no se solapan, la longitud total es la suma de las longitudes;\nmover un conjunto no cambia su longitud.\n\nConjuntos no medibles. ¿Se puede asignar una longitud a todos los subconjuntos de \\(\\mathbb{R}\\) respetando estas ideas? No. Existen subconjuntos tan extraños que no tienen una longitud coherente; el ejemplo clásico es el conjunto de Vitali, que solo mencionamos.\nPor qué no tomamos \\(2^\\Omega\\) en \\([0,1]\\). Si \\(\\Omega=[0,1]\\), no podemos considerar sucesos todos los subconjuntos, porque a algunos no se les puede asignar una probabilidad que se comporte como la longitud. Por eso nos quedamos con los borelianos, \\(\\mathcal{F}=\\mathcal{B}([0,1])\\): un catálogo suficientemente grande para todo lo que necesitamos y en el que la longitud funciona bien.\n\n\n\n2.1.5 Relación con la teoría de la medida\nEn teoría de la medida se estudian funciones que asignan un «tamaño» a los conjuntos de una \\(\\sigma\\)-álgebra: longitudes, áreas, masas… Una probabilidad es un caso particular: un tamaño normalizado, de modo que el total vale 1.\n\n\n\n\n\n\nTipIdea clave\n\n\n\nUn espacio de probabilidad \\((\\Omega,\\mathcal{F},P)\\) es un espacio de medida en el que \\(P(\\Omega)=1\\). La medida de Lebesgue en \\([0,1]\\) es, precisamente, la probabilidad de elegir un punto al azar en \\([0,1]\\).\n\n\n\n\n\n2.1.6 Integral de Riemann frente a integral de Lebesgue\nMotivación. El área bajo una curva se puede calcular de dos maneras: cortándola en franjas verticales o en franjas horizontales.\n\n\n\n\n\nIzquierda: Riemann, franjas verticales (se parte el eje x). Derecha: Lebesgue, franjas horizontales (se parte el eje y). En ambos casos el área total es la suma de las franjas.\n\n\n\n\n\nRiemann parte el dominio (eje \\(x\\)) en trozos pequeños y suma «altura \\(\\times\\) anchura» de cada franja vertical.\nLebesgue parte el recorrido (eje \\(y\\)) en niveles y suma «altura \\(\\times\\) longitud del trozo donde la función supera ese nivel» de cada franja horizontal.\n\n\nn &lt;- 8\nh &lt;- 1 / n\nriemann &lt;- sum(f((seq_len(n) - 0.5) * h) * h)\ny &lt;- seq(0, 1, length.out = n + 1)\n# longitud horizontal a la altura y_k: de sqrt(y_k) a 1\nlebesgue &lt;- sum((1 - sqrt(y[-1])) * (y[-1] - y[-(n + 1)]))\nc(Riemann = riemann, Lebesgue = lebesgue, Exacta = 1 / 3)\n\n  Riemann  Lebesgue    Exacta \n0.3320312 0.2793698 0.3333333 \n\n\n¿Por qué otra integral? Porque la de Riemann falla con funciones muy irregulares. La función de Dirichlet en \\([0,1]\\) vale 1 en los racionales y 0 en los irracionales. En cualquier trozo del eje \\(x\\), por pequeño que sea, hay racionales e irracionales, así que las franjas verticales tienen siempre altura máxima 1 y mínima 0: Riemann no puede decidir el área. Con franjas horizontales sí: la función vale 1 solo en los racionales, que tienen longitud 0, y 0 en el resto. El área es 0.\n\n\n\n\n\n\nTipIdea clave: conexión con la esperanza\n\n\n\nLa esperanza de una variable aleatoria será un área calculada «a lo Lebesgue», midiendo con la probabilidad \\(P\\) en lugar de con la longitud: \\(\\mathrm{E}(X)=\\int_\\Omega X\\,dP\\). Para una variable discreta, \\(\\mathrm{E}(X)=\\sum_x x\\,P(X=x)\\): cada valor \\(x\\) se multiplica por la probabilidad de los resultados donde \\(X\\) vale \\(x\\). Lo veremos en el capítulo 3.\n\n\n\n# Longitud de un intervalo estimada por simulación: proporción de puntos uniformes que caen en (a, b)\nset.seed(23206)\na &lt;- 0.2; b &lt;- 0.7\nfor (N in c(100, 1000, 10000, 100000)) {\n  u &lt;- runif(N)\n  cat(\"N =\", N, \"  proporción en (a,b) =\", mean(u &gt; a & u &lt; b), \"\\n\")\n}\n\nN = 100   proporción en (a,b) = 0.5 \nN = 1000   proporción en (a,b) = 0.499 \nN = 10000   proporción en (a,b) = 0.5079 \nN = 1e+05   proporción en (a,b) = 0.49956 \n\nb - a   # longitud exacta\n\n[1] 0.5\n\n\nLa proporción simulada se acerca a la longitud \\(0{,}5\\) al aumentar \\(N\\): es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.\n\n\n2.1.7 Ejercicios del bloque introductorio\n\nEn el dado, describid con palabras el catálogo de sucesos si solo observamos si el resultado es mayor que 4 o no. ¿Cuántos sucesos tiene?\nSea \\(\\Omega=\\{a,b,c\\}\\). ¿Es \\(\\mathcal{A}=\\{\\emptyset,\\{a\\},\\{b,c\\},\\Omega\\}\\) un álgebra? ¿Y \\(\\{\\emptyset,\\{a\\},\\{b\\},\\Omega\\}\\)? Explicadlo con las operaciones.\nExplicad con vuestras palabras la diferencia entre un álgebra y una \\(\\sigma\\)-álgebra, y por qué en un \\(\\Omega\\) finito no hay diferencia.\nComprobad con el dado y \\(A=\\{2,4,6\\}\\), \\(B=\\{4,5,6\\}\\) la segunda ley de De Morgan.\nExplicad por qué \\(\\{a\\}\\) y \\([a,b]\\) son borelianos.\n¿Qué longitud tiene \\(\\mathbb{Q}\\cap[0,1]\\)? ¿Qué significa eso para la función de Dirichlet?\nRepetid el dibujo de franjas verticales y horizontales con \\(f(x)=x\\) en \\([0,1]\\). ¿Dan las dos lo mismo?\nEstimad con runif el área del disco \\(\\{(x,y):x^2+y^2\\le1\\}\\) lanzando puntos al azar en el cuadrado \\([-1,1]^2\\) y comparadla con \\(\\pi\\).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#experimentos-aleatorios",
+    "href": "02_experimentos_aleatorios_probabilidad.html#experimentos-aleatorios",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.2 Experimentos aleatorios",
+    "text": "2.2 Experimentos aleatorios\nPregunta. ¿Qué tienen en común lanzar un dado, medir el tiempo de espera de un autobús o elegir un mensaje al azar? Que antes de hacerlo no sabemos el resultado, pero sí sabemos qué resultados son posibles.\nExperimento aleatorio: experimento que repetido en las mismas condiciones puede dar resultados diferentes, pero que a largo plazo son predecibles.\nEjemplo. Tirar un dado de 6 caras y anotar el número de puntos de la cara superior.\nSuceso elemental: cada uno de los posibles resultados del experimento aleatorio.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#espacio-muestral",
+    "href": "02_experimentos_aleatorios_probabilidad.html#espacio-muestral",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.3 Espacio muestral",
+    "text": "2.3 Espacio muestral\nEspacio muestral: el conjunto \\(\\Omega\\) formado por todos los sucesos elementales del experimento aleatorio.\nEn el dado, \\(\\Omega=\\{1,2,3,4,5,6\\}\\).\nEjemplo (\\(n\\)-grama). Un \\(n\\)-grama de una palabra es un grupo de \\(n\\) letras consecutivas (contando los blancos de inicio y final, marcados «_»). Para la palabra «_Baleares_», el espacio muestral al escoger un 3-grama al azar es \\[\n\\Omega=\\{\\_Ba, Bal, ale, lea, ear, are, res, es\\_\\}.\n\\] Los 3-gramas que contienen una \\(l\\) forman el suceso \\(\\{Bal, ale, lea\\}\\).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#sucesos-y-operaciones-con-sucesos",
+    "href": "02_experimentos_aleatorios_probabilidad.html#sucesos-y-operaciones-con-sucesos",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.4 Sucesos y operaciones con sucesos",
+    "text": "2.4 Sucesos y operaciones con sucesos\nSuceso: un subconjunto del espacio muestral que pertenece al catálogo \\(\\mathcal{F}\\). Si \\(\\Omega\\) es finito o numerable, el catálogo es \\(2^\\Omega\\), todos los subconjuntos, como en MAT3.\n\nSuceso seguro o cierto: \\(\\Omega\\). Suceso imposible o vacío: \\(\\emptyset\\).\nConjunto de partes \\(2^\\Omega\\): todos los subconjuntos de \\(\\Omega\\). Si \\(|\\Omega|=n\\), tiene \\(2^n\\) elementos.\nSucesos incompatibles (o disjuntos): \\(A\\cap B=\\emptyset\\).\n\nEjemplo (género). Estudiantes de la clase: \\(\\Omega\\); mujeres: \\(A\\); zurdos: \\(B\\). Entonces \\(A\\cup B\\) son las mujeres o los zurdos, \\(A\\cap B\\) las mujeres zurdas, \\(A^c\\) los hombres y \\(A-B\\) las mujeres no zurdas. \\(A\\) y \\(B\\) no son, en general, incompatibles.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales",
+    "href": "02_experimentos_aleatorios_probabilidad.html#las-sigma-álgebras-de-sucesos-relación-con-los-conjuntos-medibles-y-ejemplos-elementales",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.5 Las \\(\\sigma\\)-álgebras de sucesos: relación con los conjuntos medibles y ejemplos elementales",
+    "text": "2.5 Las \\(\\sigma\\)-álgebras de sucesos: relación con los conjuntos medibles y ejemplos elementales\nResumen del bloque introductorio:\n\n\n\n\n\n\n\n\nEspacio \\(\\Omega\\)\nCatálogo de sucesos habitual\nComentario\n\n\n\n\nFinito o numerable\n\\(2^\\Omega\\)\nTodos los subconjuntos son sucesos\n\n\nCualquiera\n\\(\\{\\emptyset,\\Omega\\}\\)\n\\(\\sigma\\)-álgebra trivial: no observamos nada\n\n\n\\(\\mathbb{R}\\)\n\\(\\mathcal{B}(\\mathbb{R})\\)\nGenerada por los intervalos\n\n\n\\(\\mathbb{R}^n\\)\n\\(\\mathcal{B}(\\mathbb{R}^n)\\)\nGenerada por los rectángulos\n\n\n\nComo la longitud solo se asigna a los conjuntos medibles, la probabilidad solo se asigna a los sucesos del catálogo \\(\\mathcal{F}\\).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#axiomas-de-probabilidad",
+    "href": "02_experimentos_aleatorios_probabilidad.html#axiomas-de-probabilidad",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.6 Axiomas de probabilidad",
+    "text": "2.6 Axiomas de probabilidad\nMotivación. La probabilidad debe comportarse como una frecuencia a largo plazo: un número entre 0 y 1, que vale 1 para el suceso seguro, y que se suma cuando juntamos sucesos que no pueden ocurrir a la vez.\n\n# Frecuencia relativa de \"sale un 6\" en lanzamientos sucesivos de un dado\nset.seed(6)\nlanz &lt;- sample(1:6, 2000, replace = TRUE)\nfreq &lt;- cumsum(lanz == 6) / seq_along(lanz)\nplot(freq, type = \"l\", col = \"steelblue4\", lwd = 2, ylim = c(0, 0.5),\n     xlab = \"Número de lanzamientos\", ylab = \"Frecuencia relativa de 6\")\nabline(h = 1 / 6, col = \"firebrick\", lty = 2, lwd = 2)\nlegend(\"topright\", \"1/6\", col = \"firebrick\", lty = 2, lwd = 2, bty = \"n\")\n\n\n\n\n\n\n\n\n\nDefinición 2.6 (Axiomas de Kolmogorov) Sea \\(\\mathcal{F}\\) una \\(\\sigma\\)-álgebra de sucesos sobre \\(\\Omega\\). Una probabilidad es una aplicación \\(P:\\mathcal{F}\\to[0,1]\\) tal que:\n\n\\(P(A)\\ge 0\\) para todo \\(A\\in\\mathcal{F}\\);\n\\(P(\\Omega)=1\\);\n\\(\\sigma\\)-aditividad: si \\(A_1,A_2,\\ldots\\in\\mathcal{F}\\) son disjuntos dos a dos, \\[\nP\\Bigl(\\bigcup_{n=1}^{\\infty}A_n\\Bigr)=\\sum_{n=1}^{\\infty}P(A_n).\n\\] La terna \\((\\Omega,\\mathcal{F},P)\\) es un espacio de probabilidad.\n\n\nEn MAT3, con \\(\\Omega\\) finito, bastaba sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.\nSi \\(a\\in\\Omega\\), escribiremos \\(P(a)\\) en lugar de \\(P(\\{a\\})\\).\nEjemplo (grupos sanguíneos). Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): \\(A: 46\\%\\); \\(B: 7{,}5\\%\\); \\(AB: 3{,}5\\%\\); \\(O: 43\\%\\). La probabilidad de que un donante no sea del grupo \\(O\\) es \\[\nP(\\{\\mbox{O}\\}^c)=P(\\mbox{A})+P(\\mbox{B})+P(\\mbox{AB})=0{,}57 .\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#consecuencias-básicas-de-los-axiomas",
+    "href": "02_experimentos_aleatorios_probabilidad.html#consecuencias-básicas-de-los-axiomas",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.7 Consecuencias básicas de los axiomas",
+    "text": "2.7 Consecuencias básicas de los axiomas\nDe los tres axiomas salen las reglas de cálculo habituales. Todas tienen una lectura sencilla con un dibujo: el complementario es «lo que falta para llegar a 1»; la unión cuenta dos veces la intersección, y por eso hay que restarla una vez.\n\nProposición 2.1 (Consecuencias de los axiomas) Para sucesos \\(A,B\\in\\mathcal{F}\\):\n\n\\(P(\\emptyset)=0\\).\nAditividad finita: si \\(A_1,\\ldots,A_n\\) son disjuntos dos a dos, \\(P(A_1\\cup\\cdots\\cup A_n)=P(A_1)+\\cdots+P(A_n)\\).\n\\(P(A^c)=1-P(A)\\).\n\\(P(A-B)=P(A)-P(A\\cap B)\\).\nMonotonía: si \\(B\\subseteq A\\), entonces \\(P(B)\\le P(A)\\).\n\\(0\\le P(A)\\le 1\\).\n\\(P(A\\cup B)=P(A)+P(B)-P(A\\cap B)\\).\n\\(P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(A\\cap B)-P(A\\cap C)-P(B\\cap C)+P(A\\cap B\\cap C)\\).\n\n\n\n\n\n\n\n\nNotaDemostración\n\n\n\n\n\n\n\\(A\\) y \\(A^c\\) son disjuntos y su unión es \\(\\Omega\\), luego \\(P(A)+P(A^c)=1\\).\n\\(A=(A-B)\\cup(A\\cap B)\\) es unión disjunta.\n\\(A\\cup B=(A-B)\\cup(B-A)\\cup(A\\cap B)\\) es unión disjunta; con (4), \\(P(A\\cup B)=P(A)-P(A\\cap B)+P(B)-P(A\\cap B)+P(A\\cap B)\\).\nse obtiene de (3) con \\(A=\\Omega\\); (5) de (4); (6) de (5) con \\(A\\subseteq\\Omega\\). (2) y (8) siguen el mismo tipo de razonamiento que en MAT3 (Tema 1).\n\n\n\n\nEjemplo (dos controles). El \\(0{,}1\\%\\) de los conductores da positivo en cocaína (\\(A\\)), el \\(1\\%\\) en cannabis (\\(B\\)) y el \\(1{,}05\\%\\) en alguno de los dos. Entonces \\(P((A\\cup B)^c)=1-0{,}0105=0{,}9895\\) y \\(P(A\\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005\\).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#modelos-equiprobables",
+    "href": "02_experimentos_aleatorios_probabilidad.html#modelos-equiprobables",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.8 Modelos equiprobables",
+    "text": "2.8 Modelos equiprobables\nSi \\(\\Omega\\) es finito y todos sus resultados son equiprobables, basta contar (regla de Laplace): \\[\nP(A)=\\frac{|A|}{|\\Omega|}=\\frac{\\text{casos favorables}}{\\text{casos posibles}}.\n\\]\n\n\n\n\n\n\nNotaDemostración\n\n\n\n\n\nSi hay \\(N=|\\Omega|\\) resultados equiprobables, cada uno tiene probabilidad \\(1/N\\), porque suman 1. Si \\(A\\) tiene \\(k\\) resultados, \\(P(A)=k/N\\).\n\n\n\nEjemplo. Dado equilibrado, «par»: \\(P(\\{2,4,6\\})=3/6=1/2\\).\n\n\n\n\n\n\nAdvertenciaCuidado\n\n\n\nLos resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma (\\(A: 18{,}7\\%\\); \\(E: 26{,}1\\%\\); \\(I: 25{,}7\\%\\); \\(O: 24{,}4\\%\\); \\(U: 5{,}1\\%\\)), se suman sus probabilidades: \\(P(\\{E,O\\})=0{,}261+0{,}244=0{,}505\\).\n\n\nVersión continua. Si elegimos un punto al azar en una región \\(\\Omega\\subset\\mathbb{R}^n\\), la probabilidad es «tamaño favorable partido por tamaño total»: \\(P(A)=\\lambda(A)/\\lambda(\\Omega)\\), con longitudes, áreas o volúmenes.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#técnicas-elementales-de-conteo",
+    "href": "02_experimentos_aleatorios_probabilidad.html#técnicas-elementales-de-conteo",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.9 Técnicas elementales de conteo",
+    "text": "2.9 Técnicas elementales de conteo\nPara usar Laplace hay que contar. Antes de elegir fórmula, dos preguntas: ¿importa el orden?, ¿se permiten repeticiones?\n\n\n\n\n\n\n\n\n\nTipo de selección\n¿Orden?\n¿Repetición?\nNúmero\n\n\n\n\nVariaciones sin repetición\nSí\nNo\n\\(\\dfrac{n!}{(n-k)!}\\)\n\n\nVariaciones con repetición\nSí\nSí\n\\(n^k\\)\n\n\nCombinaciones\nNo\nNo\n\\(\\dbinom{n}{k}=\\dfrac{n!}{k!(n-k)!}\\)\n\n\nCombinaciones con repetición\nNo\nSí\n\\(\\dbinom{n+k-1}{k}\\)\n\n\nPermutaciones\nSí, se usan todos\nNo\n\\(n!\\)\n\n\nPermutaciones con repetición\nSí, se usan todos\nMultiplicidades \\(n_1,\\ldots,n_m\\)\n\\(\\dfrac{n!}{n_1!\\cdots n_m!}\\)\n\n\n\n\nchoose(7, 5)                     # Combinaciones: equipos de 5 entre 7 jugadores\n\n[1] 21\n\nfactorial(3) / factorial(3 - 2)  # Variaciones sin repetición\n\n[1] 6\n\n3^2                              # Variaciones con repetición\n\n[1] 9\n\nfactorial(3)                     # Permutaciones\n\n[1] 6\n\n\n\nfrom math import comb, perm, factorial\nprint(comb(7, 5), perm(3, 2), factorial(3))\n\n21 6 6",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#probabilidad-condicionada",
+    "href": "02_experimentos_aleatorios_probabilidad.html#probabilidad-condicionada",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.10 Probabilidad condicionada",
+    "text": "2.10 Probabilidad condicionada\nMotivación. En una clase de 50 estudiantes (20 hombres y 30 mujeres), 18 mujeres llevan gafas. Si elegimos un estudiante al azar, ¿cuál es la probabilidad de que lleve gafas? ¿Y si sabemos que es mujer? La información cambia el grupo de referencia: ya no miramos los 50 estudiantes, sino solo las 30 mujeres, y \\(18/30\\).\nProbabilidad condicionada: dados \\(A\\) y \\(B\\) con \\(P(A)&gt;0\\), la probabilidad de \\(B\\) sabiendo que ocurre \\(A\\) es \\[\nP(B\\mid A)=\\frac{P(A\\cap B)}{P(A)} .\n\\]\nEjemplo (gafas). Con \\(M\\) «ser mujer» y \\(G\\) «llevar gafas», si además 15 hombres llevan gafas: \\[\nP(G\\mid M)=\\frac{18/50}{30/50}=\\frac{18}{30},\\qquad P(M\\mid G)=\\frac{18/50}{33/50}=\\frac{18}{33}.\n\\] Cambiar el orden cambia la pregunta: en \\(P(B\\mid A)\\) se supone ocurrido \\(A\\).\nPor qué importa. Condicionar es «reducir el espacio muestral» a \\(A\\). La probabilidad condicionada cumple también los axiomas de Kolmogorov, y de la definición sale la regla del producto: \\(P(A\\cap B)=P(A)\\,P(B\\mid A)\\).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#independencia-de-sucesos",
+    "href": "02_experimentos_aleatorios_probabilidad.html#independencia-de-sucesos",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.11 Independencia de sucesos",
+    "text": "2.11 Independencia de sucesos\nDos sucesos \\(A\\) y \\(B\\) son independientes si saber que ocurre uno no cambia la probabilidad del otro: \\[\nP(A\\cap B)=P(A)\\,P(B).\n\\]\n\n\n\n\n\n\nAdvertenciaIndependencia no es incompatibilidad\n\n\n\nSi \\(A\\) y \\(B\\) son incompatibles, que ocurra uno impide el otro: es mucha información, lo contrario de independencia. Solo podrían ser ambas cosas si alguno tiene probabilidad cero.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#fórmula-de-la-probabilidad-total",
+    "href": "02_experimentos_aleatorios_probabilidad.html#fórmula-de-la-probabilidad-total",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.12 Fórmula de la probabilidad total",
+    "text": "2.12 Fórmula de la probabilidad total\nMotivación. A veces la probabilidad de \\(B\\) depende de en qué «caso» estamos: el mensaje tiene error o no, el cliente es de un tipo u otro. Si los casos forman una partición de \\(\\Omega\\) (lo cubren todo y no se solapan), basta promediar las probabilidades de \\(B\\) en cada caso, pesadas por la probabilidad del caso.\n\nTeorema 2.1 (Teorema de la probabilidad total) Si \\(A_1,\\ldots,A_n\\) es una partición de \\(\\Omega\\) con \\(P(A_i)&gt;0\\) y \\(B\\) es un suceso, \\[\nP(B)=\\sum_{i=1}^{n}P(A_i)\\,P(B\\mid A_i).\n\\]\n\n\n\n\n\n\n\nNotaDemostración\n\n\n\n\n\n\\(B=\\bigcup_i(B\\cap A_i)\\) es unión disjunta, luego \\(P(B)=\\sum_i P(B\\cap A_i)\\), y cada término es \\(P(A_i)P(B\\mid A_i)\\).",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#teorema-de-bayes",
+    "href": "02_experimentos_aleatorios_probabilidad.html#teorema-de-bayes",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.13 Teorema de Bayes",
+    "text": "2.13 Teorema de Bayes\nMotivación. Sabemos la probabilidad de que la alarma suene si hay un error, pero lo que observamos es la alarma y queremos saber si hay error. Bayes permite invertir el condicionamiento.\n\nTeorema 2.2 (Teorema de Bayes) Con las mismas hipótesis y \\(P(B)&gt;0\\), \\[\nP(A_j\\mid B)=\\frac{P(A_j)\\,P(B\\mid A_j)}{\\sum_{i=1}^{n}P(A_i)\\,P(B\\mid A_i)} .\n\\]\n\nEjemplo (alarma de error). La probabilidad de error es \\(0{,}005\\); la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces \\[\nP(A)=0{,}005\\cdot0{,}99+0{,}995\\cdot0{,}05=0{,}0547,\\qquad\nP(E\\mid A)=\\frac{0{,}005\\cdot0{,}99}{0{,}0547}\\approx0{,}0905 .\n\\] Aunque la alarma detecta casi todos los errores, solo un 9 % de las alarmas corresponden a errores, porque los mensajes correctos son muchísimos más.\n\np_error &lt;- 0.005\np_alarma &lt;- p_error * 0.99 + (1 - p_error) * 0.05\np_alarma\n\n[1] 0.0547\n\np_error * 0.99 / p_alarma\n\n[1] 0.0904936\n\n\n\np_error = 0.005\np_alarma = p_error * 0.99 + (1 - p_error) * 0.05\nprint(round(p_alarma, 4), round(p_error * 0.99 / p_alarma, 4))\n\n0.0547 0.0905",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas",
+    "href": "02_experimentos_aleatorios_probabilidad.html#aplicaciones-tests-diagnósticos-fiabilidad-urnas-dados-cartas-problema-del-cumpleaños-y-paradojas",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.14 Aplicaciones: tests diagnósticos, fiabilidad, urnas, dados, cartas, problema del cumpleaños y paradojas",
+    "text": "2.14 Aplicaciones: tests diagnósticos, fiabilidad, urnas, dados, cartas, problema del cumpleaños y paradojas",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#ejercicios-propuestos",
+    "href": "02_experimentos_aleatorios_probabilidad.html#ejercicios-propuestos",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.15 Ejercicios propuestos",
+    "text": "2.15 Ejercicios propuestos",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "02_experimentos_aleatorios_probabilidad.html#bibliografía-del-capítulo",
+    "href": "02_experimentos_aleatorios_probabilidad.html#bibliografía-del-capítulo",
+    "title": "2  Experimentos aleatorios y probabilidad elemental",
+    "section": "2.16 Bibliografía del capítulo",
+    "text": "2.16 Bibliografía del capítulo\nVéase Blitzstein y Hwang (2019). \n\n\n\n\nBlitzstein, Joseph K., y Jessica Hwang. 2019. Introduction to Probability. 2.ª ed. CRC Press.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Experimentos aleatorios y probabilidad elemental</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html",
+    "href": "03_variables_aleatorias_distribuciones.html",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "",
+    "text": "3.1 Variable aleatoria como función sobre el espacio muestral",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#definición-formal-de-variable-aleatoria-real-como-aplicación-medible",
+    "href": "03_variables_aleatorias_distribuciones.html#definición-formal-de-variable-aleatoria-real-como-aplicación-medible",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.2 Definición formal de variable aleatoria real como aplicación medible",
+    "text": "3.2 Definición formal de variable aleatoria real como aplicación medible",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#interpretación-de-la-condición-de-medibilidad",
+    "href": "03_variables_aleatorias_distribuciones.html#interpretación-de-la-condición-de-medibilidad",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.3 Interpretación de la condición de medibilidad",
+    "text": "3.3 Interpretación de la condición de medibilidad",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#distribución-de-una-variable-aleatoria",
+    "href": "03_variables_aleatorias_distribuciones.html#distribución-de-una-variable-aleatoria",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.4 Distribución de una variable aleatoria",
+    "text": "3.4 Distribución de una variable aleatoria",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#función-de-distribución",
+    "href": "03_variables_aleatorias_distribuciones.html#función-de-distribución",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.5 Función de distribución",
+    "text": "3.5 Función de distribución",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#variables-aleatorias-discretas",
+    "href": "03_variables_aleatorias_distribuciones.html#variables-aleatorias-discretas",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.6 Variables aleatorias discretas",
+    "text": "3.6 Variables aleatorias discretas",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#variables-aleatorias-continuas",
+    "href": "03_variables_aleatorias_distribuciones.html#variables-aleatorias-continuas",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.7 Variables aleatorias continuas",
+    "text": "3.7 Variables aleatorias continuas",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#función-de-probabilidad-y-función-de-densidad",
+    "href": "03_variables_aleatorias_distribuciones.html#función-de-probabilidad-y-función-de-densidad",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.8 Función de probabilidad y función de densidad",
+    "text": "3.8 Función de probabilidad y función de densidad",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#esperanza-matemática",
+    "href": "03_variables_aleatorias_distribuciones.html#esperanza-matemática",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.9 Esperanza matemática",
+    "text": "3.9 Esperanza matemática",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#varianza-y-desviación-típica",
+    "href": "03_variables_aleatorias_distribuciones.html#varianza-y-desviación-típica",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.10 Varianza y desviación típica",
+    "text": "3.10 Varianza y desviación típica",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#cuantiles-de-una-distribución",
+    "href": "03_variables_aleatorias_distribuciones.html#cuantiles-de-una-distribución",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.11 Cuantiles de una distribución",
+    "text": "3.11 Cuantiles de una distribución",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#transformaciones-sencillas-de-variables-aleatorias",
+    "href": "03_variables_aleatorias_distribuciones.html#transformaciones-sencillas-de-variables-aleatorias",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.12 Transformaciones sencillas de variables aleatorias",
+    "text": "3.12 Transformaciones sencillas de variables aleatorias",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias_distribuciones.html#uso-de-r-para-calcular-simular-y-visualizar-distribuciones",
+    "href": "03_variables_aleatorias_distribuciones.html#uso-de-r-para-calcular-simular-y-visualizar-distribuciones",
+    "title": "3  Variables aleatorias y distribuciones",
+    "section": "3.13 Uso de R para calcular, simular y visualizar distribuciones",
+    "text": "3.13 Uso de R para calcular, simular y visualizar distribuciones",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias y distribuciones</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html",
+    "href": "04_modelos_probabilisticos_basicos.html",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "",
+    "text": "4.1 Distribución de Bernoulli",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#distribución-binomial",
+    "href": "04_modelos_probabilisticos_basicos.html#distribución-binomial",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.2 Distribución binomial",
+    "text": "4.2 Distribución binomial",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#distribución-geométrica",
+    "href": "04_modelos_probabilisticos_basicos.html#distribución-geométrica",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.3 Distribución geométrica",
+    "text": "4.3 Distribución geométrica",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#distribución-de-poisson-y-procesos-de-poisson",
+    "href": "04_modelos_probabilisticos_basicos.html#distribución-de-poisson-y-procesos-de-poisson",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.4 Distribución de Poisson y procesos de Poisson",
+    "text": "4.4 Distribución de Poisson y procesos de Poisson",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#distribución-uniforme-discreta-y-continua",
+    "href": "04_modelos_probabilisticos_basicos.html#distribución-uniforme-discreta-y-continua",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.5 Distribución uniforme discreta y continua",
+    "text": "4.5 Distribución uniforme discreta y continua",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#distribución-exponencial",
+    "href": "04_modelos_probabilisticos_basicos.html#distribución-exponencial",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.6 Distribución exponencial",
+    "text": "4.6 Distribución exponencial",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#distribución-normal",
+    "href": "04_modelos_probabilisticos_basicos.html#distribución-normal",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.7 Distribución normal",
+    "text": "4.7 Distribución normal",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#aproximaciones-entre-distribuciones",
+    "href": "04_modelos_probabilisticos_basicos.html#aproximaciones-entre-distribuciones",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.8 Aproximaciones entre distribuciones",
+    "text": "4.8 Aproximaciones entre distribuciones",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#modelización-de-situaciones-reales-sencillas",
+    "href": "04_modelos_probabilisticos_basicos.html#modelización-de-situaciones-reales-sencillas",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.9 Modelización de situaciones reales sencillas",
+    "text": "4.9 Modelización de situaciones reales sencillas",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas",
+    "href": "04_modelos_probabilisticos_basicos.html#comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.10 Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas",
+    "text": "4.10 Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos_probabilisticos_basicos.html#práctica-de-r-asociada",
+    "href": "04_modelos_probabilisticos_basicos.html#práctica-de-r-asociada",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.11 Práctica de R asociada",
+    "text": "4.11 Práctica de R asociada",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html",
+    "href": "05_variables_conjuntas_correlacion.html",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "",
+    "text": "5.1 Pares de variables aleatorias",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#distribuciones-conjuntas-sencillas",
+    "href": "05_variables_conjuntas_correlacion.html#distribuciones-conjuntas-sencillas",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.2 Distribuciones conjuntas sencillas",
+    "text": "5.2 Distribuciones conjuntas sencillas",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#distribuciones-marginales",
+    "href": "05_variables_conjuntas_correlacion.html#distribuciones-marginales",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.3 Distribuciones marginales",
+    "text": "5.3 Distribuciones marginales",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#independencia-de-variables-aleatorias",
+    "href": "05_variables_conjuntas_correlacion.html#independencia-de-variables-aleatorias",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.4 Independencia de variables aleatorias",
+    "text": "5.4 Independencia de variables aleatorias",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#esperanza-de-funciones-de-variables-aleatorias",
+    "href": "05_variables_conjuntas_correlacion.html#esperanza-de-funciones-de-variables-aleatorias",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.5 Esperanza de funciones de variables aleatorias",
+    "text": "5.5 Esperanza de funciones de variables aleatorias",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#covarianza",
+    "href": "05_variables_conjuntas_correlacion.html#covarianza",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.6 Covarianza",
+    "text": "5.6 Covarianza",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#correlación",
+    "href": "05_variables_conjuntas_correlacion.html#correlación",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.7 Correlación",
+    "text": "5.7 Correlación",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#interpretación-matemática-y-estadística-de-la-correlación",
+    "href": "05_variables_conjuntas_correlacion.html#interpretación-matemática-y-estadística-de-la-correlación",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.8 Interpretación matemática y estadística de la correlación",
+    "text": "5.8 Interpretación matemática y estadística de la correlación",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#correlación-y-causalidad",
+    "href": "05_variables_conjuntas_correlacion.html#correlación-y-causalidad",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.9 Correlación y causalidad",
+    "text": "5.9 Correlación y causalidad",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#ejemplos-simulados-y-datos-reales",
+    "href": "05_variables_conjuntas_correlacion.html#ejemplos-simulados-y-datos-reales",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.10 Ejemplos simulados y datos reales",
+    "text": "5.10 Ejemplos simulados y datos reales",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_variables_conjuntas_correlacion.html#práctica-de-r-asociada",
+    "href": "05_variables_conjuntas_correlacion.html#práctica-de-r-asociada",
+    "title": "5  Variables aleatorias conjuntas, dependencia y correlación",
+    "section": "5.11 Práctica de R asociada",
+    "text": "5.11 Práctica de R asociada",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables aleatorias conjuntas, dependencia y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html",
+    "href": "06_simulacion_montecarlo_resultados_limite.html",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "",
+    "text": "6.1 Simulación de experimentos aleatorios",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#generación-de-variables-aleatorias-con-r",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#generación-de-variables-aleatorias-con-r",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.2 Generación de variables aleatorias con R",
+    "text": "6.2 Generación de variables aleatorias con R",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#método-de-monte-carlo",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#método-de-monte-carlo",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.3 Método de Monte Carlo",
+    "text": "6.3 Método de Monte Carlo",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#estimación-de-probabilidades-mediante-simulación",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#estimación-de-probabilidades-mediante-simulación",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.4 Estimación de probabilidades mediante simulación",
+    "text": "6.4 Estimación de probabilidades mediante simulación",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#error-de-simulación",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#error-de-simulación",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.5 Error de simulación",
+    "text": "6.5 Error de simulación",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#media-muestral",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#media-muestral",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.6 Media muestral",
+    "text": "6.6 Media muestral",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#distribución-empírica",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#distribución-empírica",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.7 Distribución empírica",
+    "text": "6.7 Distribución empírica",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#ley-de-los-grandes-números-interpretación-y-simulación",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#ley-de-los-grandes-números-interpretación-y-simulación",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.8 Ley de los grandes números: interpretación y simulación",
+    "text": "6.8 Ley de los grandes números: interpretación y simulación",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#teorema-central-del-límite-interpretación-y-simulación",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#teorema-central-del-límite-interpretación-y-simulación",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.9 Teorema central del límite: interpretación y simulación",
+    "text": "6.9 Teorema central del límite: interpretación y simulación",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#aproximación-normal",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#aproximación-normal",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.10 Aproximación normal",
+    "text": "6.10 Aproximación normal",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#introducción-a-la-variabilidad-muestral",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#introducción-a-la-variabilidad-muestral",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.11 Introducción a la variabilidad muestral",
+    "text": "6.11 Introducción a la variabilidad muestral",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#introducción-intuitiva-a-la-inferencia-estadística",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#introducción-intuitiva-a-la-inferencia-estadística",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.12 Introducción intuitiva a la inferencia estadística",
+    "text": "6.12 Introducción intuitiva a la inferencia estadística",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_simulacion_montecarlo_resultados_limite.html#práctica-de-r-asociada",
+    "href": "06_simulacion_montecarlo_resultados_limite.html#práctica-de-r-asociada",
+    "title": "6  Simulación, Monte Carlo e introducción a resultados límite",
+    "section": "6.13 Práctica de R asociada",
+    "text": "6.13 Práctica de R asociada",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Simulación, Monte Carlo e introducción a resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "Referencias",
+    "section": "",
+    "text": "Blitzstein, Joseph K., and Jessica Hwang. 2019. Introduction to\nProbability. 2nd ed. CRC Press.\n\n\nBoca, Simina. 2019. The Prime Number Theorem: Explorations in\nR. Simina blog. https://siminab.github.io/2019/06/22/the-prime-number-theorem-explorations-in-r/.\n\n\nCastelvecchi, Davide. 2026. Mathematicians Astounded by\nAI and Human-Written Proofs of Iconic Riemann\nHypothesis. Nature, 660, 13–14. https://www.nature.com/articles/d41586-026-03812-7.\n\n\nCramér, Harald. 1936. “On the Order of Magnitude of the Difference\nBetween Consecutive Prime Numbers.” Acta Arithmetica 2\n(1): 23–46. https://doi.org/10.4064/aa-2-1-23-46.\n\n\nDerbyshire, John. 2003. Prime Obsession: Bernhard\nRiemann and the Greatest Unsolved Problem in\nMathematics. Joseph Henry Press.\n\n\nLemke Oliver, Robert J., and Kannan Soundararajan. 2016.\n“Unexpected Biases in the Distribution of Consecutive\nPrimes.” Proceedings of the National Academy of Sciences\n113 (31): E4446–54. https://doi.org/10.1073/pnas.1605366113.\n\n\nMaynard, James. 2015. “Small Gaps Between Primes.”\nAnnals of Mathematics 181 (1): 383–413. https://doi.org/10.4007/annals.2015.181.1.7.\n\n\nMazur, Barry, and William Stein. 2016. Prime Numbers and the\nRiemann Hypothesis. Cambridge University Press. https://wstein.org/books/rh/.\n\n\nMoskowitz, Clara. 2026. The AI Riemann\nHypothesis Proof Is True, Independent Mathematicians Confirm.\nScientific American. https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/.\n\n\nPetersen, Troels C. 2023. Calculate Prime Numbers and Plot\nThem. Cuaderno de Python del curso Applied Statistics, Niels Bohr\nInstitute. https://github.com/AppliedStatisticsNBI/AppStat2023/blob/main/Week0/CalcAndPlotPrimeNumbers_original.ipynb.\n\n\nRiemann, Bernhard. 1859. “Ueber Die Anzahl Der Primzahlen Unter\nEiner Gegebenen Grösse.” Monatsberichte Der\nKöniglichen Preussischen Akademie Der Wissenschaften Zu\nBerlin, 671–80.\n\n\nRockmore, Dan. 2006. Stalking the Riemann Hypothesis:\nThe Quest to Find the Hidden Law of Prime Numbers. Vintage.\n\n\nSchoenfeld, Lowell. 1976. “Sharper Bounds for the\nChebyshev Functions θ(x) and ψ(x).\nII.” Mathematics of Computation 30 (134):\n337–60. https://doi.org/10.2307/2005976.\n\n\nTao, Terence. 2015. 254A, Supplement 4: Probabilistic\nModels and Heuristics for the Primes (Optional). Blog What’s new.\nhttps://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/.\n\n\nZhang, Yitang. 2014. “Bounded Gaps Between Primes.”\nAnnals of Mathematics 179 (3): 1121–74. https://doi.org/10.4007/annals.2014.179.3.7.",
+    "crumbs": [
+      "Referencias"
+    ]
+  }
+]
