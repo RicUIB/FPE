@@ -1,0 +1,63 @@
+---
+title: "Taller 1: ¿cómo se reparten los primos? Estadística descriptiva con R"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** una sesión de clase (unos 50 minutos), en grupos de dos o tres personas. **Entrega:** este mismo archivo `.qmd` compilado a HTML o PDF, al final de la sesión.
+**Material:** capítulo 1 del libro. **Objetivo:** practicar las herramientas de la estadística descriptiva con un conjunto de datos «matemático» y formular conjeturas a partir de los datos.
+
+## Parte 0. Preparación (5 minutos)
+
+Copiad la función `criba()` del capítulo 1 y generad los primos hasta $10^6$:
+
+```{r}
+criba <- function(N) {
+  m <- (N - 1) %/% 2
+  marcado <- rep(TRUE, m)
+  k <- 1L
+  while ((2 * k + 1)^2 <= N) {
+    p <- 2 * k + 1
+    if (marcado[k]) marcado[seq.int((p^2 - 1) %/% 2, m, by = p)] <- FALSE
+    k <- k + 1L
+  }
+  c(2L, 2L * which(marcado) + 1L)
+}
+primos <- criba(10^6)
+length(primos)
+```
+
+## Parte 1. Una variable cualitativa: el resto módulo 4 (10 minutos)
+
+1. Todo primo impar es de la forma $4k+1$ o $4k+3$. ¿Por qué?
+2. Construid la tabla de frecuencias absolutas y relativas de `primos %% 4` para los primos impares, y su diagrama de barras.
+3. Calculad, para cada $x$ de la rejilla `x <- seq(1000, 10^6, by = 1000)`, la diferencia $\pi_3(x)-\pi_1(x)$ entre el número de primos $\le x$ de cada tipo, y representadla. ¿Qué signo predomina? (Es el **sesgo de Chebyshev**.)
+
+## Parte 2. Una variable cuantitativa: las distancias (15 minutos)
+
+4. Calculad las distancias `d <- diff(primos)`. Calculad la media, la mediana, la moda, los cuartiles, la desviación típica (dividiendo por $n$) y el rango intercuartílico. ¿Es simétrica la distribución? Justificadlo con dos argumentos distintos.
+5. Dibujad el diagrama de barras de las distancias menores o iguales que $40$. ¿Qué distancias son más frecuentes que sus vecinas? Formulad una conjetura.
+6. Calculad la proporción de distancias que distan de la media $2$ o más desviaciones típicas, y comparadla con la cota de Chebyshev.
+
+## Parte 3. Dos variables: distancias consecutivas (15 minutos)
+
+7. Construid la tabla de contingencia de `d[-length(d)] %% 6` y `d[-1] %% 6` (restos de dos distancias consecutivas al dividir entre $6$), sin contar la primera distancia. Calculad las frecuencias condicionadas por filas.
+8. ¿Son empíricamente independientes los restos? Calculad el cociente entre la tabla observada y la que habría con independencia.
+9. Calculad la correlación entre $d_n$ y $d_{n+1}$. ¿Es coherente con lo que habéis visto en la tabla?
+
+## Parte 4. Conclusión (5 minutos)
+
+10. Escribid, en un máximo de cinco líneas, las dos conjeturas más interesantes que os sugieren los datos y cómo las comprobaríais con más primos.
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».

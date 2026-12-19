@@ -38,3 +38,11 @@ Thumbs.db
 /notas/
 *_solucion*.qmd
 *_soluciones*.qmd
+
+# Salidas compiladas de problemas y talleres (se generan en local)
+/problemas/**/*.html
+/problemas/**/*_files/
+/talleres/*.html
+/talleres/*_files/
+/practicas/**/*.html
+/practicas/**/*_files/

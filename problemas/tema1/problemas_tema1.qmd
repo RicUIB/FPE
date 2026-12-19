@@ -1,0 +1,79 @@
+---
+title: "Problemas del tema 1: datos, estadística descriptiva y visualización"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: false
+  pdf:
+    toc: false
+    include-in-header: ../../_unicode_latex.tex
+execute:
+  echo: true
+  eval: false
+---
+
+Los problemas están ordenados en cuatro bloques: **básicos** (cálculo y conceptos), **matemáticos** (demostraciones), **con R o Python** y **revisa a la IA**. Los cálculos se hacen con R (o Python), sin tablas. Cuando uses una función, explica qué calcula: no basta con dar el número.
+
+Se usan conjuntos de datos incluidos en R (`faithful`, `mtcars`, `iris`) y los números primos hasta $10^7$, que se obtienen con la criba del capítulo 1 del libro.
+
+## Problemas básicos
+
+**1.1.** Clasifica cada variable (cualitativa nominal u ordinal, cuantitativa discreta o continua) y di qué gráfico usarías para describirla: (a) número de cilindros de un coche (`mtcars$cyl`); (b) consumo en millas por galón (`mtcars$mpg`); (c) tipo de cambio, manual o automático (`mtcars$am`); (d) especie de una flor (`iris$Species`); (e) nota final de un estudiante (suspenso, aprobado, notable, sobresaliente); (f) resto de dividir un primo entre $6$.
+
+**1.2.** Con los datos $3, 7, 7, 2, 9, 4, 7, 5, 2, 8$, calcula a mano y después con R: la tabla de frecuencias absolutas, relativas y acumuladas; la media, la mediana y la moda; los cuartiles con la definición $Q(q)=x_{(\lceil nq\rceil)}$; la varianza $s^2$ (dividiendo por $n$) y la varianza muestral $\tilde s^{\,2}$ (dividiendo por $n-1$). ¿Cuál de las dos calcula `var()`?
+
+**1.3.** De una muestra de tamaño $n=20$ se sabe que $\sum x_i=140$ y $\sum x_i^2=1100$. Calcula la media, la varianza y la desviación típica. Si se añade un dato $x_{21}=7$, ¿cambia la media? ¿Y la varianza? Razona sin recalcular todo.
+
+**1.4.** Las temperaturas máximas de una semana, en grados Celsius, tienen media $22$ y desviación típica $3$. Calcula la media y la desviación típica en grados Fahrenheit ($F=1{,}8\,C+32$). ¿Cambia el coeficiente de correlación entre la temperatura y otra variable si se pasa de Celsius a Fahrenheit?
+
+**1.5.** Los tiempos de espera del géiser (`faithful$waiting`) se agrupan en las clases $[40,50)$, $[50,60)$, …, $[90,100)$. Construye la tabla de frecuencias agrupadas y el histograma en escala de densidad. Con los datos agrupados, ¿qué valor tomarías como estimación de la media? Compáralo con la media de los datos sin agrupar.
+
+**1.6.** En una tabla de contingencia de $2\times2$ con frecuencias $n_{11}=30$, $n_{12}=20$, $n_{21}=10$, $n_{22}=40$, calcula las frecuencias marginales, las condicionadas por filas y la tabla que habría si las variables fueran empíricamente independientes. ¿Hay asociación positiva o negativa?
+
+**1.7.** Dibuja un diagrama de caja de `mtcars$hp` (potencia) y explica qué valores aparecen como atípicos y por qué. ¿Qué coche es?
+
+## Problemas matemáticos
+
+**1.8.** Demuestra que la media es el único valor $a$ que minimiza $\sum_i(x_i-a)^2$, y que $\sum_i(x_i-\bar x)=0$.
+
+**1.9.** Demuestra que la mediana minimiza $\sum_i|x_i-a|$. ¿Es único el mínimo cuando $n$ es par? Da un ejemplo.
+
+**1.10.** Sea $y_i=a+bx_i$. Demuestra que $\bar y=a+b\bar x$ y $s_y=|b|\,s_x$, y que la mediana y los cuartiles se transforman igual que la media si $b>0$. ¿Qué ocurre si $b<0$?
+
+**1.11.** (Media de dos grupos.) Una muestra se divide en dos grupos de tamaños $n_1$ y $n_2$, con medias $\bar x_1$, $\bar x_2$ y varianzas $s_1^2$, $s_2^2$ (dividiendo por $n_j$). Demuestra que la media total es $\bar x=\frac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$ y que la varianza total es
+$$
+s^2=\frac{n_1s_1^2+n_2s_2^2}{n}+\frac{n_1(\bar x_1-\bar x)^2+n_2(\bar x_2-\bar x)^2}{n},
+$$
+es decir, «varianza dentro de los grupos más varianza entre los grupos».
+
+**1.12.** Demuestra la desigualdad de Chebyshev para datos: la proporción de datos con $|x_i-\bar x|\ge ks$ es como mucho $1/k^2$. Construye un conjunto de datos en el que se alcance la igualdad para $k=2$.
+
+**1.13.** Demuestra que $|r_{xy}|\le1$ usando la desigualdad de Cauchy–Schwarz, y que $r_{xy}=\pm1$ si y solo si los puntos están sobre una recta. Demuestra también que la recta de mínimos cuadrados $y=a+bx$ tiene pendiente $b=s_{xy}/s_x^2$ y pasa por $(\bar x,\bar y)$.
+
+**1.14.** Sea $F_n$ la función de distribución empírica de una muestra. Demuestra que es creciente, continua por la derecha, con límites $0$ y $1$, y que $Q(q)=\min\{x:F_n(x)\ge q\}$ es un dato de la muestra.
+
+## Problemas con R o Python
+
+**1.15.** (Los primos módulo 6.) Todo primo $p>3$ es de la forma $6k+1$ o $6k+5$. Para los primos entre $5$ y $10^7$, construye la tabla de frecuencias de $p \bmod 6$ y la tabla de contingencia del resto de $p_n$ y de $p_{n+1}$. ¿Hay un sesgo parecido al de los últimos dígitos? Explica por qué la distancia $p_{n+1}-p_n$ es múltiplo de $6$ si y solo si los dos restos coinciden.
+
+**1.16.** (Distancias por tramos.) Para cada tramo $[10^k,10^{k+1})$, $k=2,\ldots,6$, calcula la media, la mediana y la desviación típica de las distancias entre primos consecutivos, y la media de las distancias divididas por $\log p_n$. ¿Qué medida se estabiliza?
+
+**1.17.** (Correlación y relación no lineal.) Genera $x$ con `x <- seq(-1, 1, by = 0.01)` y $y=x^2$. Calcula la correlación. ¿Hay relación entre $x$ e $y$? ¿Qué mide exactamente la correlación?
+
+**1.18.** (La paradoja de Simpson.) R incluye `UCBAdmissions`, con solicitudes de admisión a seis departamentos de la Universidad de California en Berkeley (1973) por sexo. Calcula la proporción de admitidos por sexo en el total y en cada departamento. Explica por qué la conclusión cambia al desagregar.
+
+**1.19.** (El mismo análisis en Python.) Repite el problema 1.16 en Python, sin usar ningún resultado de R, con `numpy`. Comprueba que obtienes los mismos números.
+
+**1.20.** (Informe reproducible.) Escribe un informe breve en Quarto (una o dos páginas) que describa la variable `mpg` de `mtcars` y su relación con `wt` (peso). Incluye una tabla, dos gráficos, la correlación, y la declaración de uso de IA.
+
+## Revisa a la IA
+
+**1.21.** Un asistente de IA dice: «La media de las distancias entre primos hasta $10^7$ es $15{,}05$ y la mediana es $12$, así que la distribución es simétrica». Encuentra el error y justifica la respuesta correcta con un gráfico.
+
+**1.22.** Un asistente propone este código para la desviación típica: `sqrt(mean(x^2) - mean(x)^2)`. Compruébalo con `x <- 1e9 + c(1, 2, 3)`. ¿Qué ocurre? ¿Por qué? Propón un código mejor.
+
+**1.23.** Un asistente afirma: «Como la correlación entre el número de bomberos en un incendio y los daños causados es positiva, los bomberos causan daños». Explica el error y propón una variable que explique la correlación.
+
+**1.24.** Pide a un asistente de IA un histograma de `faithful$eruptions` con R. Comprueba si el gráfico que propone usa escala de frecuencias o de densidad, cuántas clases usa y si los ejes tienen nombre. Corrige lo que haga falta y declara el uso de la IA como pide la guía docente.

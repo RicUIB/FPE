@@ -1,0 +1,46 @@
+---
+title: "Taller 2: probabilidad por simulación y comprobación con la teoría"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** una sesión de clase (unos 50 minutos), en grupos de dos o tres personas. **Entrega:** este archivo `.qmd` compilado, al final de la sesión.
+**Material:** capítulo 2 del libro. **Objetivo:** calcular probabilidades de dos formas, con la teoría y con una simulación, y usar cada una para comprobar la otra. Es la herramienta básica para revisar cualquier cálculo, incluidos los de un asistente de IA.
+
+**Norma:** todas las simulaciones empiezan con `set.seed(23206)` y usan al menos $10\,000$ repeticiones.
+
+## Parte 1. Conteo (10 minutos)
+
+1. Se reparten 5 cartas de una baraja francesa de 52. Calculad con la regla de Laplace la probabilidad de obtener **exactamente una pareja**. Escribid el razonamiento de conteo.
+2. Simulad el reparto (`sample(rep(1:13, 4), 5)` da los valores de las cartas) y estimad la misma probabilidad. ¿Coinciden?
+3. Calculad el **error de simulación** aproximado, $\sqrt{\hat p(1-\hat p)/n}$, donde $\hat p$ es la proporción simulada y $n$ el número de repeticiones. ¿Está la diferencia entre teoría y simulación dentro de dos veces ese error?
+
+## Parte 2. Bayes (15 minutos)
+
+4. Una prueba tiene sensibilidad $0{,}95$ y especificidad $0{,}90$. Escribid una función `vpp(prev)` que calcule $P(E\mid+)$ en función de la prevalencia y dibujadla para prevalencias entre $0{,}001$ y $0{,}5$.
+5. Simulad una población de $100\,000$ personas con prevalencia $0{,}02$: primero decidid quién está enfermo y después el resultado de la prueba según su estado. Calculad la proporción de enfermos entre los positivos y comparadla con `vpp(0.02)`.
+6. ¿Qué prevalencia hace falta para que $P(E\mid+)\ge0{,}5$? Resolvedlo con `uniroot()`.
+
+## Parte 3. Independencia y primos (15 minutos)
+
+7. Sea $N=210=2\cdot3\cdot5\cdot7$. Para un entero elegido al azar en $\{1,\ldots,N\}$, comprobad con R, contando, que los sucesos «divisible por 2», «divisible por 3», «divisible por 5» y «divisible por 7» son mutuamente independientes (hay que comprobar todas las subfamilias).
+8. Repetid la comprobación con $N=200$. ¿Siguen siendo independientes? ¿Por qué?
+9. Estimad por simulación la probabilidad de que dos enteros al azar entre $1$ y $10^6$ sean coprimos y comparadla con $6/\pi^2$.
+
+## Parte 4. Sucesos infinitos (10 minutos)
+
+10. Simulad $10^5$ lanzamientos de un dado y contad en cuántas posiciones $n$ empiezan **dos seises seguidos**. ¿Crece ese número con la longitud de la simulación? ¿Qué dice el lema de Borel–Cantelli?
+11. Simulad el modelo de Cramér hasta $10^5$ y contad las parejas de «gemelos». Comparadlo con los gemelos reales hasta $10^5$.
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».
