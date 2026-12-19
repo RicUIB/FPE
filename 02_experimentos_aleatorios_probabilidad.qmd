@@ -4,6 +4,8 @@
 
 Como en los apuntes de MAT3, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es **entender las ideas**. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en *Probabilidad*.
 
+El orden del capítulo va **de lo general a lo particular**: primero el marco general (σ-álgebras, medidas y la definición de probabilidad de Kolmogorov) y después los modelos básicos (finitos, numerables y continuos), que aparecen como casos particulares. Los enunciados son exactos; cuando la demostración completa es técnica, se da una idea o un esquema y se remite a @garcianogales2008, que es el texto de referencia para la asignatura de Probabilidad.
+
 ## Bloque introductorio: álgebras, $\sigma$-álgebras, medida e integrales
 
 En MAT3, un suceso era «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y $2^6=64$ subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en $[0,1]$? ¿Podemos seguir diciendo que *cualquier* subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir **de qué sucesos podemos hablar**.
@@ -266,7 +268,7 @@ Si $A=\{x_1,x_2,\ldots\}\subseteq\mathbb{R}$ es numerable, $\lambda^*(A)=0$. En 
 Dado $\varepsilon>0$, recubrimos cada $x_n$ con el intervalo $\bigl(x_n-\varepsilon/2^{n+1},\,x_n+\varepsilon/2^{n+1}\bigr)$, de longitud $\varepsilon/2^n$. La longitud total es $\sum_n\varepsilon/2^n=\varepsilon$. Así $0\le\lambda^*(A)\le\varepsilon$ para todo $\varepsilon>0$.
 :::
 
-El resultado fundamental, que se demuestra en la asignatura de Probabilidad (o en cualquier texto de teoría de la medida, como @garcianogales2008 [cap. 3]), dice que la medida exterior sí es $\sigma$-aditiva sobre una $\sigma$-álgebra muy grande.
+El resultado fundamental, que se demuestra en la asignatura de Probabilidad con el teorema de extensión de Carathéodory [@garcianogales2008, cap. 3, teorema 3.2, p. 36], dice que la medida exterior sí es $\sigma$-aditiva sobre una $\sigma$-álgebra muy grande.
 
 ::: {#thm-lebesgue}
 ## Existencia y unicidad de la medida de Lebesgue
@@ -294,7 +296,7 @@ No existe ninguna medida $\mu$ definida sobre **todos** los subconjuntos de $[0,
 
 ::: {.callout-note collapse="true"}
 ## Demostración (ampliación)
-Decimos que $x\sim y$ si $x-y\in\mathbb{Q}$. Es una relación de equivalencia en $[0,1)$; con el axioma de elección, formamos un conjunto $V$ que contiene exactamente un elemento de cada clase. Para cada racional $q\in[0,1)$ sea $V_q=\{v+q \bmod 1 : v\in V\}$, la traslación de $V$ módulo $1$. Los conjuntos $V_q$ son disjuntos dos a dos (si $v+q\equiv v'+q'$, entonces $v\sim v'$, luego $v=v'$ y $q=q'$) y su unión es $[0,1)$ (todo $x$ es equivalente a algún $v\in V$, y $x-v \bmod 1$ es un racional de $[0,1)$). Si $\mu$ existiera, por invariancia todos los $V_q$ tendrían la misma medida $c$, y por $\sigma$-aditividad, al ser $\mathbb{Q}\cap[0,1)$ numerable,
+Seguimos el esquema de @garcianogales2008 [ejemplo 3.4, p. 36]. Decimos que $x\sim y$ si $x-y\in\mathbb{Q}$. Es una relación de equivalencia en $[0,1)$; con el axioma de elección, formamos un conjunto $V$ que contiene exactamente un elemento de cada clase. Para cada racional $q\in[0,1)$ sea $V_q=\{v+q \bmod 1 : v\in V\}$, la traslación de $V$ módulo $1$. Los conjuntos $V_q$ son disjuntos dos a dos (si $v+q\equiv v'+q'$, entonces $v\sim v'$, luego $v=v'$ y $q=q'$) y su unión es $[0,1)$ (todo $x$ es equivalente a algún $v\in V$, y $x-v \bmod 1$ es un racional de $[0,1)$). Si $\mu$ existiera, por invariancia todos los $V_q$ tendrían la misma medida $c$, y por $\sigma$-aditividad, al ser $\mathbb{Q}\cap[0,1)$ numerable,
 $$
 1=\mu([0,1))=\sum_{q\in\mathbb{Q}\cap[0,1)}c,
 $$
@@ -466,6 +468,32 @@ $$
 P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0{,}57 .
 $$
 
+### De lo general a lo particular: los modelos básicos
+
+La definición de Kolmogorov es completamente general. Los modelos que usaremos en el curso son casos particulares que se construyen a partir de ella.
+
+::: {#prp-probabilidad-discreta}
+## Probabilidades en un espacio numerable
+Sea $\Omega=\{\omega_1,\omega_2,\ldots\}$ finito o numerable y sean $p_1,p_2,\ldots\ge0$ con $\sum_i p_i=1$. Entonces
+$$
+P(A)=\sum_{i:\,\omega_i\in A}p_i,\qquad A\subseteq\Omega,
+$$
+es una probabilidad sobre $(\Omega,2^\Omega)$, y toda probabilidad sobre $(\Omega,2^\Omega)$ es de esta forma, con $p_i=P(\{\omega_i\})$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$P(A)\ge0$ y $P(\Omega)=\sum_ip_i=1$. Si $A_1,A_2,\ldots$ son disjuntos, cada $\omega_i$ de la unión está en exactamente uno de ellos, y como la serie es de términos no negativos podemos reordenarla: $P(\bigcup_nA_n)=\sum_n\sum_{i:\,\omega_i\in A_n}p_i=\sum_nP(A_n)$. Recíprocamente, si $P$ es una probabilidad, $A=\bigcup_{\omega_i\in A}\{\omega_i\}$ es una unión numerable disjunta y la $\sigma$-aditividad da la fórmula.
+:::
+
+De aquí salen los tres modelos básicos del curso:
+
+- **Finito equiprobable** (regla de Laplace): $\Omega$ finito y $p_i=1/|\Omega|$, de modo que $P(A)=|A|/|\Omega|$.
+- **Numerable**: por ejemplo, el número de lanzamientos hasta la primera cara, con $p_k=(1/2)^k$, $k\ge1$. No puede ser equiprobable (@prp-no-uniforme-N).
+- **Continuo uniforme**: $\Omega=[0,1]$, $\mathcal{F}=\mathcal{B}([0,1])$ y $P=\lambda$, la medida de Lebesgue (@thm-lebesgue). Aquí $P(\{\omega\})=0$ para todo $\omega$, así que $P$ **no** es de la forma anterior: las probabilidades continuas no se obtienen sumando puntos.
+
+En el capítulo 3 veremos que todas las probabilidades sobre $\mathbb{R}$ que usaremos son de uno de dos tipos: discretas (sumas de pesos, como aquí) o con densidad (integrales, como la uniforme).
+
 ## Consecuencias básicas de los axiomas
 
 De los tres axiomas salen las reglas de cálculo habituales. Todas tienen una lectura sencilla con un dibujo: el complementario es «lo que falta para llegar a 1»; la unión cuenta dos veces la intersección, y por eso hay que restarla una vez.
@@ -544,7 +572,7 @@ $$
 
 ::: {.callout-note collapse="true"}
 ## Demostración
-Por inducción sobre $n$. Para $n=2$ es la propiedad 7 de @prp-consecuencias. Si es cierta para $n$, aplicamos el caso $n=2$ a $B=A_1\cup\cdots\cup A_n$ y $A_{n+1}$: $P(B\cup A_{n+1})=P(B)+P(A_{n+1})-P\bigl(\bigcup_{i=1}^n(A_i\cap A_{n+1})\bigr)$, y desarrollamos el primer y el último término con la hipótesis de inducción. Los términos se agrupan exactamente como en la fórmula para $n+1$.
+Por inducción sobre $n$. Para $n=2$ es la propiedad 7 de @prp-consecuencias. Si es cierta para $n$, aplicamos el caso $n=2$ a $B=A_1\cup\cdots\cup A_n$ y $A_{n+1}$: $P(B\cup A_{n+1})=P(B)+P(A_{n+1})-P\bigl(\bigcup_{i=1}^n(A_i\cap A_{n+1})\bigr)$, y desarrollamos el primer y el último término con la hipótesis de inducción. Los términos se agrupan exactamente como en la fórmula para $n+1$. Los detalles están en @garcianogales2008 [problemas del cap. 3, p. 40].
 :::
 
 **Ejemplo: el problema de los sombreros (desarreglos).** $n$ personas dejan su sombrero y se les devuelve al azar. Sea $A_i$ el suceso «la persona $i$ recupera su sombrero». Para $k$ personas fijadas, $P(A_{i_1}\cap\cdots\cap A_{i_k})=(n-k)!/n!$, y hay $\binom nk$ formas de elegirlas, así que
@@ -738,7 +766,7 @@ La segunda igualdad es De Morgan: «no ocurren infinitos $A_n$» es lo mismo que
 
 ::: {.callout-note collapse="true"}
 ## Demostración
-(1) Para cada $n$, $\limsup_k A_k\subseteq\bigcup_{k\ge n}A_k$, luego, por la desigualdad de Boole, $P(\limsup_k A_k)\le\sum_{k\ge n}P(A_k)$. Esta es la cola de una serie convergente, que tiende a $0$ cuando $n\to\infty$.
+Véase también @garcianogales2008 [problema 3.10, p. 42]. (1) Para cada $n$, $\limsup_k A_k\subseteq\bigcup_{k\ge n}A_k$, luego, por la desigualdad de Boole, $P(\limsup_k A_k)\le\sum_{k\ge n}P(A_k)$. Esta es la cola de una serie convergente, que tiende a $0$ cuando $n\to\infty$.
 
 (2) Basta ver que $P\bigl(\bigcap_{k\ge n}A_k^c\bigr)=0$ para todo $n$, porque el complementario de $\limsup_k A_k$ es la unión de esos sucesos. Por independencia y por la desigualdad $1-x\le e^{-x}$, para $m\ge n$,
 $$
