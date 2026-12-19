@@ -1,0 +1,55 @@
+# Probabilidad: conteo y simulación {#sec-py-probabilidad}
+
+Lo mismo que el [capítulo 2 del manual de R](https://ricuib.github.io/FPE/manual-r/02_probabilidad.html).
+
+```{python}
+import numpy as np
+from math import comb, factorial, prod
+from itertools import product, combinations
+rng = np.random.default_rng(23206)
+```
+
+## Contar
+
+```{python}
+print(comb(52, 5), factorial(10))
+sumas = [a + b for a, b in product(range(1, 7), repeat=2)]
+print({s: sumas.count(s) / 36 for s in range(2, 7)})
+```
+
+## Simular
+
+En NumPy se simula todo de golpe, con vectores: `rng.integers(1, 7, size=n)` lanza $n$ dados (el extremo superior no se incluye).
+
+```{python}
+n = 10_000
+d1 = rng.integers(1, 7, n); d2 = rng.integers(1, 7, n)
+print(np.mean(d1 + d2 == 7), 1 / 6)
+```
+
+```{python}
+def coincide(k, rep):
+    dias = rng.integers(0, 365, size=(rep, k))
+    dias.sort(axis=1)
+    return np.mean((np.diff(dias, axis=1) == 0).any(axis=1))
+
+for k in range(10, 61, 10):
+    sim = coincide(k, 5000)
+    exacta = 1 - prod((365 - i) / 365 for i in range(k))
+    SE = np.sqrt(sim * (1 - sim) / 5000)
+    print(k, round(sim, 3), round(exacta, 3), "z =", round((sim - exacta) / SE, 2))
+```
+
+## Probabilidad condicionada
+
+```{python}
+N = 100_000
+enfermo = rng.random(N) < 0.02
+positivo = np.where(enfermo, rng.random(N) < 0.95, rng.random(N) < 0.10)
+print(enfermo[positivo].mean(), 0.02 * 0.95 / (0.02 * 0.95 + 0.98 * 0.10))
+```
+
+## Ejercicios
+
+1. Simula Monty Hall con vectores de NumPy, sin bucles.
+2. **Revisa a la IA.** Un asistente lanza un dado con `rng.integers(1, 6, n)` y obtiene una media cercana a $3$. ¿Qué error ha cometido?

@@ -1,0 +1,36 @@
+# Presentación {.unnumbered}
+
+Este manual acompaña al libro [Fundamentos de la Probabilidad y de la Estadística](https://ricuib.github.io/FPE/) y sigue su mismo índice: el capítulo $k$ del manual contiene las herramientas de R que se necesitan en el capítulo $k$ del libro. Hay un [manual paralelo de Python](https://ricuib.github.io/FPE/manual-python/) con los mismos capítulos.
+
+El libro usa sobre todo R base, para que se vea cada paso. Aquí usamos el **tidyverse** [@wickham2023], la colección de paquetes (readr, dplyr, tidyr, ggplot2, purrr…) con la que se trabaja hoy en día en análisis de datos con R.
+
+## Cómo usar este manual
+
+- **Leer código antes que memorizarlo.** El objetivo no es recordar la sintaxis, sino saber leer un fragmento de código, predecir qué hará y comprobar que lo hace. Es lo que tendréis que hacer con el código que os proponga un asistente de IA.
+- **Comprobar.** Cada resultado importante se comprueba de dos maneras: con la teoría y con una simulación, o con el tidyverse y con R base, o con R y con Python.
+- **Semilla fija.** Toda simulación empieza con `set.seed(23206)`.
+
+## Instalación
+
+Hace falta R, RStudio y Quarto (ver la práctica 1). Los paquetes del curso:
+
+```{r}
+#| eval: false
+install.packages(c("tidyverse", "palmerpenguins", "knitr"))
+```
+
+```{r}
+library(tidyverse)
+```
+
+## Los datos
+
+Los conjuntos de datos están en la carpeta [`datos/`](https://github.com/RicUIB/FPE/tree/main/datos) del repositorio, con su origen y licencia en `datos/LEEME.md`. Se pueden leer desde el ordenador (si se ha descargado el repositorio) o directamente desde la web:
+
+```{r}
+#| eval: false
+base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+ping <- read_csv(paste0(base, "pinguinos_palmer.csv"))
+```
+
+En este manual se leen con la ruta relativa `../datos/`.

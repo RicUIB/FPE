@@ -1,0 +1,59 @@
+# Inferencia básica {#sec-py-inferencia}
+
+Lo mismo que el [capítulo 7 del manual de R](https://ricuib.github.io/FPE/manual-r/07_inferencia.html). La regla del p-valor es la de la asignatura: $p<0{,}05$ se rechaza; $0{,}05\le p<0{,}1$, penumbra (ampliar el estudio); $p\ge0{,}1$ no se rechaza.
+
+```{python}
+import numpy as np
+import pandas as pd
+from scipy import stats
+rng = np.random.default_rng(23206)
+ping = pd.read_csv("../datos/pinguinos_palmer.csv")
+gentoo = ping.query("species == 'Gentoo'").body_mass_g.dropna().to_numpy()
+n = len(gentoo)
+```
+
+## Estimador, SE e intervalo para la media
+
+```{python}
+m, s = gentoo.mean(), gentoo.std(ddof=1)
+SE = s / np.sqrt(n)
+t = stats.t.ppf(0.975, n - 1)
+print(n, m, s, SE)
+print(m - t * SE, m + t * SE)
+print(stats.ttest_1samp(gentoo, 5000).confidence_interval())
+```
+
+## Cobertura por simulación
+
+```{python}
+cubre = 0
+for _ in range(1000):
+    x = rng.normal(10, 3, 20)
+    lo, hi = stats.ttest_1samp(x, 10).confidence_interval()
+    cubre += lo <= 10 <= hi
+print(cubre / 1000)
+```
+
+## Proporción
+
+```{python}
+sexo = ping.sex.dropna()
+x, n2 = (sexo == "female").sum(), len(sexo)
+r = stats.binomtest(x, n2, p=0.5)
+print(x / n2, r.proportion_ci(method="exact"), r.pvalue)
+```
+
+## Contrastes
+
+```{python}
+print(stats.ttest_1samp(gentoo, 5000))
+ad = ping.query("species == 'Adelie'").dropna(subset=["sex", "body_mass_g"])
+print(stats.ttest_ind(ad.body_mass_g[ad.sex == "female"],
+                      ad.body_mass_g[ad.sex == "male"], equal_var=False))
+```
+
+Los p-valores coinciden con los de `t.test()` y `binom.test()` de R.
+
+## Ejercicios
+
+1. **Revisa a la IA.** Un asistente usa `stats.ttest_ind(a, b)` sin más argumentos y dice que es «el contraste de Welch, como en R». ¿Es cierto? Mira el valor por defecto de `equal_var`.

@@ -1,0 +1,47 @@
+project:
+  type: book
+  output-dir: ../_book/manual-python
+
+lang: es
+
+book:
+  title: "Manual de Python para FPE 23206"
+  subtitle: "Complemento del libro Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+  author: "Ricardo Alberich"
+  date: today
+  site-url: https://ricuib.github.io/FPE/manual-python/
+  chapters:
+    - index.qmd
+    - 01_datos.qmd
+    - 02_probabilidad.qmd
+    - 03_variables_aleatorias.qmd
+    - 04_modelos.qmd
+    - 05_conjuntas.qmd
+    - 06_montecarlo.qmd
+    - 07_inferencia.qmd
+    - referencias.qmd
+  sidebar:
+    tools:
+      - icon: book
+        href: https://ricuib.github.io/FPE/
+        text: "Libro"
+      - icon: code-slash
+        href: https://ricuib.github.io/FPE/manual-r/
+        text: "Manual de R"
+
+bibliography: ../references.bib
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    number-sections: true
+    code-copy: true
+    fig-width: 6
+    fig-height: 4
+
+
+execute:
+  echo: true
+  warning: false
+  message: false

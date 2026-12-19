@@ -1,0 +1,54 @@
+# Variables conjuntas, covarianza y correlación {#sec-py-conjuntas}
+
+Lo mismo que el [capítulo 5 del manual de R](https://ricuib.github.io/FPE/manual-r/05_conjuntas.html).
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from itertools import product
+rng = np.random.default_rng(23206)
+```
+
+## Tabla conjunta del máximo y el mínimo de dos dados
+
+```{python}
+d = pd.DataFrame(list(product(range(1, 7), repeat=2)), columns=["d1", "d2"])
+d["X"] = d[["d1", "d2"]].max(axis=1); d["Y"] = d[["d1", "d2"]].min(axis=1)
+conj = pd.crosstab(d.X, d.Y, normalize=True)
+print(conj.round(4))
+EX, EY = (d.X).mean(), (d.Y).mean()
+cov = (d.X * d.Y).mean() - EX * EY
+print(EX, EY, cov, cov / np.sqrt(d.X.var(ddof=0) * d.Y.var(ddof=0)))
+```
+
+## Simulación y normal bivariante
+
+```{python}
+#| fig-cap: "Normales bivariantes con correlaciones −0,8, 0 y 0,8."
+fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True)
+for ax, rho in zip(axs, [-0.8, 0, 0.8]):
+    xy = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=500)
+    ax.scatter(xy[:, 0], xy[:, 1], s=4); ax.set_title(f"rho = {rho}")
+    ax.set_aspect("equal")
+plt.show()
+```
+
+## Matriz de correlaciones
+
+```{python}
+ping = pd.read_csv("../datos/pinguinos_palmer.csv")
+num = ping[["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"]].dropna()
+print(num.corr().round(3))
+```
+
+## Incorrelación no es independencia
+
+```{python}
+x = rng.uniform(-1, 1, 100_000)
+print(np.corrcoef(x, x**2)[0, 1])
+```
+
+## Ejercicios
+
+1. **Revisa a la IA.** Un asistente usa `np.cov(x, y)[0, 1]` y `pd.Series(x).cov(pd.Series(y))` y dice que dan lo mismo que la covarianza del capítulo 5 del libro. ¿Dividen por $n$ o por $n-1$? Compruébalo.

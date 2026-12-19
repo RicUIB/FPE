@@ -1,0 +1,84 @@
+# Inferencia básica {#sec-r-inferencia}
+
+Herramientas para el capítulo de cierre de inferencia del libro: estimadores y su error estándar, intervalos de confianza y contrastes con la regla del p-valor de la asignatura.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+ping <- read_csv("../datos/pinguinos_palmer.csv", show_col_types = FALSE)
+```
+
+::: {.callout-note}
+## Regla del p-valor en esta asignatura
+Si $p<0{,}05$, se rechaza la hipótesis nula. Si $0{,}05\le p<0{,}1$, zona de penumbra: conviene ampliar el estudio. Si $p\ge0{,}1$, no se rechaza. Los p-valores y los cuantiles se calculan siempre con R, nunca con tablas.
+:::
+
+## Estimadores y error estándar
+
+```{r}
+gentoo <- ping |> filter(species == "Gentoo") |> pull(body_mass_g) |> na.omit()
+n <- length(gentoo)
+c(n = n, media = mean(gentoo), s = sd(gentoo), SE = sd(gentoo) / sqrt(n))
+```
+
+## Intervalo de confianza para la media
+
+$\bar x\pm t_{n-1,\,1-\alpha/2}\,\frac{s}{\sqrt n}$. A mano y con `t.test()`:
+
+```{r}
+mean(gentoo) + c(-1, 1) * qt(0.975, n - 1) * sd(gentoo) / sqrt(n)
+t.test(gentoo)$conf.int
+```
+
+### ¿Qué significa el 95 %? Una simulación
+
+```{r}
+#| fig-cap: "100 intervalos de confianza del 95 % para la media de una normal(10, 3) con n = 20. En rojo, los que no contienen el 10."
+ic <- map(1:100, \(i) {
+  x <- rnorm(20, 10, 3)
+  tibble(i = i, inf = t.test(x)$conf.int[1], sup = t.test(x)$conf.int[2])
+}) |> bind_rows() |> mutate(cubre = inf <= 10 & 10 <= sup)
+mean(ic$cubre)
+ggplot(ic, aes(y = i, xmin = inf, xmax = sup, color = cubre)) +
+  geom_errorbarh(height = 0) + geom_vline(xintercept = 10) +
+  scale_color_manual(values = c("red", "grey40")) + labs(x = NULL, y = NULL)
+```
+
+## Intervalo para una proporción
+
+```{r}
+x <- sum(ping$sex == "female", na.rm = TRUE); n <- sum(!is.na(ping$sex))
+p_hat <- x / n
+p_hat + c(-1, 1) * qnorm(0.975) * sqrt(p_hat * (1 - p_hat) / n)  # Wald
+prop.test(x, n)$conf.int                                         # Wilson con corrección
+binom.test(x, n)$conf.int                                        # exacto
+```
+
+## Contrastes
+
+¿Es la masa media de los Gentoo de 5000 g? $H_0:\mu=5000$ frente a $H_1:\mu\ne5000$.
+
+```{r}
+t.test(gentoo, mu = 5000)
+```
+
+¿Pesan lo mismo en media los machos y las hembras Adelie?
+
+```{r}
+adelie <- ping |> filter(species == "Adelie", !is.na(sex))
+t.test(body_mass_g ~ sex, data = adelie)
+```
+
+¿Es $1/2$ la proporción de hembras?
+
+```{r}
+binom.test(x, n, p = 0.5)$p.value
+```
+
+Aplicando la regla de la asignatura a cada p-valor se decide: rechazar, penumbra o no rechazar.
+
+## Ejercicios
+
+1. Calcula a mano (con `qt`, `pt`) el estadístico y el p-valor del contraste sobre la masa de los Gentoo y comprueba el resultado de `t.test`.
+2. Repite la simulación de los 100 intervalos con datos exponenciales y $n=5$. ¿Sigue la cobertura cerca del 95 %? ¿Y con $n=50$?
+3. **Revisa a la IA.** Un asistente concluye: «el p-valor es 0,07, así que la hipótesis nula es cierta con probabilidad 0,93». Explica los dos errores y di qué recomienda la regla de la asignatura.

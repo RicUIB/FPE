@@ -1,0 +1,149 @@
+# Datos, descriptiva y visualización {#sec-r-datos}
+
+Herramientas para el capítulo 1 del libro: leer una tabla de datos, transformarla, resumirla y dibujarla.
+
+```{r}
+library(tidyverse)
+ping <- read_csv("../datos/pinguinos_palmer.csv", show_col_types = FALSE)
+primos <- read_csv("../datos/primos_hasta_1e6.csv", show_col_types = FALSE)
+```
+
+## Tablas de datos (tibbles)
+
+Un *tibble* es una tabla de datos: una fila por individuo, una columna por variable. `glimpse()` muestra el tipo de cada columna.
+
+```{r}
+glimpse(ping)
+```
+
+Las variables cualitativas se leen como texto (`chr`). Para que R las trate como categorías, con un orden fijado, se convierten en factores:
+
+```{r}
+ping <- ping |> mutate(species = factor(species),
+                       sex = factor(sex, levels = c("female", "male"),
+                                    labels = c("hembra", "macho")))
+levels(ping$sex)
+```
+
+## Transformar: los cinco verbos de dplyr
+
+| Verbo | Qué hace | R base aproximado |
+|---|---|---|
+| `filter(cond)` | filas que cumplen `cond` | `x[cond, ]` |
+| `select(cols)` | columnas | `x[, cols]` |
+| `mutate(nueva = ...)` | columnas nuevas | `x$nueva <- ...` |
+| `summarise(...)` | resume en una fila | `sapply(...)` |
+| `arrange(col)` | ordena | `x[order(x$col), ]` |
+
+Se encadenan con la **tubería** `|>`: `x |> f(y)` es lo mismo que `f(x, y)`.
+
+```{r}
+ping |>
+  filter(species == "Gentoo", !is.na(body_mass_g)) |>
+  mutate(masa_kg = body_mass_g / 1000) |>
+  select(island, sex, masa_kg) |>
+  arrange(desc(masa_kg)) |>
+  head(4)
+```
+
+### Resúmenes por grupos
+
+`group_by()` parte la tabla en grupos y `summarise()` calcula en cada uno.
+
+```{r}
+ping |>
+  filter(!is.na(body_mass_g)) |>
+  group_by(species) |>
+  summarise(n = n(), media = mean(body_mass_g), sd = sd(body_mass_g),
+            mediana = median(body_mass_g), IQR = IQR(body_mass_g))
+```
+
+::: {.callout-warning}
+## Varianza con $n$ o con $n-1$
+`var()` y `sd()` dividen por $n-1$ (cuasivarianza). La varianza del capítulo 1 del libro divide por $n$. Para pasar de una a otra se multiplica por $(n-1)/n$. Con muestras grandes la diferencia es pequeña, pero un asistente de IA puede confundirlas: conviene comprobar siempre cuál se usa.
+:::
+
+### Tablas de frecuencias
+
+```{r}
+ping |> count(island, species)
+ping |> count(island, species) |>
+  group_by(island) |> mutate(frec_cond = n / sum(n))
+```
+
+Y en forma de tabla de doble entrada, con `tidyr::pivot_wider()`:
+
+```{r}
+ping |> count(island, species) |>
+  pivot_wider(names_from = species, values_from = n, values_fill = 0)
+```
+
+`pivot_longer()` hace lo contrario: pasa columnas a filas. Es útil para dibujar varias variables a la vez.
+
+## Medidas de una variable
+
+```{r}
+x <- ping$flipper_length_mm
+c(media = mean(x, na.rm = TRUE), mediana = median(x, na.rm = TRUE),
+  sd = sd(x, na.rm = TRUE))
+x6 <- head(na.omit(x), 6)            # con pocos datos se nota la diferencia
+quantile(x6, c(0.25, 0.5, 0.75))           # tipo 7, el de R por defecto
+quantile(x6, c(0.25, 0.5, 0.75), type = 1) # la definición del libro
+```
+
+## Visualizar con ggplot2
+
+Un gráfico se construye por capas: `ggplot(datos, aes(...))` fija los datos y qué variable va a cada eje o color; cada `geom_*()` añade una capa.
+
+```{r}
+#| fig-cap: "Histograma de la longitud de la aleta por especie."
+ggplot(ping, aes(flipper_length_mm, fill = species)) +
+  geom_histogram(binwidth = 3, alpha = 0.6, position = "identity") +
+  labs(x = "Longitud de la aleta (mm)", y = "Frecuencia", fill = "Especie")
+```
+
+```{r}
+#| fig-cap: "Diagramas de caja de la masa por especie y sexo."
+ping |> filter(!is.na(sex)) |>
+  ggplot(aes(species, body_mass_g, fill = sex)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Masa (g)", fill = "Sexo")
+```
+
+```{r}
+#| fig-cap: "Longitud frente a profundidad del pico. La recta global tiene pendiente negativa; dentro de cada especie, positiva."
+ggplot(ping, aes(bill_length_mm, bill_depth_mm)) +
+  geom_point(aes(color = species)) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  geom_smooth(aes(color = species), method = "lm", se = FALSE) +
+  labs(x = "Longitud del pico (mm)", y = "Profundidad del pico (mm)", color = "Especie")
+```
+
+La correlación global y por especie confirma lo que se ve (un caso de paradoja de Simpson):
+
+```{r}
+ping |> summarise(r = cor(bill_length_mm, bill_depth_mm, use = "complete.obs"))
+ping |> group_by(species) |>
+  summarise(r = cor(bill_length_mm, bill_depth_mm, use = "complete.obs"))
+```
+
+## Los primos con el tidyverse
+
+El estudio de los huecos entre primos del capítulo 1, reescrito con dplyr y ggplot2:
+
+```{r}
+#| fig-cap: "Distribución empírica de los huecos normalizados $d_n/\\log p_n$ y la curva $1-e^{-x}$."
+huecos <- primos |> filter(!is.na(hueco), primo > 1000) |>
+  mutate(normalizado = hueco / log(primo))
+huecos |> summarise(media = mean(normalizado), sd = sd(normalizado))
+ggplot(huecos, aes(normalizado)) +
+  stat_ecdf() +
+  geom_function(fun = \(x) 1 - exp(-x), color = "red", linetype = 2) +
+  xlim(0, 6) + labs(x = expression(d[n] / log(p[n])), y = "F(x)")
+```
+
+## Ejercicios
+
+1. Reescribe con R base (sin tidyverse) la tabla de medias por especie y comprueba que da lo mismo.
+2. Con `pivot_longer()`, pon en formato largo las cuatro medidas numéricas de los pingüinos y dibuja un panel de histogramas con `facet_wrap(~ name, scales = "free")`.
+3. **Revisa a la IA.** Un asistente escribe `ping |> group_by(species) |> summarise(media = mean(body_mass_g))` y obtiene `NA` en dos especies. Explica por qué y corrígelo de dos maneras.

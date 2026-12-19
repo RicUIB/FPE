@@ -1,0 +1,66 @@
+# Monte Carlo y resultados límite {#sec-r-montecarlo}
+
+Herramientas para el capítulo 6 del libro: estimar por simulación, medir el error de la estimación y ver en acción la ley de los grandes números y el teorema central del límite.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+```
+
+## Estimar una integral por Monte Carlo
+
+Si $U$ es uniforme en $(0,1)$, $E(g(U))=\int_0^1 g(x)\,dx$. La media de $g(U_1),\ldots,g(U_n)$ estima la integral y su error estándar es $\mathrm{SE}=s/\sqrt n$.
+
+```{r}
+g <- \(x) exp(-x^2)
+u <- runif(1e5)
+est <- mean(g(u)); SE <- sd(g(u)) / sqrt(1e5)
+c(estimacion = est, SE = SE, exacta = integrate(g, 0, 1)$value)
+```
+
+## Ley de los grandes números
+
+```{r}
+#| fig-cap: "Media acumulada de lanzamientos de un dado en cinco simulaciones."
+map(1:5, \(k) tibble(n = 1:5000, media = cummean(sample(1:6, 5000, TRUE)), sim = k)) |>
+  bind_rows() |>
+  ggplot(aes(n, media, group = sim)) + geom_line(alpha = 0.6) +
+  geom_hline(yintercept = 3.5, color = "red") + scale_x_log10()
+```
+
+## Teorema central del límite
+
+La media de $n$ variables independientes con media $\mu$ y desviación $\sigma$ es aproximadamente normal de media $\mu$ y desviación $\sigma/\sqrt n$, sea cual sea la distribución de partida.
+
+```{r}
+#| fig-cap: "Distribución de la media de n exponenciales de media 1, para n = 1, 5, 30, con la densidad normal aproximada (en rojo, para n = 5 y n = 30)."
+curvas <- expand_grid(n = c(1, 5, 30), x = seq(0, 4, by = 0.01)) |>
+  mutate(y = dnorm(x, 1, 1 / sqrt(n))) |> filter(n > 1, abs(x - 1) <= 4 / sqrt(n))
+medias <- expand_grid(n = c(1, 5, 30), rep = 1:10000) |>
+  mutate(media = map_dbl(n, \(n) mean(rexp(n))))
+ggplot(medias, aes(media)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 60) +
+  facet_wrap(~ n, scales = "free", labeller = label_both) +
+  geom_line(data = curvas, aes(x, y), color = "red")
+medias |> group_by(n) |>
+  summarise(media_sim = mean(media), sd_sim = sd(media), sd_teorica = 1 / sqrt(first(n)))
+```
+
+::: {.callout-warning}
+## Un error típico con `summarise`
+Si se escribe `summarise(media = mean(media), sd = sd(media))`, la segunda expresión ya no ve la columna original sino la `media` recién calculada (un solo número), y `sd` da `NA`. Por eso las columnas nuevas llevan otro nombre.
+:::
+
+## Cuando falla: la Cauchy
+
+```{r}
+#| fig-cap: "Media acumulada de una Cauchy: no se estabiliza."
+tibble(n = 1:1e4, media = cummean(rcauchy(1e4))) |>
+  ggplot(aes(n, media)) + geom_line()
+```
+
+## Ejercicios
+
+1. Estima $\pi$ con puntos al azar en el cuadrado $[0,1]^2$ y da el SE de la estimación. ¿Cuántos puntos hacen falta para tener tres cifras correctas con alta probabilidad?
+2. Repite el experimento del teorema central con la variable de los huecos normalizados entre primos (`../datos/primos_hasta_1e6.csv`), tomando medias de bloques consecutivos de 30 huecos.
+3. **Revisa a la IA.** Un asistente afirma que «por el teorema central del límite, con $n=1000$ la media de una Cauchy es casi normal». Compruébalo con una simulación y explica el error.

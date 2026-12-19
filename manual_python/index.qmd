@@ -1,0 +1,41 @@
+# Presentación {.unnumbered}
+
+Este manual acompaña al libro [Fundamentos de la Probabilidad y de la Estadística](https://ricuib.github.io/FPE/) y al [manual de R](https://ricuib.github.io/FPE/manual-r/), con los mismos capítulos. Es algo más breve: donde el manual de R ya explica una idea, aquí solo se muestra cómo se hace en Python.
+
+Se usan cuatro bibliotecas: **NumPy** (vectores y números aleatorios), **pandas** (tablas de datos), **Matplotlib** (gráficos) y **SciPy** (`scipy.stats`, distribuciones y contrastes).
+
+## Cómo usar este manual
+
+- **Python puro.** El código de Python no recibe variables de R: lee los datos y simula por su cuenta. Así se puede comparar un resultado de R con uno de Python obtenido de forma independiente.
+- **Semilla fija.** Toda simulación usa un generador con semilla: `rng = np.random.default_rng(23206)`. Los generadores de R y de NumPy son distintos, así que los números simulados no coinciden entre los dos lenguajes, pero las conclusiones sí deben coincidir.
+- **Leer y comprobar.** Igual que en el manual de R: cada resultado se comprueba con la teoría o con otra forma de calcularlo.
+
+## Instalación
+
+Lo más sencillo es instalar Python desde <https://www.python.org> y después, en una terminal:
+
+```bash
+pip install numpy pandas matplotlib scipy jupyter
+```
+
+En RStudio se pueden ejecutar bloques de Python dentro de un documento Quarto (con el paquete `reticulate`); también se puede trabajar en VS Code o en Jupyter.
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy import stats
+print(np.__version__, pd.__version__)
+```
+
+## Los datos
+
+Los conjuntos de datos están en la carpeta [`datos/`](https://github.com/RicUIB/FPE/tree/main/datos) del repositorio y se pueden leer desde la web:
+
+```{python}
+#| eval: false
+base = "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+ping = pd.read_csv(base + "pinguinos_palmer.csv")
+```
+
+En este manual se leen con la ruta relativa `../datos/`.

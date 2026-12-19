@@ -1,0 +1,76 @@
+# Probabilidad: conteo y simulación {#sec-r-probabilidad}
+
+Herramientas para el capítulo 2 del libro: contar, simular experimentos aleatorios y comparar la frecuencia simulada con la probabilidad calculada.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+```
+
+## Contar
+
+| Cálculo | R |
+|---|---|
+| $n!$ | `factorial(n)` |
+| $\binom{n}{k}$ | `choose(n, k)` |
+| todas las combinaciones | `combn(x, k)` |
+| variaciones con repetición | `expand_grid(a = x, b = x)` |
+| $\log n!$ para $n$ grande | `lfactorial(n)` |
+
+```{r}
+choose(52, 5)                      # manos de póquer
+expand_grid(d1 = 1:6, d2 = 1:6) |> # dos dados
+  mutate(suma = d1 + d2) |>
+  count(suma) |> mutate(p = n / 36) |> head(4)
+```
+
+## Simular un experimento
+
+`sample(x, n, replace = TRUE)` elige al azar. Para repetir un experimento muchas veces hay dos estilos: vectorizado (todo de golpe) y con `replicate()` o `purrr::map()`.
+
+```{r}
+n <- 10000
+# Probabilidad de que la suma de dos dados sea 7
+d1 <- sample(1:6, n, replace = TRUE)
+d2 <- sample(1:6, n, replace = TRUE)
+mean(d1 + d2 == 7)   # la media de un vector lógico es una proporción
+1 / 6
+```
+
+Con un experimento más complicado, se escribe una función que hace **una** repetición y se repite:
+
+```{r}
+# Cumpleaños: ¿algún día repetido entre k personas?
+coincide <- function(k) any(duplicated(sample(1:365, k, replace = TRUE)))
+sim <- tibble(k = seq(10, 60, by = 10)) |>
+  mutate(simulada = map_dbl(k, \(k) mean(replicate(5000, coincide(k)))),
+         exacta = 1 - map_dbl(k, \(k) prod((365 - 0:(k - 1)) / 365)))
+sim
+```
+
+## Error de simulación
+
+Una proporción simulada $\hat p$ con $n$ repeticiones tiene un error estándar (SE) de aproximadamente $\sqrt{\hat p(1-\hat p)/n}$. Una diferencia entre teoría y simulación mayor que dos o tres SE indica un error en una de las dos.
+
+```{r}
+sim |> mutate(SE = sqrt(simulada * (1 - simulada) / 5000),
+              z = (simulada - exacta) / SE)
+```
+
+## Probabilidad condicionada por simulación
+
+Se simula el experimento completo y se calcula la proporción **solo entre los casos en que ocurre la condición**:
+
+```{r}
+# Prueba diagnóstica: prevalencia 0,02, sensibilidad 0,95, especificidad 0,90
+pob <- tibble(enfermo = runif(1e5) < 0.02) |>
+  mutate(positivo = if_else(enfermo, runif(n()) < 0.95, runif(n()) < 0.10))
+pob |> filter(positivo) |> summarise(P_enf_si_pos = mean(enfermo))
+0.02 * 0.95 / (0.02 * 0.95 + 0.98 * 0.10)   # Bayes
+```
+
+## Ejercicios
+
+1. Simula el problema de Monty Hall con `tibble` y `mutate` (una fila por partida) y estima la probabilidad de ganar cambiando.
+2. Comprueba por enumeración con `expand_grid` que, para un número al azar entre 1 y 210, «divisible por 2» y «divisible por 3» son independientes.
+3. **Revisa a la IA.** Un asistente estima $P(\text{suma}=7)$ con `mean(sample(2:12, 10000, replace = TRUE) == 7)` y obtiene $0{,}09$. ¿Dónde está el error?

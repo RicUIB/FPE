@@ -1,0 +1,86 @@
+# Modelos probabilísticos básicos {#sec-r-modelos}
+
+Herramientas para el capítulo 4 del libro: los modelos discretos y continuos más usados, sus parámetros en R y cómo comprobar que un modelo se ajusta a unos datos.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+```
+
+## Tabla de modelos
+
+| Modelo | R | Media | Varianza |
+|---|---|---|---|
+| Bernoulli($p$) | `dbinom(x, 1, p)` | $p$ | $p(1-p)$ |
+| Binomial($n,p$) | `dbinom(x, n, p)` | $np$ | $np(1-p)$ |
+| Geométrica($p$), fracasos | `dgeom(x, p)` | $(1-p)/p$ | $(1-p)/p^2$ |
+| Hipergeométrica | `dhyper(x, m, n, k)` | $k\frac{m}{m+n}$ | $k\frac{m}{m+n}\frac{n}{m+n}\frac{m+n-k}{m+n-1}$ |
+| Poisson($\lambda$) | `dpois(x, lambda)` | $\lambda$ | $\lambda$ |
+| Uniforme($a,b$) | `dunif(x, a, b)` | $\frac{a+b}2$ | $\frac{(b-a)^2}{12}$ |
+| Exponencial($\lambda$) | `dexp(x, rate)` | $1/\lambda$ | $1/\lambda^2$ |
+| Normal($\mu,\sigma$) | `dnorm(x, mean, sd)` | $\mu$ | $\sigma^2$ |
+
+## Comprobar la tabla por simulación
+
+Una forma rápida de verificar fórmulas (o de detectar un error de parámetros):
+
+```{r}
+n <- 1e5
+tibble(
+  modelo = c("binom(20; 0,3)", "geom(0,25)", "pois(4)", "unif(2, 5)", "exp(0,5)", "norm(10, 3)"),
+  simulada = list(rbinom(n, 20, 0.3), rgeom(n, 0.25), rpois(n, 4),
+                  runif(n, 2, 5), rexp(n, 0.5), rnorm(n, 10, 3)),
+  media_teor = c(6, 3, 4, 3.5, 2, 10),
+  var_teor = c(4.2, 12, 4, 0.75, 4, 9)
+) |>
+  mutate(media = map_dbl(simulada, mean), var = map_dbl(simulada, var)) |>
+  select(-simulada)
+```
+
+## La binomial se parece a la Poisson y a la normal
+
+```{r}
+#| fig-cap: "Binomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza."
+tibble(x = 0:12, binomial = dbinom(x, 100, 0.03), Poisson = dpois(x, 3)) |>
+  pivot_longer(-x) |>
+  ggplot(aes(x, value, fill = name)) + geom_col(position = "dodge") +
+  labs(y = "P(X = x)", fill = NULL)
+tibble(x = 25:55, p = dbinom(x, 100, 0.4)) |>
+  ggplot(aes(x, p)) + geom_col(width = 0.3) +
+  geom_function(fun = dnorm, args = list(mean = 40, sd = sqrt(24)), color = "red")
+```
+
+## ¿Se ajusta un modelo a unos datos?
+
+Gráficamente: comparar frecuencias observadas con las probabilidades del modelo (discretas) o el histograma con la densidad y los cuantiles observados con los teóricos (continuas, gráfico Q-Q).
+
+```{r}
+#| fig-cap: "Gráfico Q-Q de la masa de los pingüinos Gentoo frente a la normal."
+ping <- read_csv("../datos/pinguinos_palmer.csv", show_col_types = FALSE)
+ping |> filter(species == "Gentoo") |>
+  ggplot(aes(sample = body_mass_g)) + stat_qq() + stat_qq_line(color = "red")
+```
+
+Con los primos: según el modelo de Cramér (ver el libro), el número de primos en un intervalo de longitud $L$ alrededor de $x$ grande debería parecerse a una Poisson de media $L/\log x$. Lo comprobamos con bloques de longitud $100$ entre $5\cdot10^5$ y $10^6$:
+
+```{r}
+primos <- read_csv("../datos/primos_hasta_1e6.csv", show_col_types = FALSE)
+L <- 100
+cuentas <- primos |> filter(primo > 5e5) |>
+  count(bloque = primo %/% L) |>
+  right_join(tibble(bloque = 5000:9999), by = "bloque") |>
+  mutate(n = replace_na(n, 0))
+lambda <- L / log(7.5e5)
+cuentas |> count(n, name = "obs") |>
+  mutate(frec = obs / sum(obs), poisson = dpois(n, lambda)) |>
+  head(10)
+cuentas |> summarise(media = mean(n), varianza = var(n), lambda = lambda)
+```
+
+El ajuste **no es bueno**: la media coincide, pero la varianza observada es bastante menor que la de la Poisson y las frecuencias se concentran más alrededor de la media. El modelo de Cramér trata cada entero como posible primo, pero los primos (salvo el 2) son impares y no son múltiplos de 3, 5, … : la divisibilidad por primos pequeños hace los recuentos más regulares que los de una Poisson. Es un buen ejemplo de que un modelo que acierta en la media puede fallar en la variabilidad, y de que conviene comprobar siempre más de un resumen.
+
+## Ejercicios
+
+1. Comprueba la fórmula de la varianza de la hipergeométrica por simulación con `rhyper`.
+2. Dibuja la densidad de la normal estándar y marca el área $P(-1{,}96\le Z\le1{,}96)$ con `geom_area`. Calcula el área con `pnorm`.
+3. **Revisa a la IA.** Un asistente dice que, para una normal de media 10 y varianza 9, $P(X>16)$ es `1 - pnorm(16, 10, 9)`. Corrige el código y explica cuánto cambia el resultado.
