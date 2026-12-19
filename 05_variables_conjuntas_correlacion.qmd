@@ -235,7 +235,7 @@ Una correlación entre $X$ e $Y$ puede deberse a que $X$ influye en $Y$, a que $
 Los pingüinos de Palmer [@horst2020] dan un ejemplo de confusión. La longitud y la profundidad del pico tienen correlación negativa en el conjunto de los datos, pero positiva dentro de cada especie: la especie es una variable de confusión (es la paradoja de Simpson del capítulo 1, ahora con variables continuas).
 
 ```{r cap5-pinguinos}
-ping <- read.csv("datos/pinguinos_palmer.csv")
+ping <- read.csv("datos/pinguinos_palmer.csv", na.strings = "")
 ping <- ping[complete.cases(ping[, c("bill_length_mm", "bill_depth_mm")]), ]
 cor(ping$bill_length_mm, ping$bill_depth_mm)
 sapply(split(ping, ping$species), \(d) cor(d$bill_length_mm, d$bill_depth_mm))

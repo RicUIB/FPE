@@ -2,41 +2,329 @@
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd; media muestral: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd; app interactiva: PARTE2/teoria/interactivo/TLC_shiny_app -->
 
+Desde el capítulo 1 hemos comprobado casi todos los cálculos con una simulación: repetimos un experimento muchas veces y comparamos la frecuencia con la probabilidad. En este capítulo justificamos ese método. Las dos herramientas son la **ley de los grandes números**, que dice que la frecuencia converge a la probabilidad (y la media a la esperanza), y el **teorema central del límite**, que dice cuánto se equivoca la media y con qué distribución. Con ellas, una simulación deja de ser una ilustración y pasa a ser un **método de cálculo con un error controlado**.
+
+Los mismos dos resultados son la base de la estadística: una muestra de una población es, matemáticamente, lo mismo que una simulación, y la media de la muestra se comporta igual que la media de una simulación. Por eso el capítulo termina con una introducción a la inferencia, que se desarrolla en el capítulo siguiente. Seguimos @alberich_mat3 [parte 2, muestreo] y, para las demostraciones, @garcianogales2008 [cap. 10] y @blitzstein2019 [cap. 10].
+
 ## Simulación de experimentos aleatorios
 <!-- Fuente: nuevo; ejemplos en PARTE1/Teoria_2026/*.Rmd -->
+
+Un ordenador no produce números aleatorios, sino **pseudoaleatorios**: una sucesión determinista $u_1,u_2,\ldots\in(0,1)$, generada a partir de una **semilla**, que pasa las pruebas estadísticas de independencia y uniformidad. R usa por defecto el generador Mersenne-Twister y NumPy el PCG64. Fijar la semilla hace que la simulación sea **reproducible**: quien repita el código obtendrá los mismos números. En esta asignatura la semilla es siempre $23206$.
+
+Matemáticamente, una simulación con $n$ repeticiones es la observación de $n$ variables **independientes e idénticamente distribuidas** (i.i.d.). Su existencia, para cualquier distribución y cualquier $n$ (incluso infinitas), está garantizada por el teorema de la probabilidad producto [@garcianogales2008, Teorema 7.3, p. 82, y Teorema 8.2, p. 89], que ya usamos para construir la sucesión de ensayos de Bernoulli en el capítulo 4.
+
+```{r cap6-semilla}
+set.seed(23206); runif(3)
+set.seed(23206); runif(3)      # los mismos tres números
+runif(3)                       # otros, porque el generador ha avanzado
+```
 
 ## Generación de variables aleatorias con R
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
 
+Todo se reduce a transformar uniformes:
+
+- **transformada inversa** (capítulo 3): si $U\sim U(0,1)$, $Q(U)$ tiene función de distribución $F$; vale para cualquier $F$, discreta, continua o mixta;
+- **construcción del modelo**: una binomial es una suma de Bernoulli; una geométrica, el primer éxito de una sucesión; una mezcla, una variable que primero elige el componente;
+- **funciones `r`**: `rbinom`, `rpois`, `rexp`, `rnorm`, etc., que usan métodos más eficientes con el mismo resultado en distribución.
+
+```{r cap6-generar}
+set.seed(23206)
+n <- 1e5
+x1 <- qpois(runif(n), 4)                   # transformada inversa
+x2 <- colSums(matrix(runif(400 * n) < 0.01, nrow = 400))   # binomial(400; 0,01), casi Poisson(4)
+x3 <- rpois(n, 4)
+rbind(inversa = c(mean(x1), var(x1)), construccion = c(mean(x2), var(x2)), rpois = c(mean(x3), var(x3)))
+```
+
+Las tres columnas dan, salvo el error de simulación, media y varianza $4$ (la segunda, $400\cdot0{,}01\cdot0{,}99=3{,}96$ de varianza). Cuánto vale ese «error de simulación» es lo que estudiamos a continuación.
+
 ## Método de Monte Carlo
 <!-- Fuente: nuevo -->
+
+::: {#def-montecarlo}
+## Estimador de Monte Carlo
+Sea $X$ una variable (o vector) aleatoria y $g$ una función tal que $\theta=\mathrm{E}\big(g(X)\big)$ es finito. Si $X_1,\ldots,X_n$ son i.i.d. con la distribución de $X$, el **estimador de Monte Carlo** de $\theta$ es
+$$
+\hat\theta_n=\frac1n\sum_{i=1}^ng(X_i).
+$$
+:::
+
+El método sirve para cualquier cantidad que se pueda escribir como una esperanza. Por ejemplo, una integral: si $U\sim U(0,1)$, $\int_0^1h(x)\,dx=\mathrm{E}\big(h(U)\big)$. Así se calculan integrales en dimensión alta, donde los métodos numéricos clásicos fallan.
+
+```{r cap6-integral}
+set.seed(23206)
+h <- function(x) exp(-x^2)
+u <- runif(1e5)
+c(MonteCarlo = mean(h(u)), integrate = integrate(h, 0, 1)$value)
+```
 
 ## Estimación de probabilidades mediante simulación
 <!-- Fuente: nuevo -->
 
+Una probabilidad es una esperanza: $P(A)=\mathrm{E}(\mathbf{1}_A)$. Por tanto, la **frecuencia relativa** de $A$ en $n$ repeticiones es un estimador de Monte Carlo de $P(A)$. Es lo que hemos hecho desde el capítulo 2 con `mean(condición)`.
+
+**Ejemplo (el volumen de la bola).** La probabilidad de que un punto uniforme en el cubo $[-1,1]^d$ caiga en la bola unidad es $V_d/2^d$, donde $V_d=\pi^{d/2}/\Gamma(d/2+1)$ es el volumen de la bola. La estimamos para varias dimensiones:
+
+```{r cap6-bola}
+set.seed(23206)
+bola <- function(d, n = 1e5) {
+  x <- matrix(runif(n * d, -1, 1), ncol = d)
+  mean(rowSums(x^2) <= 1)
+}
+d <- c(2, 3, 5, 10)
+data.frame(d = d, simulada = sapply(d, bola), exacta = pi^(d / 2) / gamma(d / 2 + 1) / 2^d)
+```
+
+En dimensión $10$ casi ningún punto cae en la bola (la probabilidad es $0{,}0025$): un hecho de la geometría de alta dimensión, y también un aviso de que estimar probabilidades **pequeñas** por simulación necesita muchas repeticiones. ¿Cuántas? Es la pregunta del apartado siguiente.
+
 ## Error de simulación
 <!-- Fuente: nuevo; apoyo PARTE2/Teoria_2026/Tema_2_Estimacion_Puntual_2026.qmd (error estándar, solo idea) -->
+
+Sea $Y_i=g(X_i)$, con media $\theta$ y varianza $\sigma^2<\infty$. Por la linealidad de la esperanza y la varianza de la suma de independientes (@prp-varianza-suma),
+$$
+\mathrm{E}(\hat\theta_n)=\theta,\qquad \operatorname{Var}(\hat\theta_n)=\frac{\sigma^2}{n},\qquad \mathrm{SE}(\hat\theta_n)=\frac{\sigma}{\sqrt n}.
+$$
+El **error estándar** (SE, por *standard error*) mide el tamaño típico del error de la simulación. En la práctica $\sigma$ es desconocida y se estima con la desviación típica de las $Y_i$ simuladas, $s$: $\widehat{\mathrm{SE}}=s/\sqrt n$. Para una probabilidad, $\sigma^2=p(1-p)$ y $\widehat{\mathrm{SE}}=\sqrt{\hat p(1-\hat p)/n}$.
+
+Dos consecuencias prácticas:
+
+1. **El error decrece como $1/\sqrt n$.** Para ganar una cifra decimal hay que multiplicar las repeticiones por $100$.
+2. **El error se puede controlar.** Por la desigualdad de Chebyshev (capítulo 3), $P\big(|\hat\theta_n-\theta|\ge k\,\mathrm{SE}\big)\le1/k^2$; con el teorema central del límite (más abajo) la cota mejora: el error supera $2\,\mathrm{SE}$ con probabilidad de solo un $5\,\%$, aproximadamente.
+
+```{r cap6-error}
+set.seed(23206)
+x <- matrix(runif(1e5 * 10, -1, 1), ncol = 10)
+dentro <- rowSums(x^2) <= 1
+p_hat <- mean(dentro); SE <- sqrt(p_hat * (1 - p_hat) / length(dentro))
+c(p_hat = p_hat, SE = SE, error_relativo = SE / p_hat,
+  exacta = pi^5 / gamma(6) / 2^10)
+```
+
+Con $10^5$ puntos, el error relativo en dimensión $10$ es de alrededor del $6\,\%$. Para que fuera del $1\,\%$ harían falta unas $40$ veces más puntos ($6{,}4^2\approx41$). **Toda estimación por simulación se acompaña de su SE**; un número simulado sin su error no se puede evaluar, y es una de las primeras cosas que hay que pedir (o comprobar) cuando un asistente de IA da un resultado simulado.
 
 ## Media muestral
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
 
+::: {#def-muestra-aleatoria}
+## Muestra aleatoria simple y media muestral
+Una **muestra aleatoria simple** de tamaño $n$ de una variable $X$ es una familia $X_1,\ldots,X_n$ de variables independientes con la misma distribución que $X$. La **media muestral** es $\bar X_n=\frac1n\sum_{i=1}^nX_i$ y la **cuasivarianza muestral** es $S_n^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X_n)^2$.
+:::
+
+Una simulación es una muestra aleatoria simple de la variable simulada, y una muestra al azar **con reposición** de una población finita es una muestra aleatoria simple de la variable «valor de un individuo elegido al azar» [@alberich_mat3, parte 2, tema 1]. Si $\mathrm{E}(X)=\mu$ y $\operatorname{Var}(X)=\sigma^2$:
+
+::: {#prp-media-muestral}
+## Media y varianza de los estadísticos muestrales
+$\mathrm{E}(\bar X_n)=\mu$, $\operatorname{Var}(\bar X_n)=\sigma^2/n$ y $\mathrm{E}(S_n^2)=\sigma^2$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Las dos primeras son las del apartado anterior. Para la tercera, $\sum_i(X_i-\bar X_n)^2=\sum_i(X_i-\mu)^2-n(\bar X_n-\mu)^2$ (desarrollando el cuadrado, como en el capítulo 1). Tomando esperanzas, $n\sigma^2-n\cdot\sigma^2/n=(n-1)\sigma^2$. Por eso se divide por $n-1$: es lo que hace que $S_n^2$ acierte en media (diremos que es **insesgada**, en el capítulo siguiente).
+:::
+
+Este es el motivo de que `var()` y `sd()` de R dividan por $n-1$, y la respuesta a la pregunta que quedó pendiente en el capítulo 1.
+
 ## Distribución empírica
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+
+La **función de distribución empírica** de la muestra es $F_n(x)=\frac1n\sum_{i=1}^n\mathbf{1}_{\{X_i\le x\}}$, la proporción de observaciones menores o iguales que $x$ (la `ecdf()` del capítulo 1). Para cada $x$ fijo, $nF_n(x)$ es una binomial de parámetros $n$ y $F(x)$, así que
+$$
+\mathrm{E}\big(F_n(x)\big)=F(x),\qquad\operatorname{Var}\big(F_n(x)\big)=\frac{F(x)\big(1-F(x)\big)}{n}.
+$$
+El resultado siguiente, que @garcianogales2008 [Teorema 10.1, p. 118] llama «teorema fundamental de la Estadística Matemática», dice mucho más: la convergencia es **uniforme** en $x$.
+
+::: {#thm-glivenko-cantelli}
+## Teorema de Glivenko–Cantelli
+Si $X_1,X_2,\ldots$ son i.i.d. con función de distribución $F$, entonces, con probabilidad $1$,
+$$
+\sup_{x\in\mathbb{R}}|F_n(x)-F(x)|\xrightarrow[n\to\infty]{}0.
+$$
+:::
+
+La demostración usa la ley fuerte de los grandes números en un número finito de puntos y la monotonía de $F$ y $F_n$ para controlar lo que pasa entre ellos [@garcianogales2008, pp. 118–120]. Es lo que justifica la comparación gráfica de la `ecdf()` con una $F$ teórica que hemos hecho en todos los capítulos: con muchos datos, si el modelo es correcto, las dos curvas tienen que estar cerca **en todas partes**.
+
+```{r cap6-glivenko}
+#| fig-cap: "Distancia máxima entre la función de distribución empírica de n exponenciales y la teórica, en escala logarítmica, con la recta de pendiente −1/2."
+set.seed(23206)
+ks <- function(n) { x <- sort(rexp(n)); max(abs(c(seq_len(n) / n, (seq_len(n) - 1) / n) - pexp(c(x, x)))) }
+n <- round(10^seq(1, 5, by = 0.25))
+D <- sapply(n, ks)
+plot(n, D, log = "xy", pch = 19, xlab = "n", ylab = expression(sup ~ "|" * F[n] - F * "|"))
+lines(n, 0.9 / sqrt(n), col = "red")
+```
+
+La distancia máxima decrece como $1/\sqrt n$, el mismo ritmo que el error de la media.
 
 ## Ley de los grandes números: interpretación y simulación
 <!-- Fuente: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
 
+::: {#thm-lgn-debil}
+## Ley débil de los grandes números
+Sea $X_1,X_2,\ldots$ una sucesión de variables i.i.d. con media $\mu$ y varianza $\sigma^2<\infty$. Para todo $\varepsilon>0$,
+$$
+P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Es la desigualdad de Chebyshev (capítulo 3) aplicada a $\bar X_n$, que tiene media $\mu$ y varianza $\sigma^2/n$ (@prp-media-muestral).
+:::
+
+La versión fuerte afirma más: $\bar X_n\to\mu$ **con probabilidad 1** (casi seguramente), y basta que $\mathrm{E}|X|<\infty$, sin necesidad de varianza. Su demostración es más larga y se ve en la asignatura Probabilidad (ampliación; ver @garcianogales2008 [p. 118] y @blitzstein2019 [cap. 10]).
+
+**Interpretación.** Aplicada a indicadoras, $X_i=\mathbf{1}_{A_i}$, la ley dice que la **frecuencia relativa de un suceso converge a su probabilidad**. Es la interpretación frecuentista de la probabilidad del capítulo 2, que ahora es un teorema y no una definición: los axiomas de Kolmogorov, que no hablan de frecuencias, implican que las frecuencias se estabilizan.
+
+```{r cap6-lgn}
+#| fig-cap: "Media acumulada de lanzamientos de un dado (cinco simulaciones) y la esperanza 3,5."
+set.seed(23206)
+n <- 1:5000
+plot(NULL, xlim = c(1, 5000), ylim = c(2, 5), log = "x", xlab = "n", ylab = "media acumulada")
+for (k in 1:5) lines(n, cumsum(sample(1:6, 5000, replace = TRUE)) / n, col = k)
+abline(h = 3.5, lty = 2)
+```
+
+**Cuando falla.** Si $X$ no tiene esperanza, no hay ley de los grandes números. Ya lo vimos en el capítulo 3 con una variable de $P(X=n)\propto1/n^2$; el ejemplo clásico es la Cauchy, cuya media muestral tiene **la misma distribución** que una sola observación, sea cual sea $n$: promediar no sirve de nada.
+
+```{r cap6-cauchy}
+set.seed(23206)
+medias <- replicate(2000, mean(rcauchy(1000)))
+quantile(medias, c(0.25, 0.5, 0.75))     # los cuartiles de una Cauchy estándar son -1, 0, 1
+```
+
 ## Teorema central del límite: interpretación y simulación
 <!-- Fuente: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
+
+La ley de los grandes números dice que $\bar X_n-\mu\to0$. El teorema central del límite dice **a qué velocidad y con qué forma**: el error es del orden de $\sigma/\sqrt n$ y, una vez dividido por esa escala, es aproximadamente normal.
+
+::: {#thm-tcl}
+## Teorema central del límite
+Sea $X_1,X_2,\ldots$ una sucesión de variables i.i.d. con media $\mu$ y varianza $0<\sigma^2<\infty$. Para todo $x\in\mathbb{R}$,
+$$
+P\left(\frac{\bar X_n-\mu}{\sigma/\sqrt n}\le x\right)\xrightarrow[n\to\infty]{}\Phi(x).
+$$
+:::
+
+La demostración habitual usa la función característica [@garcianogales2008, cap. 9], o la función generatriz de momentos cuando existe [@blitzstein2019, cap. 10]; la idea es que la función característica de la suma tipificada es $\big(1-\frac{t^2}{2n}+o(1/n)\big)^n\to e^{-t^2/2}$, la de la normal. Se ve con detalle en la asignatura Probabilidad.
+
+Lo notable es que **el resultado no depende de la distribución de las $X_i$**: solo intervienen $\mu$ y $\sigma$. Por eso la normal aparece en todas partes: cualquier magnitud que sea la suma de muchos efectos independientes pequeños es aproximadamente normal.
+
+```{r cap6-tcl}
+#| fig-cap: "Media de n variables exponenciales de media 1 (10 000 simulaciones) con la densidad normal de media 1 y desviación 1/√n."
+set.seed(23206)
+op <- par(mfrow = c(1, 3))
+for (n in c(1, 5, 30)) {
+  m <- colMeans(matrix(rexp(n * 10000), nrow = n))
+  hist(m, breaks = 60, freq = FALSE, main = paste("n =", n), xlab = "media", col = "grey85", border = "white")
+  curve(dnorm(x, 1, 1 / sqrt(n)), add = TRUE, col = "red", lwd = 2)
+}
+par(op)
+```
+
+Con $n=1$ la distribución es la exponencial, muy asimétrica; con $n=5$ ya se parece a una campana algo asimétrica; con $n=30$ la normal es una buena aproximación. ¿Cuánto es «$n$ grande»? Depende de la asimetría de la distribución de partida: no hay un número mágico, y la única forma segura de saberlo en un problema concreto es simularlo.
 
 ## Aproximación normal
 <!-- Fuente: Old_Rmd/Tema_7_TCL.Rmd; PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
 
+Como $S_n=n\bar X_n$, el teorema dice también que $S_n$ es aproximadamente $N(n\mu,\sigma\sqrt n)$. Casos particulares:
+
+- **Binomial** (De Moivre–Laplace): si $S_n\sim\mathrm{B}(n,p)$, $S_n\approx N\big(np,\sqrt{np(1-p)}\big)$, la aproximación del capítulo 4;
+- **Poisson**: si $\lambda$ es grande, $\mathrm{Po}(\lambda)\approx N(\lambda,\sqrt\lambda)$, porque una $\mathrm{Po}(\lambda)$ es suma de $\lambda$ variables $\mathrm{Po}(1)$ independientes cuando $\lambda$ es entero;
+- **Suma de dados**: la suma de $100$ dados es aproximadamente $N(350,\sqrt{100\cdot35/12})$.
+
+```{r cap6-dados}
+set.seed(23206)
+s <- colSums(matrix(sample(1:6, 100 * 1e5, replace = TRUE), nrow = 100))
+c(simulada = mean(s >= 370), normal = pnorm(369.5, 350, sqrt(100 * 35 / 12), lower.tail = FALSE))
+```
+
+**Con dependencia, cuidado.** El teorema exige independencia. Con los huecos normalizados entre primos, $d_n/\log p_n$ (media $\approx1$, desviación $\approx0{,}80$), la media de bloques de $30$ huecos consecutivos debería tener desviación $0{,}80/\sqrt{30}\approx0{,}146$ si fueran independientes. Los datos dicen otra cosa:
+
+```{r cap6-primos}
+primos <- read.csv("datos/primos_hasta_1e6.csv")
+h <- primos[!is.na(primos$hueco) & primos$primo > 1000, ]
+z <- h$hueco / log(h$primo)
+m <- length(z) %/% 30
+bloques <- colMeans(matrix(z[1:(30 * m)], nrow = 30))
+c(media = mean(z), sd = sd(z), sd_bloques = sd(bloques), sd_si_independientes = sd(z) / sqrt(30))
+```
+
+La desviación de las medias de bloque es menor que la predicha. Por la @prp-varianza-suma (c), $\operatorname{Var}(\sum_iZ_i)=\sum_i\operatorname{Var}(Z_i)+2\sum_{i<j}\operatorname{Cov}(Z_i,Z_j)$: la suma de las covarianzas entre huecos cercanos es negativa (un hueco grande tiende a ir seguido de huecos algo menores), como ya sugería la correlación de $-0{,}043$ del capítulo 5. Aplicar la fórmula $\sigma/\sqrt n$ sin comprobar la independencia es un error frecuente, también en análisis generados por IA.
+
 ## Introducción a la variabilidad muestral
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+
+Pensemos ahora en los $342$ pingüinos de Palmer con masa conocida como si fueran **toda la población** [@horst2020], con media $\mu\approx4202$ g y desviación $\sigma\approx802$ g. Un investigador que solo pudiera pesar $n=20$ pingüinos elegidos al azar obtendría una media muestral distinta en cada muestra. La **distribución muestral** de $\bar X$ describe esa variabilidad.
+
+```{r cap6-pinguinos}
+#| fig-cap: "Medias de 5000 muestras de 20 pingüinos elegidos al azar sin reposición, con la aproximación normal."
+ping <- read.csv("datos/pinguinos_palmer.csv", na.strings = "")
+masa <- na.omit(ping$body_mass_g)
+N <- length(masa); mu <- mean(masa); sigma <- sqrt(mean((masa - mu)^2))   # parámetros de la población
+set.seed(23206)
+medias <- replicate(5000, mean(sample(masa, 20)))
+c(N = N, mu = mu, sigma = sigma, media_de_medias = mean(medias), sd_de_medias = sd(medias),
+  SE_con_reposicion = sigma / sqrt(20), SE_sin_reposicion = sigma / sqrt(20) * sqrt((N - 20) / (N - 1)))
+hist(medias, breaks = 50, freq = FALSE, col = "grey85", border = "white", main = NULL, xlab = "media muestral (g)")
+curve(dnorm(x, mu, sigma / sqrt(20) * sqrt((N - 20) / (N - 1))), add = TRUE, col = "red", lwd = 2)
+```
+
+Tres observaciones que serán la base del capítulo siguiente:
+
+1. La media de las medias muestrales coincide con $\mu$: la media muestral **acierta en promedio**.
+2. Su desviación típica, el **error estándar**, es $\sigma/\sqrt n$, corregido por el factor de población finita $\sqrt{(N-n)/(N-1)}$ porque muestreamos sin reposición (el mismo factor de la hipergeométrica del capítulo 4).
+3. Su distribución es aproximadamente normal, por el teorema central del límite, aunque la masa de los pingüinos no lo es (hay tres especies).
 
 ## Introducción intuitiva a la inferencia estadística
 <!-- Fuente: PARTE2/Teoria_2026/Tema_2_Estimacion_Puntual_2026.qmd y Tema_3_Intervalos_Confianza_2026.qmd (solo ideas intuitivas; desarrollo en "Estadística") -->
 
+Hasta ahora hemos ido de la población a la muestra: conocida la distribución, ¿cómo se comporta la muestra? La **inferencia estadística** hace el camino contrario: observada **una** muestra, ¿qué podemos decir de la población?
+
+Por el teorema central del límite, con probabilidad aproximada $0{,}95$,
+$$
+|\bar X_n-\mu|\le1{,}96\,\frac{\sigma}{\sqrt n},\qquad\text{es decir,}\qquad \mu\in\left[\bar X_n-1{,}96\frac{\sigma}{\sqrt n},\ \bar X_n+1{,}96\frac{\sigma}{\sqrt n}\right].
+$$
+Antes de tomar la muestra, el intervalo es aleatorio y contiene a $\mu$ con probabilidad $0{,}95$. Después de tomarla, es un intervalo concreto que contiene o no a $\mu$; lo llamamos **intervalo de confianza del 95 %**. Es exactamente la regla de «estimación más o menos dos SE» que hemos usado para las simulaciones: una simulación y una muestra son el mismo objeto matemático.
+
+```{r cap6-intervalo}
+set.seed(23206)
+cubre <- replicate(5000, {
+  x <- sample(masa, 20)
+  abs(mean(x) - mu) <= qt(0.975, 19) * sd(x) / sqrt(20)
+})
+mean(cubre)       # proporción de intervalos que contienen la media de la población
+```
+
+El capítulo siguiente formaliza estas ideas: estimadores y sus propiedades, intervalos de confianza para medias y proporciones, y contrastes de hipótesis con la regla del p-valor de la asignatura.
+
 ## Práctica de R asociada
 <!-- P6 Monte Carlo; P7 LGN y TCL (con Python) -->
+
+La práctica P6 trabaja el método de Monte Carlo, la ley de los grandes números y el teorema central del límite. Las herramientas están en el capítulo 6 de los manuales de [R](https://ricuib.github.io/FPE/manual-r/06_montecarlo.html) y de [Python](https://ricuib.github.io/FPE/manual-python/06_montecarlo.html). El mismo cálculo de la bola en dimensión $10$, en Python y de forma independiente:
+
+```{python cap6-bola-py}
+import numpy as np
+from math import pi, gamma
+rng = np.random.default_rng(23206)
+x = rng.uniform(-1, 1, size=(100_000, 10))
+dentro = (x**2).sum(axis=1) <= 1
+p = dentro.mean(); SE = np.sqrt(p * (1 - p) / len(dentro))
+print(p, SE, pi**5 / gamma(6) / 2**10)
+```
+
+## Ejercicios del capítulo
+
+1. Estima $\pi$ con $n$ puntos uniformes en el cuadrado $[0,1]^2$ y da el SE. ¿Cuántos puntos hacen falta para que el SE sea menor que $10^{-3}$? Compruébalo.
+2. Estima $\int_0^\infty e^{-x}\sin^2x\,dx$ por Monte Carlo (escribe la integral como una esperanza de una exponencial) y compárala con `integrate`.
+3. (★) Usa la desigualdad de Chebyshev para hallar un $n$ que garantice $P(|\hat p_n-p|\ge0{,}01)\le0{,}05$ para cualquier $p$. Compáralo con el $n$ que da la aproximación normal. ¿Cuál es «seguro» y cuál «aproximado»?
+4. (★) Demuestra que si $X_1,X_2,\ldots$ son i.i.d. con $\mathrm{E}(X^4)<\infty$, entonces $\sum_nP(|\bar X_n-\mu|\ge\varepsilon)<\infty$, y deduce con el lema de Borel–Cantelli (capítulo 2) la ley fuerte de los grandes números en ese caso. (Indicación: acota $\mathrm{E}\big[(\bar X_n-\mu)^4\big]$ por $C/n^2$.)
+5. Simula medias de $n$ variables $U(0,1)$ para $n=1,2,3,12$ y dibuja sus histogramas. ¿Desde qué $n$ te parece buena la aproximación normal? Explica el método antiguo de generar normales como $\sum_{i=1}^{12}U_i-6$.
+6. Repite la simulación de la distribución muestral de la masa de los pingüinos con $n=5$, $n=50$ y $n=200$. Comprueba en cada caso la fórmula del SE con el factor de población finita.
+7. **Revisa a la IA.** Un asistente estima una probabilidad por simulación con $1000$ repeticiones, obtiene $\hat p=0{,}003$ y concluye que «la probabilidad es $0{,}003$ con tres cifras exactas». Calcula el SE y corrige la conclusión.
+8. **Revisa a la IA.** Un asistente afirma: «Por la ley de los grandes números, después de diez caras seguidas es más probable que salga cruz, porque la frecuencia tiene que compensarse hasta llegar a $1/2$». Explica el error (y relaciónalo con la falta de memoria del capítulo 4).
+9. **Revisa a la IA.** Un asistente aplica el teorema central del límite a la media de $1000$ variables de Cauchy y da un intervalo de confianza. Comprueba con una simulación que el intervalo no tiene la cobertura que dice.
+
+## Bibliografía del capítulo
+
+La introducción al muestreo y la distribución de la media muestral siguen @alberich_mat3 (parte 2, temas 1 y 2). El teorema de Glivenko–Cantelli y la construcción de sucesiones independientes, @garcianogales2008 [caps. 7, 8 y 10]. Las demostraciones de la ley de los grandes números y del teorema central del límite con funciones generatrices, @blitzstein2019 [cap. 10]. Los datos de pingüinos son de @horst2020.

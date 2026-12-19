@@ -1,0 +1,276 @@
+# Cierre: introducción a la inferencia estadística
+
+<!-- Fuente principal: libro de MAT3 del profesor, parte 2: temas 2 (estimación puntual), 3 (intervalos de confianza), 4.1 y 4.2 (contrastes de una y dos muestras). https://ricuib.github.io/notas_clase_probabilidad/ -->
+
+::: {.callout-note}
+## Por qué este capítulo
+La guía docente evalúa en el examen final y en el proyecto los resultados de aprendizaje sobre estimadores, intervalos de confianza y contrastes de hipótesis (RA63 y RA64). Este capítulo de cierre da lo imprescindible para ello, a partir de las ideas del capítulo 6. El desarrollo completo se hará en las asignaturas de Estadística del grado.
+:::
+
+En el capítulo 6 vimos que una muestra aleatoria simple y una simulación son el mismo objeto matemático, y que la media muestral se acerca a la media de la población con un error típico de $\sigma/\sqrt n$, aproximadamente normal. La **inferencia estadística** usa esos resultados en sentido inverso: a partir de **una** muestra, decir algo sobre la población, **cuantificando la incertidumbre**.
+
+Seguimos @alberich_mat3 [parte 2, temas 2, 3, 4.1 y 4.2], en una versión más breve y con la misma regla de decisión. Las probabilidades, cuantiles y p-valores se calculan siempre con R (o Python), nunca con tablas.
+
+## El problema de la inferencia
+
+Tenemos una variable $X$ cuya distribución depende de un **parámetro** $\theta$ desconocido (la media $\mu$ de una población, la proporción $p$ de un suceso, la diferencia entre dos medias…) y observamos una muestra aleatoria simple $X_1,\ldots,X_n$ de $X$ (@def-muestra-aleatoria). Hay tres preguntas básicas:
+
+1. **Estimación puntual**: ¿cuál es el valor más razonable de $\theta$?
+2. **Estimación por intervalos**: ¿entre qué valores está $\theta$, con una confianza dada?
+3. **Contraste de hipótesis**: ¿son los datos compatibles con un valor concreto de $\theta$, o con una afirmación sobre él?
+
+Un **estadístico** es cualquier función de la muestra, $T=T(X_1,\ldots,X_n)$, que no depende de $\theta$: la media muestral, la cuasivarianza, la proporción muestral, el máximo… Es una variable aleatoria, y su distribución (la **distribución muestral**) es lo que permite responder a las tres preguntas. Siguiendo el convenio de MAT3, los estadísticos se escriben en mayúsculas ($\bar X$) y sus valores en una muestra concreta, en minúsculas ($\bar x$).
+
+## Estimadores puntuales
+
+::: {#def-estimador}
+## Estimador, sesgo y error estándar
+Un **estimador** de $\theta$ es un estadístico $\hat\theta$ que se usa para aproximar $\theta$. Su **sesgo** es $\mathrm{E}(\hat\theta)-\theta$; si es $0$ para todo valor de $\theta$, el estimador es **insesgado**. Su **error estándar** es $\mathrm{SE}(\hat\theta)=\sqrt{\operatorname{Var}(\hat\theta)}$, y su **error cuadrático medio** es
+$$
+\mathrm{ECM}(\hat\theta)=\mathrm{E}\big[(\hat\theta-\theta)^2\big]=\operatorname{Var}(\hat\theta)+\text{sesgo}^2 .
+$$
+:::
+
+La descomposición del ECM es la identidad $\mathrm{E}[(Y-c)^2]=\operatorname{Var}(Y)+(\mathrm{E}Y-c)^2$ del capítulo 3 aplicada a $Y=\hat\theta$ y $c=\theta$. Un buen estimador tiene sesgo pequeño **y** SE pequeño.
+
+Por la @prp-media-muestral, los estimadores habituales son insesgados:
+
+| Parámetro | Estimador | Error estándar | SE estimado |
+|---|---|---|---|
+| media $\mu$ | $\bar X$ | $\sigma/\sqrt n$ | $S/\sqrt n$ |
+| proporción $p$ | $\hat p=\frac1n\sum_iX_i$ ($X_i$ Bernoulli) | $\sqrt{p(1-p)/n}$ | $\sqrt{\hat p(1-\hat p)/n}$ |
+| varianza $\sigma^2$ | $S^2$ (divide por $n-1$) | depende de la distribución | |
+| $\mu_1-\mu_2$ (muestras independientes) | $\bar X_1-\bar X_2$ | $\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}$ | $\sqrt{S_1^2/n_1+S_2^2/n_2}$ |
+
+Además, por la ley de los grandes números (@thm-lgn-debil), $\bar X\to\mu$ y $\hat p\to p$ cuando $n\to\infty$: son estimadores **consistentes**.
+
+**Insesgado no siempre es mejor.** La varianza muestral que divide por $n$, $\tilde S^2=\frac{n-1}{n}S^2$, tiene sesgo $-\sigma^2/n$, pero si la población es normal su ECM es menor que el de $S^2$. Lo comprobamos por simulación:
+
+```{r cap7-ecm}
+set.seed(23206)
+n <- 10; sigma2 <- 4
+sims <- replicate(1e5, { x <- rnorm(n, 0, 2); c(S2 = var(x), S2n = var(x) * (n - 1) / n) })
+rbind(media = rowMeans(sims), ECM = rowMeans((sims - sigma2)^2))
+```
+
+## Intervalos de confianza
+
+::: {#def-intervalo-confianza}
+## Intervalo de confianza
+Un **intervalo de confianza** de nivel $1-\alpha$ para $\theta$ es un intervalo $[L,U]$, con $L$ y $U$ estadísticos, tal que $P(L\le\theta\le U)=1-\alpha$ (o, en los intervalos aproximados, $\approx1-\alpha$) para todo valor de $\theta$.
+:::
+
+La probabilidad se refiere a los extremos $L$ y $U$, que son aleatorios, no a $\theta$, que es fijo. Una vez calculado con los datos, el intervalo $[\ell,u]$ contiene o no a $\theta$; la «confianza» del $95\,\%$ quiere decir que el **método** acierta en el $95\,\%$ de las muestras. Lo vimos por simulación con los pingüinos en el capítulo 6.
+
+Todos los intervalos de este capítulo tienen la forma
+
+$$
+\text{estimación}\ \pm\ \text{cuantil}\times\mathrm{SE}.
+$$
+
+### Intervalo para la media
+
+::: {#prp-ic-media}
+## Intervalos para $\mu$
+(a) Si $X\sim N(\mu,\sigma)$ con $\sigma$ conocida: $\bar X\pm z_{1-\alpha/2}\,\sigma/\sqrt n$, donde $z_q=\Phi^{-1}(q)$ (`qnorm(q)`). Es exacto.
+(b) Si $X\sim N(\mu,\sigma)$ con $\sigma$ desconocida: $\bar X\pm t_{n-1,1-\alpha/2}\,S/\sqrt n$, donde $t_{n-1,q}$ es el cuantil de la distribución $t$ de Student con $n-1$ grados de libertad (`qt(q, n - 1)`). Es exacto.
+(c) Si $X$ es cualquiera con varianza finita y $n$ es grande: los mismos intervalos son aproximadamente de nivel $1-\alpha$.
+:::
+
+::: {.callout-note collapse="true"}
+## Justificación
+(a) $Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$, porque una combinación lineal de normales independientes es normal (ampliación: se demuestra con la función característica, @garcianogales2008 [cap. 9]). Entonces $P(-z_{1-\alpha/2}\le Z\le z_{1-\alpha/2})=1-\alpha$, y despejando $\mu$ sale el intervalo. (b) Al sustituir $\sigma$ por $S$, el cociente $T=\frac{\bar X-\mu}{S/\sqrt n}$ ya no es normal, sino una $t$ de Student con $n-1$ grados de libertad, que tiene colas más pesadas; el resultado (teorema de Fisher) se demuestra en las asignaturas de Estadística. (c) Es el teorema central del límite (@thm-tcl) junto con $S\to\sigma$.
+:::
+
+**Ejemplo.** Con los pingüinos Gentoo [@horst2020], el intervalo del $95\,\%$ para la masa media:
+
+```{r cap7-ic-media}
+ping <- read.csv("datos/pinguinos_palmer.csv", na.strings = "")
+gentoo <- na.omit(ping$body_mass_g[ping$species == "Gentoo"])
+n <- length(gentoo); m <- mean(gentoo); s <- sd(gentoo); SE <- s / sqrt(n)
+c(n = n, media = m, SE = SE)
+m + c(-1, 1) * qt(0.975, n - 1) * SE      # a mano
+t.test(gentoo)$conf.int                    # con R
+```
+
+La **amplitud** del intervalo es $2t_{n-1,1-\alpha/2}\,S/\sqrt n$: crece con la confianza y con la dispersión, y decrece como $1/\sqrt n$. Para dividirla por $2$ hay que multiplicar $n$ por $4$, el mismo ritmo del error de simulación del capítulo 6.
+
+### Intervalo para una proporción
+
+Si $X_1,\ldots,X_n$ son Bernoulli($p$) y $\hat p$ es la proporción muestral, hay tres intervalos habituales [@alberich_mat3, parte 2, tema 3]:
+
+- **Laplace (o Wald)**: $\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}$. Es el de la fórmula general; funciona mal si $n$ es pequeño o $\hat p$ está cerca de $0$ o de $1$.
+- **Wilson**: invierte la desigualdad $|\hat p-p|\le z_{1-\alpha/2}\sqrt{p(1-p)/n}$ resolviendo la ecuación de segundo grado en $p$. Es el que da `prop.test()`.
+- **Clopper–Pearson** («exacto»): usa directamente la distribución binomial. Es el que da `binom.test()`; garantiza un nivel de al menos $1-\alpha$.
+
+```{r cap7-ic-proporcion}
+sexo <- na.omit(ping$sex)
+x <- sum(sexo == "female"); n <- length(sexo); p_hat <- x / n
+rbind(Laplace = p_hat + c(-1, 1) * qnorm(0.975) * sqrt(p_hat * (1 - p_hat) / n),
+      Wilson = prop.test(x, n, correct = FALSE)$conf.int,
+      Clopper_Pearson = binom.test(x, n)$conf.int)
+```
+
+Con $n=333$ y $\hat p\approx0{,}5$ los tres coinciden casi exactamente. La diferencia aparece con muestras pequeñas o proporciones extremas, y se puede medir con una simulación de la cobertura real (ejercicio 4).
+
+### Tamaño de la muestra
+
+Para estimar una proporción con un error máximo $E$ al $95\,\%$ hace falta $1{,}96\sqrt{p(1-p)/n}\le E$. Como $p(1-p)\le1/4$ (capítulo 4), basta
+$$
+n\ge\left(\frac{1{,}96}{2E}\right)^2,
+$$
+que para $E=0{,}03$ da $n\ge1068$: el tamaño habitual de las encuestas electorales.
+
+```{r cap7-tamano}
+ceiling((qnorm(0.975) / (2 * 0.03))^2)
+```
+
+## Contrastes de hipótesis
+
+Un **contraste de hipótesis** decide entre dos afirmaciones sobre $\theta$:
+
+- la **hipótesis nula** $H_0$, la que se mantiene salvo que los datos aporten pruebas en contra (por ejemplo, $\mu=\mu_0$, «no hay efecto», «no hay diferencia»);
+- la **hipótesis alternativa** $H_1$, la que queremos probar: bilateral ($\mu\ne\mu_0$) o unilateral ($\mu>\mu_0$ o $\mu<\mu_0$).
+
+Como en un juicio, en el que el acusado es inocente mientras no se demuestre lo contrario, la decisión es asimétrica: o **rechazamos $H_0$** porque los datos son muy improbables si fuera cierta, o **no la rechazamos**, lo que no significa que sea cierta, sino que los datos no bastan para descartarla. Se pueden cometer dos errores:
+
+| | $H_0$ cierta | $H_0$ falsa |
+|---|---|---|
+| Rechazar $H_0$ | error de tipo I | decisión correcta |
+| No rechazar $H_0$ | decisión correcta | error de tipo II |
+
+### El p-valor y la regla de decisión de la asignatura
+
+::: {#def-pvalor}
+## p-valor
+Sea $T$ un estadístico de contraste cuyos valores grandes (en valor absoluto, en el caso bilateral) indican desacuerdo con $H_0$, y sea $t$ su valor en la muestra. El **p-valor** es la probabilidad, **suponiendo $H_0$ cierta**, de obtener un valor de $T$ al menos tan extremo como $t$.
+:::
+
+Un p-valor pequeño quiere decir que, si $H_0$ fuera cierta, lo que hemos observado sería muy raro. Seguimos el **método de los cinco pasos** de @alberich_mat3 [parte 2, tema 4.1]:
+
+1. Establecer $H_0$ y $H_1$.
+2. Elegir el estadístico de contraste.
+3. Calcular su valor con la muestra.
+4. Calcular el p-valor (con R).
+5. Decidir con la regla de la asignatura.
+
+::: {.callout-important}
+## Regla del p-valor
+- $p<0{,}05$: se **rechaza** $H_0$ en favor de $H_1$.
+- $0{,}05\le p<0{,}1$: **zona de penumbra**; no hay una conclusión clara y conviene ampliar el estudio (más datos).
+- $p\ge0{,}1$: **no se rechaza** $H_0$.
+:::
+
+::: {.callout-warning}
+## Lo que el p-valor no es
+El p-valor **no** es la probabilidad de que $H_0$ sea cierta, ni la probabilidad de haberse equivocado. Se calcula suponiendo $H_0$ cierta: es $P(\text{datos tan extremos}\mid H_0)$, no $P(H_0\mid\text{datos})$. Confundirlos es el mismo error que confundir $P(+\mid E)$ con $P(E\mid+)$ en el teorema de Bayes del capítulo 2.
+:::
+
+### Contraste para una media
+
+Para $H_0:\mu=\mu_0$, el estadístico es $T=\frac{\bar X-\mu_0}{S/\sqrt n}$, que bajo $H_0$ es una $t$ de Student con $n-1$ grados de libertad si la población es normal, y aproximadamente $N(0,1)$ si $n$ es grande (con $\sigma$ conocida se usa $Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}$, exactamente normal).
+
+**Ejemplo (los routers).** La vida de un router es aproximadamente normal con $\sigma=0{,}89$ años; una muestra de $100$ aparatos da una vida media de $7{,}18$ años. ¿Es la vida media superior a $7$ años? [@alberich_mat3, parte 2, tema 4.1]
+
+1. $H_0:\mu=7$, $H_1:\mu>7$.
+2. $Z=\frac{\bar X-7}{0{,}89/\sqrt{100}}$, normal estándar bajo $H_0$.
+3. $z=\frac{7{,}18-7}{0{,}089}\approx2{,}02$.
+4. $p=P(Z\ge2{,}02)$:
+
+```{r cap7-routers}
+z <- (7.18 - 7) / (0.89 / sqrt(100))
+c(z = z, p_valor = pnorm(z, lower.tail = FALSE))
+```
+
+5. $p\approx0{,}022<0{,}05$: rechazamos $H_0$; hay evidencia de que la vida media supera los $7$ años.
+
+**Ejemplo (pingüinos).** ¿Es la masa media de los Gentoo de $5000$ g?
+
+```{r cap7-ttest}
+t.test(gentoo, mu = 5000)
+```
+
+El p-valor es $0{,}097$: **zona de penumbra**. Con estos $123$ pingüinos no hay una conclusión clara, y la regla recomienda ampliar el estudio. Fíjate en que el intervalo del $95\,\%$ contiene a $5000$, pero por poco.
+
+**Intervalos y contrastes.** Un contraste bilateral de nivel $\alpha$ rechaza $H_0:\mu=\mu_0$ exactamente cuando $\mu_0$ queda fuera del intervalo de confianza de nivel $1-\alpha$. El intervalo da más información: todos los valores de $\mu$ compatibles con los datos.
+
+### Contraste para una proporción
+
+Para $H_0:p=p_0$ se usa el número de éxitos $X$, que bajo $H_0$ es binomial $\mathrm{B}(n,p_0)$. El p-valor se calcula con la binomial (`binom.test`) o, si $n$ es grande, con la aproximación normal (`prop.test`).
+
+**Ejemplo (el sesgo de Chebyshev).** Todo primo impar es de la forma $4k+1$ o $4k+3$. Chebyshev observó en 1853 que los de la forma $4k+3$ parecen ir siempre por delante; hoy se sabe que van por delante «la mayor parte del tiempo», en un sentido preciso que depende de la hipótesis de Riemann generalizada [@rubinstein1994]. ¿Lo detecta un contraste con los primos hasta $10^6$?
+
+```{r cap7-chebyshev}
+primos <- read.csv("datos/primos_hasta_1e6.csv")$primo
+impares <- primos[primos > 2]
+x <- sum(impares %% 4 == 1); n <- length(impares)
+c(forma_4k1 = x, forma_4k3 = n - x)
+binom.test(x, n, p = 0.5)$p.value
+```
+
+Hay más primos de la forma $4k+3$, pero el p-valor es $0{,}60$: **no se rechaza** $p=1/2$. El sesgo existe, pero es demasiado pequeño para que un contraste lo detecte con estos datos. «No rechazar» no es «demostrar que no hay efecto». El ejemplo tiene además una trampa: los primos no son una muestra aleatoria de nada, así que el contraste solo mide si la diferencia observada es mayor que la que produciría el azar en $78\,497$ monedas equilibradas (ejercicio 9).
+
+### Dos muestras independientes
+
+Para comparar las medias de dos poblaciones con muestras independientes, el estadístico es
+$$
+T=\frac{\bar X_1-\bar X_2}{\sqrt{S_1^2/n_1+S_2^2/n_2}},
+$$
+aproximadamente $t$ de Student bajo $H_0:\mu_1=\mu_2$ (**contraste de Welch**, el que hace `t.test()` por defecto). Para dos proporciones se usa `prop.test()` o, con muestras pequeñas, el test exacto de Fisher (`fisher.test()`) [@alberich_mat3, parte 2, tema 4.2].
+
+```{r cap7-dos-muestras}
+adelie <- ping[ping$species == "Adelie" & !is.na(ping$sex), ]
+t.test(body_mass_g ~ sex, data = adelie)$p.value
+t.test(body_mass_g ~ sex, data = adelie)$conf.int
+```
+
+El p-valor es prácticamente $0$: los machos Adelie pesan más que las hembras. El intervalo, que es para la diferencia «hembras menos machos», dice cuánto: los machos pesan entre unos $570$ y $780$ g más.
+
+### Comprobar un contraste con una simulación
+
+Si $H_0$ es cierta, el p-valor de un contraste correcto es **uniforme** en $(0,1)$, y por tanto se rechaza (por error) el $5\,\%$ de las veces. Es una forma de comprobar si un procedimiento, propio o propuesto por una IA, hace lo que dice:
+
+```{r cap7-uniforme}
+#| fig-cap: "p-valores de 10 000 contrastes t con H0 cierta (datos exponenciales, n = 10 a la izquierda y n = 100 a la derecha)."
+set.seed(23206)
+op <- par(mfrow = c(1, 2))
+for (n in c(10, 100)) {
+  pv <- replicate(1e4, t.test(rexp(n), mu = 1)$p.value)
+  hist(pv, breaks = 20, freq = FALSE, main = paste0("n = ", n, ": P(p < 0,05) = ", mean(pv < 0.05)),
+       xlab = "p-valor", col = "grey85", border = "white")
+  abline(h = 1, col = "red")
+}
+par(op)
+```
+
+Con datos exponenciales y $n=10$, el contraste $t$ rechaza $H_0$ más del $5\,\%$ de las veces: la hipótesis de normalidad importa con muestras pequeñas. Con $n=100$ el teorema central del límite lo corrige en buena parte, aunque todavía rechaza algo más del $5\,\%$. El mismo experimento en Python, de forma independiente:
+
+```{python cap7-uniforme-py}
+import numpy as np
+from scipy import stats
+rng = np.random.default_rng(23206)
+for n in (10, 100):
+    pv = np.array([stats.ttest_1samp(rng.exponential(1, n), 1).pvalue for _ in range(10_000)])
+    print(n, np.mean(pv < 0.05))
+```
+
+## Práctica de R asociada
+
+La práctica P7 trabaja estimadores, intervalos y contrastes con datos reales. Las herramientas están en el capítulo 7 de los manuales de [R](https://ricuib.github.io/FPE/manual-r/07_inferencia.html) y de [Python](https://ricuib.github.io/FPE/manual-python/07_inferencia.html).
+
+## Ejercicios del capítulo
+
+1. Demuestra que $\mathrm{ECM}(\hat\theta)=\operatorname{Var}(\hat\theta)+\text{sesgo}^2$. Calcula el sesgo y el ECM de $\tilde S^2$ y de $S^2$ para una población normal, sabiendo que $\operatorname{Var}(S^2)=2\sigma^4/(n-1)$.
+2. Calcula el intervalo del $95\,\%$ para la masa media de cada especie de pingüino. ¿Se solapan? ¿Qué puedes concluir?
+3. Con $\sigma=0{,}89$ (routers), ¿qué tamaño de muestra hace falta para estimar la vida media con un error máximo de $0{,}1$ años al $95\,\%$?
+4. (★) Simula la cobertura real de los intervalos de Laplace, Wilson y Clopper–Pearson para $p=0{,}05$ y $n=20,50,200$. ¿Cuál recomendarías?
+5. Una moneda da $60$ caras en $100$ lanzamientos. Contrasta si es equilibrada con `binom.test` y con `prop.test`, y aplica la regla de la asignatura. ¿Y si hubiera dado $58$?
+6. Contrasta si la longitud media de la aleta de los Chinstrap y de los Adelie es la misma.
+7. (★) Demuestra que, si el estadístico $T$ tiene función de distribución continua $F$ bajo $H_0$, el p-valor unilateral $1-F(T)$ es uniforme en $(0,1)$ bajo $H_0$ (usa la transformada inversa del capítulo 3).
+8. **Revisa a la IA.** Un asistente concluye: «El p-valor es $0{,}07$, así que $H_0$ es cierta con probabilidad $0{,}93$ y la aceptamos». Encuentra los dos errores y di qué recomienda la regla de la asignatura.
+9. **Revisa a la IA.** Un asistente usa el contraste del sesgo de Chebyshev para afirmar que «está demostrado que los primos de la forma $4k+1$ y $4k+3$ aparecen con la misma frecuencia». Explica por qué la conclusión es incorrecta por dos motivos distintos.
+10. **Revisa a la IA.** Pide a un asistente un intervalo de confianza del $95\,\%$ para la masa media de los Gentoo. Compara su resultado con `t.test()` y comprueba si ha usado `qnorm` o `qt`, y si ha dividido la varianza por $n$ o por $n-1$. Declara el uso de la IA.
+
+## Bibliografía del capítulo
+
+Este capítulo resume @alberich_mat3 (parte 2, temas 2, 3, 4.1 y 4.2), de donde procede el ejemplo de los routers y el método de los cinco pasos. Para una introducción con muchos ejemplos de datos, @diez2019 [caps. 5–7]. El sesgo de Chebyshev, @rubinstein1994. Los datos de pingüinos son de @horst2020.
