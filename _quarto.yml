@@ -44,6 +44,7 @@ format:
     number-sections: true
   pdf:
     documentclass: scrbook
+    include-in-header: _unicode_latex.tex
     toc: true
     number-sections: true
 

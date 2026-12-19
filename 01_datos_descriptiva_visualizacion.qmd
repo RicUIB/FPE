@@ -139,6 +139,40 @@ knitr::kable(tab, digits = c(0, 0, 1, 1, 4, 5),
 
 Se observa que $x/\log x$ se queda siempre por debajo de $\pi(x)$ en este rango y que su error relativo disminuye despacio, mientras que $\operatorname{Li}(x)$ se acerca mucho más: para $x = 10^7$, $\operatorname{Li}(x)$ se equivoca en unos pocos cientos de primos sobre más de $660\,000$. El teorema de los números primos garantiza que ambos errores relativos tienden a $0$, pero no dice *cómo de rápido*. Esa pregunta nos llevará a la hipótesis de Riemann, al final de esta sección.
 
+### La distribución empírica de los primos
+
+Otra forma de mirar los mismos datos es preguntarse **cómo se reparten** los primos en $[2, N]$, con $N=10^7$, como haríamos con cualquier variable cuantitativa: con un histograma y con su función de distribución empírica.
+
+Si el teorema de los números primos es cierto, la «densidad» de primos cerca de $x$ es $1/\log x$. Normalizando para que el área total sea $1$, la curva que debería seguir el histograma de los primos es
+$$
+f(x)=\frac{1/\log x}{\operatorname{Li}(N)},\qquad 2\le x\le N,
+$$
+y la proporción de primos menores o iguales que $x$, que es exactamente $\pi(x)/\pi(N)$, debería parecerse a $\operatorname{Li}(x)/\operatorname{Li}(N)$.
+
+```{r}
+#| label: fig-primos-distribucion
+#| fig-cap: "A la izquierda, histograma en escala de densidad de los primos hasta 10^7 con la curva (1/log x)/Li(N). A la derecha, la proporción de primos menores o iguales que x, π(x)/π(N), frente a Li(x)/Li(N) y frente a x/N, que sería la distribución si los primos estuvieran repartidos uniformemente."
+#| fig-width: 9
+#| fig-height: 4.2
+#| layout-ncol: 2
+#| fig-subcap:
+#|   - "Histograma"
+#|   - "Distribución empírica"
+LiN <- Li(N)
+hist(primos, breaks = 50, freq = FALSE, col = "lightsteelblue", border = "white",
+     main = "", xlab = "x", ylab = "densidad")
+curve(1 / (log(x) * LiN), from = 2, to = N, add = TRUE, col = "firebrick", lwd = 2, lty = 2)
+xs2 <- seq(2, N, length.out = 400)
+plot(xs2, findInterval(xs2, primos) / length(primos), type = "l", lwd = 2,
+     xlab = "x", ylab = "proporción de primos ≤ x")
+lines(xs2, Li(xs2) / LiN, col = "firebrick", lwd = 2, lty = 2)
+abline(0, 1 / N, col = "grey50", lty = 3, lwd = 2)
+legend("topleft", legend = c(expression(pi(x) / pi(N)), expression(Li(x) / Li(N)), "x / N"),
+       col = c("black", "firebrick", "grey50"), lwd = 2, lty = 1:3, bty = "n")
+```
+
+El histograma desciende muy despacio: entre $10^6$ y $10^7$ la densidad solo baja de $1/\log 10^6 \approx 0{,}072$ a $1/\log 10^7\approx 0{,}062$. Por eso, a esta escala, los primos parecen casi uniformes, y la función de distribución empírica está muy cerca de la diagonal $x/N$, aunque siempre por encima: hay algo más de primos al principio que al final. La curva $\operatorname{Li}(x)/\operatorname{Li}(N)$ se superpone a la empírica a simple vista. En la sección sobre estadística descriptiva volveremos a la función de distribución empírica con más detalle.
+
 ### Ajustar $\pi(x)$ por mínimos cuadrados
 
 En la subsección anterior hemos comparado $\pi(x)$ con dos fórmulas conocidas, $x/\log x$ y $\operatorname{Li}(x)$. Ahora cambiaremos el punto de vista: en lugar de comparar $\pi(x)$ con una fórmula dada, **buscaremos la fórmula que mejor se ajusta a los datos**. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el **método de mínimos cuadrados**.
@@ -664,11 +698,10 @@ En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20
 
 ### El mismo análisis en Python (opcional)
 
-Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de $\pi(x)$ y la tabla de distancias. Queda marcado como no ejecutable porque en este equipo Quarto no dispone de Jupyter; si lo tienes instalado, basta con cambiar `eval: false` por `eval: true`.
+Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de $\pi(x)$ y la tabla de distancias. Se ejecuta de forma independiente: no usa ninguna variable calculada en R.
 
 ```{python}
 #| label: primos-python
-#| eval: false
 from math import isqrt, log
 from collections import Counter
 
@@ -701,7 +734,6 @@ print("Último dígito:", sorted(ultimos.items()))
 1. **Primos en progresiones.** Clasifica los primos entre $7$ y $10^7$ según su resto al dividir entre $4$ (solo pueden dar resto $1$ o $3$). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?
 2. **Distancias por tramos.** Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos $[10^k, 10^{k+1}]$ (en R, `boxplot(d ~ floor(log10(primos[-length(primos)])))`). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de $\log p$.
 3. **El error relativo de $\operatorname{Li}(x)$.** Calcula el error relativo de $\operatorname{Li}(x)$ para $x = 10^2, 10^3, \ldots, 10^7$ y represéntalo junto con la cota de Schoenfeld dividida por $\pi(x)$. ¿Qué observas?
-
 4. **La constante de Legendre a mano.** Considera el ajuste $\frac{x}{\pi(x)} \approx \log x - A$. Escribe la suma de cuadrados $S(A) = \sum_{i=1}^{n} (z_i - A)^2$, con $z_i = \log x_i - x_i/\pi(x_i)$, deriva respecto de $A$ e iguala a cero. Comprueba que se obtiene $\hat A = \bar z$, la media de los $z_i$. Después calcula $\hat A$ con R usando los valores de la rejilla $x_i$ entre $10^2$ y $10^5$, y entre $10^2$ y $10^6$, y compáralos con el valor obtenido hasta $10^7$. ¿Cómo cambia $\hat A$ al ampliar el rango de $x$?
 5. **Ortogonalidad de los residuos.** Sea $\hat\beta = (\hat a, \hat b)^{\mathsf T}$ la solución de las ecuaciones normales $X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}$, y sea $\mathbf{e} = \mathbf{y} - X\hat\beta$ el vector de residuos. Demuestra que $X^{\mathsf T}\mathbf{e} = \mathbf{0}$, es decir, que el residuo es ortogonal a las dos columnas de $X$. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a $x/\pi(x)$.
 6. **Errores relativos.** Repite el ajuste no lineal $\pi(x) \approx x/(\log x - A)$ minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con $x \le 10^5$ y con $x \le 10^6$. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos $\hat A$ del rango de $x$?
@@ -715,34 +747,456 @@ print("Último dígito:", sorted(ultimos.items()))
 - S. Boca, «The prime number theorem: Explorations in R» (blog, 2019) [@boca2019], y T. C. Petersen, «Calculate Prime Numbers and Plot Them» (cuaderno de Python del curso Applied Statistics, Niels Bohr Institute, 2023) [@petersen2023]: dos ejemplos breves de cómo explorar el teorema de los números primos con R y con Python.
 
 ## Tipos de datos: cualitativos, cuantitativos, discretos y continuos
-<!-- Fuente: nuevo -->
+
+En el ejemplo de los primos hemos usado varias herramientas sin definirlas. A partir de aquí lo hacemos al revés: primero damos las definiciones generales y después las aplicamos a los primos y a otros conjuntos de datos. Las dos direcciones, de un caso concreto a lo general y de lo general a cada caso, son parte del trabajo matemático.
+
+::: {#def-datos}
+## Población, muestra y variable
+Una **población** es el conjunto de objetos que queremos estudiar; una **muestra** es la parte de la población que observamos, $\{\omega_1,\ldots,\omega_n\}$, y $n$ es su **tamaño**. Una **variable** es una función $X$ que asigna a cada objeto observado un valor en un conjunto $E$, y los **datos** son los valores $x_i = X(\omega_i)$, $i=1,\ldots,n$.
+:::
+
+Conviene fijarse en que una variable es, literalmente, una **función**. En el capítulo 3 definiremos las variables aleatorias de la misma forma: funciones definidas sobre el espacio muestral.
+
+Según el conjunto $E$ de valores posibles, las variables se clasifican así:
+
+- **Cualitativas** (o categóricas): $E$ es un conjunto de etiquetas. Son **nominales** si las etiquetas no tienen orden (el color de un coche) y **ordinales** si lo tienen (una calificación: suspenso, aprobado, notable, sobresaliente).
+- **Cuantitativas**: $E \subseteq \mathbb{R}$ y las operaciones aritméticas tienen sentido. Son **discretas** si $E$ es finito o numerable (el número de hijos) y **continuas** si $E$ es un intervalo y la variable puede tomar, al menos en teoría, cualquier valor de ese intervalo (una estatura, un tiempo).
+
+::: {.callout-warning}
+## Un número no siempre es una cantidad
+El último dígito de un primo es un número, pero sumarlo o promediarlo no tiene sentido: es una variable **cualitativa nominal** codificada con números. La pregunta que decide el tipo no es «¿es un número?», sino «¿qué operaciones tienen sentido?».
+:::
+
+**Aplicación a los primos.** Sobre la muestra formada por los primos menores que $10^7$ hemos estudiado:
+
+| Variable | Valores | Tipo |
+|---|---|---|
+| el propio primo $p_n$ | $2, 3, 5, \ldots$ | cuantitativa discreta |
+| distancia $d_n = p_{n+1}-p_n$ | $1, 2, 4, 6, \ldots$ | cuantitativa discreta |
+| último dígito de $p_n$ | $1, 3, 7, 9$ | cualitativa nominal |
+| tramo $[10^k, 10^{k+1})$ que contiene a $p_n$ | $k = 0, 1, \ldots, 6$ | cualitativa ordinal |
+| distancia normalizada $d_n/\log p_n$ | números reales positivos | cuantitativa (tratada como continua) |
+
+La última variable merece un comentario. Estrictamente, $d_n/\log p_n$ solo toma una cantidad finita de valores, pero son tantos y tan distintos que se analiza como si fuera continua. En la práctica, la diferencia entre discreta y continua depende también de la **resolución** con que medimos: una estatura redondeada al centímetro es, formalmente, discreta.
+
+**Otro ejemplo: el géiser Old Faithful.** R incluye el conjunto de datos `faithful`, con $272$ erupciones del géiser Old Faithful (parque de Yellowstone). Para cada erupción se anotan su duración y el tiempo de espera hasta la siguiente, ambos en minutos: dos variables cuantitativas continuas.
+
+```{r}
+#| label: faithful-str
+str(faithful)
+```
+
+En R, el tipo de cada columna de una tabla de datos (`data.frame`) indica cómo la trata el programa: `numeric` o `integer` para las cuantitativas y `factor` para las cualitativas (`ordered` si son ordinales). Es buena costumbre convertir explícitamente las variables cualitativas en factores.
+
+```{r}
+#| label: primos-tabla-datos
+datos_primos <- data.frame(
+  primo     = p_izq,
+  distancia = d,
+  digito    = factor(p_izq %% 10),
+  tramo     = factor(floor(log10(p_izq)), ordered = TRUE)
+)
+datos_primos <- subset(datos_primos, primo > 5)   # desde 7 solo hay dígitos 1, 3, 7, 9
+str(datos_primos)
+```
 
 ## Tablas de frecuencias
-<!-- Fuente: nuevo; posible apoyo PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+
+::: {#def-frecuencias}
+## Frecuencias
+Sea $x_1,\ldots,x_n$ una muestra de una variable con valores distintos $c_1 < c_2 < \cdots < c_k$ (si la variable es nominal, en un orden cualquiera). Para cada $j=1,\ldots,k$:
+
+- la **frecuencia absoluta** de $c_j$ es $n_j = \#\{i : x_i = c_j\}$;
+- la **frecuencia relativa** es $f_j = n_j/n$;
+- si la variable es ordinal o cuantitativa, la **frecuencia absoluta acumulada** es $N_j = n_1 + \cdots + n_j$ y la **frecuencia relativa acumulada** es $F_j = N_j/n$.
+:::
+
+Directamente de la definición se obtiene que $\sum_{j} n_j = n$, $\sum_j f_j = 1$, $0 \le f_j \le 1$ y $F_k = 1$. La sucesión $F_1 \le F_2 \le \cdots \le F_k$ es creciente. Las frecuencias relativas se comportan, por tanto, como una **probabilidad** sobre el conjunto $\{c_1,\ldots,c_k\}$: esta es la primera conexión entre estadística descriptiva y probabilidad, y la haremos precisa en el capítulo 2.
+
+**Aplicación.** La tabla de frecuencias del tramo (variable ordinal) muestra cuántos primos hay en cada orden de magnitud.
+
+```{r}
+#| label: tbl-frec-tramo
+#| tbl-cap: "Frecuencias de los primos según el tramo [10^k, 10^(k+1)) que los contiene (primos entre 7 y 10^7)."
+n_j <- table(datos_primos$tramo)
+tabla_tramo <- data.frame(
+  k  = names(n_j),
+  n_j = as.integer(n_j),
+  f_j = as.numeric(n_j) / sum(n_j),
+  N_j = cumsum(as.integer(n_j)),
+  F_j = cumsum(as.numeric(n_j)) / sum(n_j)
+)
+knitr::kable(tabla_tramo, digits = 4, row.names = FALSE,
+             format.args = list(big.mark = " "))
+```
+
+Más del 90 % de los primos están en el último tramo, $[10^6, 10^7)$: no porque los primos sean más frecuentes allí (son *menos* frecuentes), sino porque el tramo es diez veces más largo que el anterior.
+
+**Datos agrupados en clases.** Cuando una variable cuantitativa toma muchos valores distintos, se agrupan en **clases** (intervalos) $[a_0, a_1), [a_1, a_2), \ldots, [a_{k-1}, a_k)$ y se cuentan las observaciones de cada clase. El número de clases es una decisión del analista; una regla habitual es la de **Sturges**, $k = \lceil \log_2 n \rceil + 1$, que es la que usa por defecto la función `hist()` de R. La agrupación pierde información (ya no sabemos dónde está cada dato dentro de su clase) a cambio de una descripción más legible.
+
+```{r}
+#| label: frec-agrupadas
+cortes <- seq(40, 100, by = 10)
+table(cut(faithful$waiting, breaks = cortes, right = FALSE))
+```
 
 ## Representaciones gráficas: barras, histogramas, diagramas de caja y nubes de puntos
-<!-- Fuente: nuevo; gráficos de PARTE2/Teoria_2026/*.qmd y talleres -->
+
+Cada gráfico responde a un tipo de variable:
+
+| Gráfico | Variable | Qué muestra |
+|---|---|---|
+| diagrama de barras | cualitativa o cuantitativa discreta con pocos valores | una barra de altura $n_j$ (o $f_j$) para cada valor |
+| histograma | cuantitativa continua (o discreta con muchos valores) | un rectángulo por clase, con **área** proporcional a la frecuencia |
+| diagrama de caja | cuantitativa | mediana, cuartiles y valores atípicos |
+| nube de puntos | dos variables cuantitativas | un punto $(x_i, y_i)$ por observación |
+
+::: {#def-histograma}
+## Histograma en escala de densidad
+Dadas las clases $[a_{j-1}, a_j)$ con frecuencias relativas $f_j$, el **histograma** es la gráfica de la función
+$$
+\hat f(x) = \frac{f_j}{a_j - a_{j-1}} \quad \text{si } x \in [a_{j-1}, a_j), \qquad \hat f(x)=0 \text{ fuera de las clases}.
+$$
+:::
+
+Así, el área del rectángulo de la clase $j$ es exactamente $f_j$, y el área total es $\int_{\mathbb{R}} \hat f(x)\,dx = \sum_j f_j = 1$. Por eso el histograma es la versión empírica de una **función de densidad**, que estudiaremos en el capítulo 3. Si las clases tienen anchuras distintas, dibujar la altura $n_j$ en lugar de $f_j/(a_j-a_{j-1})$ engaña a la vista; `hist(..., freq = FALSE)` usa siempre la escala de densidad.
+
+**Aplicación: la distribución empírica de las distancias normalizadas.** En la sección de los primos vimos que la distancia media entre primos cerca de $p$ es del orden de $\log p$. Si dividimos cada distancia por $\log p_n$, todas las distancias quedan en la misma escala y podemos estudiar su **forma**. El modelo de Cramér, que trata cada entero $n$ como «primo con probabilidad $1/\log n$» de forma independiente, predice que las distancias normalizadas se reparten aproximadamente según la densidad $e^{-x}$, $x>0$ (la distribución exponencial, que veremos en el capítulo 4) [@cramer1936; @tao2015].
+
+```{r}
+#| label: fig-hist-normalizadas
+#| fig-cap: "Histograma en escala de densidad de las distancias normalizadas d_n / log p_n para los primos entre 10^6 y 10^7, con la curva e^{-x} que predice el modelo de Cramér."
+#| fig-width: 7
+#| fig-height: 4.2
+grandes <- datos_primos$primo >= 1e6
+dn <- with(datos_primos[grandes, ], distancia / log(primo))
+hist(dn, breaks = seq(0, ceiling(max(dn) * 4) / 4, by = 0.25), freq = FALSE,
+     col = "lightsteelblue", border = "white", xlim = c(0, 6),
+     xlab = "distancia normalizada", ylab = "densidad", main = "")
+curve(exp(-x), from = 0, to = 6, add = TRUE, col = "firebrick", lwd = 2, lty = 2)
+legend("topright", legend = c("histograma", expression(e^{-x})),
+       fill = c("lightsteelblue", NA), border = c("white", NA),
+       col = c(NA, "firebrick"), lty = c(NA, 2), lwd = c(NA, 2), bty = "n")
+```
+
+La forma general coincide con la curva, pero el histograma tiene «dientes»: como las distancias son números pares, $d_n/\log p_n$ solo puede tomar ciertos valores. Además, las distancias múltiplos de $6$ son más frecuentes que sus vecinas, algo que el modelo de Cramér no recoge (no tiene en cuenta que, por ejemplo, un primo mayor que $3$ nunca es múltiplo de $3$). Un buen ejemplo de un modelo que acierta en lo grueso y falla en los detalles.
+
+**Nubes de puntos.** Para dos variables cuantitativas observadas sobre los mismos objetos, la nube de puntos dibuja los pares $(x_i, y_i)$. En el géiser se ven dos grupos de erupciones: cortas seguidas de esperas cortas, y largas seguidas de esperas largas.
+
+```{r}
+#| label: fig-faithful-nube
+#| fig-cap: "Duración de cada erupción del géiser Old Faithful frente al tiempo de espera hasta la siguiente."
+#| fig-width: 6
+#| fig-height: 4.2
+plot(faithful$eruptions, faithful$waiting, pch = 19, col = "#4682B480",
+     xlab = "duración de la erupción (min)", ylab = "espera hasta la siguiente (min)")
+```
 
 ## Medidas de posición: media, mediana, moda y cuantiles
-<!-- Fuente: nuevo; cuantiles: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+
+::: {#def-medidas-posicion}
+## Media, mediana y moda
+Sea $x_1,\ldots,x_n$ una muestra de una variable cuantitativa y $x_{(1)} \le x_{(2)} \le \cdots \le x_{(n)}$ los mismos datos ordenados.
+
+- La **media** es $\bar x = \frac{1}{n}\sum_{i=1}^n x_i$.
+- La **mediana** es el valor central de los datos ordenados: $x_{((n+1)/2)}$ si $n$ es impar y $\tfrac12\bigl(x_{(n/2)} + x_{(n/2+1)}\bigr)$ si $n$ es par.
+- La **moda** es el valor (o los valores) con mayor frecuencia absoluta.
+:::
+
+La moda es la única de las tres que tiene sentido para variables nominales. Media y mediana tienen una caracterización como solución de un problema de optimización, que explica sus diferencias.
+
+::: {#prp-media-mediana-optimas}
+## Media y mediana como mejores aproximaciones
+Para una muestra $x_1,\ldots,x_n$:
+
+1. La función $S_2(a) = \sum_{i=1}^n (x_i - a)^2$ alcanza su mínimo en un único punto, $a = \bar x$.
+2. La función $S_1(a) = \sum_{i=1}^n |x_i - a|$ alcanza su mínimo en la mediana (si $n$ es par, en todo el intervalo entre los dos valores centrales).
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+1. Sumando y restando $\bar x$, $S_2(a) = \sum_i (x_i - \bar x)^2 + 2(\bar x - a)\sum_i (x_i - \bar x) + n(\bar x - a)^2$. El término central es cero, porque $\sum_i (x_i - \bar x) = n\bar x - n\bar x = 0$. Así, $S_2(a) = S_2(\bar x) + n(\bar x - a)^2 \ge S_2(\bar x)$, con igualdad solo si $a = \bar x$.
+2. $S_1$ es continua y lineal a trozos. Si $a$ no coincide con ningún dato, su derivada es $S_1'(a) = \#\{i : x_i < a\} - \#\{i : x_i > a\}$: el número de datos a la izquierda menos el número de datos a la derecha. La derivada es negativa mientras haya más datos a la derecha que a la izquierda y positiva en caso contrario, así que $S_1$ decrece hasta el centro de los datos ordenados y crece a partir de él. El mínimo está, por tanto, en la mediana.
+:::
+
+Esta proposición explica que la media sea **sensible a los valores extremos** (un dato muy grande pesa al cuadrado en $S_2$) y la mediana sea **robusta** (en $S_1$ solo cuenta en qué lado está cada dato). En las distancias entre primos, la cola de distancias grandes aparta la media de la mediana.
+
+```{r}
+#| label: media-mediana-optimas
+S2 <- function(a) sapply(a, function(ai) sum((d - ai)^2))
+S1 <- function(a) sapply(a, function(ai) sum(abs(d - ai)))
+c(media = mean(d),
+  minimo_S2 = optimize(S2, c(0, 50))$minimum,
+  mediana = median(d),
+  minimo_S1 = optimize(S1, c(0, 50))$minimum)
+```
+
+El mínimo numérico de $S_1$ no tiene por qué ser exactamente la mediana: como $n$ es par, cualquier punto entre los dos valores centrales es un mínimo, y aquí los dos valores centrales coinciden.
+
+**Cuantiles.** La mediana deja la mitad de los datos a cada lado. Un **cuantil de orden $q$**, con $0<q<1$, deja aproximadamente una proporción $q$ de los datos a su izquierda. Para definirlo con precisión usamos la función de distribución empírica.
+
+::: {#def-ecdf}
+## Función de distribución empírica
+La **función de distribución empírica** de la muestra $x_1,\ldots,x_n$ es
+$$
+F_n(x) = \frac{1}{n}\,\#\{i : x_i \le x\} = \frac1n \sum_{i=1}^n \mathbf{1}_{(-\infty, x]}(x_i), \qquad x\in\mathbb{R}.
+$$
+:::
+
+$F_n$ es una función escalonada, creciente, continua por la derecha, con $\lim_{x\to-\infty}F_n(x)=0$ y $\lim_{x\to+\infty}F_n(x)=1$, que salta $n_j/n$ en cada valor observado $c_j$. Fijémonos en que la función $\pi(x)$ del principio del capítulo es, salvo el factor $1/n$, una función de distribución empírica: la de la muestra formada por los primos.
+
+::: {#def-cuantil}
+## Cuantil empírico
+El **cuantil de orden $q$** de la muestra es $Q(q) = \min\{x : F_n(x) \ge q\} = x_{(\lceil nq \rceil)}$. Los cuantiles de orden $0{,}25$, $0{,}5$ y $0{,}75$ son los **cuartiles** $Q_1$, $Q_2$ y $Q_3$.
+:::
+
+Esta definición tiene la ventaja de ser exacta y de que $Q(q)$ es siempre uno de los datos. En la práctica hay varias definiciones que difieren en cómo interpolan entre datos consecutivos: R tiene nueve, y la que usa por defecto `quantile()` (`type = 7`) interpola linealmente. La definición anterior corresponde a `type = 1`. Con pocos datos, como en el ejemplo siguiente, los resultados cambian; para muestras grandes las diferencias son despreciables.
+
+```{r}
+#| label: cuantiles-tipos
+x <- faithful$waiting[1:10]        # una muestra pequeña: aquí las definiciones sí difieren
+rbind(tipo_1 = quantile(x, c(0.1, 0.25, 0.5, 0.75, 0.9), type = 1),
+      tipo_7 = quantile(x, c(0.1, 0.25, 0.5, 0.75, 0.9)))
+```
 
 ## Medidas de dispersión: rango, varianza, desviación típica y rango intercuartílico
-<!-- Fuente: nuevo -->
+
+::: {#def-medidas-dispersion}
+## Medidas de dispersión
+Para una muestra $x_1,\ldots,x_n$ de una variable cuantitativa:
+
+- el **rango** es $x_{(n)} - x_{(1)}$;
+- la **varianza** es $s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2$, y la **desviación típica** es $s = \sqrt{s^2}$;
+- la **varianza muestral** es $\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2$, y la **desviación típica muestral** es $\tilde s = \sqrt{\tilde s^{\,2}}$;
+- el **rango intercuartílico** es $\mathrm{IQR} = Q_3 - Q_1$.
+:::
+
+::: {.callout-warning}
+## ¿Dividir por $n$ o por $n-1$?
+Las funciones `var()` y `sd()` de R calculan la versión con $n-1$. Para describir una muestra, $s^2$ es la definición natural (es la media de las desviaciones al cuadrado). La versión con $n-1$ se justifica en inferencia: es un estimador **insesgado** de la varianza de la población, como veremos al final del curso. Para $n$ grande la diferencia es irrelevante, pero conviene saber siempre cuál se está usando.
+:::
+
+::: {#prp-konig}
+## Fórmula de König
+$s^2 = \overline{x^2} - \bar x^{\,2}$, donde $\overline{x^2} = \frac1n\sum_i x_i^2$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Desarrollando el cuadrado, $\frac1n\sum_i (x_i-\bar x)^2 = \frac1n\sum_i x_i^2 - 2\bar x\,\frac1n\sum_i x_i + \bar x^{\,2} = \overline{x^2} - 2\bar x^{\,2} + \bar x^{\,2}$.
+:::
+
+La fórmula de König es cómoda a mano, pero numéricamente peligrosa: si los datos son grandes y poco dispersos, se restan dos números casi iguales y se pierden cifras significativas. Por eso los programas usan la definición. Comprobémoslo con los primos cercanos a $10^{15}$:
+
+```{r}
+#| label: konig-numerica
+y <- 1e15 + c(37, 91, 159, 187, 223)        # cinco primos mayores que 10^15
+s2_def   <- mean((y - mean(y))^2)
+s2_konig <- mean(y^2) - mean(y)^2
+c(definicion = s2_def, Konig = s2_konig)
+```
+
+::: {.callout-important}
+## Revisa a la IA
+Un asistente de IA propone este código para la varianza: `varianza <- function(x) mean(x^2) - mean(x)^2`. Es correcto **como fórmula**, pero el resultado anterior muestra que puede dar un valor absurdo: aquí, del orden de $10^{14}$ en lugar de unos $4\,500$. Con otros datos puede salir incluso negativo. Saber que la fórmula es cierta no basta: hay que saber también cuándo el cálculo es fiable.
+:::
+
+La desviación típica se interpreta gracias a la siguiente desigualdad, que da una cota válida para **cualquier** conjunto de datos.
+
+::: {#prp-chebyshev-empirica}
+## Desigualdad de Chebyshev para datos
+Para todo $k > 0$, la proporción de datos que distan de la media $k$ desviaciones típicas o más es como mucho $1/k^2$:
+$$
+\frac1n\,\#\{i : |x_i - \bar x| \ge k s\} \le \frac{1}{k^2}.
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Sea $A = \{i : |x_i - \bar x| \ge ks\}$. Entonces
+$n s^2 = \sum_{i=1}^n (x_i - \bar x)^2 \ge \sum_{i\in A} (x_i - \bar x)^2 \ge \#A \cdot k^2 s^2$. Dividiendo por $n k^2 s^2$ (si $s=0$ no hay nada que probar) se obtiene $\#A/n \le 1/k^2$.
+:::
+
+```{r}
+#| label: tbl-chebyshev
+#| tbl-cap: "Proporción de distancias entre primos alejadas k desviaciones típicas o más de su media, frente a la cota de Chebyshev 1/k²."
+s_d <- sqrt(mean((d - mean(d))^2))
+kk <- c(1.5, 2, 3, 4, 5)
+knitr::kable(data.frame(k = kk,
+                        proporcion = sapply(kk, function(k) mean(abs(d - mean(d)) >= k * s_d)),
+                        cota = 1 / kk^2),
+             digits = 4, col.names = c("k", "proporción observada", "cota 1/k²"))
+```
+
+La cota se cumple siempre, pero suele ser holgada. En el capítulo 3 veremos la misma desigualdad para variables aleatorias.
+
+**Diagrama de caja.** Con estas medidas se construye el diagrama de caja: una caja de $Q_1$ a $Q_3$ con una línea en la mediana, y unos «bigotes» que llegan hasta el dato más extremo dentro de $[Q_1 - 1{,}5\,\mathrm{IQR},\ Q_3 + 1{,}5\,\mathrm{IQR}]$. Los datos fuera de ese intervalo se dibujan aislados y se llaman **valores atípicos**. El factor $1{,}5$ es una convención, no un teorema.
 
 ## Descripción conjunta de dos variables
-<!-- Fuente: nuevo; tablas de contingencia: PARTE2/Teoria_2026/Tema_6_Independencia_Homogeneidad_2026.qmd (solo la parte descriptiva) -->
+
+Con dos variables cualitativas $X$ e $Y$, con valores $c_1,\ldots,c_k$ y $e_1,\ldots,e_m$, la **tabla de contingencia** recoge las frecuencias conjuntas $n_{jl} = \#\{i : x_i = c_j,\ y_i = e_l\}$. A partir de ella se definen:
+
+- las **frecuencias marginales** $n_{j\cdot} = \sum_l n_{jl}$ y $n_{\cdot l} = \sum_j n_{jl}$, que son las tablas de frecuencias de cada variable por separado;
+- las **frecuencias condicionadas** $f_{l\mid j} = n_{jl}/n_{j\cdot}$: la distribución de $Y$ entre los objetos con $X = c_j$. Son las frecuencias relativas por filas que usamos con los últimos dígitos de los primos.
+
+::: {#def-independencia-empirica}
+## Independencia empírica
+Decimos que $X$ e $Y$ son **empíricamente independientes** en la muestra si las frecuencias condicionadas no dependen de la fila, es decir, $f_{l\mid j} = n_{\cdot l}/n$ para todos $j, l$. Equivalentemente, $n_{jl} = n_{j\cdot}\, n_{\cdot l}/n$: cada frecuencia conjunta es el producto de las marginales dividido por $n$.
+:::
+
+La equivalencia es inmediata: $f_{l\mid j} = n_{\cdot l}/n$ significa $n_{jl}/n_{j\cdot} = n_{\cdot l}/n$. En datos reales la igualdad exacta casi nunca se da; lo interesante es **cuánto** se aleja la tabla observada de la tabla de independencia. Para los últimos dígitos de los primos consecutivos:
+
+```{r}
+#| label: tbl-esperadas
+#| tbl-cap: "Cociente entre la frecuencia observada y la que habría si los últimos dígitos de primos consecutivos fueran independientes (1 = coincidencia)."
+esperadas <- outer(rowSums(T), colSums(T)) / sum(T)
+knitr::kable(round(T / esperadas, 3))
+```
+
+Las combinaciones de la diagonal aparecen entre un 30 % y un 40 % menos de lo que cabría esperar con independencia. Decidir si una diferencia así puede deberse al azar es un problema de **inferencia**, que se trata con el contraste $\chi^2$ en la asignatura de Estadística; aquí, con más de $600\,000$ parejas, la diferencia es tan grande que no deja dudas.
 
 ## Covarianza y correlación empírica
-<!-- Fuente: nuevo; apoyo PARTE2/Teoria_2026/Tema_8_1_Regresion_Simple_2026.qmd (solo la parte descriptiva) -->
+
+Para dos variables cuantitativas, la tabla de contingencia tendría casi todas las casillas vacías. En su lugar se resume la relación con un número.
+
+::: {#def-covarianza-empirica}
+## Covarianza y correlación
+Dada una muestra de pares $(x_1,y_1),\ldots,(x_n,y_n)$, su **covarianza** es
+$$
+s_{xy} = \frac1n\sum_{i=1}^n (x_i - \bar x)(y_i - \bar y),
+$$
+y, si $s_x, s_y > 0$, su **coeficiente de correlación (de Pearson)** es $r_{xy} = \dfrac{s_{xy}}{s_x\, s_y}$.
+:::
+
+El signo de cada sumando indica si el punto $(x_i,y_i)$ está en un cuadrante «concordante» respecto de $(\bar x, \bar y)$ (los dos por encima o los dos por debajo de la media) o «discordante». La covarianza depende de las unidades; la correlación no, y además está acotada.
+
+::: {#prp-correlacion-acotada}
+## La correlación está entre $-1$ y $1$
+$|r_{xy}| \le 1$, y $|r_{xy}| = 1$ si y solo si todos los puntos están sobre una recta no horizontal ni vertical.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Sean $\mathbf u = (x_i - \bar x)_{i}$ y $\mathbf v = (y_i - \bar y)_{i}$, vectores de $\mathbb{R}^n$. Entonces $s_{xy} = \frac1n \langle \mathbf u, \mathbf v\rangle$, $s_x = \frac{1}{\sqrt n}\|\mathbf u\|$ y $s_y = \frac{1}{\sqrt n}\|\mathbf v\|$, de modo que
+$$
+r_{xy} = \frac{\langle \mathbf u, \mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|} = \cos\theta,
+$$
+donde $\theta$ es el ángulo entre $\mathbf u$ y $\mathbf v$. La desigualdad de Cauchy–Schwarz, $|\langle \mathbf u, \mathbf v\rangle| \le \|\mathbf u\|\,\|\mathbf v\|$, da $|r_{xy}|\le 1$, y la igualdad se da si y solo si $\mathbf v = \beta\mathbf u$ para algún $\beta \neq 0$, es decir, $y_i = \bar y + \beta(x_i - \bar x)$ para todo $i$.
+:::
+
+La correlación mide, por tanto, la **relación lineal**: es el coseno del ángulo entre los dos vectores de desviaciones. Una correlación próxima a cero no significa que no haya relación, sino que no hay relación *lineal*.
+
+**Aplicación: ¿se compensan las distancias entre primos?** Después de una distancia grande, ¿suele venir una pequeña? Calculamos la correlación entre cada distancia $d_n$ y la siguiente, $d_{n+1}$, para los primos entre $10^6$ y $10^7$.
+
+```{r}
+#| label: correlacion-distancias
+dg <- datos_primos$distancia[grandes]
+c(covarianza = mean((dg[-length(dg)] - mean(dg)) * (dg[-1] - mean(dg))),
+  correlacion = cor(dg[-length(dg)], dg[-1]))
+```
+
+La correlación es negativa, aunque pequeña: hay una ligera tendencia a que a una distancia grande le siga una pequeña y al revés. Es coherente con el sesgo de los últimos dígitos: si una distancia es, por ejemplo, múltiplo de $10$, el primo siguiente acaba en el mismo dígito que el anterior, y eso es menos frecuente de lo esperable.
+
+En el géiser, en cambio, la relación entre duración y espera es fuerte:
+
+```{r}
+#| label: correlacion-faithful
+cor(faithful$eruptions, faithful$waiting)
+```
+
+::: {.callout-warning}
+## Correlación no es causalidad
+Una correlación alta indica que dos variables varían juntas, no que una cause la otra. Volveremos sobre esto en el capítulo 5.
+:::
 
 ## Introducción al análisis exploratorio de datos
-<!-- Fuente: nuevo -->
+
+El **análisis exploratorio** es la primera fase de cualquier estudio con datos: mirar los datos antes de modelizarlos. Su objetivo no es demostrar nada, sino **formular buenas preguntas** y detectar problemas. Un esquema de trabajo razonable es:
+
+1. **Entender de dónde vienen los datos**: qué es cada observación, qué mide cada variable, en qué unidades y de qué tipo es.
+2. **Comprobar los datos**: valores imposibles, datos que faltan (`NA` en R), duplicados, errores de codificación.
+3. **Describir cada variable por separado**: tablas de frecuencias, gráficos y medidas de posición y dispersión.
+4. **Describir las relaciones**: tablas de contingencia, nubes de puntos, correlaciones.
+5. **Comparar con un modelo**: ¿se parecen los datos a lo que predice alguna teoría? Aquí es donde la estadística descriptiva conecta con la probabilidad.
+6. **Comunicar** los resultados en un informe reproducible.
+
+Con los primos hemos recorrido todos estos pasos. En el paso 5 hemos comparado con dos modelos: el teorema de los números primos, para $\pi(x)$, y el modelo de Cramér, para las distancias. La comparación más completa es la de las funciones de distribución: la empírica de los datos frente a la teórica del modelo.
+
+```{r}
+#| label: fig-ecdf-normalizadas
+#| fig-cap: "Función de distribución empírica de las distancias normalizadas d_n / log p_n (primos entre 10^6 y 10^7) frente a la función 1 − e^{−x} del modelo de Cramér."
+#| fig-width: 7
+#| fig-height: 4.2
+Fn <- ecdf(dn)
+plot(Fn, do.points = FALSE, verticals = TRUE, col = "steelblue", lwd = 2,
+     xlim = c(0, 6), main = "", xlab = "distancia normalizada", ylab = "proporción acumulada")
+curve(1 - exp(-x), from = 0, to = 6, add = TRUE, col = "firebrick", lwd = 2, lty = 2)
+legend("bottomright", legend = c(expression(F[n](x)), expression(1 - e^{-x})),
+       col = c("steelblue", "firebrick"), lwd = 2, lty = 1:2, bty = "n")
+max_dif <- max(abs(Fn(sort(dn)) - (1 - exp(-sort(dn)))))
+max_dif
+```
+
+La distancia vertical máxima entre las dos funciones, unas `r formatC(100 * max_dif, format = "f", digits = 0)` centésimas, resume en un solo número cuánto se aparta el modelo de los datos. Esta cantidad es la base del contraste de Kolmogorov–Smirnov, y su estudio requiere la teoría de la probabilidad que empezamos en el capítulo 2.
+
+El mismo cálculo en Python, de forma independiente (sin usar ninguna variable de R):
+
+```{python}
+#| label: ecdf-python
+import numpy as np
+
+def criba(N):
+    es_primo = np.ones(N + 1, dtype=bool)
+    es_primo[:2] = False
+    for p in range(2, int(N**0.5) + 1):
+        if es_primo[p]:
+            es_primo[p * p :: p] = False
+    return np.flatnonzero(es_primo)
+
+primos = criba(10**7)
+p = primos[(primos >= 10**6)]
+dn = np.diff(p) / np.log(p[:-1])
+dn_ord = np.sort(dn)
+Fn = np.arange(1, dn.size + 1) / dn.size      # F_n en cada dato ordenado
+print("media de las distancias normalizadas:", round(dn.mean(), 4))
+print("máxima diferencia con 1 - exp(-x):", round(np.max(np.abs(Fn - (1 - np.exp(-dn_ord)))), 4))
+```
 
 ## Visualización con R
-<!-- Fuente: nuevo; código de gráficos de talleres y PARTE2/Teoria_2026 -->
+
+Todos los gráficos de este capítulo están hechos con los **gráficos base** de R (`plot`, `hist`, `barplot`, `boxplot`, `image`), que no necesitan paquetes adicionales. La otra gran opción es el paquete **ggplot2** del entorno tidyverse, que construye los gráficos por capas a partir de una tabla de datos [@wickham2023]. Ambos sistemas, y el equivalente en Python con matplotlib, se desarrollan en los manuales de R y de Python que acompañan a este libro.
+
+Algunas reglas que valen para cualquier programa:
+
+- cada gráfico responde a una pregunta, y el título o el pie la dicen;
+- los ejes llevan nombre y unidades;
+- las escalas logarítmicas se indican explícitamente (como hemos hecho con $\pi(x)$);
+- en un histograma, la escala de densidad permite comparar con una curva teórica;
+- el color sirve para distinguir grupos, no para decorar.
 
 ## Informes reproducibles con RMarkdown o Quarto
-<!-- Fuente: nuevo -->
+
+Este libro está escrito con **Quarto**: cada capítulo es un archivo de texto que mezcla la explicación, el código y sus resultados, y al compilarlo se vuelven a ejecutar todos los cálculos. Un informe así es **reproducible**: cualquiera con los datos y el archivo obtiene exactamente los mismos números y gráficos. RMarkdown funciona de la misma manera y Quarto es su sucesor.
+
+Un informe de la asignatura (prácticas y proyecto) debe:
+
+1. empezar con una cabecera con título, autores y fecha;
+2. explicar la pregunta, los datos y su origen;
+3. incluir el código necesario para obtener cada resultado, con **semilla fija** en cualquier simulación (`set.seed()` en R);
+4. interpretar cada tabla y gráfico con palabras;
+5. citar todas las fuentes;
+6. terminar con el apartado **«Declaración de uso de IA»**: herramienta y versión, para qué se ha usado y en qué parte del trabajo, como establece la guía docente.
 
 ## Práctica de R asociada
-<!-- P1 RStudio, Quarto e informes; P2 descriptiva y visualización -->
+
+Las prácticas P1 (R, RStudio y Quarto: un primer informe reproducible) y P2 (estadística descriptiva y visualización) desarrollan este capítulo con ordenador.
+
+## Ejercicios del capítulo
+
+1. **Clasificar variables.** Para cada una de estas variables, indica su tipo: el número de divisores de un entero; el resto de dividir un primo entre $4$; la duración de una erupción; el puesto de un equipo en la liga; el código postal.
+2. **Histograma y área.** Demuestra que el área total del histograma en escala de densidad es $1$. ¿Qué ocurre con el área si se dibuja la altura $n_j$ con clases de anchura distinta?
+3. **Media y mediana.** Construye una muestra de $5$ datos con media $10$ y mediana $2$. ¿Hay alguna restricción sobre los valores posibles de la media si la mediana es $2$ y todos los datos son positivos?
+4. **Transformaciones lineales.** Si $y_i = a + b x_i$, demuestra que $\bar y = a + b\bar x$, $s_y = |b|\, s_x$, y que la correlación entre $x$ e $y$ vale $1$ o $-1$ según el signo de $b$. ¿Cómo cambian la mediana y el rango intercuartílico?
+5. **Chebyshev.** ¿Para qué valor de $k$ la desigualdad de Chebyshev garantiza que al menos el 95 % de los datos están a menos de $k$ desviaciones típicas de la media? Compruébalo con las distancias normalizadas $d_n/\log p_n$.
+6. **Revisa a la IA.** Un asistente afirma: «como la correlación entre $d_n$ y $d_{n+1}$ es casi cero, las distancias entre primos consecutivos son independientes». Explica qué hay de incorrecto en el razonamiento y propón una comprobación con una tabla de contingencia de $d_n \bmod 6$ y $d_{n+1} \bmod 6$.
+7. **Primos de la forma $4k+1$ y $4k+3$.** Construye la función $\pi_1(x) - \pi_3(x)$, donde $\pi_r(x)$ es el número de primos $p \le x$ con $p \equiv r \pmod 4$, y represéntala para $x \le 10^6$. ¿Qué signo predomina? (Este fenómeno se conoce como el «sesgo de Chebyshev».)
