@@ -28,3 +28,13 @@
 Thumbs.db
 
 **/*.quarto_ipynb
+
+# Material que no debe ir a un repositorio público
+# (soluciones, controles reales, notas y cualquier dato de estudiantes)
+/problemas/soluciones/
+/talleres/soluciones/
+/proyecto/soluciones/
+/controles/
+/notas/
+*_solucion*.qmd
+*_soluciones*.qmd

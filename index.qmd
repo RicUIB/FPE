@@ -10,8 +10,8 @@ Apuntes de la asignatura **23206 Fundamentos de la Probabilidad y de la Estadís
 (Grado en Matemáticas, dobles grados GMI2 y GMT5, UIB, 2.º semestre 2026-27).
 
 ::: {.callout-note}
-Esqueleto del libro (Quarto book). Las secciones están vacías; los comentarios HTML
-indican qué archivos de `apuntes_base_MAT3` servirán de base para cada una.
+Los capítulos 1 y 2 están avanzados; los demás están en preparación y, por ahora,
+solo muestran los títulos de sus secciones.
 :::
 
 ## La asignatura en la guía docente
