@@ -1,0 +1,118 @@
+---
+title: "Práctica 2: estadística descriptiva y visualización"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 2 horas en el aula de ordenadores. **Entrega:** un informe Quarto (`.qmd` y `.html`) antes de la siguiente sesión.
+**Material:** capítulo 1 del libro. **Objetivo:** describir un conjunto de datos con tablas, medidas y gráficos usando el **tidyverse** [@wickham2023], comprobar los resultados con R base y con Python, y escribir conclusiones apoyadas en los números.
+
+```{r}
+library(tidyverse)
+base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+ping <- read_csv(paste0(base, "pinguinos_palmer.csv"))
+primos <- read_csv(paste0(base, "primos_hasta_1e6.csv"))
+```
+
+Los pingüinos son datos del paquete `palmerpenguins` (Horst, Hill y Gorman, 2020, licencia CC0). Los primos los hemos generado con la criba de Eratóstenes del capítulo 1.
+
+# Transformar datos con dplyr (30 minutos)
+
+Las cinco operaciones básicas de `dplyr` se encadenan con la tubería `|>` («y después»):
+
+| Función | Qué hace |
+|---|---|
+| `filter()` | se queda con las filas que cumplen una condición |
+| `select()` | se queda con algunas columnas |
+| `mutate()` | crea columnas nuevas |
+| `group_by()` + `summarise()` | resume por grupos |
+| `arrange()` | ordena |
+
+```{r}
+ping |>
+  filter(!is.na(body_mass_g)) |>
+  group_by(species) |>
+  summarise(n = n(),
+            media = mean(body_mass_g),
+            mediana = median(body_mass_g),
+            sd = sd(body_mass_g),
+            Q1 = quantile(body_mass_g, 0.25),
+            Q3 = quantile(body_mass_g, 0.75))
+```
+
+1. Explicad qué hace cada línea. ¿Por qué hay que filtrar los `NA`?
+2. Repetid la tabla para la longitud del pico (`bill_length_mm`), separando por especie **y** sexo. Quitad los individuos sin sexo.
+3. Comprobad la media de la masa de los Adelie con R base, sin tidyverse: `mean(ping$body_mass_g[ping$species == "Adelie"], na.rm = TRUE)`.
+4. **Cuidado con la varianza.** `sd()` divide por $n-1$. Calculad la desviación típica de la masa de los Gentoo dividiendo por $n$ (la del capítulo 1) y comparad. ¿Cuánto cambia con $n=123$?
+
+# Visualizar con ggplot2 (40 minutos)
+
+Un gráfico de `ggplot2` se construye por capas: datos, correspondencias estéticas (`aes`) y geometrías (`geom_*`).
+
+```{r}
+ggplot(ping, aes(x = flipper_length_mm, fill = species)) +
+  geom_histogram(binwidth = 3, alpha = 0.6, position = "identity") +
+  labs(x = "Longitud de la aleta (mm)", y = "Frecuencia", fill = "Especie")
+```
+
+5. Haced un diagrama de caja de la masa por especie (`geom_boxplot`). ¿Hay valores atípicos? Identificadlos con `filter()` usando la regla $Q_1-1{,}5\,\mathrm{IQR}$, $Q_3+1{,}5\,\mathrm{IQR}$.
+6. Haced un diagrama de dispersión de la longitud frente a la profundidad del pico (`geom_point`), primero sin color y después coloreando por especie. Calculad la correlación global y la correlación dentro de cada especie:
+
+```{r}
+ping |> summarise(r = cor(bill_length_mm, bill_depth_mm, use = "complete.obs"))
+ping |> group_by(species) |>
+  summarise(r = cor(bill_length_mm, bill_depth_mm, use = "complete.obs"))
+```
+
+   ¿Qué observáis en el signo? Relacionadlo con la paradoja de Simpson del capítulo 1.
+7. Haced un diagrama de barras del número de pingüinos por isla y especie (`geom_bar` con `fill = species`). Calculad la tabla de doble entrada con `count(island, species)` y las frecuencias condicionadas por isla.
+
+# Los primos otra vez (30 minutos)
+
+8. Con `primos`, cread una columna `tramo` que divida los primos en 10 tramos de igual longitud (`cut(primo, breaks = seq(0, 1e6, by = 1e5))`). Para cada tramo, calculad la media del hueco y comparadla con $\log$ del centro del tramo.
+9. Dibujad la función de distribución empírica de los huecos normalizados $d_n/\log p_n$ (`stat_ecdf`) y superponed la curva $1-e^{-x}$ (`geom_function`). ¿Se parecen?
+10. Tabla de restos módulo 6 de los primos mayores que $3$ y de las parejas (resto del primo, resto del siguiente). ¿Hay tantas parejas $(1,1)$ como $(1,5)$?
+
+# Lo mismo en Python (10 minutos)
+
+11. En un bloque de Python (```` ```{python} ````), leed los pingüinos con `pandas` y repetid la tabla del apartado 1 con `groupby`. **No paséis variables de R a Python**: leed el CSV de nuevo.
+
+```{python}
+import pandas as pd
+base = "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+ping = pd.read_csv(base + "pinguinos_palmer.csv")
+(ping.dropna(subset=["body_mass_g"])
+     .groupby("species")["body_mass_g"]
+     .agg(["count", "mean", "median", "std"]))
+```
+
+¿Coinciden las desviaciones típicas con las de R? ¿Divide `pandas` por $n$ o por $n-1$?
+
+# Revisa a la IA (10 minutos)
+
+12. Un asistente ha escrito este código para «la masa media por especie» y concluye que «los Chinstrap pesan más que los Gentoo»:
+
+```{r}
+ping |>
+  group_by(species) |>
+  summarise(media = mean(body_mass_g, na.rm = TRUE)) |>
+  arrange(media)
+```
+
+   Ejecutadlo. ¿Es correcto el código? ¿Es correcta la conclusión? ¿Qué error de lectura ha cometido?
+
+# Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».

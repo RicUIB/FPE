@@ -1,0 +1,147 @@
+---
+title: "Práctica 1: R, RStudio y Quarto. Primer informe reproducible"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 2 horas en el aula de ordenadores. **Entrega:** el archivo `.qmd` y el `.html` compilado, antes de la siguiente sesión.
+**Objetivo:** dejar preparado el entorno de trabajo de toda la asignatura y aprender a escribir un **informe reproducible**: un documento en el que el texto, el código y los resultados van juntos y cualquiera puede volver a obtener los mismos números.
+
+Por qué importa: en esta asignatura vais a pedir a menudo código a un asistente de IA. Solo podréis evaluar ese código si sabéis ejecutarlo, leerlo y comprobar sus resultados en un documento que otra persona pueda reproducir.
+
+# Preparar el entorno (20 minutos)
+
+1. Instalad, en este orden, **R** (<https://cran.r-project.org>), **RStudio Desktop** (<https://posit.co/download/rstudio-desktop/>) y **Quarto** (<https://quarto.org>; las versiones recientes de RStudio ya lo incluyen). En el aula ya están instalados.
+2. Cread en RStudio un **proyecto** nuevo (`File > New Project > New Directory`) llamado `FPE`. Todo el trabajo de la asignatura irá dentro de esa carpeta.
+3. Instalad los paquetes que usaremos durante el curso:
+
+```{r}
+install.packages(c("tidyverse", "palmerpenguins", "quarto", "knitr"))
+```
+
+4. Comprobad las versiones. Las anotaréis en la declaración final.
+
+```{r}
+R.version.string
+packageVersion("tidyverse")
+quarto::quarto_version()
+```
+
+# R como calculadora y como lenguaje (30 minutos)
+
+## Objetos y vectores
+
+En R casi todo es un **vector**. Ejecutad línea a línea y explicad, en una frase cada una, qué hace:
+
+```{r}
+x <- c(3, 1, 4, 1, 5, 9, 2, 6)
+length(x)
+x[3]
+x[-1]
+x[x > 3]
+sum(x > 3)          # ¿por qué da un número?
+mean(x); median(x)
+sort(x, decreasing = TRUE)
+seq(0, 1, by = 0.25)
+rep(c("a", "b"), times = 3)
+```
+
+## Funciones
+
+Escribid una función `es_primo(n)` que devuelva `TRUE` si `n` es primo y `FALSE` si no, probando divisores hasta $\sqrt n$. Comprobadla con los primos hasta $50$:
+
+```{r}
+es_primo <- function(n) {
+  if (n < 2) return(FALSE)
+  if (n < 4) return(TRUE)
+  all(n %% 2:floor(sqrt(n)) != 0)
+}
+Filter(es_primo, 1:50)
+```
+
+**Revisa el código.** Un asistente propone esta versión: `es_primo <- function(n) all(n %% 2:sqrt(n) != 0)`. Probadla con `n = 2`, `n = 3` y `n = 4`. ¿Qué falla y por qué? (Pista: ¿qué vale `2:sqrt(2)`?)
+
+## Tablas de datos
+
+Una **tabla de datos** (`data.frame` o `tibble`) tiene una fila por individuo y una columna por variable:
+
+```{r}
+library(palmerpenguins)
+head(penguins)
+str(penguins)
+summary(penguins)
+```
+
+Contestad: ¿cuántos individuos y cuántas variables hay? ¿De qué tipo es cada variable (cuantitativa, cualitativa)? ¿Hay datos que faltan (`NA`)? ¿En qué columnas?
+
+## Leer un archivo CSV
+
+Los datos de la asignatura están en la carpeta `datos/` del repositorio. Podéis leerlos directamente de la web:
+
+```{r}
+url <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/pinguinos_palmer.csv"
+ping <- read.csv(url)
+dim(ping)
+```
+
+¿Coinciden las dimensiones con las de `penguins`? ¿Qué diferencia hay entre el tipo de la columna `species` en `penguins` y en `ping`? (Usad `class()`.)
+
+# Primer informe con Quarto (50 minutos)
+
+1. En RStudio: `File > New File > Quarto Document`. Título: «Los pingüinos de Palmer». Autor: vuestros nombres. Formato: HTML.
+2. Un documento Quarto tiene tres partes: la **cabecera** YAML (entre `---`), el **texto** en Markdown y los **bloques de código** (```` ```{r} ````). Pulsad **Render** y mirad el resultado.
+3. Escribid un informe corto (una página) con estas secciones:
+   - **Los datos.** Una frase sobre su origen, citándolo: Horst, Hill y Gorman (2020), paquete `palmerpenguins`, licencia CC0.
+   - **Una variable cuantitativa.** Media, mediana, desviación típica y un histograma de `flipper_length_mm` (longitud de la aleta). Usad `na.rm = TRUE`.
+   - **Una variable cualitativa.** Tabla de frecuencias y diagrama de barras de `species`.
+   - **Una pregunta.** ¿Qué especie tiene la aleta más larga en media? Contestadla con `tapply()` o `aggregate()`.
+4. Los números del texto deben salir del código, no copiarse a mano. Usad **código en línea**: una comilla invertida, la letra `r`, un espacio, la expresión y otra comilla invertida, como en la última línea del esqueleto de abajo.
+5. Comprobad que el informe es **reproducible**: cerrad RStudio, volved a abrirlo y pulsad Render. Debe salir exactamente lo mismo.
+
+Un esqueleto para empezar:
+
+````markdown
+---
+title: "Los pingüinos de Palmer"
+author: "Nombre Apellido"
+format: html
+lang: es
+---
+
+## Los datos
+
+```{r}
+library(palmerpenguins)
+aleta <- penguins$flipper_length_mm
+```
+
+La longitud media de la aleta es de `r knitr::inline_expr("round(mean(aleta, na.rm = TRUE), 1)")` mm.
+````
+
+# Semillas y reproducibilidad (10 minutos)
+
+Las simulaciones usan números pseudoaleatorios. Ejecutad dos veces cada bloque y comparad:
+
+```{r}
+sample(1:6, 10, replace = TRUE)
+
+set.seed(23206)
+sample(1:6, 10, replace = TRUE)
+```
+
+¿Por qué en esta asignatura toda simulación empieza con `set.seed(23206)`? Añadid al informe una sección final que simule $1000$ lanzamientos de un dado con semilla fija y compare la frecuencia de cada cara con $1/6$.
+
+# Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».
