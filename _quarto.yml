@@ -1,6 +1,12 @@
 project:
   type: book
   output-dir: _book
+  # Solo se compila el libro; las carpetas de material (problemas, prácticas,
+  # manuales, etc.) y los LEEME no forman parte de él.
+  render:
+    - index.qmd
+    - "0*.qmd"
+    - references.qmd
 
 lang: es
 
