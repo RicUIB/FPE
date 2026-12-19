@@ -139,6 +139,40 @@ knitr::kable(tab, digits = c(0, 0, 1, 1, 4, 5),
 
 Se observa que $x/\log x$ se queda siempre por debajo de $\pi(x)$ en este rango y que su error relativo disminuye despacio, mientras que $\operatorname{Li}(x)$ se acerca mucho más: para $x = 10^7$, $\operatorname{Li}(x)$ se equivoca en unos pocos cientos de primos sobre más de $660\,000$. El teorema de los números primos garantiza que ambos errores relativos tienden a $0$, pero no dice *cómo de rápido*. Esa pregunta nos llevará a la hipótesis de Riemann, al final de esta sección.
 
+### La distribución empírica de los primos
+
+Otra forma de mirar los mismos datos es preguntarse **cómo se reparten** los primos en $[2, N]$, con $N=10^7$, como haríamos con cualquier variable cuantitativa: con un histograma y con su función de distribución empírica.
+
+Si el teorema de los números primos es cierto, la «densidad» de primos cerca de $x$ es $1/\log x$. Normalizando para que el área total sea $1$, la curva que debería seguir el histograma de los primos es
+$$
+f(x)=\frac{1/\log x}{\operatorname{Li}(N)},\qquad 2\le x\le N,
+$$
+y la proporción de primos menores o iguales que $x$, que es exactamente $\pi(x)/\pi(N)$, debería parecerse a $\operatorname{Li}(x)/\operatorname{Li}(N)$.
+
+```{r}
+#| label: fig-primos-distribucion
+#| fig-cap: "A la izquierda, histograma en escala de densidad de los primos hasta 10^7 con la curva (1/log x)/Li(N). A la derecha, la proporción de primos menores o iguales que x, π(x)/π(N), frente a Li(x)/Li(N) y frente a x/N, que sería la distribución si los primos estuvieran repartidos uniformemente."
+#| fig-width: 9
+#| fig-height: 4.2
+#| layout-ncol: 2
+#| fig-subcap:
+#|   - "Histograma"
+#|   - "Distribución empírica"
+LiN <- Li(N)
+hist(primos, breaks = 50, freq = FALSE, col = "lightsteelblue", border = "white",
+     main = "", xlab = "x", ylab = "densidad")
+curve(1 / (log(x) * LiN), from = 2, to = N, add = TRUE, col = "firebrick", lwd = 2, lty = 2)
+xs2 <- seq(2, N, length.out = 400)
+plot(xs2, findInterval(xs2, primos) / length(primos), type = "l", lwd = 2,
+     xlab = "x", ylab = "proporción de primos ≤ x")
+lines(xs2, Li(xs2) / LiN, col = "firebrick", lwd = 2, lty = 2)
+abline(0, 1 / N, col = "grey50", lty = 3, lwd = 2)
+legend("topleft", legend = c(expression(pi(x) / pi(N)), expression(Li(x) / Li(N)), "x / N"),
+       col = c("black", "firebrick", "grey50"), lwd = 2, lty = 1:3, bty = "n")
+```
+
+El histograma desciende muy despacio: entre $10^6$ y $10^7$ la densidad solo baja de $1/\log 10^6 \approx 0{,}072$ a $1/\log 10^7\approx 0{,}062$. Por eso, a esta escala, los primos parecen casi uniformes, y la función de distribución empírica está muy cerca de la diagonal $x/N$, aunque siempre por encima: hay algo más de primos al principio que al final. La curva $\operatorname{Li}(x)/\operatorname{Li}(N)$ se superpone a la empírica a simple vista. En la sección sobre estadística descriptiva volveremos a la función de distribución empírica con más detalle.
+
 ### Ajustar $\pi(x)$ por mínimos cuadrados
 
 En la subsección anterior hemos comparado $\pi(x)$ con dos fórmulas conocidas, $x/\log x$ y $\operatorname{Li}(x)$. Ahora cambiaremos el punto de vista: en lugar de comparar $\pi(x)$ con una fórmula dada, **buscaremos la fórmula que mejor se ajusta a los datos**. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el **método de mínimos cuadrados**.
@@ -664,11 +698,10 @@ En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20
 
 ### El mismo análisis en Python (opcional)
 
-Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de $\pi(x)$ y la tabla de distancias. Queda marcado como no ejecutable porque en este equipo Quarto no dispone de Jupyter; si lo tienes instalado, basta con cambiar `eval: false` por `eval: true`.
+Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de $\pi(x)$ y la tabla de distancias. Se ejecuta de forma independiente: no usa ninguna variable calculada en R.
 
 ```{python}
 #| label: primos-python
-#| eval: false
 from math import isqrt, log
 from collections import Counter
 
@@ -701,7 +734,6 @@ print("Último dígito:", sorted(ultimos.items()))
 1. **Primos en progresiones.** Clasifica los primos entre $7$ y $10^7$ según su resto al dividir entre $4$ (solo pueden dar resto $1$ o $3$). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?
 2. **Distancias por tramos.** Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos $[10^k, 10^{k+1}]$ (en R, `boxplot(d ~ floor(log10(primos[-length(primos)])))`). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de $\log p$.
 3. **El error relativo de $\operatorname{Li}(x)$.** Calcula el error relativo de $\operatorname{Li}(x)$ para $x = 10^2, 10^3, \ldots, 10^7$ y represéntalo junto con la cota de Schoenfeld dividida por $\pi(x)$. ¿Qué observas?
-
 4. **La constante de Legendre a mano.** Considera el ajuste $\frac{x}{\pi(x)} \approx \log x - A$. Escribe la suma de cuadrados $S(A) = \sum_{i=1}^{n} (z_i - A)^2$, con $z_i = \log x_i - x_i/\pi(x_i)$, deriva respecto de $A$ e iguala a cero. Comprueba que se obtiene $\hat A = \bar z$, la media de los $z_i$. Después calcula $\hat A$ con R usando los valores de la rejilla $x_i$ entre $10^2$ y $10^5$, y entre $10^2$ y $10^6$, y compáralos con el valor obtenido hasta $10^7$. ¿Cómo cambia $\hat A$ al ampliar el rango de $x$?
 5. **Ortogonalidad de los residuos.** Sea $\hat\beta = (\hat a, \hat b)^{\mathsf T}$ la solución de las ecuaciones normales $X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}$, y sea $\mathbf{e} = \mathbf{y} - X\hat\beta$ el vector de residuos. Demuestra que $X^{\mathsf T}\mathbf{e} = \mathbf{0}$, es decir, que el residuo es ortogonal a las dos columnas de $X$. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a $x/\pi(x)$.
 6. **Errores relativos.** Repite el ajuste no lineal $\pi(x) \approx x/(\log x - A)$ minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con $x \le 10^5$ y con $x \le 10^6$. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos $\hat A$ del rango de $x$?

@@ -408,6 +408,10 @@ $$
 $$
 Los 3-gramas que contienen una $l$ forman el suceso $\{Bal, ale, lea\}$.
 
+**El espacio muestral es una decisión de modelización.** Un mismo experimento admite varios espacios muestrales, según lo que queramos observar. Si lanzamos una moneda tres veces, podemos anotar la secuencia completa, $\Omega_1=\{0,1\}^3$ (8 resultados), o solo el número de caras, $\Omega_2=\{0,1,2,3\}$ (4 resultados). El primero es más fino: cada resultado de $\Omega_1$ determina uno de $\Omega_2$, pero no al revés. Elegir $(\Omega,\mathcal{F},P)$ es construir un **modelo** del experimento, y como todo modelo puede ser más o menos adecuado.
+
+**Un espacio muestral no numerable que aparece de forma natural.** Si lanzamos una moneda **indefinidamente**, cada resultado es una sucesión infinita de ceros y unos: $\Omega=\{0,1\}^{\mathbb{N}}$. Este conjunto no es numerable (argumento diagonal de Cantor), y está muy relacionado con $[0,1]$: la sucesión $(\omega_1,\omega_2,\ldots)$ se puede leer como la expresión binaria $x=\sum_n\omega_n2^{-n}$. Lanzar una moneda equilibrada indefinidamente es, en esencia, elegir un punto al azar en $[0,1]$, y la probabilidad de que los $n$ primeros lanzamientos sean una secuencia fija es $2^{-n}$, la longitud del intervalo diádico correspondiente. Por eso la medida de Lebesgue aparece incluso en experimentos tan sencillos como lanzar una moneda.
+
 ## Sucesos y operaciones con sucesos
 
 **Suceso**: un subconjunto del espacio muestral que pertenece al catálogo $\mathcal{F}$. Si $\Omega$ es finito o numerable, el catálogo es $2^\Omega$, todos los subconjuntos, como en MAT3.
@@ -417,6 +421,12 @@ Los 3-gramas que contienen una $l$ forman el suceso $\{Bal, ale, lea\}$.
 - **Sucesos incompatibles** (o disjuntos): $A\cap B=\emptyset$.
 
 *Ejemplo (género).* Estudiantes de la clase: $\Omega$; mujeres: $A$; zurdos: $B$. Entonces $A\cup B$ son las mujeres o los zurdos, $A\cap B$ las mujeres zurdas, $A^c$ los hombres y $A-B$ las mujeres no zurdas. $A$ y $B$ no son, en general, incompatibles.
+
+**Funciones indicadoras.** A cada suceso $A$ le asociamos su **función indicadora** $\mathbf{1}_A:\Omega\to\{0,1\}$, que vale $1$ si $\omega\in A$ y $0$ si no. Las operaciones con sucesos se convierten en operaciones aritméticas:
+$$
+\mathbf{1}_{A^c}=1-\mathbf{1}_A,\qquad \mathbf{1}_{A\cap B}=\mathbf{1}_A\,\mathbf{1}_B,\qquad \mathbf{1}_{A\cup B}=\mathbf{1}_A+\mathbf{1}_B-\mathbf{1}_A\mathbf{1}_B .
+$$
+Por ejemplo, $\mathbf{1}_{(A\cup B)^c}=1-\mathbf{1}_{A\cup B}=(1-\mathbf{1}_A)(1-\mathbf{1}_B)=\mathbf{1}_{A^c}\mathbf{1}_{B^c}$ es otra demostración de De Morgan. Más en general, $\mathbf{1}_{(A_1\cup\cdots\cup A_n)^c}=\prod_{i=1}^n(1-\mathbf{1}_{A_i})$, y desarrollando el producto se obtiene la fórmula de inclusión-exclusión «a nivel de funciones», que al tomar esperanzas (capítulo 3) da la de probabilidades. En R, un suceso sobre una simulación es un vector lógico, y `mean()` de ese vector es la frecuencia relativa: la media de la indicadora.
 
 ## Las $\sigma$-álgebras de sucesos: relación con los conjuntos medibles y ejemplos elementales
 
@@ -655,6 +665,58 @@ from math import comb, perm, factorial
 print(comb(7, 5), perm(3, 2), factorial(3))
 ```
 
+Todas las fórmulas de la tabla salen de dos principios.
+
+::: {#prp-principios-conteo}
+## Principios de la suma y del producto
+1. **Suma:** si $A_1,\ldots,A_m$ son conjuntos finitos disjuntos dos a dos, $|A_1\cup\cdots\cup A_m|=|A_1|+\cdots+|A_m|$.
+2. **Producto:** $|A_1\times\cdots\times A_m|=|A_1|\cdots|A_m|$. Más en general, si una elección se hace en $m$ etapas y en la etapa $j$ hay $n_j$ opciones, sean cuales sean las elecciones anteriores, el número total de elecciones es $n_1n_2\cdots n_m$.
+:::
+
+Por ejemplo, las variaciones sin repetición de $n$ elementos tomados de $k$ en $k$ se cuentan en $k$ etapas con $n, n-1,\ldots,n-k+1$ opciones, lo que da $n!/(n-k)!$. Cada combinación (subconjunto de $k$ elementos) corresponde exactamente a $k!$ variaciones (sus ordenaciones), de donde $\binom nk=\frac{n!}{k!\,(n-k)!}$: es la técnica del **doble conteo**, contar lo mismo de dos maneras.
+
+::: {#prp-combinaciones-repeticion}
+## Combinaciones con repetición
+El número de formas de elegir $k$ elementos de un conjunto de $n$, con repetición y sin orden, es $\binom{n+k-1}{k}$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración (estrellas y barras)
+Una elección con repetición queda determinada por cuántas veces se elige cada uno de los $n$ elementos, $(k_1,\ldots,k_n)$ con $k_i\ge0$ y $\sum k_i=k$. La representamos con $k$ estrellas y $n-1$ barras: $k_1$ estrellas, una barra, $k_2$ estrellas, otra barra, etc. Por ejemplo, con $n=3$ y $k=4$, $(2,0,2)$ es «★★||★★». Cada disposición de $k$ estrellas y $n-1$ barras en $n+k-1$ posiciones da una elección y viceversa, y hay $\binom{n+k-1}{k}$ formas de elegir las posiciones de las estrellas.
+:::
+
+::: {#prp-binomio}
+## Identidades de los números combinatorios
+1. **Pascal:** $\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}$.
+2. **Binomio de Newton:** $(a+b)^n=\sum_{k=0}^n\binom nk a^kb^{n-k}$; en particular, $\sum_k\binom nk=2^n$.
+3. **Vandermonde:** $\binom{m+n}{k}=\sum_{j}\binom mj\binom n{k-j}$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración (por doble conteo)
+(1) Fijamos un elemento $x$ de un conjunto de $n$: los subconjuntos de tamaño $k$ que contienen a $x$ son $\binom{n-1}{k-1}$, y los que no lo contienen, $\binom{n-1}{k}$. (2) Al desarrollar $(a+b)(a+b)\cdots(a+b)$, el término $a^kb^{n-k}$ aparece tantas veces como formas de elegir en qué $k$ de los $n$ factores tomamos $a$. (3) Elegir $k$ personas de un grupo con $m$ mujeres y $n$ hombres es elegir $j$ mujeres y $k-j$ hombres, para algún $j$.
+:::
+
+**Comprobar con el ordenador.** Para conjuntos pequeños, R puede listar todas las selecciones y contarlas, lo que permite comprobar una fórmula (o una respuesta de un asistente de IA) antes de fiarse de ella.
+
+```{r cap2-conteo-verificacion}
+n <- 5; k <- 3
+ncol(combn(n, k)) == choose(n, k)                      # combinaciones
+# combinaciones con repetición: vectores (k_1, ..., k_n) con suma k
+rejilla <- expand.grid(rep(list(0:k), n))
+sum(rowSums(rejilla) == k) == choose(n + k - 1, k)
+# Vandermonde con m = 4, n = 6, k = 5
+sum(choose(4, 0:5) * choose(6, 5 - 0:5)) == choose(10, 5)
+```
+
+**La fórmula de Stirling.** Los factoriales crecen muy deprisa, y para estimarlos se usa $n!\sim\sqrt{2\pi n}\,(n/e)^n$, en el sentido de que el cociente tiende a $1$. Su demostración se verá en Probabilidad; aquí comprobamos numéricamente que el error relativo es aproximadamente $1/(12n)$.
+
+```{r cap2-stirling}
+n <- c(1, 5, 10, 50, 100)
+stirling <- sqrt(2 * pi * n) * (n / exp(1))^n
+data.frame(n = n, cociente = factorial(n) / stirling, uno_mas_1_entre_12n = 1 + 1 / (12 * n))
+```
+
 ## Probabilidad condicionada
 
 **Motivación.** En una clase de 50 estudiantes (20 hombres y 30 mujeres), 18 mujeres llevan gafas. Si elegimos un estudiante al azar, ¿cuál es la probabilidad de que lleve gafas? ¿Y si sabemos que es mujer? La información cambia el grupo de referencia: ya no miramos los 50 estudiantes, sino solo las 30 mujeres, y $18/30$.
@@ -672,6 +734,23 @@ Cambiar el orden cambia la pregunta: en $P(B\mid A)$ se supone ocurrido $A$.
 
 **Por qué importa.** Condicionar es «reducir el espacio muestral» a $A$. La probabilidad condicionada cumple también los axiomas de Kolmogorov, y de la definición sale la **regla del producto**: $P(A\cap B)=P(A)\,P(B\mid A)$.
 
+::: {#prp-condicionada-probabilidad}
+## La probabilidad condicionada es una probabilidad
+Si $P(A)>0$, la aplicación $B\mapsto P(B\mid A)$ es una probabilidad sobre $(\Omega,\mathcal{F})$. Además, para sucesos $A_1,\ldots,A_n$ con $P(A_1\cap\cdots\cap A_{n-1})>0$ se cumple la **regla de la cadena**
+$$
+P(A_1\cap\cdots\cap A_n)=P(A_1)\,P(A_2\mid A_1)\,P(A_3\mid A_1\cap A_2)\cdots P(A_n\mid A_1\cap\cdots\cap A_{n-1}).
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$P(B\mid A)\ge0$ y $P(\Omega\mid A)=P(A)/P(A)=1$. Si los $B_n$ son disjuntos, también lo son los $A\cap B_n$, y $P(\bigcup_nB_n\mid A)=\frac{1}{P(A)}\sum_nP(A\cap B_n)=\sum_nP(B_n\mid A)$. La regla de la cadena se obtiene por inducción a partir de $P(C\cap D)=P(C)\,P(D\mid C)$: el producto es telescópico.
+:::
+
+En consecuencia, **todas** las propiedades de las probabilidades (complementario, unión, Boole, continuidad...) valen también para $P(\cdot\mid A)$.
+
+*Ejemplo (regla de la cadena).* Se extraen tres cartas sin reemplazamiento de una baraja española de $40$. La probabilidad de que las tres sean oros es $\frac{10}{40}\cdot\frac{9}{39}\cdot\frac{8}{38}\approx0{,}0121$, que coincide con $\binom{10}{3}/\binom{40}{3}$ por la regla de Laplace.
+
 ## Independencia de sucesos
 
 Dos sucesos $A$ y $B$ son **independientes** si saber que ocurre uno no cambia la probabilidad del otro:
@@ -684,11 +763,50 @@ $$
 Si $A$ y $B$ son incompatibles, que ocurra uno impide el otro: es mucha información, lo contrario de independencia. Solo podrían ser ambas cosas si alguno tiene probabilidad cero.
 :::
 
+::: {#prp-independencia-complementarios}
+## Independencia y complementarios
+Si $A$ y $B$ son independientes, también lo son $A$ y $B^c$, $A^c$ y $B$, y $A^c$ y $B^c$. Si además $P(A)>0$, la independencia equivale a $P(B\mid A)=P(B)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$P(A\cap B^c)=P(A)-P(A\cap B)=P(A)-P(A)P(B)=P(A)\,P(B^c)$. Aplicando esto a $B$ y $A$ (con los papeles cambiados) se obtienen los otros casos. La equivalencia es inmediata dividiendo por $P(A)$.
+:::
+
 **Independencia de varios sucesos.** Los sucesos $A_1,\ldots,A_n$ son **mutuamente independientes** si para cualquier subfamilia $A_{i_1},\ldots,A_{i_k}$ con $i_1<\cdots<i_k$ se cumple
 $$
 P(A_{i_1}\cap\cdots\cap A_{i_k})=P(A_{i_1})\cdots P(A_{i_k}).
 $$
 Una sucesión infinita de sucesos es independiente si lo es cada una de sus subfamilias finitas. No basta con que sean independientes dos a dos: lanzando dos monedas, «la primera es cara», «la segunda es cara» y «las dos coinciden» son independientes dos a dos, pero no mutuamente, porque las dos primeras determinan la tercera.
+
+### Un ejemplo con los primos: ¿son coprimos dos enteros al azar?
+
+Elegimos un entero al azar en $\{1,\ldots,N\}$ con la regla de Laplace. Para un primo $p$, sea $D_p$ el suceso «es múltiplo de $p$». Si $N$ es múltiplo de $p$, $P(D_p)=1/p$ exactamente, y si $N$ es múltiplo de $pq$ (con $p\ne q$ primos), $P(D_p\cap D_q)=1/(pq)=P(D_p)P(D_q)$: **la divisibilidad por primos distintos son sucesos independientes**. (Si $N$ no es múltiplo, la igualdad solo es aproximada.)
+
+Elijamos ahora **dos** enteros $a$ y $b$ al azar e independientemente. Para cada primo $p$, la probabilidad de que $p$ divida a ambos es $1/p^2$, y que no divida a ambos tiene probabilidad $1-1/p^2$. Si estos sucesos fueran independientes para todos los primos (lo son de forma aproximada, y el razonamiento se puede hacer riguroso tomando $N\to\infty$), la probabilidad de que $a$ y $b$ no tengan ningún factor primo común sería
+$$
+\prod_{p\text{ primo}}\Bigl(1-\frac{1}{p^2}\Bigr)=\frac{1}{\zeta(2)}=\frac{6}{\pi^2}\approx0{,}6079,
+$$
+usando el producto de Euler del capítulo 1 con $s=2$ y el valor $\zeta(2)=\sum_n1/n^2=\pi^2/6$.
+
+```{r cap2-coprimos}
+set.seed(23206)
+mcd <- function(a, b) { while (b != 0) { r <- a %% b; a <- b; b <- r }; a }
+N <- 10^6
+a <- sample.int(N, 20000, replace = TRUE)
+b <- sample.int(N, 20000, replace = TRUE)
+c(simulacion = mean(mapply(mcd, a, b) == 1), teorica = 6 / pi^2)
+```
+
+```{python cap2-coprimos-py}
+import numpy as np
+rng = np.random.default_rng(23206)
+a = rng.integers(1, 10**6 + 1, size=20000)
+b = rng.integers(1, 10**6 + 1, size=20000)
+print(round(np.mean(np.gcd(a, b) == 1), 4), round(6 / np.pi**2, 4))
+```
+
+Es un ejemplo de la idea que recorre todo el capítulo 1: los primos no son aleatorios, pero muchas de sus propiedades estadísticas se entienden muy bien con modelos de probabilidad.
 
 ## Fórmula de la probabilidad total
 
@@ -882,6 +1000,16 @@ rowMeans(replicate(20000, monty()))
 15. Se lanza una moneda equilibrada indefinidamente. Sea $A_n$ el suceso «los lanzamientos $n, n+1,\ldots,n+\lfloor\log_2 n\rfloor$ son todos cara». ¿Es $\sum_n P(A_n)$ convergente? ¿Qué puedes decir de $P(\limsup_n A_n)$? (Cuidado: los $A_n$ no son independientes.)
 16. En el modelo de Cramér, sea $T_n=C_n\cap C_{n+2}\cap C_{n+4}$ («terna de primos $n, n+2, n+4$»). ¿Ocurren infinitas veces casi seguro? ¿Y en los primos reales? (Indicación: uno de los tres números $n$, $n+2$ y $n+4$ es múltiplo de $3$.)
 17. **Revisa a la IA.** Un asistente razona así: «la probabilidad de que un número al azar sea primo tiende a cero, así que, por el lema de Borel–Cantelli, solo hay un número finito de primos». Encuentra todos los errores del razonamiento.
+
+**Más ejercicios de conteo, condicionada e independencia**
+
+18. ¿De cuántas formas se pueden obtener $10$ puntos al lanzar $3$ dados indistinguibles? ¿Y con dados distinguibles? Calcula la probabilidad de sumar $10$ y compárala con una simulación.
+19. Demuestra con un argumento de doble conteo que $\sum_{k=0}^n k\binom nk=n\,2^{n-1}$. (Indicación: cuenta los pares «comité y presidente del comité».)
+20. Usa funciones indicadoras para demostrar que $\mathbf{1}_{A\,\triangle\,B}=(\mathbf{1}_A-\mathbf{1}_B)^2$, donde $A\triangle B=(A-B)\cup(B-A)$, y deduce que $P(A\triangle B)=P(A)+P(B)-2P(A\cap B)$.
+21. Demuestra que si $P(B\mid A)>P(B)$, entonces $P(A\mid B)>P(A)$. Interprétalo: «estar asociado positivamente» es una relación simétrica.
+22. Elegimos un entero al azar en $\{1,\ldots,N\}$ con $N=2\cdot3\cdot5\cdot7=210$. Comprueba que los sucesos $D_2$, $D_3$, $D_5$ y $D_7$ son mutuamente independientes. Calcula la probabilidad de que el número sea primo con $210$ y compárala con $\prod_{p\le7}(1-1/p)$.
+23. Con el mismo razonamiento que para dos enteros, conjetura cuál es la probabilidad de que **tres** enteros al azar no tengan ningún factor primo común a los tres, y compruébalo por simulación. (El valor de $\zeta(3)$ no tiene una expresión sencilla; calcúlalo numéricamente.)
+24. **Revisa a la IA.** Un asistente afirma: «como $A$ y $B$ son independientes y $B$ y $C$ son independientes, $A$ y $C$ son independientes». Da un contraejemplo con dos lanzamientos de una moneda.
 
 ## Bibliografía del capítulo
 
