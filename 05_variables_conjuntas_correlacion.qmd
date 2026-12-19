@@ -2,35 +2,304 @@
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd y Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd; versiones amplias: PARTE1/teoria/Old_Rmd/Tema_5_Varias_Variables.Rmd, Tema_6_Varias_Variables.Rmd, Tema_3_VA_Discretas_multidimensionales.Rmd, Tema_4_VA_Continuas_multidimensionales.Rmd -->
 
+En el capítulo 1 estudiamos la relación entre dos variables de unos datos con tablas de doble entrada, diagramas de dispersión, covarianza y correlación. Aquí hacemos lo mismo con variables aleatorias: dos (o más) funciones definidas sobre el **mismo** espacio de probabilidad. Las definiciones son las de los datos cambiando frecuencias por probabilidades, y la pregunta central es la misma: ¿qué nos dice una variable sobre la otra?
+
+Los ejemplos de tablas conjuntas proceden de los apuntes de MAT3 [@alberich_mat3, tema 4]. Las demostraciones técnicas (medida producto, teorema de Fubini, caracterización de la independencia) se remiten a @garcianogales2008 [caps. 7 y 8].
+
 ## Pares de variables aleatorias
 <!-- Fuente: PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd -->
+
+::: {#def-vector-aleatorio}
+## Vector aleatorio
+Sea $(\Omega,\mathcal{F},P)$ un espacio de probabilidad. Un **vector aleatorio** (bidimensional) es una aplicación $(X,Y):\Omega\to\mathbb{R}^2$ tal que $X$ e $Y$ son variables aleatorias. Su **distribución conjunta** es la probabilidad sobre los borelianos de $\mathbb{R}^2$
+$$
+P_{XY}(B)=P\big((X,Y)\in B\big),\qquad B\in\mathcal{B}(\mathbb{R}^2),
+$$
+y su **función de distribución conjunta** es $F_{XY}(x,y)=P(X\le x,\,Y\le y)$.
+:::
+
+Que $(X,Y)^{-1}(B)\in\mathcal{F}$ para todo boreliano $B$ del plano se deduce de que lo sea para los rectángulos $(-\infty,x]\times(-\infty,y]$, que generan $\mathcal{B}(\mathbb{R}^2)$: es el mismo argumento de los generadores del capítulo 3 [@garcianogales2008, cap. 2]. Igual que en una variable, la función de distribución conjunta determina la distribución conjunta. Todo se extiende sin cambios a vectores $(X_1,\ldots,X_n)$.
+
+**La idea clave.** Conocer la distribución de $X$ y la de $Y$ por separado **no** basta para conocer la de $(X,Y)$. Si lanzamos una moneda y $X=\mathbf{1}_{\{\text{cara}\}}$, los pares $(X,X)$ y $(X,1-X)$ tienen las mismas marginales y distribuciones conjuntas completamente distintas. Todo este capítulo trata de describir esa información adicional.
 
 ## Distribuciones conjuntas sencillas
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
 
+**Caso discreto.** Si $X$ e $Y$ toman una cantidad numerable de valores, la distribución conjunta queda determinada por la **función de probabilidad conjunta** $p(x,y)=P(X=x,\,Y=y)$, que se escribe como una tabla de doble entrada: las celdas son no negativas y suman $1$, y $P\big((X,Y)\in B\big)=\sum_{(x,y)\in B}p(x,y)$.
+
+**Ejemplo (fallos de un equipo informático).** Sean $X$ el número de fallos de hardware e $Y$ el de software de un equipo en un día, con la distribución conjunta siguiente [@alberich_mat3, tema 4]:
+
+```{r cap5-fallos}
+p <- matrix(c(0.35, 0.15, 0.05,
+              0.15, 0.20, 0.10), nrow = 2, byrow = TRUE,
+            dimnames = list(X = 0:1, Y = 0:2))
+p
+sum(p)                         # suma 1
+1 - p["0", "0"]                # P(al menos un fallo)
+sum(p[outer(0:1, 0:2, "+") >= 2])   # P(X + Y >= 2)
+```
+
+**Caso continuo.** $(X,Y)$ tiene **densidad conjunta** $f\ge0$ si $P\big((X,Y)\in B\big)=\iint_Bf(x,y)\,dx\,dy$ para todo boreliano $B$. Geométricamente, la probabilidad de una región es el **volumen** bajo la superficie $z=f(x,y)$ sobre ella.
+
+**Ejemplo (punto al azar en un triángulo).** Elegimos un punto al azar, uniformemente, en el triángulo $T=\{0\le y\le x\le1\}$, de área $1/2$. Su densidad es $f(x,y)=2$ en $T$ y $0$ fuera. Por ejemplo, $P(X+Y\le1)$ es el área de $T\cap\{x+y\le1\}$, un triángulo de área $1/4$, multiplicada por $2$: vale $1/2$.
+
+```{r cap5-triangulo}
+set.seed(23206)
+u <- matrix(runif(2e5), ncol = 2)
+x <- pmax(u[, 1], u[, 2]); y <- pmin(u[, 1], u[, 2])   # (máx, mín) es uniforme en T
+mean(x + y <= 1)
+```
+
+El truco de la simulación tiene su propio interés: si $U_1,U_2$ son uniformes independientes, $(\max,\min)$ es uniforme en el triángulo, porque la aplicación que ordena el par «dobla» el cuadrado sobre $T$ conservando el área.
+
 ## Distribuciones marginales
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+
+Las distribuciones de $X$ y de $Y$ por separado se llaman **marginales**, y se obtienen de la conjunta:
+
+- caso discreto: $p_X(x)=\sum_yp(x,y)$ (sumar una fila) y $p_Y(y)=\sum_xp(x,y)$ (sumar una columna);
+- caso continuo: $f_X(x)=\int_{\mathbb{R}}f(x,y)\,dy$ y $f_Y(y)=\int_{\mathbb{R}}f(x,y)\,dx$;
+- en general: $F_X(x)=\lim_{y\to\infty}F_{XY}(x,y)$.
+
+Las tres fórmulas son el teorema de la probabilidad total aplicado a la partición según los valores de la otra variable (en el caso continuo, con el teorema de Fubini [@garcianogales2008, Teorema 7.2, p. 78]).
+
+```{r cap5-marginales}
+addmargins(p)                  # marginales en los márgenes de la tabla
+```
+
+En el triángulo, $f_X(x)=\int_0^x2\,dy=2x$ y $f_Y(y)=\int_y^12\,dx=2(1-y)$, para $x,y\in[0,1]$: el máximo de dos uniformes tiende a ser grande y el mínimo, pequeño.
 
 ## Independencia de variables aleatorias
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd -->
 
+::: {#def-independencia-va}
+## Independencia
+Las variables $X_1,\ldots,X_n$ son **independientes** si, para todos los borelianos $B_1,\ldots,B_n$ de $\mathbb{R}$,
+$$
+P(X_1\in B_1,\ldots,X_n\in B_n)=P(X_1\in B_1)\cdots P(X_n\in B_n).
+$$
+Una sucesión infinita de variables es independiente si lo es cada subfamilia finita.
+:::
+
+Es la independencia de sucesos del capítulo 2, exigida para **todos** los sucesos que se pueden describir con cada variable. Como en la medibilidad, basta comprobarla en una familia de generadores.
+
+::: {#thm-independencia-criterio}
+## Criterios de independencia
+(a) $X$ e $Y$ son independientes si y solo si $F_{XY}(x,y)=F_X(x)F_Y(y)$ para todo $(x,y)\in\mathbb{R}^2$.
+(b) Si son discretas, son independientes si y solo si $p(x,y)=p_X(x)p_Y(y)$ para todo par $(x,y)$.
+(c) Si $(X,Y)$ tiene densidad, son independientes si y solo si $f(x,y)=f_X(x)f_Y(y)$ para casi todo $(x,y)$.
+(d) Si $X$ e $Y$ son independientes y $g,h$ son funciones borelianas, $g(X)$ y $h(Y)$ son independientes.
+:::
+
+La demostración de (a) usa que la familia de borelianos que cumplen la igualdad contiene a las semirrectas y es cerrada para las operaciones de conjuntos adecuadas (un argumento de clases monótonas); (c) es el teorema de Fubini. Ver @garcianogales2008 [Teorema 8.1, p. 88, y Teorema 8.3, p. 90]. El apartado (d) es inmediato con la definición: $\{g(X)\in B\}=\{X\in g^{-1}(B)\}$.
+
+**Ejemplo.** En la tabla de fallos, $p(0,0)=0{,}35$ y $p_X(0)p_Y(0)=0{,}55\cdot0{,}50=0{,}275$: **no** son independientes. Basta una celda en la que falle la igualdad para negar la independencia; para afirmarla hay que comprobar todas.
+
+```{r cap5-independencia}
+pX <- rowSums(p); pY <- colSums(p)
+p - outer(pX, pY)              # todas cero si fueran independientes
+```
+
+En el triángulo, $f(x,y)=2\ne f_X(x)f_Y(y)=4x(1-y)$: el máximo y el mínimo no son independientes, como era de esperar (el mínimo nunca supera al máximo). Un criterio rápido: si el **soporte** de la densidad conjunta no es un rectángulo, las variables no pueden ser independientes.
+
+::: {.callout-important}
+## Independencia dos a dos no es independencia
+Sean $A$ y $B$ dos bits independientes y equiprobables, y $C=1$ si $A\ne B$ y $C=0$ si $A=B$ [@alberich_mat3, tema 4]. Cada par de las tres variables es independiente, pero $P(A=0,B=0,C=0)=\frac14\ne\frac18=P(A=0)P(B=0)P(C=0)$. Es el mismo fenómeno que vimos con sucesos en el capítulo 2.
+:::
+
 ## Esperanza de funciones de variables aleatorias
 <!-- Fuente: Old_Rmd/Tema_5_Varias_Variables.Rmd; Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd -->
+
+::: {#thm-esperanza-funcion-vector}
+## Esperanza de una función de un vector
+Sea $g:\mathbb{R}^2\to\mathbb{R}$ boreliana. Siempre que la suma o la integral converjan absolutamente,
+$$
+\mathrm{E}\big(g(X,Y)\big)=\sum_{x,y}g(x,y)\,p(x,y)\quad\text{(discreto)},\qquad
+\mathrm{E}\big(g(X,Y)\big)=\iint g(x,y)f(x,y)\,dx\,dy\quad\text{(continuo)}.
+$$
+:::
+
+Es el mismo teorema que en una variable (capítulo 3): la esperanza se calcula con la distribución de $(X,Y)$ sin necesidad de hallar antes la distribución de $g(X,Y)$ [@garcianogales2008, cap. 5, medida imagen]. Dos consecuencias que usaremos constantemente:
+
+::: {#prp-esperanza-suma-producto}
+## Esperanza de sumas y productos
+(a) $\mathrm{E}(aX+bY)=a\,\mathrm{E}(X)+b\,\mathrm{E}(Y)$, sean o no independientes.
+(b) Si $X$ e $Y$ son independientes y tienen esperanza, $\mathrm{E}(XY)=\mathrm{E}(X)\,\mathrm{E}(Y)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración (caso discreto)
+(a) $\sum_{x,y}(ax+by)p(x,y)=a\sum_xx\sum_yp(x,y)+b\sum_yy\sum_xp(x,y)=a\,\mathrm{E}(X)+b\,\mathrm{E}(Y)$, usando las marginales. (b) $\sum_{x,y}xy\,p_X(x)p_Y(y)=\big(\sum_xx\,p_X(x)\big)\big(\sum_yy\,p_Y(y)\big)$. El reordenamiento de las series es lícito por la convergencia absoluta. El caso continuo es igual con integrales y el teorema de Fubini.
+:::
 
 ## Covarianza
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
 
+::: {#def-covarianza-va}
+## Covarianza
+Si $X$ e $Y$ tienen varianza finita, su **covarianza** es
+$$
+\operatorname{Cov}(X,Y)=\mathrm{E}\big[(X-\mathrm{E}X)(Y-\mathrm{E}Y)\big]=\mathrm{E}(XY)-\mathrm{E}(X)\,\mathrm{E}(Y).
+$$
+:::
+
+Es la covarianza de los datos del capítulo 1, cambiando la media de los productos de las desviaciones por su esperanza. Su signo indica si los valores grandes de $X$ tienden a ir con valores grandes ($+$) o pequeños ($-$) de $Y$.
+
+::: {#prp-varianza-suma}
+## Propiedades de la covarianza
+(a) $\operatorname{Cov}(X,X)=\operatorname{Var}(X)$ y $\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)$.
+(b) Es bilineal: $\operatorname{Cov}(aX+b,\,cY+d)=ac\operatorname{Cov}(X,Y)$ y $\operatorname{Cov}(X_1+X_2,Y)=\operatorname{Cov}(X_1,Y)+\operatorname{Cov}(X_2,Y)$.
+(c) $\operatorname{Var}(X_1+\cdots+X_n)=\sum_i\operatorname{Var}(X_i)+2\sum_{i<j}\operatorname{Cov}(X_i,X_j)$.
+(d) Si $X$ e $Y$ son independientes, $\operatorname{Cov}(X,Y)=0$. En consecuencia, la varianza de una suma de variables independientes es la suma de las varianzas.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(a) y (b) son consecuencia directa de la linealidad de la esperanza. (c) es (b) aplicada a $\operatorname{Cov}\big(\sum_iX_i,\sum_jX_j\big)=\sum_{i,j}\operatorname{Cov}(X_i,X_j)$. (d) es la @prp-esperanza-suma-producto (b).
+:::
+
+El apartado (d) es el que justifica la varianza $np(1-p)$ de la binomial del capítulo 4, y será la clave del capítulo 6: la varianza de la media de $n$ variables independientes con varianza $\sigma^2$ es $\sigma^2/n$.
+
+**Ejemplo (fallos).** Con la tabla anterior:
+
+```{r cap5-covarianza}
+x <- as.numeric(rownames(p)); y <- as.numeric(colnames(p))
+EX <- sum(x * pX); EY <- sum(y * pY)
+EXY <- sum(outer(x, y) * p)
+c(EX = EX, EY = EY, EXY = EXY, Cov = EXY - EX * EY)
+```
+
+La covarianza es positiva: los días con fallo de hardware tienden a tener más fallos de software.
+
 ## Correlación
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+
+La covarianza depende de las unidades. Para medir la intensidad de la relación lineal se normaliza.
+
+::: {#def-correlacion-va}
+## Coeficiente de correlación
+Si $0<\operatorname{Var}(X),\operatorname{Var}(Y)<\infty$,
+$$
+\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}.
+$$
+:::
+
+::: {#thm-correlacion}
+## Propiedades de la correlación
+(a) $-1\le\rho(X,Y)\le1$.
+(b) $|\rho(X,Y)|=1$ si y solo si existen $a\ne0$ y $b$ tales que $Y=aX+b$ con probabilidad $1$; el signo de $\rho$ es el de $a$.
+(c) $\rho(aX+b,cY+d)=\operatorname{sign}(ac)\,\rho(X,Y)$: no depende de las unidades.
+(d) La recta $Y^*=\alpha+\beta X$ que minimiza el error cuadrático medio $\mathrm{E}\big[(Y-\alpha-\beta X)^2\big]$ tiene $\beta=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$ y $\alpha=\mathrm{E}Y-\beta\,\mathrm{E}X$, y su error es $\operatorname{Var}(Y)(1-\rho^2)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Sean $X_0=X-\mathrm{E}X$ e $Y_0=Y-\mathrm{E}Y$. Para todo $t\in\mathbb{R}$, $0\le\mathrm{E}\big[(Y_0-tX_0)^2\big]=\operatorname{Var}(Y)-2t\operatorname{Cov}(X,Y)+t^2\operatorname{Var}(X)$. Un polinomio de segundo grado no negativo tiene discriminante $\le0$: $\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)$, que es (a) (la desigualdad de Cauchy–Schwarz). Hay igualdad si y solo si el polinomio tiene una raíz $t_0$, es decir, $\mathrm{E}[(Y_0-t_0X_0)^2]=0$, y eso equivale a $Y_0=t_0X_0$ con probabilidad $1$: es (b). (c) es la bilinealidad de la covarianza. Para (d), el mínimo en $t$ del polinomio se alcanza en $t=\beta$ y vale $\operatorname{Var}(Y)-\operatorname{Cov}(X,Y)^2/\operatorname{Var}(X)=\operatorname{Var}(Y)(1-\rho^2)$; la elección de $\alpha$ anula el término $(\mathrm{E}Y-\alpha-\beta\mathrm{E}X)^2$.
+:::
+
+La demostración es exactamente la del capítulo 1 para la correlación de unos datos; de hecho, aquel resultado es un caso particular de este, tomando como $(X,Y)$ un par elegido al azar entre los datos (la observación del capítulo 3: toda tabla de frecuencias es la distribución de una variable aleatoria). El apartado (d) dice que $\rho^2$ es la **proporción de la varianza de $Y$ que explica la mejor recta**, y anticipa la regresión lineal.
 
 ## Interpretación matemática y estadística de la correlación
 <!-- Fuente: Old_Rmd/Tema_5_Varias_Variables.Rmd; PARTE1/DatosyTablas/contra_ejemplo_correlacion_0_no_implica_independencia.Rmd -->
 
+**Incorrelación no es independencia.** Si $X$ es uniforme en $[-1,1]$ e $Y=X^2$, entonces $\operatorname{Cov}(X,Y)=\mathrm{E}(X^3)-\mathrm{E}(X)\mathrm{E}(X^2)=0$, aunque $Y$ es una función de $X$: conocer $X$ determina $Y$ por completo. La correlación solo mide la relación **lineal**.
+
+```{r cap5-incorrelacion}
+#| fig-cap: "Cuatro pares de variables simuladas con correlación prácticamente igual a 0,7 y relaciones muy distintas."
+set.seed(23206)
+n <- 300
+z <- rnorm(n)
+pares <- list(
+  lineal = cbind(z, 0.7 * z + sqrt(1 - 0.49) * rnorm(n)),
+  curva = { u <- runif(n, 0, 3); cbind(u, u^2 + rnorm(n, 0, 1.2)) },
+  grupos = { g <- rep(0:1, each = n / 2); cbind(rnorm(n) + 3 * g, rnorm(n) + 3 * g) },
+  atipico = { v <- c(rnorm(n - 3), 8, 9, 10); cbind(v, c(rnorm(n - 3), 8, 9, 10)) }
+)
+op <- par(mfrow = c(1, 4), mar = c(4, 4, 2, 1))
+for (nm in names(pares)) {
+  plot(pares[[nm]], pch = 20, cex = 0.5, xlab = "X", ylab = "Y",
+       main = paste0(nm, ": r = ", round(cor(pares[[nm]])[1, 2], 2)))
+}
+par(op)
+```
+
+Los cuatro coeficientes son parecidos y las cuatro situaciones son muy diferentes: una relación lineal con ruido, una curva, dos grupos sin relación dentro de cada uno, y unos pocos valores extremos que crean casi toda la correlación. **Antes de interpretar un coeficiente de correlación, hay que dibujar los datos.** Es el mismo mensaje del capítulo 1 y de los datos de @anscombe1973.
+
+**Cuando sí equivalen.** Si $(X,Y)$ es **normal bidimensional** (densidad proporcional a $\exp$ de una forma cuadrática negativa en $(x-\mu_X,y-\mu_Y)$), entonces $\rho=0$ implica independencia. Es una propiedad especial de la normal, que se estudia en la asignatura Probabilidad (ampliación); no vale en general.
+
 ## Correlación y causalidad
 <!-- Fuente: nuevo -->
+
+Una correlación entre $X$ e $Y$ puede deberse a que $X$ influye en $Y$, a que $Y$ influye en $X$, a que una tercera variable $Z$ influye en las dos (**variable de confusión**) o, simplemente, al azar. Los datos de observación por sí solos no distinguen estas situaciones.
+
+Los pingüinos de Palmer [@horst2020] dan un ejemplo de confusión. La longitud y la profundidad del pico tienen correlación negativa en el conjunto de los datos, pero positiva dentro de cada especie: la especie es una variable de confusión (es la paradoja de Simpson del capítulo 1, ahora con variables continuas).
+
+```{r cap5-pinguinos}
+ping <- read.csv("datos/pinguinos_palmer.csv")
+ping <- ping[complete.cases(ping[, c("bill_length_mm", "bill_depth_mm")]), ]
+cor(ping$bill_length_mm, ping$bill_depth_mm)
+sapply(split(ping, ping$species), \(d) cor(d$bill_length_mm, d$bill_depth_mm))
+```
+
+Para afirmar que una variable **causa** cambios en otra hace falta un **experimento**, en el que se asigna al azar el valor de la causa (como en un ensayo clínico), o un modelo causal justificado fuera de los datos. Un asistente de IA que concluye «$X$ causa $Y$» a partir de una correlación comete el error más frecuente de la estadística aplicada.
 
 ## Ejemplos simulados y datos reales
 <!-- Fuente: nuevo; datasets PARTE2/datasets -->
 
+**Comprobar la teoría con simulación.** Simulamos la tabla de fallos y comparamos la covarianza simulada con la exacta:
+
+```{r cap5-simulacion}
+set.seed(23206)
+celdas <- expand.grid(X = 0:1, Y = 0:2)
+probs <- c(p)                      # en el orden de expand.grid (columnas)
+idx <- sample(nrow(celdas), 1e5, replace = TRUE, prob = probs)
+sim <- celdas[idx, ]
+c(cov_simulada = cov(sim$X, sim$Y), cov_exacta = EXY - EX * EY,
+  cor_simulada = cor(sim$X, sim$Y))
+```
+
+**Los primos otra vez.** En el capítulo 1 calculamos la correlación entre huecos consecutivos de primos, $d_n$ y $d_{n+1}$, y salió ligeramente negativa ($-0{,}043$ hasta $10^7$). En el modelo de Cramér, donde los «primos» se eligen de forma independiente, la correlación es casi nula. La pequeña correlación negativa real es otra huella de las congruencias que vimos en el capítulo 4: después de un hueco de longitud $2$ (gemelos $p,p+2$), $p+4$ no puede ser primo si $p>3$ (uno de $p,p+2,p+4$ es múltiplo de $3$), así que el siguiente hueco no puede ser $2$ [@lemkeoliver2016].
+
+```{r cap5-primos}
+primos <- read.csv("datos/primos_hasta_1e6.csv")
+d <- primos$hueco[primos$primo > 100 & !is.na(primos$hueco)]
+cor(head(d, -1), tail(d, -1))
+table(anterior = head(d, -1) == 2, siguiente = tail(d, -1) == 2)
+```
+
+La tabla confirma el razonamiento: entre los primos mayores que 100, un hueco $2$ **nunca** va seguido de otro hueco $2$. Un resultado exacto de la teoría de números aparece como una casilla vacía en una tabla de contingencia.
+
+El mismo cálculo en Python, de forma independiente:
+
+```{python cap5-primos-py}
+import numpy as np
+N = 10**6
+es = np.ones(N + 1, dtype=bool); es[:2] = False
+for k in range(2, int(N**0.5) + 1):
+    if es[k]:
+        es[k*k::k] = False
+p = np.nonzero(es)[0]
+d = np.diff(p[p > 100])
+print(np.corrcoef(d[:-1], d[1:])[0, 1], np.sum((d[:-1] == 2) & (d[1:] == 2)))
+```
+
 ## Práctica de R asociada
 <!-- P5 variables conjuntas y correlación -->
+
+La práctica P5 trabaja tablas conjuntas, marginales, covarianza y correlación con datos y por simulación. Las herramientas están en el capítulo 5 de los manuales de [R](https://ricuib.github.io/FPE/manual-r/05_conjuntas.html) y de [Python](https://ricuib.github.io/FPE/manual-python/05_conjuntas.html).
+
+## Ejercicios del capítulo
+
+1. Con la tabla de errores en dos módulos de @alberich_mat3 [tema 4], $p(x,y)$ para $x\in\{0,1\}$, $y\in\{0,1,2,3\}$ con filas $(0{,}20;\,0{,}20;\,0{,}05;\,0{,}05)$ y $(0{,}20;\,0{,}10;\,0{,}10;\,0{,}10)$, calcula las marginales, la distribución de $X+Y$, $\operatorname{Cov}(X,Y)$ y $\rho(X,Y)$. ¿Son independientes?
+2. Sea $(X,Y)$ uniforme en el disco unidad. Calcula las marginales. Demuestra que $\operatorname{Cov}(X,Y)=0$ y que $X$ e $Y$ no son independientes.
+3. Lanzamos dos dados; sean $X$ el máximo e $Y$ el mínimo. Calcula la tabla conjunta, $\operatorname{Cov}(X,Y)$ y $\rho(X,Y)$. Compruébalo por simulación.
+4. (★) Demuestra que si $X_1,\ldots,X_n$ son independientes con la misma varianza $\sigma^2$, entonces $\operatorname{Var}(\bar X)=\sigma^2/n$, y que $\operatorname{Cov}(\bar X,X_i-\bar X)=0$.
+5. (★) Demuestra que si $X$ e $Y$ son independientes con densidades $f_X$ y $f_Y$, la densidad de $X+Y$ es la convolución $f_X*f_Y(z)=\int f_X(x)f_Y(z-x)\,dx$ [@garcianogales2008, Teorema 8.5, p. 92]. Aplícalo a dos uniformes en $[0,1]$.
+6. Simula $(X,Y)$ con $X\sim N(0,1)$ e $Y=\rho X+\sqrt{1-\rho^2}\,Z$, con $Z\sim N(0,1)$ independiente de $X$. Comprueba que $\rho(X,Y)=\rho$ y que la recta de regresión de la @thm-correlacion tiene pendiente $\rho$.
+7. Con los pingüinos, calcula la matriz de correlaciones de las cuatro variables numéricas en el conjunto y dentro de cada especie. ¿Cambia algún signo?
+8. **Revisa a la IA.** Un asistente afirma: «Como $\operatorname{Cov}(X,Y)=0$, $X$ e $Y$ son independientes, y por tanto $\operatorname{Var}(XY)=\operatorname{Var}(X)\operatorname{Var}(Y)$». Encuentra los dos errores.
+9. **Revisa a la IA.** Un asistente concluye de una correlación de $0{,}8$ entre las ventas de helados y los ahogamientos que «los helados aumentan el riesgo de ahogarse». Propón una variable de confusión y diseña una simulación que produzca esa correlación sin relación causal.
+
+## Bibliografía del capítulo
+
+Los ejemplos de fallos de un equipo, errores en dos módulos y los bits proceden de @alberich_mat3 (tema 4). Para la medida producto, el teorema de Fubini y la independencia, @garcianogales2008 [caps. 7 y 8]. Los datos de pingüinos son de @horst2020; los cuatro pares de correlación parecida siguen la idea de @anscombe1973. Sobre la correlación de huecos consecutivos de primos, @lemkeoliver2016. Para más ejemplos, @blitzstein2019 [cap. 7] y @diez2019.

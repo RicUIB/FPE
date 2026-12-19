@@ -2,35 +2,348 @@
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd y Tema_3_2_Notables_continuas_2026.Rmd; resumen PARTE1/teoria/Tema3_Resúmen_distribuciones_notables.Rmd; formulario Formularios/formulario_Tema_3_distribuciones_notables_2026_beta2.tex -->
 
+En el capítulo 3 vimos qué es una variable aleatoria y cómo se describe su distribución. En la práctica casi nunca se construye una distribución desde cero: se reconoce en el problema un **mecanismo** (repetir un experimento con dos resultados, contar sucesos raros, esperar a que algo ocurra, sumar muchos efectos pequeños) y se usa el modelo que ese mecanismo produce.
+
+Seguimos el criterio de la asignatura, de lo general a lo particular: primero un único modelo general, la **sucesión de ensayos de Bernoulli independientes**, y de él salen la binomial, la geométrica, la binomial negativa y, como límite, la Poisson y la exponencial. Después vienen la normal y las aproximaciones entre modelos, y terminamos con la pregunta práctica: ¿se ajusta un modelo a unos datos? Los ejemplos proceden de los apuntes de MAT3 [@alberich_mat3, tema 3]; las demostraciones técnicas se remiten a @garcianogales2008.
+
+## Un modelo general: ensayos de Bernoulli independientes {#sec-ensayos-bernoulli}
+
+Una **prueba de Bernoulli** es un experimento con dos resultados, que llamamos éxito ($1$) y fracaso ($0$), con $P(\text{éxito})=p\in(0,1)$. Al repetirla indefinidamente, de forma independiente, el espacio muestral es el de las sucesiones infinitas de ceros y unos, $\Omega=\{0,1\}^{\mathbb{N}}$.
+
+::: {#thm-bernoulli-existencia}
+## Existencia de la sucesión de ensayos
+Existe una probabilidad $P$ sobre la $\sigma$-álgebra $\mathcal{F}$ generada por los cilindros de $\{0,1\}^{\mathbb{N}}$ tal que, para todo $n$ y toda sucesión finita $(a_1,\ldots,a_n)\in\{0,1\}^n$,
+$$
+P(\omega_1=a_1,\ldots,\omega_n=a_n)=p^{\,s}(1-p)^{\,n-s},\qquad s=a_1+\cdots+a_n .
+$$
+Con ella, las variables $X_i(\omega)=\omega_i$ son independientes y todas tienen distribución de Bernoulli de parámetro $p$.
+:::
+
+La demostración es un caso particular del teorema de la probabilidad producto infinita [@garcianogales2008, Teorema 7.3, p. 82; ver también el Teorema 8.2, p. 89]. Lo importante para nosotros es la consecuencia: **todas las variables de esta sección están definidas en el mismo espacio** y se pueden estudiar juntas. Por ejemplo, el número de éxitos en las 10 primeras pruebas y el número de pruebas hasta el primer éxito son dos funciones de la misma sucesión $\omega$.
+
+```{r cap4-bernoulli}
+set.seed(23206)
+omega <- rbinom(40, 1, 0.3)   # las 40 primeras coordenadas de una sucesión
+omega
+sum(omega[1:10])              # éxitos en las 10 primeras pruebas: binomial(10; 0,3)
+which(omega == 1)[1]          # prueba del primer éxito: geométrica
+which(omega == 1)[3]          # prueba del tercer éxito: binomial negativa
+```
+
 ## Distribución de Bernoulli
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+::: {#def-bernoulli}
+## Bernoulli
+$X\sim\mathrm{Ber}(p)$ si $P(X=1)=p$ y $P(X=0)=1-p$. Entonces $\mathrm{E}(X)=p$ y $\operatorname{Var}(X)=p(1-p)$.
+:::
+
+La varianza es máxima para $p=1/2$ y vale $1/4$: es la cota que se usa para elegir tamaños de muestra cuando no se sabe nada de $p$ (capítulo de inferencia). Toda función indicadora $\mathbf{1}_A$ es una Bernoulli de parámetro $P(A)$; por eso las indicadoras del capítulo 3 eran tan útiles para calcular esperanzas.
 
 ## Distribución binomial
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
 
+::: {#prp-binomial}
+## Número de éxitos en $n$ pruebas
+Sea $S_n=X_1+\cdots+X_n$ el número de éxitos en las $n$ primeras pruebas. Entonces $S_n\sim\mathrm{B}(n,p)$:
+$$
+P(S_n=k)=\binom{n}{k}p^k(1-p)^{n-k},\qquad k=0,1,\ldots,n,
+$$
+con $\mathrm{E}(S_n)=np$ y $\operatorname{Var}(S_n)=np(1-p)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+El suceso $\{S_n=k\}$ es la unión disjunta de los $\binom nk$ cilindros con exactamente $k$ unos entre las $n$ primeras coordenadas, y cada uno tiene probabilidad $p^k(1-p)^{n-k}$ por el @thm-bernoulli-existencia. La esperanza es la suma de las esperanzas de las $X_i$. Para la varianza, $\operatorname{Var}(S_n)=\sum_i\operatorname{Var}(X_i)$ porque las $X_i$ son independientes (lo demostraremos en el capítulo 5, @prp-varianza-suma).
+:::
+
+**Ejemplo (Monty Hall repetido).** Si se juega 20 veces al juego de Monty Hall del capítulo 2 cambiando siempre de puerta, el número de victorias es $\mathrm{B}(20,2/3)$. La probabilidad de ganar al menos 15 veces es
+
+```{r cap4-binomial}
+pbinom(14, 20, 2/3, lower.tail = FALSE)   # P(S >= 15) = 1 - P(S <= 14)
+sum(dbinom(15:20, 20, 2/3))               # la misma, sumando la función de probabilidad
+```
+
 ## Distribución geométrica
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+Sea $T=\min\{n\ge1: X_n=1\}$ la prueba en la que aparece el primer éxito. El suceso $\{T>n\}$ es «las $n$ primeras pruebas son fracasos», así que $P(T>n)=(1-p)^n$, y
+$$
+P(T=n)=P(T>n-1)-P(T>n)=(1-p)^{n-1}p,\qquad n=1,2,\ldots
+$$
+Como $P(T>n)\to0$, el primer éxito llega con probabilidad $1$ (compárese con el lema de Borel–Cantelli del capítulo 2).
+
+::: {.callout-warning}
+## Dos convenios
+Hay dos geométricas: la que cuenta **intentos** hasta el primer éxito, $T\in\{1,2,\ldots\}$, con media $1/p$, y la que cuenta **fracasos** antes del primer éxito, $T-1\in\{0,1,\ldots\}$, con media $(1-p)/p$. En R, `dgeom` usa la segunda; en Python, `scipy.stats.geom` y `numpy.random.Generator.geometric` usan la primera. En los apuntes de MAT3 se estudian las dos [@alberich_mat3, tema 3]. Antes de usar una fórmula, o de revisar código ajeno, hay que comprobar cuál es.
+:::
+
+::: {#prp-geometrica-memoria}
+## Falta de memoria
+Para todo $m,n\ge0$, $P(T>m+n\mid T>m)=P(T>n)$. Recíprocamente, la geométrica es la única distribución con valores en $\{1,2,\ldots\}$ con esta propiedad.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$P(T>m+n\mid T>m)=(1-p)^{m+n}/(1-p)^m=(1-p)^n$. Para el recíproco, si $G(n)=P(T>n)$ cumple $G(m+n)=G(m)G(n)$ y $G(0)=1$, entonces $G(n)=G(1)^n$, y basta tomar $p=1-G(1)$. Ver también @garcianogales2008 [Problema 8.11, p. 96].
+:::
+
+**Ejemplo (El Clásico).** En los apuntes de MAT3 [@alberich_mat3, tema 3] se modeliza el número de partidos Madrid–Barça sin victoria del Barça antes de la primera victoria. Con los datos históricos hasta marzo de 2019 (178 partidos, 72 victorias del Barça), $\hat p=72/178\approx0{,}40$, y el número de fracasos antes de la primera victoria es geométrico (convenio de fracasos) con media $(1-\hat p)/\hat p\approx1{,}47$ partidos.
+
+```{r cap4-clasico}
+p <- 72 / 178
+c(media = (1 - p) / p, P_mas_de_3 = pgeom(3, p, lower.tail = FALSE))
+```
+
+## Distribución binomial negativa
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+
+El número de fracasos $Y$ antes del $r$-ésimo éxito sigue una **binomial negativa** $\mathrm{BN}(r,p)$:
+$$
+P(Y=k)=\binom{k+r-1}{k}p^r(1-p)^k,\qquad k=0,1,\ldots,
+$$
+porque hay que elegir qué $k$ de las $k+r-1$ primeras pruebas son fracasos, y la prueba $k+r$ es un éxito. Es la suma de $r$ geométricas independientes (cada una cuenta los fracasos entre dos éxitos consecutivos), así que $\mathrm{E}(Y)=r(1-p)/p$ y $\operatorname{Var}(Y)=r(1-p)/p^2$.
+
+**Ejemplo (la puerta con dos cerraduras).** Tenemos 10 llaves y una puerta con dos cerraduras; probamos llaves al azar, olvidando cuáles hemos probado [@alberich_mat3, tema 3]. El número de fracasos hasta abrir la puerta es $\mathrm{BN}(2;0{,}1)$, con media $2\cdot0{,}9/0{,}1=18$ intentos fallidos.
+
+```{r cap4-cerraduras}
+c(media = 2 * 0.9 / 0.1, P_menos_de_5 = pnbinom(4, size = 2, prob = 0.1))
+set.seed(23206)
+mean(rgeom(1e5, 0.1) + rgeom(1e5, 0.1))   # suma de dos geométricas
+```
+
+## Distribución hipergeométrica
+
+Si en lugar de repetir pruebas independientes extraemos **sin reposición** $k$ objetos de una urna con $m$ blancos y $n$ negros, el número $X$ de blancos extraídos es hipergeométrico:
+$$
+P(X=x)=\frac{\binom{m}{x}\binom{n}{k-x}}{\binom{m+n}{k}},\qquad \mathrm{E}(X)=k\frac{m}{m+n},\qquad \operatorname{Var}(X)=k\frac{m}{m+n}\frac{n}{m+n}\frac{m+n-k}{m+n-1}.
+$$
+La media es la de la binomial con $p=m/(m+n)$; la varianza es menor, por el factor $\frac{m+n-k}{m+n-1}$ (**corrección por población finita**). Si $m+n$ es mucho mayor que $k$, el factor es casi $1$ y la hipergeométrica se aproxima por la binomial: extraer con o sin reposición da casi lo mismo. Es la base del muestreo de poblaciones finitas del capítulo 6.
 
 ## Distribución de Poisson y procesos de Poisson
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
 
+La distribución de Poisson aparece al contar sucesos **raros** en un número **grande** de oportunidades. El resultado general es un límite de binomiales.
+
+::: {#thm-poisson-limite}
+## Ley de los sucesos raros
+Si $p_n\in(0,1)$ y $np_n\to\lambda>0$, entonces, para cada $k=0,1,2,\ldots$,
+$$
+\binom{n}{k}p_n^k(1-p_n)^{n-k}\xrightarrow[n\to\infty]{}e^{-\lambda}\frac{\lambda^k}{k!}.
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Escribimos
+$$
+\binom{n}{k}p_n^k(1-p_n)^{n-k}=\frac{(np_n)^k}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot(1-p_n)^{n}\cdot(1-p_n)^{-k}.
+$$
+El primer factor tiende a $\lambda^k/k!$, el segundo y el cuarto a $1$, y $(1-p_n)^n=\exp\big(n\log(1-p_n)\big)\to e^{-\lambda}$ porque $n\log(1-p_n)=-np_n(1+o(1))\to-\lambda$.
+:::
+
+::: {#def-poisson}
+## Poisson
+$X\sim\mathrm{Po}(\lambda)$, $\lambda>0$, si $P(X=k)=e^{-\lambda}\lambda^k/k!$ para $k=0,1,2,\ldots$ Su media y su varianza valen $\lambda$.
+:::
+
+Que la media y la varianza coincidan es una forma rápida de sospechar de un modelo de Poisson: si en unos datos de recuento la varianza es mucho mayor (o mucho menor) que la media, el modelo no es adecuado.
+
+**Procesos de Poisson.** Si contamos sucesos que ocurren al azar en el tiempo (llamadas, impactos, averías) con una **tasa** constante de $\lambda$ sucesos por unidad de tiempo, de forma que los recuentos en intervalos disjuntos son independientes y en un intervalo muy corto hay como mucho un suceso, entonces el número $N_t$ de sucesos en $[0,t]$ es $\mathrm{Po}(\lambda t)$. Es el @thm-poisson-limite aplicado a dividir $[0,t]$ en $n$ trozos con probabilidad $\lambda t/n$ de un suceso en cada uno.
+
+**Ejemplo (trampa de insectos y visera).** En los apuntes de MAT3 [@alberich_mat3, tema 3] se cuentan los insectos que caen en una trampa eléctrica en una hora, con media 20, y los impactos de insectos en la visera de un piloto. Con el modelo $X\sim\mathrm{Po}(20)$:
+
+```{r cap4-trampa}
+c(P_21 = dpois(21, 20), P_menos_de_15 = ppois(14, 20), P_entre_15_y_25 = diff(ppois(c(14, 25), 20)))
+```
+
 ## Distribución uniforme discreta y continua
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd; Tema_3_2_Notables_continuas_2026.Rmd -->
+
+La **uniforme discreta** en $\{1,\ldots,n\}$ es la regla de Laplace del capítulo 2: $P(X=k)=1/n$, con media $\frac{n+1}2$ y varianza $\frac{n^2-1}{12}$.
+
+La **uniforme continua** $U(a,b)$ tiene densidad $\frac{1}{b-a}$ en $(a,b)$, función de distribución $F(x)=\frac{x-a}{b-a}$ en $[a,b]$, media $\frac{a+b}2$ y varianza $\frac{(b-a)^2}{12}$. Es la distribución de la medida de Lebesgue normalizada del capítulo 2 y, por el método de la transformada inversa (capítulo 3), **toda** distribución se obtiene transformando una $U(0,1)$.
+
+**Ejemplo (llegada de un técnico).** Un técnico llega entre las 8:00 y las 8:30, uniformemente [@alberich_mat3, tema 3]. La probabilidad de que llegue entre las 8:10 y las 8:20 es `punif(20, 0, 30) - punif(10, 0, 30)` $=1/3$, y la espera media es de 15 minutos.
 
 ## Distribución exponencial
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
 
+En un proceso de Poisson de tasa $\lambda$, sea $T$ el instante del primer suceso. Entonces $\{T>t\}=\{N_t=0\}$ y
+$$
+P(T>t)=e^{-\lambda t},\qquad F_T(t)=1-e^{-\lambda t},\qquad f_T(t)=\lambda e^{-\lambda t}\quad(t>0).
+$$
+Es la **distribución exponencial** $\mathrm{Exp}(\lambda)$, con media $1/\lambda$ y varianza $1/\lambda^2$. Es la versión continua de la geométrica: si dividimos el tiempo en trozos de longitud $1/n$, el primer trozo con un suceso es geométrico de parámetro $\lambda/n$, y $P(T_n>t)\approx(1-\lambda/n)^{nt}\to e^{-\lambda t}$.
+
+::: {#prp-exponencial-memoria}
+## Falta de memoria de la exponencial
+Si $T\sim\mathrm{Exp}(\lambda)$, $P(T>s+t\mid T>s)=P(T>t)$ para todo $s,t\ge0$. Recíprocamente, toda variable con $P(T>t)>0$ para todo $t$ y con esta propiedad es exponencial.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+La primera parte es $e^{-\lambda(s+t)}/e^{-\lambda s}=e^{-\lambda t}$. Para el recíproco, $G(t)=P(T>t)$ es decreciente, continua por la derecha y cumple $G(s+t)=G(s)G(t)$; de ahí $G(q)=G(1)^q$ para todo racional $q>0$ y, por monotonía, $G(t)=G(1)^t=e^{-\lambda t}$ con $\lambda=-\log G(1)>0$. Es el Problema 8.12 de @garcianogales2008 [p. 96], donde la exponencial se parametriza por la **media** y no por la tasa.
+:::
+
+**Ejemplo (bombillas que no envejecen).** Si la vida de una bombilla es exponencial de media $10\,000$ horas [@alberich_mat3, tema 3], la probabilidad de que dure más de dos años es
+
+```{r cap4-bombillas}
+pexp(2 * 365 * 24, rate = 1 / 10000, lower.tail = FALSE)
+```
+
+y, por la falta de memoria, es la misma para una bombilla que ya lleva un año encendida. Esto es razonable para componentes electrónicos que fallan por causas externas, pero no para piezas que se desgastan: la falta de memoria es una **hipótesis de modelización** que hay que justificar.
+
 ## Distribución normal
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+
+::: {#def-normal}
+## Normal
+$X\sim N(\mu,\sigma)$, con $\mu\in\mathbb{R}$ y $\sigma>0$, si tiene densidad
+$$
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),\qquad x\in\mathbb{R}.
+$$
+La **normal estándar** es $Z\sim N(0,1)$; su función de distribución se denota $\Phi$.
+:::
+
+En este libro, como en R, el segundo parámetro de la normal es la **desviación típica** $\sigma$, no la varianza. Otros textos escriben $N(\mu,\sigma^2)$.
+
+::: {#prp-normal}
+## Propiedades de la normal
+(a) $f$ es una densidad: $\int_{\mathbb{R}}e^{-x^2/2}\,dx=\sqrt{2\pi}$.
+(b) Si $X\sim N(\mu,\sigma)$, entonces $\mathrm{E}(X)=\mu$ y $\operatorname{Var}(X)=\sigma^2$.
+(c) Si $X\sim N(\mu,\sigma)$ y $a\ne0$, entonces $aX+b\sim N(a\mu+b,|a|\sigma)$. En particular, $Z=\frac{X-\mu}{\sigma}\sim N(0,1)$ (**tipificación**), y $P(X\le x)=\Phi\big(\frac{x-\mu}{\sigma}\big)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(a) Si $I=\int e^{-x^2/2}dx$, por el teorema de Fubini y coordenadas polares, $I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta=2\pi$ [@garcianogales2008, Teorema 7.2, p. 78, y el problema de la p. 84]. (b) Basta verlo para $Z$: $\mathrm{E}(Z)=0$ por simetría, y $\mathrm{E}(Z^2)=1$ integrando por partes. (c) Es el teorema de cambio de variable del capítulo 3 con $g(x)=ax+b$.
+:::
+
+Los valores que hay que recordar no son los de una tabla sino su significado: el $68\,\%$, el $95\,\%$ y el $99{,}7\,\%$ de la probabilidad están a menos de $1$, $2$ y $3$ desviaciones típicas de la media. En R:
+
+```{r cap4-normal}
+diff(pnorm(c(-1, 1))); diff(pnorm(c(-2, 2))); diff(pnorm(c(-3, 3)))
+qnorm(0.975)                         # el 1,96 de los intervalos del 95 %
+pnorm(5, mean = 2, sd = 2) - pnorm(1, mean = 2, sd = 2)   # P(1 < X < 5), X ~ N(2, 2)
+```
+
+La normal es el modelo de la suma de muchos efectos pequeños e independientes: lo justifica el teorema central del límite (capítulo 6). Por eso aparece al medir alturas, errores de medida o, como veremos, la proporción de éxitos en muchas pruebas.
 
 ## Aproximaciones entre distribuciones
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd; TCL: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
 
+Las relaciones entre los modelos de este capítulo son resultados de paso al límite:
+
+| Aproximación | Cuándo | Por qué |
+|---|---|---|
+| hipergeométrica $\approx$ binomial | población grande frente a la muestra | @sec-ensayos-bernoulli, factor de población finita $\approx1$ |
+| binomial $\approx$ Poisson($np$) | $n$ grande, $p$ pequeño | @thm-poisson-limite |
+| binomial $\approx N\big(np,\sqrt{np(1-p)}\big)$ | $np$ y $n(1-p)$ grandes | teorema de De Moivre–Laplace (caso particular del teorema central del límite, capítulo 6) |
+| geométrica $\approx$ exponencial | pruebas muy frecuentes con $p$ pequeño | límite de $(1-\lambda/n)^{nt}$ |
+
+Hoy no hace falta aproximar para **calcular**: R da las probabilidades exactas de la binomial con cualquier $n$. Las aproximaciones siguen siendo importantes para **entender** (por qué aparece la normal en todas partes) y para **revisar** resultados: si un cálculo con una binomial de $n=10^4$ y $p=0{,}5$ da una probabilidad muy distinta de la que da la normal, algo está mal. La comparación siguiente mide el error máximo de cada aproximación sobre la función de distribución.
+
+```{r cap4-aproximaciones}
+err_poisson <- function(n, p) max(abs(pbinom(0:n, n, p) - ppois(0:n, n * p)))
+err_normal <- function(n, p) max(abs(pbinom(0:n, n, p) - pnorm(0:n + 0.5, n * p, sqrt(n * p * (1 - p)))))
+data.frame(n = c(20, 100, 1000), p = c(0.05, 0.05, 0.05)) |>
+  transform(error_Poisson = mapply(err_poisson, n, p), error_normal = mapply(err_normal, n, p))
+```
+
+Con $p$ fijo y $n$ creciente la aproximación de Poisson apenas mejora (su error es del orden de $p$ y solo tiende a $0$ si $p\to0$, como en el @thm-poisson-limite), mientras que el error de la normal sí tiende a $0$: cada aproximación tiene su régimen. El $0{,}5$ que se suma en `pnorm(0:n + 0.5, ...)` es la **corrección de continuidad**: la probabilidad de un entero $k$ se reparte en el intervalo $(k-\frac12,k+\frac12]$.
+
 ## Modelización de situaciones reales sencillas
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
+
+Para elegir un modelo hay que identificar el mecanismo y comprobar sus hipótesis:
+
+| Pregunta | Modelo | Hipótesis que hay que comprobar |
+|---|---|---|
+| ¿Cuántos éxitos en $n$ pruebas? | binomial | pruebas independientes, $p$ constante |
+| ¿Cuántas pruebas hasta el primer éxito? | geométrica | ídem, y sin límite de pruebas |
+| ¿Cuántos de una muestra sin reposición? | hipergeométrica | población finita conocida |
+| ¿Cuántos sucesos en un intervalo? | Poisson | sucesos independientes, tasa constante |
+| ¿Cuánto hasta el primer suceso? | exponencial | ídem; falta de memoria |
+| ¿Suma o media de muchos efectos? | normal | efectos independientes, ninguno domina |
+
+En casi todos los problemas reales las hipótesis se cumplen solo aproximadamente. La tarea del estadístico (y de quien revisa lo que propone una IA) no es aceptar o rechazar el modelo por principio, sino comprobar con los datos si la aproximación es suficiente para la pregunta que se quiere contestar.
 
 ## Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd (simulaciones); nuevo en parte -->
 
+Volvemos a los primos para hacer una comprobación honesta de un modelo. El modelo de Cramér del capítulo 2 dice que cada entero $n$ grande es primo con probabilidad $1/\log n$, de forma independiente. Si fuera cierto, el número de primos en un intervalo de longitud $L=100$ cerca de $x$ sería binomial de parámetros $100$ y $1/\log x$, es decir, aproximadamente Poisson de media $\lambda=100/\log x$ (@thm-poisson-limite). Lo comparamos con los primos reales entre $5\cdot10^5$ y $10^6$, y con una simulación del modelo.
+
+```{r cap4-primos-poisson}
+#| fig-cap: "Número de primos en bloques de longitud 100 entre 500 000 y 1 000 000: frecuencias observadas, simuladas con el modelo de Cramér y probabilidades de Poisson."
+primos <- read.csv("datos/primos_hasta_1e6.csv")$primo
+p <- primos[primos > 5e5]
+obs <- tabulate(p %/% 100 - 4999, nbins = 5000)           # primos en cada bloque
+set.seed(23206)
+x <- 500001:1000000
+cramer <- x[runif(length(x)) < 1 / log(x)]              # «primos» del modelo
+sim <- tabulate(cramer %/% 100 - 4999, nbins = 5000)
+lambda <- mean(100 / log(seq(500050, 999950, by = 100)))
+rbind(observada = c(media = mean(obs), varianza = var(obs)),
+      Cramer = c(mean(sim), var(sim)),
+      binomial = c(lambda, lambda * (1 - lambda / 100)),
+      Poisson = c(lambda, lambda))
+k <- 0:18
+plot(k - 0.2, tabulate(obs + 1, 19) / 5000, type = "h", lwd = 4, col = "steelblue",
+     xlab = "primos en el bloque", ylab = "frecuencia relativa", ylim = c(0, 0.22))
+lines(k + 0.2, tabulate(sim + 1, 19) / 5000, type = "h", lwd = 4, col = "grey60")
+points(k, dpois(k, lambda), pch = 19, col = "red")
+legend("topright", c("primos reales", "modelo de Cramér", "Poisson"),
+       col = c("steelblue", "grey60", "red"), lwd = c(4, 4, NA), pch = c(NA, NA, 19))
+```
+
+La simulación del modelo de Cramér reproduce la binomial, como debe ser, y la Poisson es una buena aproximación de las dos. Los primos reales tienen **la misma media pero bastante menos varianza** (alrededor de $4{,}1$ frente a $6{,}8$): el modelo falla. La razón es que los primos no son «independientes»: salvo el 2, ningún primo es par, y salvo el 3 ninguno es múltiplo de 3, etc. En un bloque de 100 enteros solo unos 27 no son múltiplos de 2, 3 ni 5, y esa regularidad hace los recuentos menos variables que los de un modelo que elige al azar entre los 100. Los modelos mejorados (Hardy–Littlewood, Gallagher) tienen en cuenta estas congruencias [@tao2015].
+
+La lección es general: **un modelo que acierta en la media puede fallar en la variabilidad**. Comparar solo la media con la teoría no basta; hay que comparar la distribución entera, o al menos la varianza.
+
+El mismo cálculo en Python, de forma independiente:
+
+```{python cap4-primos-poisson-py}
+import numpy as np
+N = 10**6
+es = np.ones(N + 1, dtype=bool); es[:2] = False
+for k in range(2, int(N**0.5) + 1):
+    if es[k]:
+        es[k*k::k] = False
+p = np.nonzero(es)[0]
+p = p[p > 5 * 10**5]
+obs = np.bincount(p // 100 - 5000, minlength=5000)
+centros = np.arange(500050, 10**6, 100)
+print(obs.mean(), obs.var(ddof=1), np.mean(100 / np.log(centros)))
+```
+
 ## Práctica de R asociada
 <!-- P4 distribuciones en R y Python -->
+
+Las funciones `d`, `p`, `q` y `r` de cada modelo, en R y en Python, están en el capítulo 4 de los manuales de [R](https://ricuib.github.io/FPE/manual-r/04_modelos.html) y de [Python](https://ricuib.github.io/FPE/manual-python/04_modelos.html). La práctica P4 trabaja estos modelos con datos.
+
+| Modelo | R | Python (`scipy.stats`) |
+|---|---|---|
+| $\mathrm{B}(n,p)$ | `dbinom(k, n, p)` | `binom.pmf(k, n, p)` |
+| geométrica (fracasos) | `dgeom(k, p)` | `geom.pmf(k + 1, p)` |
+| $\mathrm{BN}(r,p)$ (fracasos) | `dnbinom(k, r, p)` | `nbinom.pmf(k, r, p)` |
+| hipergeométrica | `dhyper(x, m, n, k)` | `hypergeom.pmf(x, m + n, m, k)` |
+| $\mathrm{Po}(\lambda)$ | `dpois(k, lambda)` | `poisson.pmf(k, lambda)` |
+| $U(a,b)$ | `dunif(x, a, b)` | `uniform.pdf(x, a, b - a)` |
+| $\mathrm{Exp}(\lambda)$ | `dexp(x, lambda)` | `expon.pdf(x, scale = 1/lambda)` |
+| $N(\mu,\sigma)$ | `dnorm(x, mu, sigma)` | `norm.pdf(x, mu, sigma)` |
+
+## Ejercicios del capítulo
+
+1. Con el @thm-bernoulli-existencia, calcula $P(\text{el primer éxito ocurre antes que el segundo fracaso})$. Compruébalo con una simulación.
+2. Demuestra que si $X\sim\mathrm{Po}(\lambda)$ e $Y\sim\mathrm{Po}(\mu)$ son independientes, $X+Y\sim\mathrm{Po}(\lambda+\mu)$. Interprétalo con procesos de Poisson.
+3. (★) En un proceso de Poisson de tasa $\lambda$, sea $T_k$ el instante del $k$-ésimo suceso. Calcula $P(T_k>t)$ con $N_t$ y deduce la densidad de $T_k$ (distribución gamma).
+4. (★) Sea $N\sim\mathrm{Po}(\lambda)$ y, dado $N=n$, $X\sim\mathrm{B}(n,p)$. Demuestra que $X\sim\mathrm{Po}(\lambda p)$ y que $X$ y $N-X$ son independientes [@garcianogales2008, Problema 8.13, p. 97].
+5. Un examen tipo test tiene 20 preguntas con 4 opciones. ¿Cuál es la probabilidad de aprobar (10 o más aciertos) contestando al azar? Calcúlala con `pbinom` y con la aproximación normal con y sin corrección de continuidad.
+6. Simula el tiempo hasta la primera llamada en una centralita con 3 llamadas por hora, dividiendo la hora en 3600 segundos con probabilidad $3/3600$ de llamada en cada uno. Compara con la exponencial.
+7. Repite la comparación de los primos con bloques de longitud $30$ y de longitud $1000$. ¿Mejora o empeora el ajuste de la varianza?
+8. **Revisa a la IA.** Un asistente dice: «La probabilidad de sacar al menos un seis en 6 lanzamientos es $6\cdot\frac16=1$». Encuentra el error y calcula la probabilidad correcta con la binomial.
+9. **Revisa a la IA.** Un asistente traduce `dgeom(3, 0.2)` de R a Python como `scipy.stats.geom.pmf(3, 0.2)`. ¿Da lo mismo? Corrige la traducción.
+
+## Bibliografía del capítulo
+
+Los ejemplos de El Clásico, la puerta con dos cerraduras, la trampa de insectos, la visera, el técnico y las bombillas proceden de @alberich_mat3 (tema 3). La existencia de sucesiones de pruebas independientes y la falta de memoria, de @garcianogales2008 [caps. 7 y 8]. El modelo de Cramér y sus correcciones, de @cramer1936 y @tao2015. Para muchos más ejemplos de modelización, @blitzstein2019 [caps. 3–5] y @diez2019.
