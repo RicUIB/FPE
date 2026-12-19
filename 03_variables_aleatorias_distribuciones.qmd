@@ -2,41 +2,437 @@
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; momentos: PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd. Problemas: PARTE1/Problemas_2026/Tema2_Variables_Aleatorias, PARTE1/Propuestos/Tema-2---Variables-Aleatorias_v1_0.Rmd, Tema 4 - Momentos*.Rmd -->
 
+En el capítulo 1 una variable era una función que asigna un número a cada objeto observado. En el capítulo 2 construimos el marco general de la probabilidad, $(\Omega,\mathcal{F},P)$. Una **variable aleatoria** junta las dos ideas: es una función sobre el espacio muestral, y su comportamiento se describe con probabilidades en lugar de con frecuencias.
+
+Seguimos el mismo orden que en el capítulo 2: primero la definición general (variable aleatoria como aplicación medible, distribución, función de distribución) y después los dos casos que usaremos en la práctica, las variables discretas y las continuas. Los ejemplos proceden de los apuntes de MAT3 [@alberich_mat3, tema 2], y las demostraciones técnicas se remiten a @garcianogales2008 [cap. 2].
+
 ## Variable aleatoria como función sobre el espacio muestral
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+**Motivación.** Al lanzar tres monedas, el resultado es una secuencia como $(\text{c},\text{x},\text{c})$, pero muchas veces solo nos interesa un número asociado: cuántas caras han salido. Al elegir una página de un libro, nos interesa el número de erratas; al ejecutar un proceso, su tiempo de ejecución. En todos los casos hay un experimento aleatorio y una regla que asigna a cada resultado un número real.
+
+**Ejemplo (tres monedas).** Con $\Omega=\{\text{c},\text{x}\}^3$ (8 resultados equiprobables), la función $X(\omega)=$ «número de caras de $\omega$» toma los valores $0,1,2,3$. El suceso «salen exactamente dos caras» es
+$$
+\{X=2\}=\{\omega\in\Omega: X(\omega)=2\}=\{(\text{c},\text{c},\text{x}),(\text{c},\text{x},\text{c}),(\text{x},\text{c},\text{c})\},
+$$
+con probabilidad $3/8$. La notación $\{X=2\}$ abrevia la **imagen inversa** $X^{-1}(\{2\})$: todas las preguntas sobre $X$ se traducen en sucesos de $\Omega$.
+
+**Ejemplo (primos).** Elegimos al azar, con la regla de Laplace, uno de los primos $p\le10^7$, y sea $X$ la distancia al primo siguiente. Entonces $X$ es una variable aleatoria, y $P(X=2)$ es exactamente la frecuencia relativa de las distancias iguales a $2$ que calculamos en el capítulo 1. Así, **toda tabla de frecuencias relativas es la distribución de una variable aleatoria**: la que se obtiene eligiendo al azar uno de los datos. Esta observación conecta la estadística descriptiva con la probabilidad, y la usaremos a menudo.
 
 ## Definición formal de variable aleatoria real como aplicación medible
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd (comprobar si ya lo incluye); si no, nuevo -->
 
+Para poder calcular $P(X\le x)$ hace falta que $\{X\le x\}$ sea un suceso, es decir, que esté en $\mathcal{F}$.
+
+::: {#def-variable-aleatoria}
+## Variable aleatoria
+Sea $(\Omega,\mathcal{F},P)$ un espacio de probabilidad. Una **variable aleatoria** (real) es una aplicación $X:\Omega\to\mathbb{R}$ tal que
+$$
+X^{-1}(B)=\{\omega\in\Omega: X(\omega)\in B\}\in\mathcal{F}\quad\text{para todo boreliano } B\in\mathcal{B}(\mathbb{R}).
+$$
+Se dice que $X$ es una aplicación **medible** de $(\Omega,\mathcal{F})$ en $(\mathbb{R},\mathcal{B}(\mathbb{R}))$.
+:::
+
+Comprobar la condición para **todos** los borelianos parece imposible, pero basta con una familia de generadores.
+
+::: {#prp-medibilidad-generadores}
+## Basta comprobarlo en las semirrectas
+$X:\Omega\to\mathbb{R}$ es una variable aleatoria si y solo si $\{X\le x\}\in\mathcal{F}$ para todo $x\in\mathbb{R}$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Una implicación es inmediata, porque $(-\infty,x]$ es boreliano. Para la otra, sea $\mathcal{G}=\{B\in\mathcal{B}(\mathbb{R}): X^{-1}(B)\in\mathcal{F}\}$. La imagen inversa conserva complementarios y uniones, $X^{-1}(B^c)=X^{-1}(B)^c$ y $X^{-1}(\bigcup_nB_n)=\bigcup_nX^{-1}(B_n)$, así que $\mathcal{G}$ es una $\sigma$-álgebra. Por hipótesis contiene a las semirrectas $(-\infty,x]$, que generan $\mathcal{B}(\mathbb{R})$ (@prp-generadores-borel). Por tanto $\mathcal{G}\supseteq\mathcal{B}(\mathbb{R})$. Es el argumento típico de la teoría de la medida: «la familia de conjuntos buenos es una $\sigma$-álgebra que contiene a los generadores» [@garcianogales2008, cap. 2].
+:::
+
+Consecuencias útiles, que se demuestran con el mismo tipo de argumento [@garcianogales2008, cap. 2]:
+
+- si $X$ e $Y$ son variables aleatorias, también lo son $X+Y$, $XY$, $aX+b$, $\max(X,Y)$ y $\min(X,Y)$;
+- si $g:\mathbb{R}\to\mathbb{R}$ es continua (o, más en general, boreliana), $g(X)$ es una variable aleatoria;
+- el límite puntual de una sucesión de variables aleatorias, si existe, es una variable aleatoria.
+
+Si $\Omega$ es finito o numerable y $\mathcal{F}=2^\Omega$, cualquier función $X:\Omega\to\mathbb{R}$ es una variable aleatoria: la condición solo tiene contenido cuando $\mathcal{F}$ no es el conjunto de partes.
+
 ## Interpretación de la condición de medibilidad
 <!-- Fuente: nuevo / Tema_2_VA_2026.qmd -->
+
+En el capítulo 2 interpretamos una $\sigma$-álgebra como el **catálogo de preguntas que podemos responder**. La medibilidad dice que toda pregunta sobre el valor de $X$ («¿está $X$ en $B$?») es una pregunta del catálogo. Si solo observamos la información de $\mathcal{F}$, podemos saber cuánto vale $X$.
+
+**Ejemplo.** Lanzamos un dado y solo observamos si sale par o impar: $\mathcal{F}=\{\emptyset,\{2,4,6\},\{1,3,5\},\Omega\}$. La función $Y=$ «$1$ si par, $0$ si impar» es medible respecto de $\mathcal{F}$, pero $X=$ «resultado del dado» no: $\{X=2\}=\{2\}\notin\mathcal{F}$. Con esa información no podemos saber el resultado.
+
+La medibilidad es, pues, una condición sobre la **información**: $X$ es $\mathcal{F}$-medible si su valor está determinado por la información contenida en $\mathcal{F}$. La menor $\sigma$-álgebra que hace medible a $X$, $\sigma(X)=\{X^{-1}(B):B\in\mathcal{B}(\mathbb{R})\}$, es la información que proporciona $X$. Esta interpretación será central en la asignatura de Probabilidad, al estudiar la esperanza condicionada.
 
 ## Distribución de una variable aleatoria
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
 
+::: {#def-distribucion}
+## Distribución
+La **distribución** (o ley) de una variable aleatoria $X$ es la aplicación
+$$
+P_X(B)=P(X\in B)=P\bigl(X^{-1}(B)\bigr),\qquad B\in\mathcal{B}(\mathbb{R}).
+$$
+:::
+
+::: {#prp-distribucion-probabilidad}
+## La distribución es una probabilidad sobre $\mathbb{R}$
+$P_X$ es una probabilidad sobre $(\mathbb{R},\mathcal{B}(\mathbb{R}))$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$P_X(\mathbb{R})=P(\Omega)=1$, y si los $B_n$ son disjuntos, las imágenes inversas $X^{-1}(B_n)$ también lo son y $X^{-1}(\bigcup_nB_n)=\bigcup_nX^{-1}(B_n)$, así que $P_X(\bigcup_nB_n)=\sum_nP_X(B_n)$.
+:::
+
+La distribución **transporta** la probabilidad de $\Omega$ a la recta real. Muchas veces el espacio $\Omega$ es complicado (todas las secuencias posibles de un experimento), pero solo nos interesa $P_X$. Dos variables definidas en espacios distintos pueden tener la misma distribución: el número de caras en tres lanzamientos y el número de hijas en una familia de tres hijos (con probabilidad $1/2$ cada sexo) son variables distintas con la misma distribución. En estadística, casi siempre trabajaremos directamente con distribuciones, sin especificar $\Omega$.
+
 ## Función de distribución
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+Una probabilidad sobre $\mathcal{B}(\mathbb{R})$ es un objeto complicado (una función definida sobre conjuntos). Afortunadamente, queda determinada por una función de una variable real.
+
+::: {#def-funcion-distribucion}
+## Función de distribución
+La **función de distribución** de $X$ es $F_X(x)=P(X\le x)$, $x\in\mathbb{R}$.
+:::
+
+::: {#thm-propiedades-F}
+## Propiedades de la función de distribución
+Toda función de distribución $F$ cumple:
+
+1. es **creciente**: si $x<y$, $F(x)\le F(y)$;
+2. es **continua por la derecha**: $\lim_{h\to0^+}F(x+h)=F(x)$;
+3. $\lim_{x\to-\infty}F(x)=0$ y $\lim_{x\to+\infty}F(x)=1$;
+4. tiene **límite por la izquierda** en cada punto, $F(x^-)=P(X<x)$, y el salto en $x$ es $F(x)-F(x^-)=P(X=x)$.
+
+Recíprocamente, toda función con las propiedades 1–3 es la función de distribución de alguna variable aleatoria, y dos variables con la misma función de distribución tienen la misma distribución.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(1) Si $x<y$, $\{X\le x\}\subseteq\{X\le y\}$; monotonía de $P$.
+(2) Si $h_n\downarrow0$, los sucesos $\{X\le x+h_n\}$ decrecen hacia $\{X\le x\}$; continuidad de la probabilidad (@thm-continuidad).
+(3) $\{X\le -n\}$ decrece hacia $\emptyset$ y $\{X\le n\}$ crece hacia $\Omega$.
+(4) $\{X\le x-1/n\}$ crece hacia $\{X<x\}$, y $P(X=x)=P(X\le x)-P(X<x)$.
+
+El recíproco y la unicidad son consecuencia del teorema de extensión de Carathéodory, aplicado a la medida que asigna $F(b)-F(a)$ a cada intervalo $(a,b]$ [@garcianogales2008, cap. 3]. La misma construcción, con $F(x)=x$ en $[0,1]$, da la medida de Lebesgue.
+:::
+
+Con la función de distribución se calcula la probabilidad de cualquier intervalo:
+$$
+P(a<X\le b)=F(b)-F(a),\quad P(X<a)=F(a^-),\quad P(X=a)=F(a)-F(a^-),\quad P(X>a)=1-F(a).
+$$
+
+::: {.callout-warning}
+## Desigualdades estrictas
+$P(X\le a)$ y $P(X<a)$ solo coinciden si $F$ es continua en $a$, es decir, si $P(X=a)=0$. En las variables discretas hay que distinguirlas siempre; en las continuas, nunca hace falta.
+:::
+
+La función de distribución empírica del capítulo 1 es justamente la función de distribución de la variable «elegir al azar uno de los datos», y por eso tiene las mismas propiedades.
 
 ## Variables aleatorias discretas
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
 
+::: {#def-va-discreta}
+## Variable discreta
+$X$ es **discreta** si existe un conjunto finito o numerable $D\subseteq\mathbb{R}$ con $P(X\in D)=1$. El menor de esos conjuntos, $D_X=\{x:P(X=x)>0\}$, es su **soporte**, y $p_X(x)=P(X=x)$ es su **función de probabilidad**.
+:::
+
+Por la @prp-probabilidad-discreta del capítulo 2, la distribución de una variable discreta queda determinada por su función de probabilidad: $P(X\in B)=\sum_{x\in B\cap D_X}p_X(x)$. Una función $p:D\to[0,1]$ es la función de probabilidad de alguna variable si y solo si $\sum_{x\in D}p(x)=1$. La función de distribución es escalonada: $F_X(x)=\sum_{y\le x}p_X(y)$, con saltos de altura $p_X(y)$ en cada punto del soporte.
+
+**Ejemplo (erratas).** Sea $X$ el número de erratas de una página elegida al azar, con $p_X(0)=0{,}42$, $p_X(1)=0{,}40$, $p_X(2)=0{,}18$ [@alberich_mat3, tema 2].
+
+```{r cap3-erratas, fig.width=8, fig.height=3.2, fig.cap="Función de probabilidad (izquierda) y función de distribución (derecha) del número de erratas por página."}
+x <- 0:2; p <- c(0.42, 0.40, 0.18)
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+plot(x, p, type = "h", lwd = 3, col = "steelblue", ylim = c(0, 0.5),
+     xlab = "número de erratas", ylab = "P(X = x)")
+points(x, p, pch = 19, col = "steelblue")
+F <- stepfun(x, c(0, cumsum(p)))
+plot(F, verticals = FALSE, pch = 19, col = "steelblue", main = "",
+     xlab = "x", ylab = "F(x)", xlim = c(-1, 3))
+par(op)
+```
+
+**Ejemplo (paleta de colores).** Una paleta tiene dos botones idénticos, uno rojo y otro azul, asignados al azar cada vez que se abre. Sea $X$ el número de veces que sale rojo antes del primer azul. Entonces $p_X(x)=(1/2)^{x+1}$, $x=0,1,2,\ldots$, y $\sum_{x\ge0}(1/2)^{x+1}=1$ por la suma de la serie geométrica. Es una variable discreta con soporte infinito [@alberich_mat3, tema 2].
+
 ## Variables aleatorias continuas
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+
+::: {#def-va-continua}
+## Variable continua (con densidad)
+$X$ es **(absolutamente) continua** si existe una función $f_X:\mathbb{R}\to[0,\infty)$, integrable, tal que
+$$
+F_X(x)=\int_{-\infty}^xf_X(t)\,dt\qquad\text{para todo }x\in\mathbb{R}.
+$$
+La función $f_X$ es una **densidad** de $X$.
+:::
+
+Si $X$ es continua, $F_X$ es continua, así que $P(X=x)=0$ para todo $x$: la probabilidad no está en los puntos, sino repartida a lo largo de la recta, como la masa de una varilla. Además, en los puntos donde $f_X$ es continua, $F_X'(x)=f_X(x)$ (teorema fundamental del cálculo).
+
+**Ejemplo (uniforme).** Si $X$ es un punto al azar en $[0,1]$ (la medida de Lebesgue del capítulo 2), $F_X(x)=x$ para $x\in[0,1]$, $0$ a la izquierda y $1$ a la derecha, y $f_X(x)=1$ en $(0,1)$ y $0$ fuera. Si $X$ es el tiempo de ejecución de un proceso, uniforme en $[0,2]$, $F_X(x)=x/2$ en $[0,2]$ y $f_X(x)=1/2$ en $(0,2)$ [@alberich_mat3, tema 2].
+
+::: {.callout-warning}
+## Ni discretas ni continuas
+Hay variables que no son ni lo uno ni lo otro. Si $U$ es uniforme en $[0,1]$, $Y=\max(U,1/2)$ vale $1/2$ con probabilidad $1/2$ y se reparte de forma continua en $(1/2,1]$: es **mixta**. Su función de distribución tiene un salto en $1/2$ y es continua en el resto. Más sorprendente aún, existe una función de distribución continua cuya derivada es $0$ en casi todo punto, la **función de Cantor**, asociada al conjunto de Cantor del capítulo 2: corresponde a una variable que no tiene átomos ni densidad. En este curso solo trabajaremos con variables discretas, continuas y, ocasionalmente, mixtas.
+:::
 
 ## Función de probabilidad y función de densidad
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
 
+Las dos funciones desempeñan el mismo papel en los dos mundos, con sumas en uno e integrales en el otro:
+
+| | Discreta | Continua |
+|---|---|---|
+| Función que describe la distribución | $p_X(x)=P(X=x)$ | $f_X(x)$ (no es una probabilidad) |
+| Condiciones | $p_X\ge0$, $\sum_xp_X(x)=1$ | $f_X\ge0$, $\int_{\mathbb{R}}f_X=1$ |
+| $P(X\in B)$ | $\sum_{x\in B}p_X(x)$ | $\int_Bf_X(x)\,dx$ |
+| $F_X(x)$ | $\sum_{y\le x}p_X(y)$ | $\int_{-\infty}^xf_X(t)\,dt$ |
+| $P(X=a)$ | $p_X(a)$ | $0$ |
+
+::: {.callout-important}
+## La densidad no es una probabilidad
+$f_X(x)$ puede ser mayor que $1$: la uniforme en $[0,1/2]$ tiene densidad $2$. Lo que es una probabilidad es el **área** bajo $f_X$: para $h$ pequeño, $P(x<X\le x+h)\approx f_X(x)\,h$. Es exactamente lo que vimos con el histograma en escala de densidad del capítulo 1, que es la versión empírica de una densidad.
+:::
+
+La densidad no es única: cambiarla en un conjunto de medida nula (por ejemplo, en un punto) no cambia ninguna integral. Por eso hablamos de «una» densidad.
+
 ## Esperanza matemática
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd -->
+
+**Motivación.** Si repetimos muchas veces el experimento, ¿cuál será la media de los valores de $X$? Si $X$ toma el valor $x$ con frecuencia aproximada $p_X(x)$, la media será aproximadamente $\sum_xx\,p_X(x)$.
+
+::: {#def-esperanza}
+## Esperanza
+- Si $X$ es discreta, $\mathrm{E}(X)=\sum_{x\in D_X}x\,p_X(x)$.
+- Si $X$ es continua con densidad $f_X$, $\mathrm{E}(X)=\int_{-\infty}^{\infty}x\,f_X(x)\,dx$.
+
+En ambos casos se exige que la serie o la integral converjan **absolutamente**, $\sum|x|p_X(x)<\infty$ o $\int|x|f_X(x)\,dx<\infty$; si no, decimos que $X$ no tiene esperanza.
+:::
+
+Las dos fórmulas son casos particulares de una única definición, la integral de Lebesgue de $X$ respecto de $P$, $\mathrm{E}(X)=\int_\Omega X\,dP$, que se construye con las franjas horizontales del capítulo 2 [@garcianogales2008, cap. 4].
+
+**Ejemplos.** En las erratas, $\mathrm{E}(X)=0\cdot0{,}42+1\cdot0{,}40+2\cdot0{,}18=0{,}76$. En la uniforme en $[0,2]$, $\mathrm{E}(X)=\int_0^2x/2\,dx=1$. En la paleta, $\mathrm{E}(X)=\sum_{x\ge0}x(1/2)^{x+1}=1$. Y si $X$ es la distancia de un primo $p\le10^7$ elegido al azar al siguiente primo, $\mathrm{E}(X)$ es la media de las distancias del capítulo 1, unos $15{,}05$.
+
+**Una variable sin esperanza.** Si $p_X(n)=\frac{6}{\pi^2n^2}$, $n\ge1$ (la constante del capítulo 2), entonces $\sum_nn\,p_X(n)=\frac{6}{\pi^2}\sum_n\frac1n=\infty$. La variable está bien definida, pero su media no existe: en una simulación, la media de los valores observados no se estabiliza.
+
+```{r cap3-sin-esperanza, fig.width=7, fig.height=3.4, fig.cap="Media acumulada de simulaciones de una variable con esperanza finita (uniforme en [0, 2], arriba) y de una variable sin esperanza (P(X = n) proporcional a 1/n², abajo)."}
+set.seed(23206)
+m <- 1e5
+u <- runif(m, 0, 2)
+# para simular P(X = n) = 6/(pi^2 n^2) invertimos la función de distribución (ver más adelante)
+Fn <- cumsum(6 / (pi^2 * (1:1e6)^2))
+x <- findInterval(runif(m), Fn) + 1
+op <- par(mfrow = c(2, 1), mar = c(3, 4, 1, 1))
+plot(cumsum(u) / seq_len(m), type = "l", col = "steelblue", lwd = 2,
+     xlab = "", ylab = "media", log = "x"); abline(h = 1, lty = 2, col = "firebrick")
+plot(cumsum(x) / seq_len(m), type = "l", col = "steelblue", lwd = 2,
+     xlab = "número de simulaciones", ylab = "media", log = "x")
+par(op)
+```
+
+::: {#thm-propiedades-esperanza}
+## Propiedades de la esperanza
+Si $X$ e $Y$ tienen esperanza y $a,b\in\mathbb{R}$:
+
+1. **Linealidad:** $\mathrm{E}(aX+bY)=a\,\mathrm{E}(X)+b\,\mathrm{E}(Y)$.
+2. **Monotonía:** si $X\le Y$, $\mathrm{E}(X)\le\mathrm{E}(Y)$; en particular, si $X\ge0$, $\mathrm{E}(X)\ge0$.
+3. **Esperanza de una indicadora:** $\mathrm{E}(\mathbf{1}_A)=P(A)$.
+4. **Esperanza de una función** (sin calcular la distribución de $g(X)$):
+$$
+\mathrm{E}[g(X)]=\sum_xg(x)\,p_X(x)\quad\text{o}\quad\mathrm{E}[g(X)]=\int g(x)\,f_X(x)\,dx,
+$$
+siempre que la serie o la integral converjan absolutamente.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración (caso discreto)
+(4) Agrupando por valores de $g$: $\mathrm{E}[g(X)]=\sum_yy\,P(g(X)=y)=\sum_yy\sum_{x:g(x)=y}p_X(x)=\sum_xg(x)p_X(x)$; la reordenación es lícita por la convergencia absoluta. (3) $\mathbf{1}_A$ vale $1$ con probabilidad $P(A)$ y $0$ en otro caso. (1) Con (4) aplicado al vector $(X,Y)$, que veremos en el capítulo 5: $\mathrm{E}(aX+bY)=\sum_{x,y}(ax+by)P(X=x,Y=y)=a\sum_xxP(X=x)+b\sum_yyP(Y=y)$. (2) Si $X\le Y$, $Y-X\ge0$ tiene esperanza no negativa y se aplica (1). El caso general se demuestra con la integral de Lebesgue [@garcianogales2008, cap. 4].
+:::
+
+**Ejemplo (pago por erratas).** Si el editor paga $2$ euros por cada página con una errata y $3$ euros por cada página con dos, el pago medio es $\mathrm{E}[g(X)]=0\cdot0{,}42+2\cdot0{,}40+3\cdot0{,}18=1{,}34$ euros [@alberich_mat3, tema 2].
+
+**Ejemplo (contar con indicadoras).** En el problema de los sombreros del capítulo 2, sea $X$ el número de personas que recuperan su sombrero. Entonces $X=\sum_{i=1}^n\mathbf{1}_{A_i}$ y, por linealidad, $\mathrm{E}(X)=\sum_iP(A_i)=n\cdot\frac1n=1$, sea cual sea $n$. No hace falta conocer la distribución de $X$, que es complicada. Esta técnica, escribir una variable como suma de indicadoras, es una de las más útiles del curso.
 
 ## Varianza y desviación típica
 <!-- Fuente: Tema_2_VA_2026.qmd; Old_Rmd/Tema_4_Momentos.Rmd -->
 
+::: {#def-varianza}
+## Varianza y momentos
+Si $\mathrm{E}(X^2)<\infty$, la **varianza** de $X$ es $\mathrm{Var}(X)=\mathrm{E}\bigl[(X-\mathrm{E}X)^2\bigr]$ y su **desviación típica** es $\sigma_X=\sqrt{\mathrm{Var}(X)}$. Más en general, $\mathrm{E}(X^k)$ es el **momento de orden $k$** y $\mathrm{E}[(X-\mathrm{E}X)^k]$ el **momento central** de orden $k$.
+:::
+
+::: {#prp-propiedades-varianza}
+## Propiedades de la varianza
+1. $\mathrm{Var}(X)=\mathrm{E}(X^2)-\mathrm{E}(X)^2$ (fórmula de König).
+2. $\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)$.
+3. $\mathrm{Var}(X)=0$ si y solo si $P(X=c)=1$ para alguna constante $c$.
+4. $\mathrm{E}[(X-a)^2]=\mathrm{Var}(X)+(\mathrm{E}X-a)^2$, que es mínima en $a=\mathrm{E}(X)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(1) y (4): desarrollar el cuadrado y usar la linealidad, como en el capítulo 1. (2) $aX+b-\mathrm{E}(aX+b)=a(X-\mathrm{E}X)$. (3) Si $\mathrm{Var}(X)=0$, la desigualdad de Chebyshev (más abajo) da $P(|X-\mathrm{E}X|\ge\varepsilon)=0$ para todo $\varepsilon>0$, y por continuidad $P(X\ne\mathrm{E}X)=0$.
+:::
+
+La propiedad 4 es la versión teórica de la @prp-media-mediana-optimas del capítulo 1: la esperanza es la constante que mejor aproxima a $X$ en media cuadrática, y la varianza es el error que se comete. Todas las fórmulas del capítulo 1 para datos son las de este capítulo aplicadas a la distribución empírica.
+
+**Ejemplos.** En las erratas, $\mathrm{E}(X^2)=0{,}40+4\cdot0{,}18=1{,}12$ y $\mathrm{Var}(X)=1{,}12-0{,}76^2=0{,}5424$. En la uniforme en $[0,2]$, $\mathrm{E}(X^2)=\int_0^2x^2/2\,dx=4/3$ y $\mathrm{Var}(X)=4/3-1=1/3$. Si los litros de vino vendidos al año, $X$, tienen $\mathrm{E}(X)=10\,000$ y $\mathrm{Var}(X)=100$, el beneficio $T=10X-50\,000$ tiene $\mathrm{E}(T)=50\,000$ euros y $\mathrm{Var}(T)=10^2\cdot100=10\,000$ euros$^2$ [@alberich_mat3, tema 2].
+
+**Desigualdades de Markov y Chebyshev.** La varianza controla la probabilidad de alejarse de la media, sea cual sea la distribución.
+
+::: {#thm-markov-chebyshev}
+## Desigualdades de Markov y de Chebyshev
+1. **Markov:** si $X\ge0$ y $a>0$, $P(X\ge a)\le\dfrac{\mathrm{E}(X)}{a}$.
+2. **Chebyshev:** si $\mathrm{Var}(X)<\infty$ y $k>0$, $P\bigl(|X-\mathrm{E}X|\ge k\bigr)\le\dfrac{\mathrm{Var}(X)}{k^2}$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(1) $a\,\mathbf{1}_{\{X\ge a\}}\le X$, porque si $X\ge a$ el lado izquierdo vale $a\le X$, y si no vale $0\le X$. Tomando esperanzas, $a\,P(X\ge a)\le\mathrm{E}(X)$. (2) Markov aplicado a $(X-\mathrm{E}X)^2$ y $a=k^2$.
+:::
+
+Es la misma desigualdad que la del capítulo 1 para datos (aquella es el caso particular de la distribución empírica). Con $k=2\sigma$, al menos el 75 % de la probabilidad está a menos de dos desviaciones típicas de la media; para distribuciones concretas, como la normal, la proporción real es mucho mayor (el 95 %).
+
 ## Cuantiles de una distribución
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd (cuantiles) -->
+
+::: {#def-cuantil-teorico}
+## Función cuantil
+La **función cuantil** de $X$ es la inversa generalizada de $F_X$:
+$$
+Q_X(q)=\inf\{x\in\mathbb{R}: F_X(x)\ge q\},\qquad 0<q<1.
+$$
+$Q_X(1/2)$ es la **mediana**, y $Q_X(1/4)$ y $Q_X(3/4)$ son los **cuartiles**.
+:::
+
+Si $F_X$ es continua y estrictamente creciente, $Q_X=F_X^{-1}$ es la inversa ordinaria. La definición general cubre el caso de saltos (variables discretas) y de tramos planos, y coincide con el cuantil empírico del capítulo 1 cuando $F_X$ es la distribución empírica.
+
+::: {#prp-cuantil-equivalencia}
+## Propiedad fundamental de la función cuantil
+Para todo $q\in(0,1)$ y $x\in\mathbb{R}$: $\;Q_X(q)\le x\iff q\le F_X(x)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Si $q\le F_X(x)$, $x$ pertenece al conjunto del ínfimo, luego $Q_X(q)\le x$. Recíprocamente, el conjunto $\{y:F_X(y)\ge q\}$ es un intervalo $[Q_X(q),\infty)$ cerrado por la izquierda, porque $F_X$ es creciente y continua por la derecha; por tanto, si $Q_X(q)\le x$, entonces $F_X(x)\ge F_X(Q_X(q))\ge q$.
+:::
+
+Esta equivalencia tiene una consecuencia práctica muy importante, en la que se basan casi todos los generadores de números aleatorios.
+
+::: {#thm-transformada-inversa}
+## Método de la transformada inversa
+Si $U$ es uniforme en $(0,1)$ y $F$ es una función de distribución cualquiera con función cuantil $Q$, la variable $X=Q(U)$ tiene función de distribución $F$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Por la proposición anterior, $P(X\le x)=P(Q(U)\le x)=P(U\le F(x))=F(x)$, porque $U$ es uniforme.
+:::
+
+Así, para simular cualquier variable basta con saber simular uniformes y calcular cuantiles. Es lo que hicimos en la simulación de la variable sin esperanza: `findInterval(runif(m), Fn) + 1` calcula $Q(U)$ para una distribución discreta.
+
+**Ejemplo.** Si $F(x)=1-e^{-x}$ para $x\ge0$ (la distribución exponencial, que veremos en el capítulo 4 y que ya apareció con las distancias normalizadas entre primos), $Q(q)=-\log(1-q)$, y $-\log(1-U)$ tiene esa distribución.
+
+```{r cap3-inversa, fig.width=6.5, fig.height=3.6, fig.cap="Histograma de 10 000 valores de −log(1 − U), con U uniforme, y la densidad e^{−x}."}
+set.seed(23206)
+x <- -log(1 - runif(10000))
+hist(x, breaks = 50, freq = FALSE, col = "lightsteelblue", border = "white",
+     main = "", xlab = "x", ylab = "densidad")
+curve(exp(-x), add = TRUE, col = "firebrick", lwd = 2, lty = 2)
+```
+
+```{python cap3-inversa-py}
+import numpy as np
+rng = np.random.default_rng(23206)
+x = -np.log(1 - rng.random(10000))
+print("media:", round(x.mean(), 4), " varianza:", round(x.var(), 4))   # ambas cerca de 1
+```
 
 ## Transformaciones sencillas de variables aleatorias
 <!-- Fuente: Tema_2_VA_2026.qmd; PARTE1/Propuestos/Tema 2 - Variables Aleatorias_parte3_transformación.Rmd -->
 
+Si $Y=h(X)$, ¿cuál es la distribución de $Y$? El principio general es siempre el mismo: $P(Y\in B)=P(X\in h^{-1}(B))$.
+
+**Caso discreto.** $p_Y(y)=\sum_{x:\,h(x)=y}p_X(x)$: la probabilidad de cada valor de $Y$ es la suma de las probabilidades de sus preimágenes. *Ejemplo (función de dispersión).* Una clave $X$ uniforme en $\{0,\ldots,7\}$ se asigna a uno de tres compartimentos con $Y=X\bmod3$. Las preimágenes son $\{0,3,6\}$, $\{1,4,7\}$ y $\{2,5\}$, así que $p_Y=(3/8,3/8,1/4)$: la asignación no es equilibrada [@alberich_mat3, tema 2].
+
+**Caso continuo: método de la función de distribución.** Se calcula $F_Y(y)=P(h(X)\le y)$ despejando $X$, y se deriva.
+
+::: {#thm-cambio-variable}
+## Cambio de variable monótono
+Sea $X$ continua con densidad $f_X$, y sea $h$ estrictamente monótona y derivable en un intervalo que contiene al soporte de $X$, con inversa $h^{-1}$. Entonces $Y=h(X)$ es continua con densidad
+$$
+f_Y(y)=f_X\bigl(h^{-1}(y)\bigr)\,\Bigl|\frac{d}{dy}h^{-1}(y)\Bigr|
+$$
+en el recorrido de $h$, y $0$ fuera.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Si $h$ es creciente, $F_Y(y)=P(h(X)\le y)=P(X\le h^{-1}(y))=F_X(h^{-1}(y))$, y derivando con la regla de la cadena se obtiene la fórmula. Si $h$ es decreciente, $F_Y(y)=P(X\ge h^{-1}(y))=1-F_X(h^{-1}(y))$, y al derivar aparece el signo menos que compensa el valor absoluto.
+:::
+
+**Ejemplos.**
+
+- **Afín.** $Y=aX+b$ con $a\ne0$: $f_Y(y)=\frac1{|a|}f_X\bigl(\frac{y-b}a\bigr)$. Si $X$ es uniforme en $[0,1]$, $aX+b$ es uniforme en el intervalo de extremos $b$ y $a+b$.
+- **Cuadrado (no monótona).** Si $X$ es uniforme en $[-1,1]$ e $Y=X^2$, para $0<y<1$: $F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=\sqrt y$, luego $f_Y(y)=\frac1{2\sqrt y}$. Fijémonos en que la densidad no está acotada cerca de $0$, y sin embargo su integral es $1$.
+- **Error absoluto.** Si $X$ es el error de una predicción, uniforme en $[-1,1]$, el error absoluto $|X|$ es uniforme en $[0,1]$ [@alberich_mat3, tema 2].
+
+```{r cap3-cuadrado, fig.width=6.5, fig.height=3.6, fig.cap="Simulación de Y = X² con X uniforme en [−1, 1], frente a la densidad 1/(2√y)."}
+set.seed(23206)
+y <- runif(20000, -1, 1)^2
+hist(y, breaks = 40, freq = FALSE, col = "lightsteelblue", border = "white",
+     main = "", xlab = "y", ylab = "densidad", ylim = c(0, 5))
+curve(1 / (2 * sqrt(x)), from = 0.005, to = 1, add = TRUE, col = "firebrick", lwd = 2, lty = 2)
+```
+
 ## Uso de R para calcular, simular y visualizar distribuciones
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
+
+R tiene, para cada distribución con nombre, cuatro funciones con un prefijo común:
+
+| Prefijo | Calcula | Ejemplo con la uniforme en $[0,2]$ |
+|---|---|---|
+| `d` | función de probabilidad o densidad | `dunif(0.5, 0, 2)` $=0{,}5$ |
+| `p` | función de distribución $F$ | `punif(0.5, 0, 2)` $=0{,}25$ |
+| `q` | función cuantil $Q$ | `qunif(0.25, 0, 2)` $=0{,}5$ |
+| `r` | simulación | `runif(10, 0, 2)` |
+
+En Python, el módulo `scipy.stats` tiene los mismos objetos con métodos `pmf` o `pdf`, `cdf`, `ppf` (cuantil) y `rvs` (simulación). Las distribuciones con nombre (binomial, Poisson, normal, exponencial...) son el tema del capítulo 4. Para una distribución discreta definida por nosotros, basta con un vector de valores y otro de probabilidades:
+
+```{r cap3-r-discreta}
+valores <- 0:2; probs <- c(0.42, 0.40, 0.18)         # erratas
+EX <- sum(valores * probs); VX <- sum(valores^2 * probs) - EX^2
+c(esperanza = EX, varianza = VX)
+set.seed(23206)
+muestra <- sample(valores, 10000, replace = TRUE, prob = probs)
+c(media_simulada = mean(muestra), varianza_simulada = mean((muestra - mean(muestra))^2))
+```
+
+La simulación confirma la teoría y la teoría permite comprobar la simulación: es la forma de trabajo que seguiremos en todo el curso, y la que conviene aplicar a cualquier respuesta de un asistente de IA.
+
+```{python cap3-r-discreta-py}
+import numpy as np
+valores = np.array([0, 1, 2]); probs = np.array([0.42, 0.40, 0.18])
+EX = (valores * probs).sum(); VX = (valores**2 * probs).sum() - EX**2
+rng = np.random.default_rng(23206)
+muestra = rng.choice(valores, size=10000, p=probs)
+print(round(EX, 4), round(VX, 4), round(muestra.mean(), 4), round(muestra.var(), 4))
+```
+
+## Ejercicios del capítulo
+
+1. Sea $\Omega=\{1,\ldots,6\}$ con $\mathcal{F}=\sigma(\{1,2\},\{3,4\})$. ¿Cuáles de estas funciones son variables aleatorias respecto de $\mathcal{F}$: $X(\omega)=\omega$; $Y(\omega)=\lceil\omega/2\rceil$; $Z(\omega)=\mathbf{1}_{\{\omega\le4\}}$?
+2. Demuestra que si $X$ es una variable aleatoria, $X^2$ y $|X|$ también lo son, usando solo la @prp-medibilidad-generadores.
+3. Sea $F(x)=0$ si $x<0$, $F(x)=(x+1)/4$ si $0\le x<1$, $F(x)=1$ si $x\ge1$. Comprueba que es una función de distribución, calcula $P(X=0)$, $P(X=1)$, $P(0<X<1)$ y di de qué tipo es $X$.
+4. Calcula la esperanza y la varianza del número de caras en tres lanzamientos de una moneda, primero con la función de probabilidad y después escribiendo $X$ como suma de indicadoras.
+5. Sea $f(x)=c\,x(1-x)$ en $[0,1]$. Calcula $c$, la función de distribución, la esperanza, la varianza y la mediana.
+6. (★) Demuestra que si $X\ge0$ es discreta con valores en $\{0,1,2,\ldots\}$, entonces $\mathrm{E}(X)=\sum_{n\ge1}P(X\ge n)$. Aplícalo a la paleta de colores.
+7. (★) Demuestra que si $X\ge0$ es continua, $\mathrm{E}(X)=\int_0^\infty P(X>x)\,dx$. (Indicación: escribe $x=\int_0^x dt$ e intercambia las integrales.)
+8. Si $X$ es uniforme en $(0,1)$, calcula la densidad de $-\log X$, de $X^2$ y de $1/X$. ¿Tiene esperanza $1/X$?
+9. Simula $10\,000$ valores de la variable con $P(X=n)=6/(\pi^2n^2)$ con el método de la transformada inversa y estima $P(X\ge10)$. Compáralo con el valor exacto.
+10. **Revisa a la IA.** Un asistente afirma: «Como la densidad de $X$ en el punto $0{,}1$ vale $5$, la probabilidad de que $X=0{,}1$ es $5$, lo cual es imposible, así que la densidad está mal». Explica los dos errores.
+11. **Revisa a la IA.** Un asistente calcula la densidad de $Y=X^2$, con $X$ uniforme en $[-1,1]$, aplicando la fórmula del cambio de variable con $h^{-1}(y)=\sqrt y$, y obtiene $f_Y(y)=\frac{1}{4\sqrt y}$. Comprueba con una simulación que es incorrecto y explica qué hipótesis del teorema falla.
+
+## Bibliografía del capítulo
+
+Los ejemplos de erratas, paleta de colores, tiempo de ejecución, función de dispersión y gastos de distribución proceden de @alberich_mat3 (tema 2). Para la teoría de la medida (aplicaciones medibles, integral de Lebesgue, teorema de Carathéodory), @garcianogales2008 [caps. 2–4]. Para un tratamiento con muchos ejemplos y simulaciones, @blitzstein2019 [caps. 3–5].
