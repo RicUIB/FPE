@@ -120,6 +120,47 @@ Si $\Omega$ es finito, álgebra y $\sigma$-álgebra son lo mismo: solo hay un n�
 Dada una familia $\mathcal{C}$ de subconjuntos de $\Omega$, la **$\sigma$-álgebra generada por $\mathcal{C}$**, $\sigma(\mathcal{C})$, es el catálogo más pequeño que contiene a $\mathcal{C}$ y es una $\sigma$-álgebra: lo que se obtiene partiendo de $\mathcal{C}$ y añadiendo complementarios y uniones numerables tantas veces como haga falta.
 :::
 
+::: {#prp-propiedades-sigma}
+## Propiedades de una $\sigma$-álgebra
+Si $\mathcal{F}$ es una $\sigma$-álgebra sobre $\Omega$:
+
+1. $\emptyset\in\mathcal{F}$;
+2. es cerrada por intersecciones numerables: si $A_1,A_2,\ldots\in\mathcal{F}$, entonces $\bigcap_{n} A_n\in\mathcal{F}$;
+3. es cerrada por uniones e intersecciones finitas y por diferencias.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(1) $\emptyset=\Omega^c$. (2) Por De Morgan, $\bigcap_n A_n=\bigl(\bigcup_n A_n^c\bigr)^c$, y cada $A_n^c$ está en $\mathcal{F}$. (3) Una unión finita $A_1\cup\cdots\cup A_m$ es la unión numerable $A_1\cup\cdots\cup A_m\cup\emptyset\cup\emptyset\cup\cdots$; las intersecciones finitas se obtienen igual con (2), y $A-B=A\cap B^c$.
+:::
+
+La definición de $\sigma$-álgebra generada que acabamos de dar es intuitiva, pero no está claro que «añadir tantas veces como haga falta» termine en algo bien definido. La forma rigurosa de construirla es por intersección.
+
+::: {#prp-interseccion-sigma}
+## Intersección de $\sigma$-álgebras
+Si $\{\mathcal{F}_i\}_{i\in I}$ es una familia cualquiera (incluso no numerable) de $\sigma$-álgebras sobre $\Omega$, entonces $\bigcap_{i\in I}\mathcal{F}_i$ es una $\sigma$-álgebra. En consecuencia, para cualquier familia $\mathcal{C}$ de subconjuntos de $\Omega$,
+$$
+\sigma(\mathcal{C})=\bigcap\{\mathcal{F} : \mathcal{F} \text{ es una } \sigma\text{-álgebra y } \mathcal{C}\subseteq\mathcal{F}\}
+$$
+es la menor $\sigma$-álgebra que contiene a $\mathcal{C}$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+$\Omega$ está en todas las $\mathcal{F}_i$, luego en su intersección. Si $A$ está en la intersección, está en cada $\mathcal{F}_i$, luego $A^c$ está en cada $\mathcal{F}_i$ y en la intersección. Lo mismo con una sucesión $A_1,A_2,\ldots$ y su unión. Para la segunda parte, la familia de $\sigma$-álgebras que contienen a $\mathcal{C}$ no es vacía (contiene a $2^\Omega$), su intersección es una $\sigma$-álgebra que contiene a $\mathcal{C}$, y está contenida en cualquier otra que contenga a $\mathcal{C}$, porque es la intersección de todas ellas.
+:::
+
+::: {.callout-warning}
+## La unión de $\sigma$-álgebras no es, en general, una $\sigma$-álgebra
+En $\Omega=\{1,2,3\}$, $\mathcal{F}_1=\{\emptyset,\{1\},\{2,3\},\Omega\}$ y $\mathcal{F}_2=\{\emptyset,\{2\},\{1,3\},\Omega\}$ son $\sigma$-álgebras, pero $\{1\}\cup\{2\}=\{1,2\}$ no está en $\mathcal{F}_1\cup\mathcal{F}_2$.
+:::
+
+**Un ejemplo en un conjunto no numerable.** En $\Omega=\mathbb{R}$, la familia
+$$
+\mathcal{F}_{\mathrm{nc}}=\{A\subseteq\mathbb{R} : A \text{ es numerable o } A^c \text{ es numerable}\}
+$$
+es una $\sigma$-álgebra (la de los conjuntos **numerables o conumerables**): contiene a $\mathbb{R}$, es cerrada por complementarios por definición, y si todos los $A_n$ son numerables su unión es numerable, mientras que si algún $A_m^c$ es numerable, $\bigl(\bigcup_n A_n\bigr)^c\subseteq A_m^c$ también lo es. Es la $\sigma$-álgebra generada por los puntos, $\sigma(\{\{x\}:x\in\mathbb{R}\})$. Es un catálogo demasiado pobre para la probabilidad en $\mathbb{R}$: el intervalo $[0,1]$ no es numerable ni tiene complementario numerable, así que no pertenece a ella. Necesitamos un catálogo que contenga los intervalos.
+
 ### La $\sigma$-álgebra de Borel
 
 **Motivación.** Elegimos un punto al azar en $[0,1]$. Las preguntas naturales son del tipo «¿cae entre $a$ y $b$?», es decir, sucesos que son intervalos. Queremos un catálogo que contenga todos los intervalos y que sea una $\sigma$-álgebra.
@@ -137,6 +178,50 @@ Los borelianos son los conjuntos que se pueden construir a partir de intervalos 
 Por ejemplo, $[a,b]$ se obtiene como intersección de los intervalos abiertos $\bigl(a-\tfrac1n,\,b+\tfrac1n\bigr)$, cada vez más ajustados, y $\{a\}=[a,a]$.
 
 En $\mathbb{R}^2$ la idea es la misma cambiando intervalos por rectángulos: $\mathcal{B}(\mathbb{R}^2)$ se genera a partir de los rectángulos abiertos y contiene discos, polígonos y regiones delimitadas por curvas sencillas. Igual en $\mathbb{R}^n$.
+
+La $\sigma$-álgebra de Borel se puede generar de muchas formas equivalentes, y eso es útil: para comprobar que una probabilidad está bien definida en todos los borelianos bastará mirarla sobre una familia sencilla de generadores.
+
+::: {#prp-generadores-borel}
+## Generadores de $\mathcal{B}(\mathbb{R})$
+$\mathcal{B}(\mathbb{R})$ es también la $\sigma$-álgebra generada por cada una de estas familias:
+
+1. los intervalos $(-\infty,a]$, $a\in\mathbb{R}$;
+2. los intervalos cerrados $[a,b]$;
+3. los conjuntos abiertos de $\mathbb{R}$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Llamemos $\mathcal{O}$ a la familia de intervalos abiertos. Para ver que dos familias generan la misma $\sigma$-álgebra basta comprobar que cada elemento de una está en la $\sigma$-álgebra generada por la otra.
+
+(1) $(-\infty,a]=\bigcap_{n\ge1}(a-n,\,a+\tfrac1n)\in\sigma(\mathcal{O})$. Recíprocamente, $(a,b]=(-\infty,b]-(-\infty,a]$ y $(a,b)=\bigcup_{n\ge1}(a,\,b-\tfrac1n]$ están en la $\sigma$-álgebra generada por las semirrectas.
+
+(2) $[a,b]=\bigcap_{n\ge1}(a-\tfrac1n,\,b+\tfrac1n)$, y $(a,b)=\bigcup_{n}[a+\tfrac1n,\,b-\tfrac1n]$.
+
+(3) Todo intervalo abierto es abierto. Recíprocamente, si $G$ es abierto, para cada $x\in G$ hay un intervalo $(r,s)$ con $r,s\in\mathbb{Q}$ tal que $x\in(r,s)\subseteq G$. Por tanto $G$ es la unión de todos los intervalos de extremos racionales contenidos en él, y esa unión es **numerable** porque $\mathbb{Q}\times\mathbb{Q}$ lo es.
+:::
+
+**Ejemplos de borelianos.** Los puntos, por ser cerrados; cualquier conjunto numerable, como $\mathbb{Q}$ o el conjunto de los números primos, por ser unión numerable de puntos; los irracionales, $\mathbb{R}-\mathbb{Q}$; cualquier abierto o cerrado. Un ejemplo menos evidente es el **conjunto de Cantor**: se parte de $C_0=[0,1]$, se quita el tercio central abierto, $(1/3,2/3)$, y se obtiene $C_1=[0,1/3]\cup[2/3,1]$; de cada uno de los dos intervalos se quita su tercio central, y así sucesivamente. El conjunto de Cantor es $C=\bigcap_{n\ge0}C_n$: una intersección numerable de uniones finitas de intervalos cerrados, luego boreliano.
+
+```{r cap2-cantor, fig.width=8, fig.height=2.2, fig.cap="Las seis primeras etapas de la construcción del conjunto de Cantor: en cada paso se quita el tercio central de cada intervalo."}
+cantor_paso <- function(intervalos) {
+  do.call(rbind, lapply(seq_len(nrow(intervalos)), function(i) {
+    a <- intervalos[i, 1]; b <- intervalos[i, 2]; h <- (b - a) / 3
+    rbind(c(a, a + h), c(b - h, b))
+  }))
+}
+C <- matrix(c(0, 1), ncol = 2)
+op <- par(mar = c(2, 4, 0.5, 0.5))
+plot(NULL, xlim = c(0, 1), ylim = c(0.5, 6.5), yaxt = "n", xlab = "", ylab = "etapa")
+axis(2, at = 6:1, labels = 0:5, las = 1)
+for (etapa in 0:5) {
+  segments(C[, 1], 6 - etapa, C[, 2], 6 - etapa, lwd = 6, col = "steelblue", lend = 1)
+  C <- cantor_paso(C)
+}
+par(op)
+```
+
+¿Es todo subconjunto de $\mathbb{R}$ boreliano? No, aunque los ejemplos que no lo son son difíciles de describir. Un argumento de cardinalidad, que excede este curso, prueba que hay tantos borelianos como números reales, mientras que hay estrictamente más subconjuntos de $\mathbb{R}$ que números reales [@garcianogales2008, cap. 1].
 
 ### Medida de Lebesgue y conjuntos Lebesgue-medibles
 
@@ -160,7 +245,64 @@ Ideas básicas:
 
 **Por qué no tomamos $2^\Omega$ en $[0,1]$.** Si $\Omega=[0,1]$, no podemos considerar sucesos todos los subconjuntos, porque a algunos no se les puede asignar una probabilidad que se comporte como la longitud. Por eso nos quedamos con los borelianos, $\mathcal{F}=\mathcal{B}([0,1])$: un catálogo suficientemente grande para todo lo que necesitamos y en el que la longitud funciona bien.
 
-<!-- TODO: referencia de teoría de la medida -->
+::: {#def-medida}
+## Medida
+Sea $\mathcal{F}$ una $\sigma$-álgebra sobre $\Omega$. Una **medida** es una aplicación $\mu:\mathcal{F}\to[0,+\infty]$ tal que $\mu(\emptyset)=0$ y es **$\sigma$-aditiva**: si $A_1,A_2,\ldots\in\mathcal{F}$ son disjuntos dos a dos, $\mu\bigl(\bigcup_n A_n\bigr)=\sum_n\mu(A_n)$. Una **probabilidad** es una medida con $\mu(\Omega)=1$.
+:::
+
+**Construcción de la medida de Lebesgue.** La idea es medir un conjunto cualquiera recubriéndolo con intervalos. La **medida exterior de Lebesgue** de $A\subseteq\mathbb{R}$ es
+$$
+\lambda^*(A)=\inf\Bigl\{\sum_{n=1}^\infty (b_n-a_n) : A\subseteq\bigcup_{n=1}^\infty (a_n,b_n)\Bigr\},
+$$
+el ínfimo de las longitudes totales de los recubrimientos numerables de $A$ por intervalos abiertos. Está definida para **todos** los subconjuntos de $\mathbb{R}$, pero no es $\sigma$-aditiva sobre todos ellos.
+
+::: {#prp-numerable-medida-cero}
+## Los conjuntos numerables tienen medida nula
+Si $A=\{x_1,x_2,\ldots\}\subseteq\mathbb{R}$ es numerable, $\lambda^*(A)=0$. En particular, $\lambda^*(\mathbb{Q})=0$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Dado $\varepsilon>0$, recubrimos cada $x_n$ con el intervalo $\bigl(x_n-\varepsilon/2^{n+1},\,x_n+\varepsilon/2^{n+1}\bigr)$, de longitud $\varepsilon/2^n$. La longitud total es $\sum_n\varepsilon/2^n=\varepsilon$. Así $0\le\lambda^*(A)\le\varepsilon$ para todo $\varepsilon>0$.
+:::
+
+El resultado fundamental, que se demuestra en la asignatura de Probabilidad (o en cualquier texto de teoría de la medida, como @garcianogales2008 [cap. 3]), dice que la medida exterior sí es $\sigma$-aditiva sobre una $\sigma$-álgebra muy grande.
+
+::: {#thm-lebesgue}
+## Existencia y unicidad de la medida de Lebesgue
+Existe una única medida $\lambda$ sobre $\mathcal{B}(\mathbb{R})$ tal que $\lambda\bigl((a,b]\bigr)=b-a$ para todos $a<b$. Coincide con $\lambda^*$ sobre los borelianos, y es invariante por traslaciones: $\lambda(A+t)=\lambda(A)$.
+:::
+
+La familia de conjuntos sobre los que $\lambda^*$ es $\sigma$-aditiva (los **conjuntos Lebesgue-medibles**, según el criterio de Carathéodory) es algo mayor que $\mathcal{B}(\mathbb{R})$: se obtiene añadiendo a los borelianos todos los subconjuntos de conjuntos de medida nula. Para la probabilidad, esta diferencia no tiene importancia práctica y trabajaremos siempre con los borelianos.
+
+**El conjunto de Cantor tiene medida nula y, sin embargo, no es numerable.** En la etapa $n$ se quitan $2^{n-1}$ intervalos de longitud $3^{-n}$, así que la longitud total quitada es
+$$
+\sum_{n=1}^\infty \frac{2^{n-1}}{3^n}=\frac13\sum_{k=0}^\infty\Bigl(\frac23\Bigr)^k=\frac13\cdot\frac{1}{1-2/3}=1,
+$$
+y $\lambda(C)=1-1=0$. Pero los puntos de $C$ son exactamente los números de $[0,1]$ que se pueden escribir en base $3$ solo con las cifras $0$ y $2$, y hay tantos como sucesiones de ceros y doses, es decir, una cantidad no numerable. Medida nula y numerable no son lo mismo.
+
+```{r cap2-cantor-medida}
+# Longitud de C_n = (2/3)^n: tiende a 0
+n <- c(1, 5, 10, 20, 50)
+data.frame(etapa = n, intervalos = 2^n, longitud = (2 / 3)^n)
+```
+
+::: {#thm-vitali}
+## No todo subconjunto de $\mathbb{R}$ es medible (Vitali)
+No existe ninguna medida $\mu$ definida sobre **todos** los subconjuntos de $[0,1)$ que sea invariante por traslaciones módulo $1$ y cumpla $\mu([0,1))=1$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración (ampliación)
+Decimos que $x\sim y$ si $x-y\in\mathbb{Q}$. Es una relación de equivalencia en $[0,1)$; con el axioma de elección, formamos un conjunto $V$ que contiene exactamente un elemento de cada clase. Para cada racional $q\in[0,1)$ sea $V_q=\{v+q \bmod 1 : v\in V\}$, la traslación de $V$ módulo $1$. Los conjuntos $V_q$ son disjuntos dos a dos (si $v+q\equiv v'+q'$, entonces $v\sim v'$, luego $v=v'$ y $q=q'$) y su unión es $[0,1)$ (todo $x$ es equivalente a algún $v\in V$, y $x-v \bmod 1$ es un racional de $[0,1)$). Si $\mu$ existiera, por invariancia todos los $V_q$ tendrían la misma medida $c$, y por $\sigma$-aditividad, al ser $\mathbb{Q}\cap[0,1)$ numerable,
+$$
+1=\mu([0,1))=\sum_{q\in\mathbb{Q}\cap[0,1)}c,
+$$
+que vale $0$ si $c=0$ e $\infty$ si $c>0$. Contradicción.
+:::
+
+**Conclusión del bloque.** Si $\Omega=[0,1]$ y queremos que la probabilidad de cada intervalo sea su longitud, el catálogo de sucesos **no puede** ser $2^\Omega$: el conjunto de Vitali no tendría probabilidad. Tomamos $\mathcal{F}=\mathcal{B}([0,1])$ y $P=\lambda$, y el @thm-lebesgue garantiza que esa probabilidad existe y es única.
+
 
 ### Relación con la teoría de la medida
 
@@ -171,7 +313,7 @@ En teoría de la medida se estudian funciones que asignan un «tamaño» a los c
 Un espacio de probabilidad $(\Omega,\mathcal{F},P)$ es un espacio de medida en el que $P(\Omega)=1$. La medida de Lebesgue en $[0,1]$ es, precisamente, la probabilidad de elegir un punto al azar en $[0,1]$.
 :::
 
-<!-- TODO: referencia de teoría de la medida -->
+Una exposición completa, con todas las demostraciones, está en @garcianogales2008 [caps. 1 y 3].
 
 ### Integral de Riemann frente a integral de Lebesgue
 
@@ -355,6 +497,90 @@ Para sucesos $A,B\in\mathcal{F}$:
 
 *Ejemplo (dos controles).* El $0{,}1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1{,}05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0{,}0105=0{,}9895$ y $P(A\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005$.
 
+## Teoremas básicos de la probabilidad
+
+Las consecuencias anteriores solo usan la aditividad finita. La $\sigma$-aditividad da resultados nuevos, que permiten calcular probabilidades de sucesos definidos por infinitos pasos.
+
+::: {#thm-boole}
+## Desigualdad de Boole (subaditividad)
+Para cualquier sucesión de sucesos $A_1,A_2,\ldots$, disjuntos o no,
+$$
+P\Bigl(\bigcup_{n=1}^\infty A_n\Bigr)\le\sum_{n=1}^\infty P(A_n).
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Definimos $B_1=A_1$ y $B_n=A_n-(A_1\cup\cdots\cup A_{n-1})$ para $n\ge2$: lo que añade $A_n$ a los anteriores. Los $B_n$ son disjuntos, $B_n\subseteq A_n$ y $\bigcup_n B_n=\bigcup_n A_n$. Por $\sigma$-aditividad y monotonía, $P(\bigcup_n A_n)=\sum_n P(B_n)\le\sum_n P(A_n)$.
+:::
+
+El truco de la demostración, convertir una unión cualquiera en una unión disjunta, se usa constantemente.
+
+::: {#thm-continuidad}
+## Continuidad de la probabilidad
+1. Si $A_1\subseteq A_2\subseteq\cdots$ (sucesión **creciente**) y $A=\bigcup_n A_n$, entonces $P(A)=\lim_{n\to\infty}P(A_n)$.
+2. Si $A_1\supseteq A_2\supseteq\cdots$ (sucesión **decreciente**) y $A=\bigcap_n A_n$, entonces $P(A)=\lim_{n\to\infty}P(A_n)$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(1) Con $B_1=A_1$ y $B_n=A_n-A_{n-1}$, los $B_n$ son disjuntos, $A_n=B_1\cup\cdots\cup B_n$ y $A=\bigcup_n B_n$. Entonces $P(A)=\sum_{k=1}^\infty P(B_k)=\lim_{n}\sum_{k=1}^n P(B_k)=\lim_n P(A_n)$.
+(2) Los complementarios $A_n^c$ forman una sucesión creciente con unión $A^c$; por (1), $1-P(A)=\lim_n(1-P(A_n))$.
+:::
+
+**Ejemplo: tarde o temprano sale un seis.** Lanzamos un dado indefinidamente. Sea $A_n$ el suceso «no sale ningún seis en los $n$ primeros lanzamientos», con $P(A_n)=(5/6)^n$. Los $A_n$ son decrecientes, y su intersección es «no sale nunca un seis». Por continuidad,
+$$
+P(\text{no sale nunca un seis})=\lim_{n\to\infty}\Bigl(\frac56\Bigr)^n=0 .
+$$
+Es un suceso **posible** (la sucesión de lanzamientos $1,1,1,\ldots$ no tiene ningún seis) pero de probabilidad cero. En probabilidad, «probabilidad cero» no significa «imposible», y «probabilidad uno» se lee **casi seguro**.
+
+::: {#thm-inclusion-exclusion}
+## Fórmula de inclusión-exclusión
+Para sucesos $A_1,\ldots,A_n$,
+$$
+P\Bigl(\bigcup_{i=1}^n A_i\Bigr)=\sum_{k=1}^n(-1)^{k+1}\sum_{1\le i_1<\cdots<i_k\le n}P(A_{i_1}\cap\cdots\cap A_{i_k}).
+$$
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Por inducción sobre $n$. Para $n=2$ es la propiedad 7 de @prp-consecuencias. Si es cierta para $n$, aplicamos el caso $n=2$ a $B=A_1\cup\cdots\cup A_n$ y $A_{n+1}$: $P(B\cup A_{n+1})=P(B)+P(A_{n+1})-P\bigl(\bigcup_{i=1}^n(A_i\cap A_{n+1})\bigr)$, y desarrollamos el primer y el último término con la hipótesis de inducción. Los términos se agrupan exactamente como en la fórmula para $n+1$.
+:::
+
+**Ejemplo: el problema de los sombreros (desarreglos).** $n$ personas dejan su sombrero y se les devuelve al azar. Sea $A_i$ el suceso «la persona $i$ recupera su sombrero». Para $k$ personas fijadas, $P(A_{i_1}\cap\cdots\cap A_{i_k})=(n-k)!/n!$, y hay $\binom nk$ formas de elegirlas, así que
+$$
+P(\text{alguien recupera su sombrero})=\sum_{k=1}^n(-1)^{k+1}\binom nk\frac{(n-k)!}{n!}=\sum_{k=1}^n\frac{(-1)^{k+1}}{k!}\xrightarrow[n\to\infty]{}1-e^{-1}\approx0{,}632 .
+$$
+
+```{r cap2-sombreros}
+set.seed(23206)
+n <- 10
+alguien <- replicate(100000, any(sample(n) == 1:n))
+c(simulacion = mean(alguien),
+  formula = sum((-1)^(2:(n + 1)) / factorial(1:n)),
+  limite = 1 - exp(-1))
+```
+
+### Un puente con los primos: no hay una probabilidad uniforme sobre $\mathbb{N}$
+
+En el capítulo 1 hemos dicho, de forma informal, que «un número cerca de $x$ es primo con probabilidad $1/\log x$», y que la proporción de primos tiende a cero. ¿Podemos hablar de **elegir un entero al azar**, con todos los enteros igual de probables?
+
+::: {#prp-no-uniforme-N}
+## No existe una probabilidad uniforme sobre $\mathbb{N}$
+No existe ninguna probabilidad $P$ sobre $(\mathbb{N},2^{\mathbb{N}})$ con $P(\{n\})=c$ para todo $n$.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+Por $\sigma$-aditividad, $1=P(\mathbb{N})=\sum_{n=1}^\infty P(\{n\})=\sum_{n=1}^\infty c$, que vale $0$ si $c=0$ e $\infty$ si $c>0$.
+:::
+
+Lo que sí existe es la **densidad natural** de un conjunto $A\subseteq\mathbb{N}$,
+$$
+\delta(A)=\lim_{N\to\infty}\frac{\#(A\cap\{1,\ldots,N\})}{N},
+$$
+cuando el límite existe. Los pares tienen densidad $1/2$; los múltiplos de $3$, $1/3$; y, por el teorema de los números primos, los primos tienen densidad $\lim_N \pi(N)/N=0$. La densidad es finitamente aditiva, pero **no es $\sigma$-aditiva**: cada punto tiene densidad $0$ y la unión de todos ellos, $\mathbb{N}$, tiene densidad $1$. Por eso «la probabilidad de que un entero al azar sea primo» es solo una forma de hablar. El modelo de Cramér lo resuelve de otra manera: construye un experimento aleatorio legítimo en el que cada $n$ es «primo» con probabilidad $1/\log n$, independientemente de los demás. Volveremos a él al final del capítulo.
+
 ## Modelos equiprobables
 
 Si $\Omega$ es **finito** y todos sus resultados son **equiprobables**, basta contar (**regla de Laplace**):
@@ -430,6 +656,12 @@ $$
 Si $A$ y $B$ son incompatibles, que ocurra uno impide el otro: es mucha información, lo contrario de independencia. Solo podrían ser ambas cosas si alguno tiene probabilidad cero.
 :::
 
+**Independencia de varios sucesos.** Los sucesos $A_1,\ldots,A_n$ son **mutuamente independientes** si para cualquier subfamilia $A_{i_1},\ldots,A_{i_k}$ con $i_1<\cdots<i_k$ se cumple
+$$
+P(A_{i_1}\cap\cdots\cap A_{i_k})=P(A_{i_1})\cdots P(A_{i_k}).
+$$
+Una sucesión infinita de sucesos es independiente si lo es cada una de sus subfamilias finitas. No basta con que sean independientes dos a dos: lanzando dos monedas, «la primera es cara», «la segunda es cara» y «las dos coinciden» son independientes dos a dos, pero no mutuamente, porque las dos primeras determinan la tercera.
+
 ## Fórmula de la probabilidad total
 
 **Motivación.** A veces la probabilidad de $B$ depende de en qué «caso» estamos: el mensaje tiene error o no, el cliente es de un tipo u otro. Si los casos forman una **partición** de $\Omega$ (lo cubren todo y no se solapan), basta promediar las probabilidades de $B$ en cada caso, pesadas por la probabilidad del caso.
@@ -479,15 +711,150 @@ p_alarma = p_error * 0.99 + (1 - p_error) * 0.05
 print(round(p_alarma, 4), round(p_error * 0.99 / p_alarma, 4))
 ```
 
+## Sucesos infinitos: límites de sucesos y lema de Borel–Cantelli
+
+**Motivación.** ¿Saldrán infinitos seises si lanzamos un dado indefinidamente? ¿Hay infinitas parejas de primos gemelos en el modelo de Cramér? Son preguntas sobre sucesos que dependen de **infinitos** pasos del experimento, y la $\sigma$-álgebra es justamente lo que permite formularlas.
+
+::: {#def-limsup-liminf}
+## Límite superior e inferior de una sucesión de sucesos
+Dada una sucesión de sucesos $A_1,A_2,\ldots$:
+$$
+\limsup_{n} A_n=\bigcap_{n=1}^\infty\bigcup_{k=n}^\infty A_k,\qquad
+\liminf_{n} A_n=\bigcup_{n=1}^\infty\bigcap_{k=n}^\infty A_k .
+$$
+:::
+
+La lectura es la clave. $\omega\in\limsup_n A_n$ si para todo $n$ existe $k\ge n$ con $\omega\in A_k$: **ocurren infinitos $A_k$** («$A_n$ infinitas veces»). En cambio, $\omega\in\liminf_n A_n$ si existe $n$ tal que $\omega\in A_k$ para todo $k\ge n$: **a partir de un momento ocurren todos**. Ambos son sucesos, porque se obtienen con uniones e intersecciones numerables, y se cumple
+$$
+\liminf_n A_n\subseteq\limsup_n A_n,\qquad \bigl(\limsup_n A_n\bigr)^c=\liminf_n A_n^c .
+$$
+La segunda igualdad es De Morgan: «no ocurren infinitos $A_n$» es lo mismo que «a partir de un momento no ocurre ninguno».
+
+::: {#thm-borel-cantelli}
+## Lema de Borel–Cantelli
+1. Si $\sum_{n=1}^\infty P(A_n)<\infty$, entonces $P(\limsup_n A_n)=0$: casi seguro solo ocurren un número finito de los $A_n$.
+2. Si los $A_n$ son **independientes** y $\sum_{n=1}^\infty P(A_n)=\infty$, entonces $P(\limsup_n A_n)=1$: casi seguro ocurren infinitos.
+:::
+
+::: {.callout-note collapse="true"}
+## Demostración
+(1) Para cada $n$, $\limsup_k A_k\subseteq\bigcup_{k\ge n}A_k$, luego, por la desigualdad de Boole, $P(\limsup_k A_k)\le\sum_{k\ge n}P(A_k)$. Esta es la cola de una serie convergente, que tiende a $0$ cuando $n\to\infty$.
+
+(2) Basta ver que $P\bigl(\bigcap_{k\ge n}A_k^c\bigr)=0$ para todo $n$, porque el complementario de $\limsup_k A_k$ es la unión de esos sucesos. Por independencia y por la desigualdad $1-x\le e^{-x}$, para $m\ge n$,
+$$
+P\Bigl(\bigcap_{k=n}^m A_k^c\Bigr)=\prod_{k=n}^m\bigl(1-P(A_k)\bigr)\le\exp\Bigl(-\sum_{k=n}^m P(A_k)\Bigr)\xrightarrow[m\to\infty]{}0,
+$$
+y por continuidad (sucesión decreciente en $m$), $P\bigl(\bigcap_{k\ge n}A_k^c\bigr)=0$.
+:::
+
+**Ejemplos.**
+
+- **Infinitos seises.** Si $A_n$ es «el lanzamiento $n$ es un seis», los $A_n$ son independientes y $\sum_n 1/6=\infty$: casi seguro salen infinitos seises.
+- **Rachas cada vez más largas.** Si $A_n$ es «los lanzamientos $2^n+1,\ldots,2^n+n$ son todos seises», los $A_n$ son independientes (usan lanzamientos distintos) y $P(A_n)=6^{-n}$, con $\sum_n 6^{-n}<\infty$: casi seguro solo ocurren un número finito de ellos.
+- **El modelo de Cramér.** Consideremos sucesos independientes $C_n$, $n\ge3$, con $P(C_n)=1/\log n$ («$n$ es primo en el modelo»). Como $\sum_n 1/\log n=\infty$, en el modelo hay casi seguro infinitos «primos», igual que en la realidad (teorema de Euclides). Para los gemelos, los sucesos $G_m=C_{4m+1}\cap C_{4m+3}$ son independientes (usan índices distintos) y $P(G_m)=\frac{1}{\log(4m+1)\log(4m+3)}\ge\frac{1}{\log^2(4m+3)}$, cuya serie diverge. Por tanto, **en el modelo de Cramér hay casi seguro infinitas parejas de «primos gemelos»**. Esto no demuestra la conjetura de los primos gemelos (los primos no son aleatorios), pero explica por qué casi todos los matemáticos creen que es cierta.
+
+```{r cap2-cramer, fig.width=7, fig.height=3.6, fig.cap="Una simulación del modelo de Cramér hasta 10^6: número acumulado de «primos» y de «gemelos» del modelo, frente a los primos y gemelos reales."}
+set.seed(23206)
+M <- 1e6
+n <- 3:M
+es_primo_modelo <- c(FALSE, TRUE, runif(length(n)) < 1 / log(n))   # 1 no, 2 sí, n >= 3 al azar
+primos_modelo <- which(es_primo_modelo)
+gemelos_modelo <- primos_modelo[diff(primos_modelo) == 2]
+# primos reales con una criba sencilla
+es_primo <- rep(TRUE, M); es_primo[1] <- FALSE
+for (p in 2:floor(sqrt(M))) if (es_primo[p]) es_primo[seq(p * p, M, by = p)] <- FALSE
+primos_reales <- which(es_primo)
+gemelos_reales <- primos_reales[diff(primos_reales) == 2]
+x <- round(10^seq(2, 6, length.out = 200))
+op <- par(mfrow = c(1, 2), mar = c(4, 4, 2, 1))
+plot(x, findInterval(x, primos_reales), type = "l", log = "x", lwd = 2,
+     xlab = "x", ylab = "número de primos", main = "Primos")
+lines(x, findInterval(x, primos_modelo), col = "firebrick", lwd = 2, lty = 2)
+legend("topleft", c("reales", "modelo"), col = c("black", "firebrick"), lty = 1:2, lwd = 2, bty = "n")
+plot(x, findInterval(x, gemelos_reales), type = "l", log = "x", lwd = 2,
+     xlab = "x", ylab = "número de parejas", main = "Gemelos")
+lines(x, findInterval(x, gemelos_modelo), col = "firebrick", lwd = 2, lty = 2)
+par(op)
+c(primos_reales = length(primos_reales), primos_modelo = length(primos_modelo),
+  gemelos_reales = length(gemelos_reales), gemelos_modelo = length(gemelos_modelo))
+```
+
+El modelo acierta con el número de primos, pero se queda corto con los gemelos: en la realidad hay alrededor de un 40 % más. La razón es la misma que vimos con las distancias en el capítulo 1: los primos reales no son independientes (si $n>3$ es primo, $n+1$ y $n+3$ no lo son, porque son pares), y esto hace que $n$ y $n+2$ sean primos a la vez más a menudo de lo que daría la independencia. Hardy y Littlewood corrigieron el modelo con una constante que explica esa diferencia.
+
 ## Aplicaciones: tests diagnósticos, fiabilidad, urnas, dados, cartas, problema del cumpleaños y paradojas
 
-<!-- Por desarrollar: reutilizar ejemplos de apuntes_base_MAT3 (T1: diagnósticos, SPAM, hipertensión; talleres de cumpleaños y probabilidad). -->
+**Tests diagnósticos.** Una prueba tiene **sensibilidad** $P(+\mid E)$ (probabilidad de dar positivo si se tiene la enfermedad $E$) y **especificidad** $P(-\mid E^c)$. Lo que interesa al paciente es el **valor predictivo positivo** $P(E\mid +)$, que por Bayes depende de la **prevalencia** $P(E)$:
+$$
+P(E\mid +)=\frac{P(E)\,P(+\mid E)}{P(E)\,P(+\mid E)+P(E^c)\,(1-P(-\mid E^c))}.
+$$
+
+```{r cap2-vpp, fig.width=6.5, fig.height=3.6, fig.cap="Valor predictivo positivo de una prueba con sensibilidad 0,99 y especificidad 0,95 en función de la prevalencia."}
+vpp <- function(prev, sens = 0.99, espec = 0.95)
+  prev * sens / (prev * sens + (1 - prev) * (1 - espec))
+curve(vpp(x), from = 0.001, to = 0.5, log = "x", lwd = 2, col = "steelblue",
+      xlab = "prevalencia (escala logarítmica)", ylab = "P(E | +)")
+```
+
+Con una prevalencia del $0{,}5\,\%$ (el ejemplo de la alarma), menos del 10 % de los positivos están enfermos; con una prevalencia del 30 %, casi el 90 %. Ignorar la prevalencia es la **falacia de la tasa base**, uno de los errores de razonamiento más frecuentes, también en las respuestas de los asistentes de IA.
+
+**Fiabilidad de sistemas.** Un sistema tiene $n$ componentes que fallan de forma independiente, cada uno con probabilidad $q$. Si están **en serie** (el sistema funciona si funcionan todos), $P(\text{funciona})=(1-q)^n$. Si están **en paralelo** (basta uno), $P(\text{funciona})=1-q^n$. Con $q=0{,}1$ y $n=10$: $0{,}349$ en serie y $0{,}9999999999$ en paralelo.
+
+**El problema del cumpleaños.** En un grupo de $k$ personas, con $365$ fechas equiprobables e independientes, la probabilidad de que al menos dos compartan cumpleaños es
+$$
+1-\frac{365\cdot364\cdots(365-k+1)}{365^k}.
+$$
+
+```{r cap2-cumple}
+p_cumple <- function(k) 1 - prod((365 - k + 1):365) / 365^k
+sapply(c(10, 23, 30, 50), p_cumple)
+set.seed(23206)
+mean(replicate(20000, any(duplicated(sample(365, 23, replace = TRUE)))))   # k = 23 simulado
+```
+
+Con solo $23$ personas la probabilidad ya supera $1/2$. Parece paradójico porque pensamos en «alguien con *mi* cumpleaños», pero hay $\binom{23}{2}=253$ parejas posibles.
+
+**Una paradoja: los tres prisioneros (o Monty Hall).** Un concurso tiene tres puertas, un coche detrás de una de ellas y cabras detrás de las otras dos. Eliges una puerta; el presentador, que sabe dónde está el coche, abre otra con una cabra y te ofrece cambiar. Cambiar gana con probabilidad $2/3$: solo pierdes si tu primera elección era el coche, que ocurre con probabilidad $1/3$. La intuición de que «quedan dos puertas, luego $1/2$» olvida que el presentador **no elige al azar**: la información que da depende de tu elección.
+
+```{r cap2-monty}
+set.seed(23206)
+monty <- function() {
+  coche <- sample(3, 1); eleccion <- sample(3, 1)
+  libres <- setdiff(1:3, c(coche, eleccion))
+  abre <- libres[sample(length(libres), 1)]
+  cambio <- setdiff(1:3, c(eleccion, abre))
+  c(quedarse = eleccion == coche, cambiar = cambio == coche)
+}
+rowMeans(replicate(20000, monty()))
+```
 
 ## Ejercicios propuestos
 
-<!-- Por desarrollar: PARTE1/Problemas_2026/Tema1_Probabilidad, PARTE1/Propuestos/Tema-1---Probabilidad.Rmd -->
+**Ejercicios básicos**
+
+1. Se lanzan dos dados. Calcula la probabilidad de que la suma sea $7$, de que salga al menos un $6$, y de que la suma sea $7$ sabiendo que ha salido al menos un $6$. ¿Son independientes «la suma es $7$» y «el primer dado es un $6$»?
+2. En una baraja española de $40$ cartas se extraen $4$ sin reemplazamiento. Probabilidad de obtener exactamente $2$ oros; de obtener los cuatro ases; de que las cuatro sean de palos distintos.
+3. Una urna tiene $3$ bolas blancas y $2$ negras. Se extrae una bola, se devuelve junto con otra del mismo color y se extrae una segunda bola. Probabilidad de que la segunda sea blanca. Si la segunda es blanca, ¿probabilidad de que la primera también lo fuera?
+4. Una prueba de cribado tiene sensibilidad $0{,}95$ y especificidad $0{,}98$, y la prevalencia es del $2\,\%$. Calcula $P(E\mid +)$ y $P(E^c\mid -)$. ¿Cuál debería ser la especificidad para que $P(E\mid +)\ge 0{,}5$?
+5. ¿Cuántas personas tiene que haber en un grupo para que la probabilidad de que alguna comparta cumpleaños contigo supere $1/2$? Compáralo con el problema del cumpleaños.
+6. Un sistema tiene dos componentes en serie, y cada uno está duplicado en paralelo. Si cada componente falla con probabilidad $0{,}1$ de forma independiente, ¿cuál es la probabilidad de que el sistema funcione?
+
+**Ejercicios de $\sigma$-álgebras y teoría**
+
+7. Sea $\Omega=\{1,2,3,4,5,6\}$. Encuentra $\sigma(\{\{1,2\},\{2,3\}\})$ y di cuántos elementos tiene. (Indicación: busca la partición más fina de $\Omega$ que se puede formar con esos dos conjuntos.)
+8. Demuestra que si $\Omega$ es finito, toda $\sigma$-álgebra sobre $\Omega$ es la generada por una partición de $\Omega$, y deduce que su número de elementos es una potencia de $2$.
+9. Demuestra que los conjuntos $(a,b]$, con $a<b$ reales, generan $\mathcal{B}(\mathbb{R})$. Prueba también que $\mathbb{R}-\mathbb{Q}$ y el conjunto de los números primos son borelianos.
+10. Demuestra que la $\sigma$-álgebra de los conjuntos numerables o conumerables de $\mathbb{R}$ es la generada por los puntos, y que está estrictamente contenida en $\mathcal{B}(\mathbb{R})$.
+11. Calcula la medida de Lebesgue del conjunto de los números de $[0,1]$ cuya expresión decimal no contiene la cifra $7$. ¿Es numerable?
+12. Sea $\mu$ una medida sobre $\mathcal{B}(\mathbb{R})$. Demuestra que $F(x)=\mu((0,x])$ para $x>0$ es creciente y continua por la derecha si $\mu((0,1])<\infty$. (Usa la continuidad de la medida.)
+
+**Ejercicios de sucesos infinitos**
+
+13. Demuestra que $\bigl(\limsup_n A_n\bigr)^c=\liminf_n A_n^c$ y que $\liminf_n A_n\subseteq\limsup_n A_n$. Da un ejemplo en el que la inclusión sea estricta.
+14. Si $A_n=[0,1/n]$ para $n$ impar y $A_n=[1-1/n,1]$ para $n$ par, calcula $\limsup_n A_n$ y $\liminf_n A_n$.
+15. Se lanza una moneda equilibrada indefinidamente. Sea $A_n$ el suceso «los lanzamientos $n, n+1,\ldots,n+\lfloor\log_2 n\rfloor$ son todos cara». ¿Es $\sum_n P(A_n)$ convergente? ¿Qué puedes decir de $P(\limsup_n A_n)$? (Cuidado: los $A_n$ no son independientes.)
+16. En el modelo de Cramér, sea $T_n=C_n\cap C_{n+2}\cap C_{n+4}$ («terna de primos $n, n+2, n+4$»). ¿Ocurren infinitas veces casi seguro? ¿Y en los primos reales? (Indicación: uno de los tres números $n$, $n+2$ y $n+4$ es múltiplo de $3$.)
+17. **Revisa a la IA.** Un asistente razona así: «la probabilidad de que un número al azar sea primo tiende a cero, así que, por el lema de Borel–Cantelli, solo hay un número finito de primos». Encuentra todos los errores del razonamiento.
 
 ## Bibliografía del capítulo
 
-Véase @blitzstein2019.
-<!-- TODO: referencia de teoría de la medida -->
+Para la probabilidad elemental, @blitzstein2019 y las notas de MAT3 [@alberich_mat3]. Para la teoría de la medida (σ-álgebras, medida de Lebesgue, sucesiones de sucesos y lema de Borel–Cantelli) con todas las demostraciones, @garcianogales2008 [caps. 1 y 3], que es la base de la asignatura de Probabilidad.
