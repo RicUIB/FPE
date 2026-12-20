@@ -1,0 +1,116 @@
+# Datos, descriptiva y visualización {#sec-py-datos}
+
+Lo mismo que el [capítulo 1 del manual de R](https://ricuib.github.io/FPE/manual-r/01_datos.html), con pandas y Matplotlib.
+
+```{python}
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+ping = pd.read_csv("../datos/pinguinos_palmer.csv")
+primos = pd.read_csv("../datos/primos_hasta_1e6.csv")
+ping.info()
+```
+
+## Transformar con pandas
+
+| dplyr | pandas |
+|---|---|
+| `filter(cond)` | `df[cond]` o `df.query("...")` |
+| `select(cols)` | `df[["a", "b"]]` |
+| `mutate(nueva = ...)` | `df.assign(nueva = ...)` |
+| `group_by(g) \|> summarise(...)` | `df.groupby("g").agg(...)` |
+| `arrange(desc(x))` | `df.sort_values("x", ascending=False)` |
+| `count(a, b)` | `df.value_counts(["a", "b"])` o `pd.crosstab(df.a, df.b)` |
+
+```{python}
+(ping.query("species == 'Gentoo'")
+     .assign(masa_kg=lambda d: d.body_mass_g / 1000)
+     [["island", "sex", "masa_kg"]]
+     .sort_values("masa_kg", ascending=False)
+     .head(4))
+```
+
+```{python}
+ping.groupby("species")["body_mass_g"].agg(["count", "mean", "std", "median"])
+```
+
+::: {.callout-warning}
+## Varianza con $n$ o con $n-1$
+En pandas, `std()` y `var()` dividen por $n-1$ (como R). En NumPy, `np.std(x)` y `np.var(x)` dividen por $n$, salvo que se ponga `ddof=1`. Es una fuente frecuente de discrepancias entre códigos.
+:::
+
+```{python}
+x = ping["flipper_length_mm"].dropna().to_numpy()
+print(np.std(x), np.std(x, ddof=1), ping["flipper_length_mm"].std())
+```
+
+## Tablas de frecuencias
+
+```{python}
+tabla = pd.crosstab(ping.island, ping.species)
+print(tabla)
+print(pd.crosstab(ping.island, ping.species, normalize="index").round(3))
+```
+
+## Cuantiles
+
+`np.quantile(x, q, method="inverted_cdf")` es la definición del libro (el `type = 1` de R); el método por defecto, `"linear"`, es el `type = 7` de R.
+
+```{python}
+x6 = x[:6]
+print(np.quantile(x6, [0.25, 0.5, 0.75]))
+print(np.quantile(x6, [0.25, 0.5, 0.75], method="inverted_cdf"))
+```
+
+## Gráficos con Matplotlib
+
+```{python}
+#| fig-cap: "Histograma de la longitud de la aleta por especie."
+fig, ax = plt.subplots()
+for esp, d in ping.groupby("species"):
+    ax.hist(d.flipper_length_mm.dropna(), bins=range(170, 235, 3), alpha=0.6, label=esp)
+ax.set_xlabel("Longitud de la aleta (mm)"); ax.set_ylabel("Frecuencia"); ax.legend()
+plt.show()
+```
+
+```{python}
+#| fig-cap: "Diagramas de caja de la masa por especie."
+datos = [d.body_mass_g.dropna() for _, d in ping.groupby("species")]
+fig, ax = plt.subplots()
+ax.boxplot(datos, tick_labels=sorted(ping.species.unique()))
+ax.set_ylabel("Masa (g)")
+plt.show()
+```
+
+```{python}
+#| fig-cap: "Longitud frente a profundidad del pico, por especie."
+fig, ax = plt.subplots()
+for esp, d in ping.groupby("species"):
+    ax.scatter(d.bill_length_mm, d.bill_depth_mm, s=10, label=esp)
+ax.set_xlabel("Longitud del pico (mm)"); ax.set_ylabel("Profundidad del pico (mm)"); ax.legend()
+plt.show()
+print(ping[["bill_length_mm", "bill_depth_mm"]].corr().iloc[0, 1])
+print(ping.groupby("species")[["bill_length_mm", "bill_depth_mm"]].corr().xs("bill_length_mm", level=1)["bill_depth_mm"])
+```
+
+## Los primos
+
+```{python}
+#| fig-cap: "Distribución empírica de los huecos normalizados y la curva $1-e^{-x}$."
+h = primos.dropna().query("primo > 1000")
+norm = (h.hueco / np.log(h.primo)).to_numpy()
+print(norm.mean(), norm.std(ddof=1))
+xs = np.sort(norm)
+fig, ax = plt.subplots()
+ax.step(xs, np.arange(1, len(xs) + 1) / len(xs), where="post", label="empírica")
+t = np.linspace(0, 6, 200)
+ax.plot(t, 1 - np.exp(-t), "r--", label="1 - exp(-x)")
+ax.set_xlim(0, 6); ax.legend()
+plt.show()
+```
+
+## Ejercicios
+
+1. Repite la tabla de medias por especie con `numpy` solamente (sin `groupby`).
+2. Comprueba que la media y la desviación de los huecos normalizados coinciden con las del manual de R.
+3. **Revisa a la IA.** Un asistente calcula la desviación típica de la masa con `np.std(ping.body_mass_g)` y obtiene un número distinto al de R. ¿Por qué? (Hay dos motivos posibles: piensa en los `NA` y en `ddof`.)

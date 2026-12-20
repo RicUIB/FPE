@@ -1,0 +1,72 @@
+---
+title: "Problemas del temas 6 y 7: Monte Carlo, resultados límite e inferencia básica"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: false
+  pdf:
+    toc: false
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+Bloques: **Monte Carlo y error de simulación**, **ley de los grandes números y teorema central del límite**, **estimación e intervalos**, **contrastes** y **revisa a la IA**. Regla del p-valor de la asignatura: $p<0{,}05$ se rechaza; $0{,}05\le p<0{,}1$, penumbra (ampliar el estudio); $p\ge0{,}1$ no se rechaza. Semilla `23206`.
+
+## Monte Carlo y error de simulación
+
+**6.1.** Estima $\pi$ con $10^5$ puntos uniformes en $[0,1]^2$ y da el SE. ¿Cuántos puntos harían falta para un SE de $10^{-4}$?
+
+**6.2.** Estima $\int_0^1\sqrt{1-x^2}\,dx$ y $\int_0^\infty e^{-x^2}dx$ por Monte Carlo (para la segunda, escríbela como esperanza de una función de una exponencial). Da los SE y compara con los valores exactos.
+
+**6.3.** Estima por simulación la probabilidad de que la ecuación $x^2+Bx+C=0$ tenga raíces reales si $B$ y $C$ son uniformes independientes en $[0,1]$. Calcula el valor exacto con una integral.
+
+**6.4.** (★) Usa la desigualdad de Chebyshev para hallar un número de repeticiones que garantice $P(|\hat p-p|\ge0{,}005)\le0{,}01$ para cualquier $p$. Compáralo con el que da la aproximación normal.
+
+## Ley de los grandes números y teorema central del límite
+
+**6.5.** Simula la media acumulada de $10^4$ valores de una $U(0,1)$, de una $\mathrm{Exp}(1)$ y de una Cauchy. Explica las diferencias con los teoremas del capítulo 6.
+
+**6.6.** La suma de 100 dados: calcula la probabilidad de que sea al menos 370 con la aproximación normal (con corrección de continuidad) y por simulación.
+
+**6.7.** Un ascensor admite 1000 kg. Si el peso de una persona tiene media 75 kg y desviación 12 kg, ¿cuál es la probabilidad aproximada de que 13 personas superen el límite? ¿Qué hipótesis has usado?
+
+**6.8.** (★) Demuestra que si $X_1,\ldots,X_n$ son i.i.d. con $\mathrm{E}(X^4)<\infty$, $\mathrm{E}[(\bar X_n-\mu)^4]\le C/n^2$, y deduce la ley fuerte con el lema de Borel–Cantelli.
+
+**6.9.** Con los huecos normalizados entre primos, compara la desviación típica de las medias de bloques de $k$ huecos consecutivos con $\sigma/\sqrt k$ para $k=5,30,100$. ¿Por qué no coinciden?
+
+## Estimación e intervalos
+
+**6.10.** Demuestra que $S^2$ es insesgado para $\sigma^2$ y que $\tilde S^2$ (dividiendo por $n$) no lo es. Calcula su sesgo.
+
+**6.11.** Con los pingüinos, calcula el intervalo del $95\,\%$ para la masa media de cada especie y para la proporción de hembras de cada isla. Interprétalos.
+
+**6.12.** ¿Qué tamaño de muestra hace falta para estimar una proporción con un error máximo de $0{,}02$ al $95\,\%$ sin saber nada de $p$? ¿Y si se sabe que $p\le0{,}1$?
+
+**6.13.** (★) Simula la cobertura de los intervalos de Laplace, Wilson y Clopper–Pearson para $p=0{,}02$ y $n=50$, $200$, $1000$.
+
+## Contrastes
+
+**6.14.** Los routers [@alberich_mat3, parte 2, tema 4.1]: con $\sigma=0{,}89$, $n=100$ y $\bar x=7{,}18$, contrasta $H_0:\mu=7$ frente a $H_1:\mu>7$ con los cinco pasos. ¿Y si $\bar x=7{,}15$?
+
+**6.15.** Una moneda da 61 caras en 100 lanzamientos. Contrasta si es equilibrada (bilateral) y aplica la regla de la asignatura. ¿Qué número de caras daría un p-valor en la zona de penumbra?
+
+**6.16.** Contrasta si la masa media de los pingüinos Chinstrap es igual a la de los Adelie. Da también el intervalo para la diferencia.
+
+**6.17.** (★) Demuestra que, bajo $H_0$ y con estadístico continuo, el p-valor es uniforme en $(0,1)$. Compruébalo simulando $10\,000$ contrastes $t$ con datos normales.
+
+**6.18.** Con los primos hasta $10^6$, contrasta si la proporción de primos que acaban en 1 es $1/4$. ¿Tiene sentido el contraste? Discute qué significa aquí «muestra aleatoria».
+
+## Revisa a la IA
+
+**6.19.** Un asistente da un intervalo de confianza del $95\,\%$ para una media con $n=8$ usando `qnorm(0.975)`. ¿Qué error ha cometido? ¿Cómo afecta a la cobertura? Compruébalo por simulación.
+
+**6.20.** Un asistente afirma: «El p-valor es $0{,}03$, luego hay un $3\,\%$ de probabilidad de que la hipótesis nula sea cierta». Explica el error con el teorema de Bayes.
+
+**6.21.** Un asistente repite un contraste con 20 variables distintas y, como una da $p=0{,}04$, concluye que ha encontrado un efecto. Simula 20 contrastes con $H_0$ cierta en todos y calcula la probabilidad de que al menos uno dé $p<0{,}05$.
+
+**6.22.** Pide a un asistente que estime una probabilidad por simulación y que dé el resultado. Comprueba si da el SE; si no lo da, calcúlalo tú. Declara el uso de la IA.

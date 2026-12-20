@@ -1,0 +1,61 @@
+---
+title: "Práctica 6: Monte Carlo, ley de los grandes números y teorema central del límite"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 2 horas. **Entrega:** informe Quarto, con un apartado en Python. **Material:** capítulo 6 del libro y de los manuales.
+**Objetivo:** estimar cantidades por Monte Carlo con su error estándar, ver en acción la ley de los grandes números y el teorema central del límite, y detectar cuándo fallan.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+```
+
+# Monte Carlo con su error (35 minutos)
+
+1. Estima $\pi$ con $n=10^3,10^4,10^5,10^6$ puntos en el cuadrado unidad. Para cada $n$, da la estimación, su SE y el error real $|\hat\pi-\pi|$. Dibuja el error real y el SE frente a $n$ en escala log-log. ¿Qué pendiente tienen?
+2. Estima el volumen de la bola unidad en dimensiones $2$ a $12$ y compáralo con $\pi^{d/2}/\Gamma(d/2+1)$. ¿En qué dimensión empieza a ser inútil el método con $10^5$ puntos? ¿Por qué?
+3. Estima $\int_0^\infty\frac{\sin^2x}{x^2}e^{-x}\,dx$ como una esperanza de una exponencial y compárala con `integrate`.
+
+# Ley de los grandes números (20 minutos)
+
+4. Para la uniforme, la exponencial, la $t$ de Student con 2 grados de libertad y la Cauchy, dibuja la media acumulada de $10^5$ valores en cinco simulaciones. Clasifica las cuatro: ¿hay ley de los grandes números? ¿Con qué velocidad?
+
+# Teorema central del límite (35 minutos)
+
+5. Para la exponencial, la uniforme y una Bernoulli($0{,}05$), simula $10^4$ medias de $n=2,5,30,200$ valores y dibuja los histogramas tipificados con la densidad $N(0,1)$. ¿Para qué distribución hace falta un $n$ mayor? Relaciónalo con la asimetría.
+6. Para cada caso del apartado anterior, calcula la proporción de medias tipificadas mayores que $1{,}96$ y compárala con $0{,}025$.
+7. Repite el apartado 5 en Python, con NumPy, **sin pasar variables desde R**, solo para la exponencial.
+
+```{python}
+import numpy as np
+rng = np.random.default_rng(23206)
+for n in (2, 5, 30, 200):
+    z = (rng.exponential(1, size=(10_000, n)).mean(axis=1) - 1) * np.sqrt(n)
+    print(n, np.mean(z > 1.96))
+```
+
+# Dependencia (15 minutos)
+
+8. Con los huecos normalizados entre primos (`datos/primos_hasta_1e6.csv`), calcula la desviación típica de las medias de bloques de $k$ huecos consecutivos para $k=5,10,30,100$ y compárala con $s/\sqrt k$. Repite **desordenando** los huecos al azar con `sample()` antes de formar los bloques. ¿Qué cambia y por qué?
+
+# Revisa a la IA (15 minutos)
+
+9. Un asistente estima por Monte Carlo una probabilidad con $10^3$ repeticiones, obtiene $0{,}012$ y escribe «la probabilidad es del $1{,}2\,\%$ con un error menor del $0{,}1\,\%$». Calcula el SE y corrige la frase. ¿Cuántas repeticiones harían falta para que la frase fuera cierta?
+
+# Declaración de uso de IA
+
+Indica si has usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la has usado y **en qué parte** del trabajo. Si no, escribe «No se ha usado IA».

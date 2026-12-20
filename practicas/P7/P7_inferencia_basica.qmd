@@ -1,0 +1,61 @@
+---
+title: "Práctica 7: inferencia básica: estimadores, intervalos y contrastes"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 2 horas. **Entrega:** informe Quarto. **Material:** capítulo 7 del libro y de los manuales.
+**Objetivo:** calcular e interpretar intervalos de confianza y contrastes con datos reales, comprobar por simulación que los métodos hacen lo que dicen, y aplicar la regla del p-valor de la asignatura.
+
+::: {.callout-important}
+## Regla del p-valor
+$p<0{,}05$: se rechaza $H_0$. $0{,}05\le p<0{,}1$: zona de penumbra, conviene ampliar el estudio. $p\ge0{,}1$: no se rechaza $H_0$.
+:::
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+ping <- read_csv(paste0(base, "pinguinos_palmer.csv"), show_col_types = FALSE)
+```
+
+# Estimadores (20 minutos)
+
+1. Para muestras de tamaño $n=5$ de una $N(0,2)$, simula $10^5$ veces $S^2$ (divide por $n-1$) y $\tilde S^2$ (divide por $n$). Calcula el sesgo y el error cuadrático medio de cada uno. ¿Cuál es mejor según cada criterio?
+2. Repite con datos exponenciales de media $2$. ¿Cambia la conclusión?
+
+# Intervalos de confianza (35 minutos)
+
+3. Calcula el intervalo del $95\,\%$ para la masa media de cada especie de pingüino, a mano (con `qt`) y con `t.test()`. Represéntalos en un gráfico con `geom_errorbar`.
+4. Calcula el intervalo del $95\,\%$ para la proporción de hembras en cada isla con Laplace, Wilson (`prop.test`) y Clopper–Pearson (`binom.test`).
+5. **Cobertura.** Simula $10^4$ muestras de tamaño $n=10$ de una exponencial de media 1 y calcula la proporción de intervalos $t$ del $95\,\%$ que contienen la media. Repite con $n=30$ y $n=100$. ¿Cuándo se puede confiar en el intervalo?
+
+# Contrastes (35 minutos)
+
+6. Contrasta, con los cinco pasos y la regla de la asignatura:
+   a. si la masa media de los Gentoo es $5000$ g;
+   b. si la longitud media de la aleta es la misma en Adelie y Chinstrap;
+   c. si la proporción de hembras es $1/2$ en la isla Biscoe.
+7. **p-valores bajo $H_0$.** Simula $10^4$ contrastes $t$ de una muestra con datos $N(0,1)$, $n=20$ y $H_0:\mu=0$ (que es cierta). Dibuja el histograma de los p-valores y calcula la proporción de $p<0{,}05$ y de $0{,}05\le p<0{,}1$.
+8. **Potencia.** Repite con datos $N(0{,}5;1)$. ¿Qué proporción de contrastes rechaza $H_0$? Repite con $n=50$.
+
+# Revisa a la IA (30 minutos)
+
+9. Pide a un asistente un intervalo del $95\,\%$ para la masa media de los Chinstrap y un contraste de si es igual a la de los Adelie. Comprueba: ¿usa `qt` o `qnorm`? ¿Divide la varianza por $n$ o por $n-1$? ¿Usa el contraste de Welch? ¿Interpreta bien el p-valor? Escribe una lista de los errores que encuentres.
+10. Un asistente dice: «Con $p=0{,}08$ aceptamos $H_0$: las dos especies pesan lo mismo». Corrige la frase con la regla de la asignatura.
+
+# Declaración de uso de IA
+
+Indica si has usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la has usado y **en qué parte** del trabajo. Si no, escribe «No se ha usado IA».

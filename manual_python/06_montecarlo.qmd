@@ -1,0 +1,58 @@
+# Monte Carlo y resultados límite {#sec-py-montecarlo}
+
+Lo mismo que el [capítulo 6 del manual de R](https://ricuib.github.io/FPE/manual-r/06_montecarlo.html).
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+from scipy.integrate import quad
+rng = np.random.default_rng(23206)
+```
+
+## Integral por Monte Carlo
+
+```{python}
+g = lambda x: np.exp(-x**2)
+u = rng.random(100_000)
+est, SE = g(u).mean(), g(u).std(ddof=1) / np.sqrt(len(u))
+print(est, SE, quad(g, 0, 1)[0])
+```
+
+## Ley de los grandes números
+
+```{python}
+#| fig-cap: "Media acumulada de lanzamientos de un dado en cinco simulaciones."
+n = np.arange(1, 5001)
+for _ in range(5):
+    plt.plot(n, np.cumsum(rng.integers(1, 7, 5000)) / n, alpha=0.6)
+plt.axhline(3.5, color="red"); plt.xscale("log"); plt.show()
+```
+
+## Teorema central del límite
+
+```{python}
+#| fig-cap: "Media de n exponenciales de media 1, con la densidad normal aproximada."
+fig, axs = plt.subplots(1, 3, figsize=(9, 3))
+for ax, k in zip(axs, [1, 5, 30]):
+    m = rng.exponential(1, size=(10_000, k)).mean(axis=1)
+    ax.hist(m, bins=60, density=True)
+    t = np.linspace(m.min(), m.max(), 200)
+    if k > 1:
+        ax.plot(t, stats.norm.pdf(t, 1, 1 / np.sqrt(k)), "r")
+    ax.set_title(f"n = {k}")
+    print(k, m.mean().round(3), m.std(ddof=1).round(3), round(1 / np.sqrt(k), 3))
+plt.show()
+```
+
+## La Cauchy no cumple la ley
+
+```{python}
+#| fig-cap: "Media acumulada de una Cauchy."
+c = rng.standard_cauchy(10_000)
+plt.plot(np.cumsum(c) / np.arange(1, 10_001)); plt.show()
+```
+
+## Ejercicios
+
+1. Estima $\pi$ por Monte Carlo y da el SE. Compara con el resultado del manual de R.

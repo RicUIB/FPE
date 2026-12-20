@@ -1,0 +1,110 @@
+---
+title: "Problemas del tema 3: variables aleatorias y distribuciones"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: false
+  pdf:
+    toc: false
+    include-in-header: ../../_unicode_latex.tex
+execute:
+  echo: true
+  eval: false
+---
+
+Los problemas están ordenados en bloques: **medibilidad y distribución**, **variables discretas**, **variables continuas y mixtas**, **esperanza y varianza**, **cuantiles y transformaciones**, **simulación** y **revisa a la IA**. Los marcados con (★) son más matemáticos. En los de simulación, fija siempre la semilla (`set.seed(23206)` en R, `np.random.default_rng(23206)` en Python).
+
+## Medibilidad y distribución
+
+**3.1.** Lanzamos dos dados. Sea $\Omega=\{1,\ldots,6\}^2$ con la σ-álgebra de todos los subconjuntos. Para $X=$ «suma» e $Y=$ «máximo», escribe la función de probabilidad y dibuja la función de distribución. Describe los sucesos $\{X\le 4\}$ y $\{Y\le 2\}$ como subconjuntos de $\Omega$.
+
+**3.2.** Con el mismo $\Omega$ pero con la σ-álgebra $\mathcal F$ generada por la partición «la suma es par» / «la suma es impar», ¿es $X=$ «suma» una variable aleatoria? ¿Y $Z=\mathbf 1_{\{\text{suma par}\}}$? Justifica la respuesta con la definición de medibilidad.
+
+**3.3.** (★) Demuestra que si $X$ e $Y$ son variables aleatorias sobre $(\Omega,\mathcal F)$, entonces $X+Y$ también lo es. Indicación: $\{X+Y<t\}=\bigcup_{q\in\mathbb Q}\{X<q\}\cap\{Y<t-q\}$.
+
+**3.4.** (★) Demuestra que si $X$ es una variable aleatoria y $g:\mathbb R\to\mathbb R$ es continua, entonces $g(X)$ es una variable aleatoria. ¿Basta con que $g$ sea monótona?
+
+**3.5.** ¿Cuáles de estas funciones son funciones de distribución? (a) $F(x)=\frac12+\frac1\pi\arctan x$; (b) $F(x)=1-e^{-x}$ para todo $x\in\mathbb R$; (c) $F(x)=0$ si $x<0$, $F(x)=\frac{x+1}{2}$ si $0\le x<1$, $F(x)=1$ si $x\ge1$; (d) $F(x)=\mathbf 1_{(0,\infty)}(x)$. Para las que lo sean, di si la variable es discreta, continua o mixta, y calcula $P(X=0)$ y $P(0<X\le\frac12)$.
+
+**3.6.** (★) Sea $F$ una función de distribución. Demuestra que $P(X=x)=F(x)-F(x^-)$ y que el conjunto de puntos de discontinuidad de $F$ es numerable. Indicación: ¿cuántos saltos de tamaño mayor que $1/n$ puede haber?
+
+## Variables discretas
+
+**3.7.** Una urna tiene 5 bolas blancas y 3 negras. Se extraen 3 sin reposición y $X$ es el número de blancas. Calcula la función de probabilidad, $E(X)$ y $\operatorname{Var}(X)$. Repite el cálculo con reposición. ¿Cuál de las dos varianzas es mayor? ¿Por qué?
+
+**3.8.** Se lanza una moneda equilibrada hasta obtener la primera cara. Sea $X$ el número de lanzamientos. Calcula $P(X=n)$, comprueba que suma 1, y calcula $P(X>n)$, $P(X\text{ par})$ y $E(X)$.
+
+**3.9.** (Falta de memoria.) Con la $X$ del problema anterior, demuestra que $P(X>m+n\mid X>m)=P(X>n)$. Interprétalo: ¿tiene sentido decir que «después de 5 cruces ya toca cara»?
+
+**3.10.** Sea $X$ con $P(X=k)=c/k!$ para $k=0,1,2,\ldots$. Calcula $c$, $E(X)$ y $\operatorname{Var}(X)$. ¿Qué distribución conocida es?
+
+**3.11.** (Los primos.) Elegimos $n$ al azar en $\{2,\ldots,1000\}$ y sea $X$ el número de factores primos distintos de $n$. Calcula con R la función de probabilidad, la media y la varianza de $X$. Compara la media con $\log\log 1000$.
+
+## Variables continuas y mixtas
+
+**3.12.** Sea $f(x)=c\,x(1-x)$ para $x\in[0,1]$ y $0$ en otro caso. Calcula $c$, la función de distribución, $P(X>\tfrac13)$, $E(X)$ y $\operatorname{Var}(X)$.
+
+**3.13.** Sea $f(x)=c/x^2$ para $x\ge1$. Calcula $c$, $F$, la mediana y $E(X)$. ¿Tiene varianza?
+
+**3.14.** (★) Construye una densidad $f$ que no esté acotada (por ejemplo, que tienda a infinito en $0$) y calcula su función de distribución. Explica por qué eso no contradice que $P(X\in A)\le1$.
+
+**3.15.** El tiempo de espera $T$ (en minutos) en una parada es $0$ con probabilidad $0{,}3$ (el autobús está en la parada) y, si no, se distribuye uniformemente en $(0,10]$. Escribe $F_T$, dibújala y calcula $E(T)$ y $P(T\le 5)$. ¿Es $T$ discreta, continua o mixta?
+
+**3.16.** (★) Sea $C$ la función de Cantor. Justifica que es una función de distribución continua, que $C'(x)=0$ en casi todo punto y que, por tanto, la variable asociada no tiene densidad. ¿Cuánto vale $\int_0^1 C'(x)\,dx$?
+
+## Esperanza y varianza
+
+**3.17.** Demuestra que $\operatorname{Var}(X)=E(X^2)-E(X)^2$ y que $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$. Aplícalo a $X$ uniforme en $\{1,\ldots,n\}$: comprueba que $E(X)=\frac{n+1}{2}$ y $\operatorname{Var}(X)=\frac{n^2-1}{12}$.
+
+**3.18.** (★) Si $X\ge0$ toma valores enteros, demuestra que $E(X)=\sum_{n\ge1}P(X\ge n)$. Úsalo para recalcular $E(X)$ en el problema 3.8. Enuncia y demuestra la versión continua: $E(X)=\int_0^\infty P(X>t)\,dt$.
+
+**3.19.** (Los sombreros.) $n$ personas dejan el sombrero en un guardarropa y se les devuelve al azar. Sea $X$ el número de personas que recuperan el suyo. Con funciones indicadoras, demuestra que $E(X)=1$ para todo $n$ y que $\operatorname{Var}(X)=1$ para $n\ge2$.
+
+**3.20.** (★) Demuestra que $E(X)$ es el valor de $a$ que minimiza $E\big((X-a)^2\big)$ y que toda mediana minimiza $E|X-a|$. Compáralo con la proposición análoga del capítulo 1 para datos.
+
+**3.21.** Una variable tiene media $50$ y desviación típica $5$. ¿Qué cota da Chebyshev para $P(|X-50|\ge 10)$? Si además $X$ es normal, calcula la probabilidad exacta con `pnorm`. ¿Cuánto se pierde con la cota?
+
+**3.22.** (★) Encuentra una variable para la que la desigualdad de Chebyshev sea una igualdad con $k=2$. ¿Puede ser continua?
+
+## Cuantiles y transformaciones
+
+**3.23.** Calcula la función cuantil de la exponencial de parámetro $\lambda$, de la uniforme en $[a,b]$ y de la variable del problema 3.13. Calcula sus medianas y sus cuartiles.
+
+**3.24.** Calcula la función cuantil de la variable discreta $X$ con $P(X=0)=0{,}2$, $P(X=1)=0{,}5$, $P(X=3)=0{,}3$. Calcula $Q(0{,}2)$, $Q(0{,}5)$ y $Q(0{,}7)$ y compruébalo con `quantile(x, type = 1)` sobre una muestra grande. Si en algún caso la muestra no da el valor teórico, explica por qué (fíjate en si $p$ coincide con un salto de $F$).
+
+**3.25.** Sea $X$ uniforme en $(0,1)$. Calcula la distribución de $Y=-\log X$, de $Y=X^2$, de $Y=1/X$ y de $Y=\tan\big(\pi(X-\tfrac12)\big)$. ¿Cuáles de ellas no tienen esperanza?
+
+**3.26.** Sea $X$ con densidad $f_X$. Calcula la densidad de $Y=aX+b$ ($a\ne0$) y de $Y=X^2$. Aplícalo a $X$ normal estándar para $Y=X^2$ (la ji cuadrado con un grado de libertad).
+
+**3.27.** (★) Sea $F$ continua y estrictamente creciente, y $X\sim F$. Demuestra que $F(X)$ es uniforme en $(0,1)$. ¿Qué ocurre si $F$ tiene saltos? Pon un ejemplo.
+
+## Simulación
+
+**3.28.** Simula $10\,000$ valores de la variable del problema 3.13 con la transformada inversa, en R y en Python de forma independiente. Dibuja la media acumulada. ¿Se estabiliza? Explica lo que ves con lo que sabes de $E(X)$.
+
+**3.29.** Simula la variable mixta del problema 3.15 y compara la media y la función de distribución empíricas con las teóricas (`ecdf` y la $F_T$ calculada).
+
+**3.30.** Para la $X$ del problema 3.11 (factores primos distintos), simula $10\,000$ valores de $n$ y compara la distribución simulada con la exacta. Repite con $n$ hasta $10^6$ y observa cómo cambian la media y la varianza.
+
+**3.31.** Con `rbinom`, `rpois`, `rexp`, `runif` y `rnorm`, simula $10\,000$ valores de cada distribución (parámetros a tu elección) y comprueba que la media y la varianza simuladas están cerca de las teóricas. Haz una tabla con las dos columnas.
+
+## Revisa a la IA
+
+**3.32.** Un asistente afirma: «Como $X$ es continua, $f(2)=3$ significa que $P(X=2)=3$, lo cual es imposible; por tanto, la densidad está mal». Encuentra el error y da una densidad con $f(2)=3$.
+
+**3.33.** Un asistente propone este código para simular una exponencial de media 2:
+
+```r
+set.seed(23206)
+u <- runif(10000)
+x <- -2 * log(u)
+mean(x); var(x)
+```
+
+y afirma: «la varianza sale cerca de 2, como debe ser». ¿Es correcto el código? ¿Es correcta la frase? Corrígela con la teoría.
+
+**3.34.** Un asistente razona: «$E(1/X)=1/E(X)$, así que si $X$ es uniforme en $(0,1)$, $E(1/X)=2$». Encuentra todos los errores y calcula $E(1/X)$.
+
+**3.35.** Pide a un asistente la función de distribución de $Y=X^2$ cuando $X$ es uniforme en $[-1,2]$. Comprueba la respuesta con una simulación y con el cálculo a mano (cuidado: la transformación no es monótona). Declara el uso de la IA.

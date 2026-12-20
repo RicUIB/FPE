@@ -1,0 +1,71 @@
+# Variables aleatorias: `scipy.stats` {#sec-py-variables}
+
+Lo mismo que el [capítulo 3 del manual de R](https://ricuib.github.io/FPE/manual-r/03_variables_aleatorias.html).
+
+```{python}
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import stats
+rng = np.random.default_rng(23206)
+```
+
+## Equivalencias con R
+
+En `scipy.stats` cada distribución es un objeto con métodos:
+
+| R | SciPy |
+|---|---|
+| `dbinom(x, n, p)` | `stats.binom.pmf(x, n, p)` |
+| `dexp(x, rate)` | `stats.expon.pdf(x, scale=1/rate)` |
+| `pnorm(x, m, s)` | `stats.norm.cdf(x, loc=m, scale=s)` |
+| `qnorm(p)` | `stats.norm.ppf(p)` |
+| `rpois(n, l)` | `rng.poisson(l, n)` o `stats.poisson.rvs(l, size=n, random_state=rng)` |
+| `1 - pnorm(x)` | `stats.norm.sf(x)` |
+
+::: {.callout-warning}
+## Parámetros distintos de R
+La exponencial de SciPy se da con `scale` $=1/\lambda$ (la media), no con la tasa. `stats.geom` cuenta los **intentos** hasta el primer éxito (empieza en $1$), mientras que `dgeom` de R cuenta los **fracasos** (empieza en $0$). Al traducir código entre lenguajes, o al revisar el de un asistente, hay que comprobarlo.
+:::
+
+```{python}
+print(stats.expon.pdf(1), stats.expon.cdf(1), stats.expon.ppf(0.5))
+print(stats.geom.pmf(1, 0.5), "frente a dgeom(1, 0.5) de R = 0.25")
+X = stats.binom(10, 0.3)            # distribución «congelada»
+print(X.mean(), X.var(), X.ppf(0.5))
+```
+
+## Dibujar
+
+```{python}
+#| fig-cap: "Función de probabilidad y de distribución de una binomial(10; 0,3)."
+x = np.arange(11)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))
+a1.vlines(x, 0, X.pmf(x)); a1.set_ylabel("P(X = x)")
+a2.step(x, X.cdf(x), where="post"); a2.set_ylabel("F(x)")
+plt.show()
+```
+
+## Simulación frente a teoría
+
+```{python}
+x = rng.exponential(scale=1 / 2, size=10_000)   # tasa 2
+print(x.mean(), x.var(ddof=1), "teoría:", 0.5, 0.25)
+u = rng.random(10_000)
+y = -np.log(1 - u) / 2                          # transformada inversa
+print(y.mean(), y.var(ddof=1))
+z = rng.choice([0, 1, 3], size=10_000, p=[0.2, 0.5, 0.3])
+print({v: float(np.mean(z == v)) for v in (0, 1, 3)})
+```
+
+## Esperanza por integración numérica
+
+```{python}
+from scipy.integrate import quad
+print(quad(lambda t: t * stats.expon.pdf(t, scale=0.5), 0, np.inf)[0])
+print(stats.expon(scale=0.5).expect(lambda t: t))
+```
+
+## Ejercicios
+
+1. Traduce a Python el ejercicio de la geométrica del manual de R y comprueba que das el mismo número.
+2. **Revisa a la IA.** Un asistente escribe `stats.expon.rvs(5, size=1000)` para simular una exponencial de media 5 y obtiene media $6$. ¿Qué hace realmente ese código? (Mira qué es el primer argumento posicional.)

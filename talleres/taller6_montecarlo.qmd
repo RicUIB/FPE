@@ -1,0 +1,35 @@
+---
+title: "Taller 6: cuánto se equivoca una simulación"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+bibliography: ../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 50 minutos, en grupos de dos o tres. **Entrega:** el `.qmd` compilado al final de la sesión.
+**Material:** capítulo 6. **Objetivo:** acompañar cada resultado simulado de su error estándar, planificar cuántas repeticiones hacen falta y comprobar el teorema central del límite.
+
+## Parte 1. Planificar una simulación (20 minutos)
+
+1. Queremos estimar por simulación la probabilidad de que la suma de 10 dados sea al menos 45, con un SE menor que $0{,}001$. Haced una simulación piloto de $1000$ repeticiones, estimad $p$ y calculad el número de repeticiones necesario. Haced la simulación definitiva y comparad con la aproximación normal (con corrección de continuidad).
+2. Calculad el valor exacto por convolución (`outer` repetido o `convolve`) y comprobad que la estimación definitiva está a menos de $2\,\mathrm{SE}$.
+
+## Parte 2. El teorema central del límite en clase (15 minutos)
+
+3. Cada miembro del grupo simula, con una semilla distinta, $30$ lanzamientos de un dado y calcula la media. Juntad las medias de toda la clase (el profesor las recoge en la pizarra) y comparad su histograma con $N(3{,}5;\ \sqrt{35/12}/\sqrt{30})$.
+
+## Parte 3. Revisa a la IA (15 minutos)
+
+4. Un asistente propone estimar $P(\text{suma de 10 dados}=60)$ por simulación con $10^6$ repeticiones, obtiene $0$ y concluye que el suceso es imposible. Calculad la probabilidad exacta, el número esperado de veces que ocurriría en $10^6$ repeticiones y explicad el error. ¿Qué haríais para estimar probabilidades muy pequeñas?
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».

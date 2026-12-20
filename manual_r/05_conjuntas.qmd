@@ -1,0 +1,69 @@
+# Variables conjuntas, covarianza y correlación {#sec-r-conjuntas}
+
+Herramientas para el capítulo 5 del libro.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+```
+
+## Distribución conjunta discreta
+
+Una tabla de probabilidades conjuntas se guarda en formato largo (una fila por par $(x,y)$) y se resume con dplyr:
+
+```{r}
+conj <- expand_grid(d1 = 1:6, d2 = 1:6) |>
+  mutate(X = pmax(d1, d2), Y = pmin(d1, d2)) |>
+  count(X, Y) |> mutate(p = n / 36)
+conj |> pivot_wider(id_cols = X, names_from = Y, values_from = p, values_fill = 0)
+# marginal de X, esperanzas, covarianza
+mom <- conj |> summarise(EX = sum(X * p), EY = sum(Y * p), EXY = sum(X * Y * p),
+                         EX2 = sum(X^2 * p), EY2 = sum(Y^2 * p)) |>
+  mutate(cov = EXY - EX * EY, r = cov / sqrt((EX2 - EX^2) * (EY2 - EY^2)))
+mom
+```
+
+## Simular un vector aleatorio
+
+```{r}
+sim <- tibble(d1 = sample(1:6, 1e5, TRUE), d2 = sample(1:6, 1e5, TRUE)) |>
+  mutate(X = pmax(d1, d2), Y = pmin(d1, d2))
+sim |> summarise(cov = cov(X, Y), r = cor(X, Y))
+```
+
+## Normal bivariante
+
+Si $Z_1, Z_2$ son normales estándar independientes, $X=Z_1$ e $Y=\rho Z_1+\sqrt{1-\rho^2}\,Z_2$ forman una normal bivariante con correlación $\rho$.
+
+```{r}
+#| fig-cap: "Normales bivariantes con correlaciones −0,8, 0 y 0,8."
+normbiv <- function(n, rho) {
+  z1 <- rnorm(n); z2 <- rnorm(n)
+  tibble(x = z1, y = rho * z1 + sqrt(1 - rho^2) * z2, rho = rho)
+}
+bind_rows(map(c(-0.8, 0, 0.8), \(r) normbiv(500, r))) |>
+  ggplot(aes(x, y)) + geom_point(alpha = 0.4, size = 0.8) +
+  facet_wrap(~ rho, labeller = label_both) + coord_equal()
+```
+
+## Matriz de covarianzas y de correlaciones
+
+```{r}
+ping <- read_csv("../datos/pinguinos_palmer.csv", show_col_types = FALSE)
+num <- ping |> select(bill_length_mm:body_mass_g) |> drop_na()
+round(cov(num), 1)
+round(cor(num), 3)
+```
+
+## Incorrelación no es independencia
+
+```{r}
+x <- runif(1e5, -1, 1); y <- x^2
+cor(x, y)   # casi 0, pero Y es función de X
+```
+
+## Ejercicios
+
+1. Calcula la covarianza de $X=$ máximo e $Y=$ mínimo de dos dados con la tabla conjunta y compárala con la simulación.
+2. Simula una normal bivariante con $\rho=0{,}5$ y comprueba que $\operatorname{Var}(X+Y)=2+2\rho$.
+3. **Revisa a la IA.** Un asistente concluye que, como `cor(x, y)` es $0{,}01$ en unos datos, $X$ e $Y$ son independientes. Da un contraejemplo con código.

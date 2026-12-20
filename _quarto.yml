@@ -6,6 +6,7 @@ project:
   render:
     - index.qmd
     - "0*.qmd"
+    - material.qmd
     - references.qmd
 
 lang: es
@@ -33,6 +34,8 @@ book:
     - 04_modelos_probabilisticos_basicos.qmd
     - 05_variables_conjuntas_correlacion.qmd
     - 06_simulacion_montecarlo_resultados_limite.qmd
+    - 07_inferencia_basica.qmd
+    - material.qmd
     - references.qmd
 
 bibliography: references.bib

@@ -1,0 +1,47 @@
+---
+title: "Taller 3: variables aleatorias, de la teoría a la simulación y vuelta"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** una sesión de clase (unos 50 minutos), en grupos de dos o tres personas. **Entrega:** este archivo `.qmd` compilado, al final de la sesión.
+**Material:** capítulo 3 del libro. **Objetivo:** pasar de la definición de una variable (función de distribución, densidad, cuantil) a su simulación, y usar la simulación para detectar errores en la teoría o en el código, incluidos los de un asistente de IA.
+
+**Norma:** todas las simulaciones empiezan con `set.seed(23206)` (en Python, `np.random.default_rng(23206)`) y usan al menos $10\,000$ repeticiones.
+
+## Parte 1. Una variable mixta (15 minutos)
+
+Un servidor responde al instante con probabilidad $0{,}4$; si no, el tiempo de respuesta $T$ (en segundos) es exponencial de media $2$.
+
+1. Escribid la función de distribución $F_T$ y dibujadla con `curve()` o con `ggplot2`. ¿Dónde salta y cuánto?
+2. Calculad a mano $E(T)$, $\operatorname{Var}(T)$ y la mediana de $T$.
+3. Simulad $T$ (primero decidid si responde al instante y después, si no, generad la exponencial). Comparad la media, la varianza y la mediana simuladas con las teóricas, y superponed `ecdf()` a $F_T$.
+
+## Parte 2. Transformada inversa en dos lenguajes (15 minutos)
+
+4. Sea $X$ con densidad $f(x)=3x^2$ en $[0,1]$. Calculad $F$ y su inversa, y escribid en R una función `rX(n)` que simule $X$ con la transformada inversa.
+5. Escribid la misma función en Python, **sin pasar variables desde R**. Comparad la media y la varianza simuladas en los dos lenguajes con $E(X)=3/4$ y $\operatorname{Var}(X)=3/80$.
+6. ¿Por qué los valores simulados no coinciden exactamente entre R y Python aunque las dos semillas sean $23206$?
+
+## Parte 3. Una variable sin esperanza (10 minutos)
+
+7. Simulad $10^5$ valores de $Y=1/U$ con $U$ uniforme en $(0,1)$ y dibujad la media acumulada. Repetid con otras dos semillas. ¿Qué observáis?
+8. Calculad a mano $E(Y)$ y la mediana de $Y$. ¿Qué medida de centralización tiene sentido aquí?
+
+## Parte 4. Revisa a la IA (10 minutos)
+
+9. Un asistente afirma que, si $X$ es uniforme en $[-1,1]$, la densidad de $Y=X^2$ es $f_Y(y)=\frac{1}{2\sqrt y}\cdot\frac12$ en $(0,1]$, porque «se aplica el cambio de variable con $g^{-1}(y)=\sqrt y$». Comprobad si integra $1$, encontrad el error y corregidlo. Confirmad la densidad correcta con un histograma.
+10. Pedid a un asistente de IA la esperanza y la varianza de la variable de la parte 1. Comparad su respuesta con vuestro cálculo y vuestra simulación, y anotad si ha cometido algún error.
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».

@@ -1,0 +1,40 @@
+---
+title: "Taller 4: elegir y comprobar un modelo"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+bibliography: ../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 50 minutos, en grupos de dos o tres. **Entrega:** el `.qmd` compilado al final de la sesión.
+**Material:** capítulo 4. **Objetivo:** reconocer el mecanismo de un problema, elegir el modelo, calcular con R y comprobar con una simulación hecha a partir del mecanismo, no de la función `r` del modelo.
+
+**Norma:** `set.seed(23206)`, al menos $10\,000$ repeticiones, y SE en cada probabilidad simulada.
+
+## Parte 1. Del mecanismo al modelo (20 minutos)
+
+Para cada situación: (i) nombrad el modelo y sus parámetros, (ii) calculad la probabilidad pedida con R, (iii) simulad **el mecanismo** (con `sample` o `runif`) y comparad.
+
+1. Un examen tiene 20 preguntas de 4 opciones. Probabilidad de aprobar (10 o más) contestando al azar.
+2. Se prueban al azar llaves de un llavero de 10 (con reposición) hasta abrir una puerta con dos cerraduras. Probabilidad de necesitar más de 30 intentos.
+3. En una página de $2000$ caracteres cada carácter es una errata con probabilidad $0{,}001$, de forma independiente. Probabilidad de que la página tenga al menos 4 erratas. Calculadla con la binomial y con la Poisson.
+
+## Parte 2. Del modelo continuo al discreto (15 minutos)
+
+4. Dividid una hora en $n$ intervalos iguales y suponed que en cada uno llega una llamada con probabilidad $3/n$. Para $n=10,60,3600$, simulad el instante de la primera llamada y comparad su función de distribución empírica con la exponencial de tasa 3. ¿Qué teorema estáis viendo?
+
+## Parte 3. Revisa a la IA (15 minutos)
+
+5. Un asistente resuelve el apartado 3 así: «el número de erratas es normal de media 2 y desviación $\sqrt2$, así que $P(X\ge4)=$ `1 - pnorm(4, 2, sqrt(2))` $=0{,}079$». Calculad el valor exacto, explicad los dos errores (modelo y corrección de continuidad) y decid cuál pesa más.
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».

@@ -1,0 +1,38 @@
+---
+title: "Taller 7: intervalos y contrastes, con los cinco pasos"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+bibliography: ../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 50 minutos, en grupos de dos o tres. **Entrega:** el `.qmd` compilado al final de la sesión.
+**Material:** capítulo 7. **Objetivo:** aplicar los cinco pasos y la regla del p-valor de la asignatura, e interpretar correctamente intervalos y p-valores.
+
+**Regla:** $p<0{,}05$ se rechaza $H_0$; $0{,}05\le p<0{,}1$, zona de penumbra (ampliar el estudio); $p\ge0{,}1$ no se rechaza.
+
+## Parte 1. Los routers (15 minutos)
+
+1. La vida de un router es normal con $\sigma=0{,}89$ años. Una muestra de $100$ da $\bar x=7{,}18$ [@alberich_mat3, parte 2, tema 4.1]. Con los cinco pasos, contrastad $H_0:\mu=7$ frente a $H_1:\mu>7$. Calculad también el intervalo del $95\,\%$ para $\mu$.
+2. ¿Para qué valores de $\bar x$ (con $n=100$) el p-valor cae en la zona de penumbra?
+
+## Parte 2. Una moneda sospechosa (15 minutos)
+
+3. Lanzad una moneda (real o simulada con `rbinom`) $50$ veces cada grupo y contrastad si es equilibrada con `binom.test`. Juntad los p-valores de toda la clase: ¿qué proporción es menor que $0{,}05$? ¿Qué proporción esperabais?
+
+## Parte 3. Revisa a la IA (20 minutos)
+
+4. Corregid cada frase de un asistente: (a) «el intervalo del 95 % es $[4986, 5166]$, así que hay un 95 % de probabilidad de que la media esté ahí»; (b) «como $p=0{,}2$, hemos demostrado que $H_0$ es cierta»; (c) «como $p=0{,}001$, el efecto es muy grande»; (d) «con $p=0{,}07$ rechazamos $H_0$ al 10 %, así que hay efecto».
+5. Para la frase (c), construid con una simulación un ejemplo con $p<0{,}001$ y un efecto minúsculo (pista: $n$ muy grande).
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».
