@@ -10,8 +10,10 @@ Apuntes de la asignatura **23206 Fundamentos de la Probabilidad y de la Estadís
 (Grado en Matemáticas, dobles grados GMI2 y GMT5, UIB, 2.º semestre 2026-27).
 
 ::: {.callout-note}
-Los capítulos 1 y 2 están avanzados; los demás están en preparación y, por ahora,
-solo muestran los títulos de sus secciones.
+Todos los capítulos tienen ya un primer borrador completo. El material del curso
+(planificación, prácticas, talleres, problemas y proyecto) está en
+[Material del curso](material.qmd), y hay manuales paralelos de
+[R](https://ricuib.github.io/FPE/manual-r/) y de [Python](https://ricuib.github.io/FPE/manual-python/).
 :::
 
 ## La asignatura en la guía docente
@@ -34,6 +36,7 @@ modos de convergencia y teoremas límite de forma formal) y **Estadística**
 4. Modelos probabilísticos básicos.
 5. Variables aleatorias conjuntas, dependencia y correlación.
 6. Simulación, Monte Carlo e introducción a resultados límite.
+7. Cierre: introducción a la inferencia estadística (estimadores, intervalos y contrastes, para RA63 y RA64).
 
 ## Evaluación (guía docente)
 

@@ -37,7 +37,8 @@ Desde esta carpeta, y **en este orden** (al compilar el libro entero se vacía `
 quarto render                 # libro, HTML y PDF
 quarto render manual_r
 quarto render manual_python
+bash codigo/publicar_material.sh   # prácticas, talleres, problemas, proyecto y planificación
 quarto publish gh-pages --no-render --no-prompt --no-browser
 ```
 
-El último comando publica el contenido de `_book/` en la rama `gh-pages`, que es la que sirve GitHub Pages. El libro queda en https://ricuib.github.io/FPE/ y los manuales en `/manual-r/` y `/manual-python/`.
+El último comando publica el contenido de `_book/` en la rama `gh-pages`, que es la que sirve GitHub Pages. El libro queda en https://ricuib.github.io/FPE/, los manuales en `/manual-r/` y `/manual-python/`, y el material del curso en `/material/` (enlazado desde la página «Material del curso» del libro).

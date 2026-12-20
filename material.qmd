@@ -1,0 +1,51 @@
+# Material del curso {.unnumbered}
+
+::: {.callout-warning}
+## Material en curso
+Este material está **en curso de elaboración** y cambiará durante el semestre. Las versiones que cuentan para la evaluación son las que el profesor publica en Moodle.
+:::
+
+Cada documento está en HTML (para leer en el navegador) y en PDF (para imprimir). El archivo `.qmd` original, para trabajar en RStudio, está en el [repositorio](https://github.com/RicUIB/FPE). Los datos están en [`datos/`](https://github.com/RicUIB/FPE/tree/main/datos).
+
+## Planificación
+
+- Planificación del semestre: [HTML](https://ricuib.github.io/FPE/material/PLANIFICACION.html) · [PDF](https://ricuib.github.io/FPE/material/PLANIFICACION.pdf)
+
+## Prácticas con ordenador
+
+| | Práctica | | |
+|---|---|---|---|
+| P1 | R, RStudio y Quarto: primer informe reproducible | [HTML](https://ricuib.github.io/FPE/material/practicas/P1_r_quarto_informe.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P1_r_quarto_informe.pdf) |
+| P2 | Estadística descriptiva y visualización | [HTML](https://ricuib.github.io/FPE/material/practicas/P2_descriptiva_visualizacion.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P2_descriptiva_visualizacion.pdf) |
+| P3 | Probabilidad y combinatoria por simulación | [HTML](https://ricuib.github.io/FPE/material/practicas/P3_probabilidad_simulacion.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P3_probabilidad_simulacion.pdf) |
+| P4 | Variables aleatorias y modelos | [HTML](https://ricuib.github.io/FPE/material/practicas/P4_variables_modelos.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P4_variables_modelos.pdf) |
+| P5 | Variables conjuntas, covarianza y correlación | [HTML](https://ricuib.github.io/FPE/material/practicas/P5_conjuntas_correlacion.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P5_conjuntas_correlacion.pdf) |
+| P6 | Monte Carlo, ley de los grandes números y TCL | [HTML](https://ricuib.github.io/FPE/material/practicas/P6_montecarlo_lgn_tcl.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P6_montecarlo_lgn_tcl.pdf) |
+| P7 | Inferencia básica | [HTML](https://ricuib.github.io/FPE/material/practicas/P7_inferencia_basica.html) | [PDF](https://ricuib.github.io/FPE/material/practicas/P7_inferencia_basica.pdf) |
+
+## Talleres
+
+| | Taller | | |
+|---|---|---|---|
+| T1 | Descriptiva con los primos | [HTML](https://ricuib.github.io/FPE/material/talleres/taller1_descriptiva_primos.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller1_descriptiva_primos.pdf) |
+| T2 | Probabilidad por simulación y teoría | [HTML](https://ricuib.github.io/FPE/material/talleres/taller2_probabilidad_simulacion.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller2_probabilidad_simulacion.pdf) |
+| T3 | Variables aleatorias | [HTML](https://ricuib.github.io/FPE/material/talleres/taller3_variables_aleatorias.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller3_variables_aleatorias.pdf) |
+| T4 | Elegir y comprobar un modelo | [HTML](https://ricuib.github.io/FPE/material/talleres/taller4_modelos.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller4_modelos.pdf) |
+| T5 | Dependencia, covarianza y causalidad | [HTML](https://ricuib.github.io/FPE/material/talleres/taller5_conjuntas.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller5_conjuntas.pdf) |
+| T6 | Cuánto se equivoca una simulación | [HTML](https://ricuib.github.io/FPE/material/talleres/taller6_montecarlo.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller6_montecarlo.pdf) |
+| T7 | Intervalos y contrastes | [HTML](https://ricuib.github.io/FPE/material/talleres/taller7_inferencia.html) | [PDF](https://ricuib.github.io/FPE/material/talleres/taller7_inferencia.pdf) |
+
+## Problemas
+
+| Tema | | |
+|---|---|---|
+| 1. Datos y descriptiva | [HTML](https://ricuib.github.io/FPE/material/problemas/problemas_tema1.html) | [PDF](https://ricuib.github.io/FPE/material/problemas/problemas_tema1.pdf) |
+| 2. Probabilidad | [HTML](https://ricuib.github.io/FPE/material/problemas/problemas_tema2.html) | [PDF](https://ricuib.github.io/FPE/material/problemas/problemas_tema2.pdf) |
+| 3. Variables aleatorias | [HTML](https://ricuib.github.io/FPE/material/problemas/problemas_tema3.html) | [PDF](https://ricuib.github.io/FPE/material/problemas/problemas_tema3.pdf) |
+| 4. Modelos básicos | [HTML](https://ricuib.github.io/FPE/material/problemas/problemas_tema4.html) | [PDF](https://ricuib.github.io/FPE/material/problemas/problemas_tema4.pdf) |
+| 5. Variables conjuntas | [HTML](https://ricuib.github.io/FPE/material/problemas/problemas_tema5.html) | [PDF](https://ricuib.github.io/FPE/material/problemas/problemas_tema5.pdf) |
+| 6 y 7. Monte Carlo e inferencia | [HTML](https://ricuib.github.io/FPE/material/problemas/problemas_tema6_7.html) | [PDF](https://ricuib.github.io/FPE/material/problemas/problemas_tema6_7.pdf) |
+
+## Proyecto guiado
+
+- Enunciado, etapas y criterios: [HTML](https://ricuib.github.io/FPE/material/proyecto/proyecto_guiado.html) · [PDF](https://ricuib.github.io/FPE/material/proyecto/proyecto_guiado.pdf)
