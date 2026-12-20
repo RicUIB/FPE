@@ -1,0 +1,80 @@
+---
+title: "Práctica 4: variables aleatorias y modelos discretos y continuos"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** dos sesiones de 2 horas (antes y después del control parcial). **Entrega:** informe Quarto al acabar la segunda sesión.
+**Material:** capítulos 3 y 4 del libro; capítulos 3 y 4 de los manuales. **Objetivo:** dominar las funciones `d`, `p`, `q`, `r` en R y su equivalente en Python, simular con la transformada inversa y decidir si un modelo se ajusta a unos datos.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+```
+
+# Primera sesión: distribuciones en R y Python
+
+## Las cuatro funciones (30 minutos)
+
+1. Para $X\sim\mathrm{B}(30;0{,}2)$, $Y\sim\mathrm{Po}(6)$ y $T\sim\mathrm{Exp}(\text{media }5)$, calcula con R: $P(X=6)$, $P(X\le6)$, la mediana de $X$, $P(4\le Y\le8)$, $P(T>10)$ y el percentil 90 de $T$.
+2. Repite los seis cálculos en Python con `scipy.stats`, **sin pasar variables desde R**. Cuidado con los parámetros: la exponencial de SciPy usa `scale` (la media).
+3. Dibuja en un mismo gráfico las funciones de probabilidad de $X$ y de $Y$. ¿Por qué se parecen?
+
+```{python}
+from scipy import stats
+print(stats.binom.pmf(6, 30, 0.2), stats.expon.sf(10, scale=5))
+```
+
+## Transformada inversa (30 minutos)
+
+4. Sea $X$ con densidad $f(x)=\frac{3}{8}x^2$ en $[0,2]$. Calcula $F$, su inversa, $\mathrm{E}(X)$ y $\operatorname{Var}(X)$. Simula $10^4$ valores con la transformada inversa y compara media, varianza, histograma con densidad, y `ecdf` con $F$.
+5. Simula una variable discreta con $P(X=k)=\frac{6}{\pi^2k^2}$, $k\ge1$, con `sample` sobre $k\le10^5$ y estima $P(X\ge10)$ con su SE. Calcula el valor exacto con una suma (o con `trigamma(10)`).
+
+## Una variable sin esperanza (20 minutos)
+
+6. Simula $10^5$ valores de una Cauchy (`rcauchy`) y de una $t$ de Student con 3 grados de libertad (`rt(n, 3)`). Dibuja la media acumulada de cada una. ¿Cuál se estabiliza? ¿Tienen esperanza? ¿Y varianza?
+
+## Revisa a la IA (10 minutos)
+
+7. Un asistente calcula «la probabilidad de que una normal de media 100 y desviación 15 esté entre 85 y 115» con `pnorm(115, 100, 15) - pnorm(85, 100, 225)`. Encuentra el error, corrígelo y explica por qué el resultado erróneo no parece absurdo a primera vista.
+
+# Segunda sesión: modelos y datos
+
+## ¿Es Poisson? (40 minutos)
+
+8. Cuenta los primos en bloques de longitud $L=50$, $100$, $500$ entre $5\cdot10^5$ y $10^6$. Para cada $L$, compara la tabla de frecuencias observadas con las probabilidades de Poisson y de la binomial del modelo de Cramér (capítulo 4). Haz una tabla con media, varianza y varianza/media.
+
+```{r}
+primos <- read_csv(paste0(base, "primos_hasta_1e6.csv"), show_col_types = FALSE)$primo
+recuentos <- function(L) tabulate((primos[primos > 5e5] - 500001) %/% L + 1, nbins = 5e5 / L)
+r <- recuentos(100)
+c(media = mean(r), varianza = var(r), cociente = var(r) / mean(r))
+```
+
+9. Simula el modelo de Cramér entre $5\cdot10^5$ y $10^6$ y repite la tabla. Escribe una conclusión de tres líneas: ¿qué acierta y qué falla el modelo?
+
+## ¿Es normal? (40 minutos)
+
+10. Con los pingüinos, dibuja para cada especie y cada variable numérica el histograma con la densidad normal ajustada y un gráfico Q-Q (`stat_qq()`). ¿Qué variables parecen normales? ¿Y la masa de todos los pingüinos juntos?
+11. Con el modelo normal ajustado a la masa de los Gentoo, calcula la proporción teórica de pingüinos de más de $6000$ g y compárala con la proporción observada.
+
+## Revisa a la IA (10 minutos)
+
+12. Pide a un asistente que te diga si los huecos entre primos consecutivos siguen una distribución exponencial. Comprueba su respuesta con los datos (huecos normalizados $d_n/\log p_n$, `ecdf` y $1-e^{-x}$) y señala qué tiene de cierto y qué no.
+
+# Declaración de uso de IA
+
+Indica si has usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la has usado y **en qué parte** del trabajo. Si no, escribe «No se ha usado IA».

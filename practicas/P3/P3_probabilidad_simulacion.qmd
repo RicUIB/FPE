@@ -1,0 +1,82 @@
+---
+title: "Práctica 3: probabilidad y combinatoria por simulación"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 2 horas en el aula de ordenadores. **Entrega:** informe Quarto (`.qmd` y `.html`).
+**Material:** capítulo 2 del libro y capítulo 2 de los manuales de R y Python. **Objetivo:** calcular probabilidades con la teoría y por simulación, medir el error de la simulación y usar cada método para revisar el otro.
+
+**Norma:** `set.seed(23206)` al principio, al menos $10\,000$ repeticiones, y toda probabilidad simulada con su error estándar $\mathrm{SE}=\sqrt{\hat p(1-\hat p)/n}$.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+se <- function(p, n) sqrt(p * (1 - p) / n)
+```
+
+# Contar y simular (30 minutos)
+
+1. **Póquer.** Calcula con `choose()` la probabilidad de obtener exactamente un trío (tres cartas del mismo valor y las otras dos de valores distintos entre sí y del trío) en una mano de 5 cartas. Simula $10^5$ manos y compara. ¿Está la diferencia dentro de $2\,\mathrm{SE}$?
+
+```{r}
+mano_trio <- function() {
+  t <- table(sample(rep(1:13, 4), 5))
+  identical(sort(as.vector(t)), c(1L, 1L, 3L))
+}
+n <- 1e5
+p_sim <- mean(replicate(n, mano_trio()))
+p_teo <- 13 * choose(4, 3) * choose(12, 2) * 4^2 / choose(52, 5)
+c(simulada = p_sim, teorica = p_teo, SE = se(p_sim, n))
+```
+
+2. **Cumpleaños generalizado.** ¿Cuántas personas hacen falta para que la probabilidad de que **tres** compartan cumpleaños supere $1/2$? No hay una fórmula sencilla: estímalo por simulación para $k=50,60,\ldots,120$ y da el resultado con su SE.
+
+# Probabilidad condicionada y Bayes (30 minutos)
+
+3. **Prueba diagnóstica.** Escribe una función que simule una población de $10^5$ personas con prevalencia `prev`, sensibilidad $0{,}95$ y especificidad $0{,}90$, y devuelva la proporción de enfermos entre los positivos. Compárala con el teorema de Bayes para `prev` $=0{,}001;\ 0{,}01;\ 0{,}1$. Haz una tabla con las tres columnas: prevalencia, simulada y teórica.
+4. **Dos pruebas.** Si una persona da positivo, se le repite la prueba (independiente de la primera dado su estado). Calcula y simula $P(E\mid ++)$ con prevalencia $0{,}01$.
+
+# Independencia y primos (30 minutos)
+
+5. Lee los primos de `datos/primos_hasta_1e6.csv` y elige al azar un entero $n$ entre $1$ y $10^6$. Estima por simulación $P(n\text{ es primo})$, $P(n\text{ es primo}\mid n\text{ impar})$ y $P(n\text{ es primo}\mid n\equiv1\pmod 6)$, con su SE. Compara con los valores exactos que da el archivo. Explica por qué condicionar a «impar» duplica, aproximadamente, la probabilidad.
+6. ¿Son independientes los sucesos «$n$ es primo» y «$n$ termina en 3»? Calcula las probabilidades exactas con el archivo.
+
+```{r}
+base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+primos <- read_csv(paste0(base, "primos_hasta_1e6.csv"), show_col_types = FALSE)$primo
+es_primo <- logical(1e6); es_primo[primos] <- TRUE
+n <- sample(1e6, 1e5, replace = TRUE)
+mean(es_primo[n]); mean(es_primo[n[n %% 2 == 1]])
+```
+
+# Sucesos infinitos (15 minutos)
+
+7. Simula $10^5$ lanzamientos de una moneda y cuenta las rachas de al menos $10$ caras seguidas (usa `rle()`). Repite con $10^6$. ¿Cómo crece el número de rachas? Relaciónalo con el lema de Borel–Cantelli del capítulo 2.
+
+# Revisa a la IA (15 minutos)
+
+8. Un asistente propone este código para la probabilidad de sacar al menos un seis en cuatro lanzamientos y concluye que vale $2/3$:
+
+```{r}
+mean(replicate(1e4, sum(sample(1:6, 4, replace = TRUE) == 6) == 1))
+```
+
+   ¿Qué calcula realmente el código? ¿De dónde sale el $2/3$? Calcula el valor correcto de tres formas: complementario, binomial y simulación corregida.
+9. Pide a un asistente de IA la probabilidad del problema 2 (tres cumpleaños) y compara su respuesta con tu simulación.
+
+# Declaración de uso de IA
+
+Indica si has usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la has usado y **en qué parte** del trabajo. Si no, escribe «No se ha usado IA».

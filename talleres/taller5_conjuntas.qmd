@@ -1,0 +1,37 @@
+---
+title: "Taller 5: dependencia, covarianza y causalidad"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+  pdf:
+    toc: false
+    include-in-header: ../_unicode_latex.tex
+bibliography: ../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 50 minutos, en grupos de dos o tres. **Entrega:** el `.qmd` compilado al final de la sesión.
+**Material:** capítulo 5. **Objetivo:** calcular con tablas conjuntas, distinguir incorrelación de independencia y construir con simulación ejemplos que separen correlación y causalidad.
+
+## Parte 1. Tablas conjuntas (15 minutos)
+
+1. Un equipo tiene $X$ fallos de hardware e $Y$ de software al día con la tabla del capítulo 5 [@alberich_mat3, tema 4]: filas $x=0$: $(0{,}35;0{,}15;0{,}05)$, $x=1$: $(0{,}15;0{,}20;0{,}10)$ para $y=0,1,2$. Calculad las marginales, $P(Y\ge1\mid X=1)$, $P(Y\ge1\mid X=0)$, la covarianza y la correlación. Interpretad.
+2. Modificad la tabla (manteniendo las marginales) para que $X$ e $Y$ sean independientes.
+
+## Parte 2. Incorrelación sin independencia (15 minutos)
+
+3. Construid una tabla conjunta $3\times3$ con $\operatorname{Cov}(X,Y)=0$ en la que $X$ e $Y$ no sean independientes. Comprobadlo con R.
+4. Simulad $X$ uniforme en $[-1,1]$ e $Y=X^2+\varepsilon$ con $\varepsilon\sim N(0;0{,}1)$. Calculad la correlación, y la correlación entre $|X|$ e $Y$. ¿Qué os dice?
+
+## Parte 3. Confusión (20 minutos)
+
+5. Simulad $1000$ días con una temperatura $T\sim N(22,6)$, unas ventas de helados $H=50+5T+\text{ruido}$ y unos baños en el mar $B=10+3T+\text{ruido}$, con ruidos independientes. Calculad $\rho(H,B)$. Después calculad la correlación de $H$ y $B$ **dentro** de los días con $T$ entre 20 y 22. ¿Qué ha pasado?
+6. **Revisa a la IA.** Pedid a un asistente que explique por qué los helados y los ahogamientos están correlacionados. Evaluad su respuesta con vuestra simulación.
+
+## Declaración de uso de IA
+
+Indicad si habéis usado alguna herramienta de IA en este taller. Si es así: **herramienta y versión**, **para qué** la habéis usado y **en qué parte** del trabajo. Si no, escribid «No se ha usado IA».

@@ -1,0 +1,94 @@
+---
+title: "Proyecto guiado: de los datos a la inferencia"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../_unicode_latex.tex
+bibliography: ../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Peso:** 10 % de la nota final (guía docente). **Grupos:** de dos o tres personas. **Formato:** informe Quarto reproducible (`.qmd` + `.html`), con los datos o el código para obtenerlos.
+**Resultados de aprendizaje:** RA12, RA57, RA58, RA61, RA62, RA63 y RA64: análisis descriptivo, simulación de modelos probabilísticos, visualización, estimadores, intervalos de confianza y contrastes básicos con R.
+
+# La idea
+
+Cada grupo elige **un conjunto de datos** y **una pregunta**, y la trabaja durante el semestre en tres etapas, con comentarios del profesor después de cada una. Al final, el informe debe contar una historia completa: qué se pregunta, qué dicen los datos, qué modelo probabilístico los describe (y dónde falla) y qué se puede afirmar sobre la población con su incertidumbre.
+
+Como en toda la asignatura, el informe debe **comprobar cada resultado de dos maneras** (teoría y simulación, R y Python, fórmula y función de R) y debe incluir al menos un apartado de **«revisa a la IA»**: una pregunta del proyecto que habéis planteado a un asistente, su respuesta y vuestra evaluación razonada.
+
+# Datos
+
+Podéis elegir:
+
+- uno de los conjuntos de `datos/` del repositorio (primos, pingüinos), con una pregunta propia;
+- un conjunto público con licencia que permita usarlo (por ejemplo, de los paquetes de R `palmerpenguins`, `gapminder` o `nycflights13`, del portal de datos abiertos del Govern de les Illes Balears o del INE), citado con su origen y licencia;
+- datos generados por vosotros (una encuesta anónima a compañeros, mediciones, un experimento con dados o monedas).
+
+**No se pueden usar datos personales identificables** ni datos de estudiantes. Si dudáis, preguntad antes.
+
+Ejemplos de preguntas: ¿se reparten los últimos dígitos de los primos de forma uniforme y sin memoria? ¿Difieren las especies de pingüinos en masa, y cuánto? ¿Siguen los retrasos de los vuelos un modelo exponencial? ¿Cuántos lanzamientos hacen falta para notar que un dado está trucado?
+
+# Etapas
+
+## Etapa 1 (semana 4): datos y pregunta
+
+Una página con: el conjunto de datos (origen, licencia, número de individuos y variables), la pregunta, por qué es interesante y un primer análisis descriptivo (tabla de las variables, dos gráficos). El profesor devuelve comentarios en una semana.
+
+## Etapa 2 (semana 11): descripción y modelo
+
+- Análisis descriptivo completo (capítulo 1): tablas, medidas, gráficos, relaciones entre variables.
+- Un **modelo probabilístico** para alguna variable (capítulos 3–5): por qué ese modelo (el mecanismo), estimación de sus parámetros, comparación gráfica y numérica con los datos (frecuencias frente a probabilidades, `ecdf` frente a $F$, gráfico Q-Q).
+- Una **simulación** del modelo que reproduzca los datos, y una discusión de lo que acierta y lo que no.
+
+## Etapa 3 (semana 15): inferencia e informe final
+
+- Al menos **un intervalo de confianza** y **un contraste**, con los cinco pasos y la regla del p-valor de la asignatura (capítulo 7), interpretados en el contexto de la pregunta.
+- Una **comprobación por simulación** del método usado: cobertura del intervalo o distribución del p-valor con datos simulados del modelo.
+- Conclusiones, limitaciones (¿son los datos una muestra aleatoria? ¿de qué población?) y la declaración de uso de IA.
+- Extensión orientativa: entre 6 y 10 páginas de HTML, sin contar el código.
+
+# Criterios de evaluación
+
+| Criterio | Peso |
+|---|---|
+| Pregunta clara y datos adecuados, citados con su licencia | 10 % |
+| Análisis descriptivo y visualización | 20 % |
+| Modelo probabilístico: elección justificada y comprobación con los datos y con simulación | 25 % |
+| Inferencia: intervalos y contrastes correctos y bien interpretados | 25 % |
+| Reproducibilidad (compila sin errores, semilla fija, código legible) y apartado «revisa a la IA» | 10 % |
+| Redacción, conclusiones y limitaciones | 10 % |
+
+Las tres etapas se entregan; la nota es la del informe final, teniendo en cuenta cómo se han incorporado los comentarios de las etapas 1 y 2.
+
+# Plantilla
+
+````markdown
+---
+title: "Título del proyecto"
+author: "Nombres del grupo"
+format: html
+lang: es
+---
+
+## La pregunta
+## Los datos            <!-- origen, licencia, variables -->
+## Descripción          <!-- capítulo 1 -->
+## Un modelo            <!-- capítulos 3–5; simulación -->
+## Inferencia           <!-- capítulo 7: intervalo, contraste, comprobación -->
+## Revisa a la IA
+## Conclusiones y limitaciones
+## Declaración de uso de IA
+````
+
+# Declaración de uso de IA
+
+Según la opción 2 de la guía docente, el informe final acaba con la declaración de uso de IA: **herramienta y versión**, **para qué** se ha usado y **en qué parte** del trabajo. Todo uso de la IA debe quedar declarado.

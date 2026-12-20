@@ -1,0 +1,56 @@
+---
+title: "Práctica 5: variables conjuntas, covarianza y correlación"
+subtitle: "23206 Fundamentos de la Probabilidad y de la Estadística · UIB · 2026-27"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+  pdf:
+    toc: false
+    number-sections: true
+    include-in-header: ../../_unicode_latex.tex
+bibliography: ../../references.bib
+execute:
+  echo: true
+  eval: false
+---
+
+**Duración:** 2 horas. **Entrega:** informe Quarto. **Material:** capítulo 5 del libro y de los manuales.
+**Objetivo:** pasar de una tabla conjunta a marginales, covarianza y correlación; comprobarlo por simulación; y aprender a leer (y a desconfiar de) un coeficiente de correlación.
+
+```{r}
+library(tidyverse)
+set.seed(23206)
+base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
+ping <- read_csv(paste0(base, "pinguinos_palmer.csv"), show_col_types = FALSE)
+```
+
+# De la tabla conjunta a la correlación (30 minutos)
+
+1. Lanzamos dos dados; sean $X$ el máximo, $Y$ el mínimo y $S$ la suma. Construye con `expand_grid` la tabla conjunta de $(X,Y)$, sus marginales, $\operatorname{Cov}(X,Y)$ y $\rho(X,Y)$ exactas.
+2. Simula $10^5$ lanzamientos y compara la covarianza y la correlación simuladas con las exactas.
+3. Comprueba numéricamente que $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)$. ¿Por qué $\operatorname{Var}(X+Y)=\operatorname{Var}(S)$?
+
+# Normal bivariante (25 minutos)
+
+4. Escribe una función `normbiv(n, rho)` que simule una normal bivariante estándar con correlación `rho` a partir de dos normales independientes. Dibuja nubes de 500 puntos para $\rho=-0{,}9;\ -0{,}5;\ 0;\ 0{,}5;\ 0{,}9$ con `facet_wrap`.
+5. Para $\rho=0{,}6$, calcula la recta de regresión de $Y$ sobre $X$ con `lm(y ~ x)` y comprueba que la pendiente está cerca de $\rho$ y que $R^2$ está cerca de $\rho^2$.
+
+# Cuatro relaciones con la misma correlación (25 minutos)
+
+6. Construye cuatro conjuntos de datos simulados con correlación cercana a $0{,}7$: lineal con ruido, curva, dos grupos y unos pocos atípicos (ver el capítulo 5). Dibújalos con `facet_wrap`. Escribe una frase para cada uno sobre lo que el coeficiente no cuenta.
+7. Busca en internet el «cuarteto de Anscombe» (está en R como `anscombe`) y comprueba que las cuatro parejas tienen la misma media, varianza, correlación y recta de regresión. Cita la fuente [@anscombe1973].
+
+# Correlación y confusión con datos reales (30 minutos)
+
+8. Con los pingüinos, calcula la correlación entre longitud y profundidad del pico en total y por especie. Haz el gráfico con una recta global y una por especie. Explica el cambio de signo.
+9. Calcula la matriz de correlaciones de las cuatro variables numéricas en total y para cada especie (`group_by` + `summarise` o `split` + `cor`). ¿Qué pares tienen correlación muy distinta según se separe o no por especie?
+
+# Revisa a la IA (10 minutos)
+
+10. Un asistente concluye de la correlación negativa global entre longitud y profundidad del pico que «los pingüinos con el pico más largo lo tienen menos profundo, por una restricción biológica». Redacta una respuesta de cinco líneas que corrija la conclusión con tus resultados.
+
+# Declaración de uso de IA
+
+Indica si has usado alguna herramienta de IA en esta práctica. Si es así: **herramienta y versión**, **para qué** la has usado y **en qué parte** del trabajo. Si no, escribe «No se ha usado IA».
