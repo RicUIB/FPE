@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Cierre: introducción a la inferencia estadística – Fundamentos de la Probabilidad y de la Estadística (23206)</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./material.html" rel="next">
+<link href="./06_simulacion_montecarlo_resultados_limite.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2e4c97a43803ed481078bdef9528fe0e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Sin resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./07_inferencia_basica.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+  <div id="quarto-announcement" data-announcement-id="6e70a2aa4b71cba32d0e5ba17bc72ddd" class="alert alert-warning hidden"><i class="bi bi-exclamation-triangle-fill quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p>🚧 Libro en construcción: apuntes de Fundamentos de la Probabilidad y de la Estadística (23206, UIB), curso 2026-27. El contenido cambia cada semana y puede contener errores.</p>
+</div></div>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Fundamentos de la Probabilidad y de la Estadística (23206)</a> 
+        <div class="sidebar-tools-main">
+    <a href="./Fundamentos-de-la-Probabilidad-y-de-la-Estadística--23206-.pdf" title="Descargar PDF" class="quarto-navigation-tool px-1" aria-label="Descargar PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_datos_descriptiva_visualizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Datos, estadística descriptiva y visualización</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_experimentos_aleatorios_probabilidad.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Experimentos aleatorios y probabilidad elemental</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_variables_aleatorias_distribuciones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables aleatorias y distribuciones</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_modelos_probabilisticos_basicos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Modelos probabilísticos básicos</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_variables_conjuntas_correlacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Variables aleatorias conjuntas, dependencia y correlación</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_simulacion_montecarlo_resultados_limite.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Simulación, Monte Carlo e introducción a resultados límite</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07_inferencia_basica.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./material.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Material del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referencias</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#el-problema-de-la-inferencia" id="toc-el-problema-de-la-inferencia" class="nav-link active" data-scroll-target="#el-problema-de-la-inferencia"><span class="header-section-number">7.1</span> El problema de la inferencia</a></li>
+  <li><a href="#estimadores-puntuales" id="toc-estimadores-puntuales" class="nav-link" data-scroll-target="#estimadores-puntuales"><span class="header-section-number">7.2</span> Estimadores puntuales</a></li>
+  <li><a href="#intervalos-de-confianza" id="toc-intervalos-de-confianza" class="nav-link" data-scroll-target="#intervalos-de-confianza"><span class="header-section-number">7.3</span> Intervalos de confianza</a>
+  <ul class="collapse">
+  <li><a href="#intervalo-para-la-media" id="toc-intervalo-para-la-media" class="nav-link" data-scroll-target="#intervalo-para-la-media"><span class="header-section-number">7.3.1</span> Intervalo para la media</a></li>
+  <li><a href="#intervalo-para-una-proporción" id="toc-intervalo-para-una-proporción" class="nav-link" data-scroll-target="#intervalo-para-una-proporción"><span class="header-section-number">7.3.2</span> Intervalo para una proporción</a></li>
+  <li><a href="#tamaño-de-la-muestra" id="toc-tamaño-de-la-muestra" class="nav-link" data-scroll-target="#tamaño-de-la-muestra"><span class="header-section-number">7.3.3</span> Tamaño de la muestra</a></li>
+  </ul></li>
+  <li><a href="#contrastes-de-hipótesis" id="toc-contrastes-de-hipótesis" class="nav-link" data-scroll-target="#contrastes-de-hipótesis"><span class="header-section-number">7.4</span> Contrastes de hipótesis</a>
+  <ul class="collapse">
+  <li><a href="#el-p-valor-y-la-regla-de-decisión-de-la-asignatura" id="toc-el-p-valor-y-la-regla-de-decisión-de-la-asignatura" class="nav-link" data-scroll-target="#el-p-valor-y-la-regla-de-decisión-de-la-asignatura"><span class="header-section-number">7.4.1</span> El p-valor y la regla de decisión de la asignatura</a></li>
+  <li><a href="#contraste-para-una-media" id="toc-contraste-para-una-media" class="nav-link" data-scroll-target="#contraste-para-una-media"><span class="header-section-number">7.4.2</span> Contraste para una media</a></li>
+  <li><a href="#contraste-para-una-proporción" id="toc-contraste-para-una-proporción" class="nav-link" data-scroll-target="#contraste-para-una-proporción"><span class="header-section-number">7.4.3</span> Contraste para una proporción</a></li>
+  <li><a href="#dos-muestras-independientes" id="toc-dos-muestras-independientes" class="nav-link" data-scroll-target="#dos-muestras-independientes"><span class="header-section-number">7.4.4</span> Dos muestras independientes</a></li>
+  <li><a href="#comprobar-un-contraste-con-una-simulación" id="toc-comprobar-un-contraste-con-una-simulación" class="nav-link" data-scroll-target="#comprobar-un-contraste-con-una-simulación"><span class="header-section-number">7.4.5</span> Comprobar un contraste con una simulación</a></li>
+  </ul></li>
+  <li><a href="#práctica-de-r-asociada" id="toc-práctica-de-r-asociada" class="nav-link" data-scroll-target="#práctica-de-r-asociada"><span class="header-section-number">7.5</span> Práctica de R asociada</a></li>
+  <li><a href="#ejercicios-del-capítulo" id="toc-ejercicios-del-capítulo" class="nav-link" data-scroll-target="#ejercicios-del-capítulo"><span class="header-section-number">7.6</span> Ejercicios del capítulo</a></li>
+  <li><a href="#bibliografía-del-capítulo" id="toc-bibliografía-del-capítulo" class="nav-link" data-scroll-target="#bibliografía-del-capítulo"><span class="header-section-number">7.7</span> Bibliografía del capítulo</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Fuente principal: libro de MAT3 del profesor, parte 2: temas 2 (estimación puntual), 3 (intervalos de confianza), 4.1 y 4.2 (contrastes de una y dos muestras). https://ricuib.github.io/notas_clase_probabilidad/ -->
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Por qué este capítulo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La guía docente evalúa en el examen final y en el proyecto los resultados de aprendizaje sobre estimadores, intervalos de confianza y contrastes de hipótesis (RA63 y RA64). Este capítulo de cierre da lo imprescindible para ello, a partir de las ideas del capítulo 6. El desarrollo completo se hará en las asignaturas de Estadística del grado.</p>
+</div>
+</div>
+<p>En el capítulo 6 vimos que una muestra aleatoria simple y una simulación son el mismo objeto matemático, y que la media muestral se acerca a la media de la población con un error típico de <span class="math inline">\(\sigma/\sqrt n\)</span>, aproximadamente normal. La <strong>inferencia estadística</strong> usa esos resultados en sentido inverso: a partir de <strong>una</strong> muestra, decir algo sobre la población, <strong>cuantificando la incertidumbre</strong>.</p>
+<p>Seguimos <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026, pt. 2</a>, temas 2, 3, 4.1 y 4.2)</span>, en una versión más breve y con la misma regla de decisión. Las probabilidades, cuantiles y p-valores se calculan siempre con R (o Python), nunca con tablas.</p>
+<section id="el-problema-de-la-inferencia" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="el-problema-de-la-inferencia"><span class="header-section-number">7.1</span> El problema de la inferencia</h2>
+<p>Tenemos una variable <span class="math inline">\(X\)</span> cuya distribución depende de un <strong>parámetro</strong> <span class="math inline">\(\theta\)</span> desconocido (la media <span class="math inline">\(\mu\)</span> de una población, la proporción <span class="math inline">\(p\)</span> de un suceso, la diferencia entre dos medias…) y observamos una muestra aleatoria simple <span class="math inline">\(X_1,\ldots,X_n\)</span> de <span class="math inline">\(X\)</span> (<a href="06_simulacion_montecarlo_resultados_limite.html#def-muestra-aleatoria" class="quarto-xref">Definición&nbsp;<span>6.2</span></a>). Hay tres preguntas básicas:</p>
+<ol type="1">
+<li><strong>Estimación puntual</strong>: ¿cuál es el valor más razonable de <span class="math inline">\(\theta\)</span>?</li>
+<li><strong>Estimación por intervalos</strong>: ¿entre qué valores está <span class="math inline">\(\theta\)</span>, con una confianza dada?</li>
+<li><strong>Contraste de hipótesis</strong>: ¿son los datos compatibles con un valor concreto de <span class="math inline">\(\theta\)</span>, o con una afirmación sobre él?</li>
+</ol>
+<p>Un <strong>estadístico</strong> es cualquier función de la muestra, <span class="math inline">\(T=T(X_1,\ldots,X_n)\)</span>, que no depende de <span class="math inline">\(\theta\)</span>: la media muestral, la cuasivarianza, la proporción muestral, el máximo… Es una variable aleatoria, y su distribución (la <strong>distribución muestral</strong>) es lo que permite responder a las tres preguntas. Siguiendo el convenio de MAT3, los estadísticos se escriben en mayúsculas (<span class="math inline">\(\bar X\)</span>) y sus valores en una muestra concreta, en minúsculas (<span class="math inline">\(\bar x\)</span>).</p>
+</section>
+<section id="estimadores-puntuales" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="estimadores-puntuales"><span class="header-section-number">7.2</span> Estimadores puntuales</h2>
+<div id="def-estimador" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 7.1 (Estimador, sesgo y error estándar)</strong></span> Un <strong>estimador</strong> de <span class="math inline">\(\theta\)</span> es un estadístico <span class="math inline">\(\hat\theta\)</span> que se usa para aproximar <span class="math inline">\(\theta\)</span>. Su <strong>sesgo</strong> es <span class="math inline">\(\mathrm{E}(\hat\theta)-\theta\)</span>; si es <span class="math inline">\(0\)</span> para todo valor de <span class="math inline">\(\theta\)</span>, el estimador es <strong>insesgado</strong>. Su <strong>error estándar</strong> es <span class="math inline">\(\mathrm{SE}(\hat\theta)=\sqrt{\operatorname{Var}(\hat\theta)}\)</span>, y su <strong>error cuadrático medio</strong> es <span class="math display">\[
+\mathrm{ECM}(\hat\theta)=\mathrm{E}\big[(\hat\theta-\theta)^2\big]=\operatorname{Var}(\hat\theta)+\text{sesgo}^2 .
+\]</span></p>
+</div>
+<p>La descomposición del ECM es la identidad <span class="math inline">\(\mathrm{E}[(Y-c)^2]=\operatorname{Var}(Y)+(\mathrm{E}Y-c)^2\)</span> del capítulo 3 aplicada a <span class="math inline">\(Y=\hat\theta\)</span> y <span class="math inline">\(c=\theta\)</span>. Un buen estimador tiene sesgo pequeño <strong>y</strong> SE pequeño.</p>
+<p>Por la <a href="06_simulacion_montecarlo_resultados_limite.html#prp-media-muestral" class="quarto-xref">Proposición&nbsp;<span>6.1</span></a>, los estimadores habituales son insesgados:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parámetro</th>
+<th>Estimador</th>
+<th>Error estándar</th>
+<th>SE estimado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>media <span class="math inline">\(\mu\)</span></td>
+<td><span class="math inline">\(\bar X\)</span></td>
+<td><span class="math inline">\(\sigma/\sqrt n\)</span></td>
+<td><span class="math inline">\(S/\sqrt n\)</span></td>
+</tr>
+<tr class="even">
+<td>proporción <span class="math inline">\(p\)</span></td>
+<td><span class="math inline">\(\hat p=\frac1n\sum_iX_i\)</span> (<span class="math inline">\(X_i\)</span> Bernoulli)</td>
+<td><span class="math inline">\(\sqrt{p(1-p)/n}\)</span></td>
+<td><span class="math inline">\(\sqrt{\hat p(1-\hat p)/n}\)</span></td>
+</tr>
+<tr class="odd">
+<td>varianza <span class="math inline">\(\sigma^2\)</span></td>
+<td><span class="math inline">\(S^2\)</span> (divide por <span class="math inline">\(n-1\)</span>)</td>
+<td>depende de la distribución</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mu_1-\mu_2\)</span> (muestras independientes)</td>
+<td><span class="math inline">\(\bar X_1-\bar X_2\)</span></td>
+<td><span class="math inline">\(\sqrt{\sigma_1^2/n_1+\sigma_2^2/n_2}\)</span></td>
+<td><span class="math inline">\(\sqrt{S_1^2/n_1+S_2^2/n_2}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Además, por la ley de los grandes números (<a href="06_simulacion_montecarlo_resultados_limite.html#thm-lgn-debil" class="quarto-xref">Teorema&nbsp;<span>6.2</span></a>), <span class="math inline">\(\bar X\to\mu\)</span> y <span class="math inline">\(\hat p\to p\)</span> cuando <span class="math inline">\(n\to\infty\)</span>: son estimadores <strong>consistentes</strong>.</p>
+<p><strong>Insesgado no siempre es mejor.</strong> La varianza muestral que divide por <span class="math inline">\(n\)</span>, <span class="math inline">\(\tilde S^2=\frac{n-1}{n}S^2\)</span>, tiene sesgo <span class="math inline">\(-\sigma^2/n\)</span>, pero si la población es normal su ECM es menor que el de <span class="math inline">\(S^2\)</span>. Lo comprobamos por simulación:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span>; sigma2 <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sims <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="fl">1e5</span>, { x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="dv">2</span>); <span class="fu">c</span>(<span class="at">S2 =</span> <span class="fu">var</span>(x), <span class="at">S2n =</span> <span class="fu">var</span>(x) <span class="sc">*</span> (n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> n) })</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">media =</span> <span class="fu">rowMeans</span>(sims), <span class="at">ECM =</span> <span class="fu">rowMeans</span>((sims <span class="sc">-</span> sigma2)<span class="sc">^</span><span class="dv">2</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            S2      S2n
+media 4.004737 3.604263
+ECM   3.568398 3.046992</code></pre>
+</div>
+</div>
+</section>
+<section id="intervalos-de-confianza" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="intervalos-de-confianza"><span class="header-section-number">7.3</span> Intervalos de confianza</h2>
+<div id="def-intervalo-confianza" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 7.2 (Intervalo de confianza)</strong></span> Un <strong>intervalo de confianza</strong> de nivel <span class="math inline">\(1-\alpha\)</span> para <span class="math inline">\(\theta\)</span> es un intervalo <span class="math inline">\([L,U]\)</span>, con <span class="math inline">\(L\)</span> y <span class="math inline">\(U\)</span> estadísticos, tal que <span class="math inline">\(P(L\le\theta\le U)=1-\alpha\)</span> (o, en los intervalos aproximados, <span class="math inline">\(\approx1-\alpha\)</span>) para todo valor de <span class="math inline">\(\theta\)</span>.</p>
+</div>
+<p>La probabilidad se refiere a los extremos <span class="math inline">\(L\)</span> y <span class="math inline">\(U\)</span>, que son aleatorios, no a <span class="math inline">\(\theta\)</span>, que es fijo. Una vez calculado con los datos, el intervalo <span class="math inline">\([\ell,u]\)</span> contiene o no a <span class="math inline">\(\theta\)</span>; la «confianza» del <span class="math inline">\(95\,\%\)</span> quiere decir que el <strong>método</strong> acierta en el <span class="math inline">\(95\,\%\)</span> de las muestras. Lo vimos por simulación con los pingüinos en el capítulo 6.</p>
+<p>Todos los intervalos de este capítulo tienen la forma</p>
+<p><span class="math display">\[
+\text{estimación}\ \pm\ \text{cuantil}\times\mathrm{SE}.
+\]</span></p>
+<section id="intervalo-para-la-media" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="intervalo-para-la-media"><span class="header-section-number">7.3.1</span> Intervalo para la media</h3>
+<div id="prp-ic-media" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 7.1 (Intervalos para <span class="math inline">\(\mu\)</span>)</strong></span> &nbsp;</p>
+<ol type="a">
+<li>Si <span class="math inline">\(X\sim N(\mu,\sigma)\)</span> con <span class="math inline">\(\sigma\)</span> conocida: <span class="math inline">\(\bar X\pm z_{1-\alpha/2}\,\sigma/\sqrt n\)</span>, donde <span class="math inline">\(z_q=\Phi^{-1}(q)\)</span> (<code>qnorm(q)</code>). Es exacto.</li>
+<li>Si <span class="math inline">\(X\sim N(\mu,\sigma)\)</span> con <span class="math inline">\(\sigma\)</span> desconocida: <span class="math inline">\(\bar X\pm t_{n-1,1-\alpha/2}\,S/\sqrt n\)</span>, donde <span class="math inline">\(t_{n-1,q}\)</span> es el cuantil de la distribución <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-1\)</span> grados de libertad (<code>qt(q, n - 1)</code>). Es exacto.</li>
+<li>Si <span class="math inline">\(X\)</span> es cualquiera con varianza finita y <span class="math inline">\(n\)</span> es grande: los mismos intervalos son aproximadamente de nivel <span class="math inline">\(1-\alpha\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Justificación
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><span class="math inline">\(Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)\)</span>, porque una combinación lineal de normales independientes es normal (ampliación: se demuestra con la función característica, <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008, cap. 9</a>)</span>). Entonces <span class="math inline">\(P(-z_{1-\alpha/2}\le Z\le z_{1-\alpha/2})=1-\alpha\)</span>, y despejando <span class="math inline">\(\mu\)</span> sale el intervalo. (b) Al sustituir <span class="math inline">\(\sigma\)</span> por <span class="math inline">\(S\)</span>, el cociente <span class="math inline">\(T=\frac{\bar X-\mu}{S/\sqrt n}\)</span> ya no es normal, sino una <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-1\)</span> grados de libertad, que tiene colas más pesadas; el resultado (teorema de Fisher) se demuestra en las asignaturas de Estadística. (c) Es el teorema central del límite (<a href="06_simulacion_montecarlo_resultados_limite.html#thm-tcl" class="quarto-xref">Teorema&nbsp;<span>6.3</span></a>) junto con <span class="math inline">\(S\to\sigma\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p><strong>Ejemplo.</strong> Con los pingüinos Gentoo <span class="citation" data-cites="horst2020">(<a href="references.html#ref-horst2020" role="doc-biblioref">Horst, Hill, y Gorman 2020</a>)</span>, el intervalo del <span class="math inline">\(95\,\%\)</span> para la masa media:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ping <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/pinguinos_palmer.csv"</span>, <span class="at">na.strings =</span> <span class="st">""</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>gentoo <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(ping<span class="sc">$</span>body_mass_g[ping<span class="sc">$</span>species <span class="sc">==</span> <span class="st">"Gentoo"</span>])</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(gentoo); m <span class="ot">&lt;-</span> <span class="fu">mean</span>(gentoo); s <span class="ot">&lt;-</span> <span class="fu">sd</span>(gentoo); SE <span class="ot">&lt;-</span> s <span class="sc">/</span> <span class="fu">sqrt</span>(n)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n =</span> n, <span class="at">media =</span> m, <span class="at">SE =</span> SE)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         n      media         SE 
+ 123.00000 5076.01626   45.45463 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>m <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> SE      <span class="co"># a mano</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4986.034 5165.998</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(gentoo)<span class="sc">$</span>conf.int                    <span class="co"># con R</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 4986.034 5165.998
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+</div>
+<p>La <strong>amplitud</strong> del intervalo es <span class="math inline">\(2t_{n-1,1-\alpha/2}\,S/\sqrt n\)</span>: crece con la confianza y con la dispersión, y decrece como <span class="math inline">\(1/\sqrt n\)</span>. Para dividirla por <span class="math inline">\(2\)</span> hay que multiplicar <span class="math inline">\(n\)</span> por <span class="math inline">\(4\)</span>, el mismo ritmo del error de simulación del capítulo 6.</p>
+</section>
+<section id="intervalo-para-una-proporción" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="intervalo-para-una-proporción"><span class="header-section-number">7.3.2</span> Intervalo para una proporción</h3>
+<p>Si <span class="math inline">\(X_1,\ldots,X_n\)</span> son Bernoulli(<span class="math inline">\(p\)</span>) y <span class="math inline">\(\hat p\)</span> es la proporción muestral, hay tres intervalos habituales <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 3)</span>:</p>
+<ul>
+<li><strong>Laplace (o Wald)</strong>: <span class="math inline">\(\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}\)</span>. Es el de la fórmula general; funciona mal si <span class="math inline">\(n\)</span> es pequeño o <span class="math inline">\(\hat p\)</span> está cerca de <span class="math inline">\(0\)</span> o de <span class="math inline">\(1\)</span>.</li>
+<li><strong>Wilson</strong>: invierte la desigualdad <span class="math inline">\(|\hat p-p|\le z_{1-\alpha/2}\sqrt{p(1-p)/n}\)</span> resolviendo la ecuación de segundo grado en <span class="math inline">\(p\)</span>. Es el que da <code>prop.test()</code>.</li>
+<li><strong>Clopper–Pearson</strong> («exacto»): usa directamente la distribución binomial. Es el que da <code>binom.test()</code>; garantiza un nivel de al menos <span class="math inline">\(1-\alpha\)</span>.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>sexo <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(ping<span class="sc">$</span>sex)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sum</span>(sexo <span class="sc">==</span> <span class="st">"female"</span>); n <span class="ot">&lt;-</span> <span class="fu">length</span>(sexo); p_hat <span class="ot">&lt;-</span> x <span class="sc">/</span> n</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">Laplace =</span> p_hat <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">*</span> <span class="fu">sqrt</span>(p_hat <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat) <span class="sc">/</span> n),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>      <span class="at">Wilson =</span> <span class="fu">prop.test</span>(x, n, <span class="at">correct =</span> <span class="cn">FALSE</span>)<span class="sc">$</span>conf.int,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">Clopper_Pearson =</span> <span class="fu">binom.test</span>(x, n)<span class="sc">$</span>conf.int)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                     [,1]      [,2]
+Laplace         0.4417950 0.5491960
+Wilson          0.4421534 0.5489403
+Clopper_Pearson 0.4405416 0.5505302</code></pre>
+</div>
+</div>
+<p>Con <span class="math inline">\(n=333\)</span> y <span class="math inline">\(\hat p\approx0{,}5\)</span> los tres coinciden casi exactamente. La diferencia aparece con muestras pequeñas o proporciones extremas, y se puede medir con una simulación de la cobertura real (ejercicio 4).</p>
+</section>
+<section id="tamaño-de-la-muestra" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="tamaño-de-la-muestra"><span class="header-section-number">7.3.3</span> Tamaño de la muestra</h3>
+<p>Para estimar una proporción con un error máximo <span class="math inline">\(E\)</span> al <span class="math inline">\(95\,\%\)</span> hace falta <span class="math inline">\(1{,}96\sqrt{p(1-p)/n}\le E\)</span>. Como <span class="math inline">\(p(1-p)\le1/4\)</span> (capítulo 4), basta <span class="math display">\[
+n\ge\left(\frac{1{,}96}{2E}\right)^2,
+\]</span> que para <span class="math inline">\(E=0{,}03\)</span> da <span class="math inline">\(n\ge1068\)</span>: el tamaño habitual de las encuestas electorales.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling</span>((<span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.03</span>))<span class="sc">^</span><span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1068</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="contrastes-de-hipótesis" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="contrastes-de-hipótesis"><span class="header-section-number">7.4</span> Contrastes de hipótesis</h2>
+<p>Un <strong>contraste de hipótesis</strong> decide entre dos afirmaciones sobre <span class="math inline">\(\theta\)</span>:</p>
+<ul>
+<li>la <strong>hipótesis nula</strong> <span class="math inline">\(H_0\)</span>, la que se mantiene salvo que los datos aporten pruebas en contra (por ejemplo, <span class="math inline">\(\mu=\mu_0\)</span>, «no hay efecto», «no hay diferencia»);</li>
+<li>la <strong>hipótesis alternativa</strong> <span class="math inline">\(H_1\)</span>, la que queremos probar: bilateral (<span class="math inline">\(\mu\ne\mu_0\)</span>) o unilateral (<span class="math inline">\(\mu&gt;\mu_0\)</span> o <span class="math inline">\(\mu&lt;\mu_0\)</span>).</li>
+</ul>
+<p>Como en un juicio, en el que el acusado es inocente mientras no se demuestre lo contrario, la decisión es asimétrica: o <strong>rechazamos <span class="math inline">\(H_0\)</span></strong> porque los datos son muy improbables si fuera cierta, o <strong>no la rechazamos</strong>, lo que no significa que sea cierta, sino que los datos no bastan para descartarla. Se pueden cometer dos errores:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(H_0\)</span> cierta</th>
+<th><span class="math inline">\(H_0\)</span> falsa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rechazar <span class="math inline">\(H_0\)</span></td>
+<td>error de tipo I</td>
+<td>decisión correcta</td>
+</tr>
+<tr class="even">
+<td>No rechazar <span class="math inline">\(H_0\)</span></td>
+<td>decisión correcta</td>
+<td>error de tipo II</td>
+</tr>
+</tbody>
+</table>
+<section id="el-p-valor-y-la-regla-de-decisión-de-la-asignatura" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="el-p-valor-y-la-regla-de-decisión-de-la-asignatura"><span class="header-section-number">7.4.1</span> El p-valor y la regla de decisión de la asignatura</h3>
+<div id="def-pvalor" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 7.3 (p-valor)</strong></span> Sea <span class="math inline">\(T\)</span> un estadístico de contraste cuyos valores grandes (en valor absoluto, en el caso bilateral) indican desacuerdo con <span class="math inline">\(H_0\)</span>, y sea <span class="math inline">\(t\)</span> su valor en la muestra. El <strong>p-valor</strong> es la probabilidad, <strong>suponiendo <span class="math inline">\(H_0\)</span> cierta</strong>, de obtener un valor de <span class="math inline">\(T\)</span> al menos tan extremo como <span class="math inline">\(t\)</span>.</p>
+</div>
+<p>Un p-valor pequeño quiere decir que, si <span class="math inline">\(H_0\)</span> fuera cierta, lo que hemos observado sería muy raro. Seguimos el <strong>método de los cinco pasos</strong> de <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026, pt. 2</a>, tema 4.1)</span>:</p>
+<ol type="1">
+<li>Establecer <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span>.</li>
+<li>Elegir el estadístico de contraste.</li>
+<li>Calcular su valor con la muestra.</li>
+<li>Calcular el p-valor (con R).</li>
+<li>Decidir con la regla de la asignatura.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Regla del p-valor
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">\(p&lt;0{,}05\)</span>: se <strong>rechaza</strong> <span class="math inline">\(H_0\)</span> en favor de <span class="math inline">\(H_1\)</span>.</li>
+<li><span class="math inline">\(0{,}05\le p&lt;0{,}1\)</span>: <strong>zona de penumbra</strong>; no hay una conclusión clara y conviene ampliar el estudio (más datos).</li>
+<li><span class="math inline">\(p\ge0{,}1\)</span>: <strong>no se rechaza</strong> <span class="math inline">\(H_0\)</span>.</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Lo que el p-valor no es
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El p-valor <strong>no</strong> es la probabilidad de que <span class="math inline">\(H_0\)</span> sea cierta, ni la probabilidad de haberse equivocado. Se calcula suponiendo <span class="math inline">\(H_0\)</span> cierta: es <span class="math inline">\(P(\text{datos tan extremos}\mid H_0)\)</span>, no <span class="math inline">\(P(H_0\mid\text{datos})\)</span>. Confundirlos es el mismo error que confundir <span class="math inline">\(P(+\mid E)\)</span> con <span class="math inline">\(P(E\mid+)\)</span> en el teorema de Bayes del capítulo 2.</p>
+</div>
+</div>
+</section>
+<section id="contraste-para-una-media" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="contraste-para-una-media"><span class="header-section-number">7.4.2</span> Contraste para una media</h3>
+<p>Para <span class="math inline">\(H_0:\mu=\mu_0\)</span>, el estadístico es <span class="math inline">\(T=\frac{\bar X-\mu_0}{S/\sqrt n}\)</span>, que bajo <span class="math inline">\(H_0\)</span> es una <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-1\)</span> grados de libertad si la población es normal, y aproximadamente <span class="math inline">\(N(0,1)\)</span> si <span class="math inline">\(n\)</span> es grande (con <span class="math inline">\(\sigma\)</span> conocida se usa <span class="math inline">\(Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\)</span>, exactamente normal).</p>
+<p><strong>Ejemplo (los routers).</strong> La vida de un router es aproximadamente normal con <span class="math inline">\(\sigma=0{,}89\)</span> años; una muestra de <span class="math inline">\(100\)</span> aparatos da una vida media de <span class="math inline">\(7{,}18\)</span> años. ¿Es la vida media superior a <span class="math inline">\(7\)</span> años? <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 4.1)</span></p>
+<ol type="1">
+<li><span class="math inline">\(H_0:\mu=7\)</span>, <span class="math inline">\(H_1:\mu&gt;7\)</span>.</li>
+<li><span class="math inline">\(Z=\frac{\bar X-7}{0{,}89/\sqrt{100}}\)</span>, normal estándar bajo <span class="math inline">\(H_0\)</span>.</li>
+<li><span class="math inline">\(z=\frac{7{,}18-7}{0{,}089}\approx2{,}02\)</span>.</li>
+<li><span class="math inline">\(p=P(Z\ge2{,}02)\)</span>:</li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (<span class="fl">7.18</span> <span class="sc">-</span> <span class="dv">7</span>) <span class="sc">/</span> (<span class="fl">0.89</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">100</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">z =</span> z, <span class="at">p_valor =</span> <span class="fu">pnorm</span>(z, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         z    p_valor 
+2.02247191 0.02156381 </code></pre>
+</div>
+</div>
+<ol start="5" type="1">
+<li><span class="math inline">\(p\approx0{,}022&lt;0{,}05\)</span>: rechazamos <span class="math inline">\(H_0\)</span>; hay evidencia de que la vida media supera los <span class="math inline">\(7\)</span> años.</li>
+</ol>
+<p><strong>Ejemplo (pingüinos).</strong> ¿Es la masa media de los Gentoo de <span class="math inline">\(5000\)</span> g?</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(gentoo, <span class="at">mu =</span> <span class="dv">5000</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One Sample t-test
+
+data:  gentoo
+t = 1.6724, df = 122, p-value = 0.09702
+alternative hypothesis: true mean is not equal to 5000
+95 percent confidence interval:
+ 4986.034 5165.998
+sample estimates:
+mean of x 
+ 5076.016 </code></pre>
+</div>
+</div>
+<p>El p-valor es <span class="math inline">\(0{,}097\)</span>: <strong>zona de penumbra</strong>. Con estos <span class="math inline">\(123\)</span> pingüinos no hay una conclusión clara, y la regla recomienda ampliar el estudio. Fíjate en que el intervalo del <span class="math inline">\(95\,\%\)</span> contiene a <span class="math inline">\(5000\)</span>, pero por poco.</p>
+<p><strong>Intervalos y contrastes.</strong> Un contraste bilateral de nivel <span class="math inline">\(\alpha\)</span> rechaza <span class="math inline">\(H_0:\mu=\mu_0\)</span> exactamente cuando <span class="math inline">\(\mu_0\)</span> queda fuera del intervalo de confianza de nivel <span class="math inline">\(1-\alpha\)</span>. El intervalo da más información: todos los valores de <span class="math inline">\(\mu\)</span> compatibles con los datos.</p>
+</section>
+<section id="contraste-para-una-proporción" class="level3" data-number="7.4.3">
+<h3 data-number="7.4.3" class="anchored" data-anchor-id="contraste-para-una-proporción"><span class="header-section-number">7.4.3</span> Contraste para una proporción</h3>
+<p>Para <span class="math inline">\(H_0:p=p_0\)</span> se usa el número de éxitos <span class="math inline">\(X\)</span>, que bajo <span class="math inline">\(H_0\)</span> es binomial <span class="math inline">\(\mathrm{B}(n,p_0)\)</span>. El p-valor se calcula con la binomial (<code>binom.test</code>) o, si <span class="math inline">\(n\)</span> es grande, con la aproximación normal (<code>prop.test</code>).</p>
+<p><strong>Ejemplo (el sesgo de Chebyshev).</strong> Todo primo impar es de la forma <span class="math inline">\(4k+1\)</span> o <span class="math inline">\(4k+3\)</span>. Chebyshev observó en 1853 que los de la forma <span class="math inline">\(4k+3\)</span> parecen ir siempre por delante; hoy se sabe que van por delante «la mayor parte del tiempo», en un sentido preciso que depende de la hipótesis de Riemann generalizada <span class="citation" data-cites="rubinstein1994">(<a href="references.html#ref-rubinstein1994" role="doc-biblioref">Rubinstein y Sarnak 1994</a>)</span>. ¿Lo detecta un contraste con los primos hasta <span class="math inline">\(10^6\)</span>?</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>primos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/primos_hasta_1e6.csv"</span>)<span class="sc">$</span>primo</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>impares <span class="ot">&lt;-</span> primos[primos <span class="sc">&gt;</span> <span class="dv">2</span>]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sum</span>(impares <span class="sc">%%</span> <span class="dv">4</span> <span class="sc">==</span> <span class="dv">1</span>); n <span class="ot">&lt;-</span> <span class="fu">length</span>(impares)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">forma_4k1 =</span> x, <span class="at">forma_4k3 =</span> n <span class="sc">-</span> x)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>forma_4k1 forma_4k3 
+    39175     39322 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">binom.test</span>(x, n, <span class="at">p =</span> <span class="fl">0.5</span>)<span class="sc">$</span>p.value</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.602293</code></pre>
+</div>
+</div>
+<p>Hay más primos de la forma <span class="math inline">\(4k+3\)</span>, pero el p-valor es <span class="math inline">\(0{,}60\)</span>: <strong>no se rechaza</strong> <span class="math inline">\(p=1/2\)</span>. El sesgo existe, pero es demasiado pequeño para que un contraste lo detecte con estos datos. «No rechazar» no es «demostrar que no hay efecto». El ejemplo tiene además una trampa: los primos no son una muestra aleatoria de nada, así que el contraste solo mide si la diferencia observada es mayor que la que produciría el azar en <span class="math inline">\(78\,497\)</span> monedas equilibradas (ejercicio 9).</p>
+</section>
+<section id="dos-muestras-independientes" class="level3" data-number="7.4.4">
+<h3 data-number="7.4.4" class="anchored" data-anchor-id="dos-muestras-independientes"><span class="header-section-number">7.4.4</span> Dos muestras independientes</h3>
+<p>Para comparar las medias de dos poblaciones con muestras independientes, el estadístico es <span class="math display">\[
+T=\frac{\bar X_1-\bar X_2}{\sqrt{S_1^2/n_1+S_2^2/n_2}},
+\]</span> aproximadamente <span class="math inline">\(t\)</span> de Student bajo <span class="math inline">\(H_0:\mu_1=\mu_2\)</span> (<strong>contraste de Welch</strong>, el que hace <code>t.test()</code> por defecto). Para dos proporciones se usa <code>prop.test()</code> o, con muestras pequeñas, el test exacto de Fisher (<code>fisher.test()</code>) <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 4.2)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>adelie <span class="ot">&lt;-</span> ping[ping<span class="sc">$</span>species <span class="sc">==</span> <span class="st">"Adelie"</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(ping<span class="sc">$</span>sex), ]</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(body_mass_g <span class="sc">~</span> sex, <span class="at">data =</span> adelie)<span class="sc">$</span>p.value</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6.40232e-26</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(body_mass_g <span class="sc">~</span> sex, <span class="at">data =</span> adelie)<span class="sc">$</span>conf.int</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -776.3012 -573.0139
+attr(,"conf.level")
+[1] 0.95</code></pre>
+</div>
+</div>
+<p>El p-valor es prácticamente <span class="math inline">\(0\)</span>: los machos Adelie pesan más que las hembras. El intervalo, que es para la diferencia «hembras menos machos», dice cuánto: los machos pesan entre unos <span class="math inline">\(570\)</span> y <span class="math inline">\(780\)</span> g más.</p>
+</section>
+<section id="comprobar-un-contraste-con-una-simulación" class="level3" data-number="7.4.5">
+<h3 data-number="7.4.5" class="anchored" data-anchor-id="comprobar-un-contraste-con-una-simulación"><span class="header-section-number">7.4.5</span> Comprobar un contraste con una simulación</h3>
+<p>Si <span class="math inline">\(H_0\)</span> es cierta, el p-valor de un contraste correcto es <strong>uniforme</strong> en <span class="math inline">\((0,1)\)</span>, y por tanto se rechaza (por error) el <span class="math inline">\(5\,\%\)</span> de las veces. Es una forma de comprobar si un procedimiento, propio o propuesto por una IA, hace lo que dice:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>)) {</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  pv <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="fl">1e4</span>, <span class="fu">t.test</span>(<span class="fu">rexp</span>(n), <span class="at">mu =</span> <span class="dv">1</span>)<span class="sc">$</span>p.value)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(pv, <span class="at">breaks =</span> <span class="dv">20</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, n, <span class="st">": P(p &lt; 0,05) = "</span>, <span class="fu">mean</span>(pv <span class="sc">&lt;</span> <span class="fl">0.05</span>)),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"p-valor"</span>, <span class="at">col =</span> <span class="st">"grey85"</span>, <span class="at">border =</span> <span class="st">"white"</span>)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="07_inferencia_basica_files/figure-html/cap7-uniforme-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>p-valores de 10 000 contrastes t con H0 cierta (datos exponenciales, n = 10 a la izquierda y n = 100 a la derecha).</figcaption>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Con datos exponenciales y <span class="math inline">\(n=10\)</span>, el contraste <span class="math inline">\(t\)</span> rechaza <span class="math inline">\(H_0\)</span> más del <span class="math inline">\(5\,\%\)</span> de las veces: la hipótesis de normalidad importa con muestras pequeñas. Con <span class="math inline">\(n=100\)</span> el teorema central del límite lo corrige en buena parte, aunque todavía rechaza algo más del <span class="math inline">\(5\,\%\)</span>. El mismo experimento en Python, de forma independiente:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">23206</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> n <span class="kw">in</span> (<span class="dv">10</span>, <span class="dv">100</span>):</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    pv <span class="op">=</span> np.array([stats.ttest_1samp(rng.exponential(<span class="dv">1</span>, n), <span class="dv">1</span>).pvalue <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10_000</span>)])</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(n, np.mean(pv <span class="op">&lt;</span> <span class="fl">0.05</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>10 0.0974
+100 0.0614</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="práctica-de-r-asociada" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="práctica-de-r-asociada"><span class="header-section-number">7.5</span> Práctica de R asociada</h2>
+<p>La práctica P7 trabaja estimadores, intervalos y contrastes con datos reales. Las herramientas están en el capítulo 7 de los manuales de <a href="https://ricuib.github.io/FPE/manual-r/07_inferencia.html">R</a> y de <a href="https://ricuib.github.io/FPE/manual-python/07_inferencia.html">Python</a>.</p>
+</section>
+<section id="ejercicios-del-capítulo" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="ejercicios-del-capítulo"><span class="header-section-number">7.6</span> Ejercicios del capítulo</h2>
+<ol type="1">
+<li>Demuestra que <span class="math inline">\(\mathrm{ECM}(\hat\theta)=\operatorname{Var}(\hat\theta)+\text{sesgo}^2\)</span>. Calcula el sesgo y el ECM de <span class="math inline">\(\tilde S^2\)</span> y de <span class="math inline">\(S^2\)</span> para una población normal, sabiendo que <span class="math inline">\(\operatorname{Var}(S^2)=2\sigma^4/(n-1)\)</span>.</li>
+<li>Calcula el intervalo del <span class="math inline">\(95\,\%\)</span> para la masa media de cada especie de pingüino. ¿Se solapan? ¿Qué puedes concluir?</li>
+<li>Con <span class="math inline">\(\sigma=0{,}89\)</span> (routers), ¿qué tamaño de muestra hace falta para estimar la vida media con un error máximo de <span class="math inline">\(0{,}1\)</span> años al <span class="math inline">\(95\,\%\)</span>?</li>
+<li>(★) Simula la cobertura real de los intervalos de Laplace, Wilson y Clopper–Pearson para <span class="math inline">\(p=0{,}05\)</span> y <span class="math inline">\(n=20,50,200\)</span>. ¿Cuál recomendarías?</li>
+<li>Una moneda da <span class="math inline">\(60\)</span> caras en <span class="math inline">\(100\)</span> lanzamientos. Contrasta si es equilibrada con <code>binom.test</code> y con <code>prop.test</code>, y aplica la regla de la asignatura. ¿Y si hubiera dado <span class="math inline">\(58\)</span>?</li>
+<li>Contrasta si la longitud media de la aleta de los Chinstrap y de los Adelie es la misma.</li>
+<li>(★) Demuestra que, si el estadístico <span class="math inline">\(T\)</span> tiene función de distribución continua <span class="math inline">\(F\)</span> bajo <span class="math inline">\(H_0\)</span>, el p-valor unilateral <span class="math inline">\(1-F(T)\)</span> es uniforme en <span class="math inline">\((0,1)\)</span> bajo <span class="math inline">\(H_0\)</span> (usa la transformada inversa del capítulo 3).</li>
+<li><strong>Revisa a la IA.</strong> Un asistente concluye: «El p-valor es <span class="math inline">\(0{,}07\)</span>, así que <span class="math inline">\(H_0\)</span> es cierta con probabilidad <span class="math inline">\(0{,}93\)</span> y la aceptamos». Encuentra los dos errores y di qué recomienda la regla de la asignatura.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente usa el contraste del sesgo de Chebyshev para afirmar que «está demostrado que los primos de la forma <span class="math inline">\(4k+1\)</span> y <span class="math inline">\(4k+3\)</span> aparecen con la misma frecuencia». Explica por qué la conclusión es incorrecta por dos motivos distintos.</li>
+<li><strong>Revisa a la IA.</strong> Pide a un asistente un intervalo de confianza del <span class="math inline">\(95\,\%\)</span> para la masa media de los Gentoo. Compara su resultado con <code>t.test()</code> y comprueba si ha usado <code>qnorm</code> o <code>qt</code>, y si ha dividido la varianza por <span class="math inline">\(n\)</span> o por <span class="math inline">\(n-1\)</span>. Declara el uso de la IA.</li>
+</ol>
+</section>
+<section id="bibliografía-del-capítulo" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">7.7</span> Bibliografía del capítulo</h2>
+<p>Este capítulo resume <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026</a>)</span> (parte 2, temas 2, 3, 4.1 y 4.2), de donde procede el ejemplo de los routers y el método de los cinco pasos. Para una introducción con muchos ejemplos de datos, <span class="citation" data-cites="diez2019">Diez, Çetinkaya-Rundel, y Barr (<a href="references.html#ref-diez2019" role="doc-biblioref">2019</a>, caps. 5–7)</span>. El sesgo de Chebyshev, <span class="citation" data-cites="rubinstein1994">Rubinstein y Sarnak (<a href="references.html#ref-rubinstein1994" role="doc-biblioref">1994</a>)</span>. Los datos de pingüinos son de <span class="citation" data-cites="horst2020">Horst, Hill, y Gorman (<a href="references.html#ref-horst2020" role="doc-biblioref">2020</a>)</span>.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-alberich_mat3" class="csl-entry" role="listitem">
+Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica (<span>MAT3</span>)»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
+</div>
+<div id="ref-diez2019" class="csl-entry" role="listitem">
+Diez, David M., Mine Çetinkaya-Rundel, y Christopher D. Barr. 2019. <em><span>OpenIntro</span> Statistics</em>. 4.ª ed. OpenIntro. <a href="https://www.openintro.org/book/os/">https://www.openintro.org/book/os/</a>.
+</div>
+<div id="ref-garcianogales2008" class="csl-entry" role="listitem">
+García Nogales, Agustín. 2008. <em>Teor<span>í</span>as de la medida y de la probabilidad</em>. Manuales UEX 57. Universidad de Extremadura, Servicio de Publicaciones.
+</div>
+<div id="ref-horst2020" class="csl-entry" role="listitem">
+Horst, Allison Marie, Alison Presmanes Hill, y Kristen B. Gorman. 2020. <span>«<span>palmerpenguins</span>: Palmer Archipelago (Antarctica) penguin data»</span>. <a href="https://doi.org/10.5281/zenodo.3960218">https://doi.org/10.5281/zenodo.3960218</a>.
+</div>
+<div id="ref-rubinstein1994" class="csl-entry" role="listitem">
+Rubinstein, Michael, y Peter Sarnak. 1994. <span>«Chebyshev’s Bias»</span>. <em>Experimental Mathematics</em> 3 (3): 173-97. <a href="https://doi.org/10.1080/10586458.1994.10504289">https://doi.org/10.1080/10586458.1994.10504289</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiado");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiado");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./06_simulacion_montecarlo_resultados_limite.html" class="pagination-link" aria-label="Simulación, Monte Carlo e introducción a resultados límite">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Simulación, Monte Carlo e introducción a resultados límite</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./material.html" class="pagination-link" aria-label="Material del curso">
+        <span class="nav-page-text">Material del curso</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -20,7 +20,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -69,6 +123,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -156,6 +239,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./07_inferencia_basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./material.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Material del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referencias</span></a>
   </div>
@@ -181,6 +276,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#correlación-y-causalidad" id="toc-correlación-y-causalidad" class="nav-link" data-scroll-target="#correlación-y-causalidad"><span class="header-section-number">5.9</span> Correlación y causalidad</a></li>
   <li><a href="#ejemplos-simulados-y-datos-reales" id="toc-ejemplos-simulados-y-datos-reales" class="nav-link" data-scroll-target="#ejemplos-simulados-y-datos-reales"><span class="header-section-number">5.10</span> Ejemplos simulados y datos reales</a></li>
   <li><a href="#práctica-de-r-asociada" id="toc-práctica-de-r-asociada" class="nav-link" data-scroll-target="#práctica-de-r-asociada"><span class="header-section-number">5.11</span> Práctica de R asociada</a></li>
+  <li><a href="#ejercicios-del-capítulo" id="toc-ejercicios-del-capítulo" class="nav-link" data-scroll-target="#ejercicios-del-capítulo"><span class="header-section-number">5.12</span> Ejercicios del capítulo</a></li>
+  <li><a href="#bibliografía-del-capítulo" id="toc-bibliografía-del-capítulo" class="nav-link" data-scroll-target="#bibliografía-del-capítulo"><span class="header-section-number">5.13</span> Bibliografía del capítulo</a></li>
   </ul>
 </nav>
     </div>
@@ -207,51 +304,399 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd y Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd; versiones amplias: PARTE1/teoria/Old_Rmd/Tema_5_Varias_Variables.Rmd, Tema_6_Varias_Variables.Rmd, Tema_3_VA_Discretas_multidimensionales.Rmd, Tema_4_VA_Continuas_multidimensionales.Rmd -->
+<p>En el capítulo 1 estudiamos la relación entre dos variables de unos datos con tablas de doble entrada, diagramas de dispersión, covarianza y correlación. Aquí hacemos lo mismo con variables aleatorias: dos (o más) funciones definidas sobre el <strong>mismo</strong> espacio de probabilidad. Las definiciones son las de los datos cambiando frecuencias por probabilidades, y la pregunta central es la misma: ¿qué nos dice una variable sobre la otra?</p>
+<p>Los ejemplos de tablas conjuntas proceden de los apuntes de MAT3 <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 4)</span>. Las demostraciones técnicas (medida producto, teorema de Fubini, caracterización de la independencia) se remiten a <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 7 y 8)</span>.</p>
 <section id="pares-de-variables-aleatorias" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="pares-de-variables-aleatorias"><span class="header-section-number">5.1</span> Pares de variables aleatorias</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd -->
+<div id="def-vector-aleatorio" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.1 (Vector aleatorio)</strong></span> Sea <span class="math inline">\((\Omega,\mathcal{F},P)\)</span> un espacio de probabilidad. Un <strong>vector aleatorio</strong> (bidimensional) es una aplicación <span class="math inline">\((X,Y):\Omega\to\mathbb{R}^2\)</span> tal que <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son variables aleatorias. Su <strong>distribución conjunta</strong> es la probabilidad sobre los borelianos de <span class="math inline">\(\mathbb{R}^2\)</span> <span class="math display">\[
+P_{XY}(B)=P\big((X,Y)\in B\big),\qquad B\in\mathcal{B}(\mathbb{R}^2),
+\]</span> y su <strong>función de distribución conjunta</strong> es <span class="math inline">\(F_{XY}(x,y)=P(X\le x,\,Y\le y)\)</span>.</p>
+</div>
+<p>Que <span class="math inline">\((X,Y)^{-1}(B)\in\mathcal{F}\)</span> para todo boreliano <span class="math inline">\(B\)</span> del plano se deduce de que lo sea para los rectángulos <span class="math inline">\((-\infty,x]\times(-\infty,y]\)</span>, que generan <span class="math inline">\(\mathcal{B}(\mathbb{R}^2)\)</span>: es el mismo argumento de los generadores del capítulo 3 <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 2</a>)</span>. Igual que en una variable, la función de distribución conjunta determina la distribución conjunta. Todo se extiende sin cambios a vectores <span class="math inline">\((X_1,\ldots,X_n)\)</span>.</p>
+<p><strong>La idea clave.</strong> Conocer la distribución de <span class="math inline">\(X\)</span> y la de <span class="math inline">\(Y\)</span> por separado <strong>no</strong> basta para conocer la de <span class="math inline">\((X,Y)\)</span>. Si lanzamos una moneda y <span class="math inline">\(X=\mathbf{1}_{\{\text{cara}\}}\)</span>, los pares <span class="math inline">\((X,X)\)</span> y <span class="math inline">\((X,1-X)\)</span> tienen las mismas marginales y distribuciones conjuntas completamente distintas. Todo este capítulo trata de describir esa información adicional.</p>
 </section>
 <section id="distribuciones-conjuntas-sencillas" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="distribuciones-conjuntas-sencillas"><span class="header-section-number">5.2</span> Distribuciones conjuntas sencillas</h2>
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+<p><strong>Caso discreto.</strong> Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> toman una cantidad numerable de valores, la distribución conjunta queda determinada por la <strong>función de probabilidad conjunta</strong> <span class="math inline">\(p(x,y)=P(X=x,\,Y=y)\)</span>, que se escribe como una tabla de doble entrada: las celdas son no negativas y suman <span class="math inline">\(1\)</span>, y <span class="math inline">\(P\big((X,Y)\in B\big)=\sum_{(x,y)\in B}p(x,y)\)</span>.</p>
+<p><strong>Ejemplo (fallos de un equipo informático).</strong> Sean <span class="math inline">\(X\)</span> el número de fallos de hardware e <span class="math inline">\(Y\)</span> el de software de un equipo en un día, con la distribución conjunta siguiente <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 4)</span>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.35</span>, <span class="fl">0.15</span>, <span class="fl">0.05</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>              <span class="fl">0.15</span>, <span class="fl">0.20</span>, <span class="fl">0.10</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>            <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="at">X =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">Y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>))</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>p</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Y
+X      0    1    2
+  0 0.35 0.15 0.05
+  1 0.15 0.20 0.10</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p)                         <span class="co"># suma 1</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> p[<span class="st">"0"</span>, <span class="st">"0"</span>]                <span class="co"># P(al menos un fallo)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.65</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p[<span class="fu">outer</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="st">"+"</span>) <span class="sc">&gt;=</span> <span class="dv">2</span>])   <span class="co"># P(X + Y &gt;= 2)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.35</code></pre>
+</div>
+</div>
+<p><strong>Caso continuo.</strong> <span class="math inline">\((X,Y)\)</span> tiene <strong>densidad conjunta</strong> <span class="math inline">\(f\ge0\)</span> si <span class="math inline">\(P\big((X,Y)\in B\big)=\iint_Bf(x,y)\,dx\,dy\)</span> para todo boreliano <span class="math inline">\(B\)</span>. Geométricamente, la probabilidad de una región es el <strong>volumen</strong> bajo la superficie <span class="math inline">\(z=f(x,y)\)</span> sobre ella.</p>
+<p><strong>Ejemplo (punto al azar en un triángulo).</strong> Elegimos un punto al azar, uniformemente, en el triángulo <span class="math inline">\(T=\{0\le y\le x\le1\}\)</span>, de área <span class="math inline">\(1/2\)</span>. Su densidad es <span class="math inline">\(f(x,y)=2\)</span> en <span class="math inline">\(T\)</span> y <span class="math inline">\(0\)</span> fuera. Por ejemplo, <span class="math inline">\(P(X+Y\le1)\)</span> es el área de <span class="math inline">\(T\cap\{x+y\le1\}\)</span>, un triángulo de área <span class="math inline">\(1/4\)</span>, multiplicada por <span class="math inline">\(2\)</span>: vale <span class="math inline">\(1/2\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="fl">2e5</span>), <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">pmax</span>(u[, <span class="dv">1</span>], u[, <span class="dv">2</span>]); y <span class="ot">&lt;-</span> <span class="fu">pmin</span>(u[, <span class="dv">1</span>], u[, <span class="dv">2</span>])   <span class="co"># (máx, mín) es uniforme en T</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(x <span class="sc">+</span> y <span class="sc">&lt;=</span> <span class="dv">1</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.49924</code></pre>
+</div>
+</div>
+<p>El truco de la simulación tiene su propio interés: si <span class="math inline">\(U_1,U_2\)</span> son uniformes independientes, <span class="math inline">\((\max,\min)\)</span> es uniforme en el triángulo, porque la aplicación que ordena el par «dobla» el cuadrado sobre <span class="math inline">\(T\)</span> conservando el área.</p>
 </section>
 <section id="distribuciones-marginales" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="distribuciones-marginales"><span class="header-section-number">5.3</span> Distribuciones marginales</h2>
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+<p>Las distribuciones de <span class="math inline">\(X\)</span> y de <span class="math inline">\(Y\)</span> por separado se llaman <strong>marginales</strong>, y se obtienen de la conjunta:</p>
+<ul>
+<li>caso discreto: <span class="math inline">\(p_X(x)=\sum_yp(x,y)\)</span> (sumar una fila) y <span class="math inline">\(p_Y(y)=\sum_xp(x,y)\)</span> (sumar una columna);</li>
+<li>caso continuo: <span class="math inline">\(f_X(x)=\int_{\mathbb{R}}f(x,y)\,dy\)</span> y <span class="math inline">\(f_Y(y)=\int_{\mathbb{R}}f(x,y)\,dx\)</span>;</li>
+<li>en general: <span class="math inline">\(F_X(x)=\lim_{y\to\infty}F_{XY}(x,y)\)</span>.</li>
+</ul>
+<p>Las tres fórmulas son el teorema de la probabilidad total aplicado a la partición según los valores de la otra variable (en el caso continuo, con el teorema de Fubini <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008</a>, Teorema 7.2, p.&nbsp;78)</span>).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(p)                  <span class="co"># marginales en los márgenes de la tabla</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     Y
+X        0    1    2  Sum
+  0   0.35 0.15 0.05 0.55
+  1   0.15 0.20 0.10 0.45
+  Sum 0.50 0.35 0.15 1.00</code></pre>
+</div>
+</div>
+<p>En el triángulo, <span class="math inline">\(f_X(x)=\int_0^x2\,dy=2x\)</span> y <span class="math inline">\(f_Y(y)=\int_y^12\,dx=2(1-y)\)</span>, para <span class="math inline">\(x,y\in[0,1]\)</span>: el máximo de dos uniformes tiende a ser grande y el mínimo, pequeño.</p>
 </section>
 <section id="independencia-de-variables-aleatorias" class="level2" data-number="5.4">
 <h2 data-number="5.4" class="anchored" data-anchor-id="independencia-de-variables-aleatorias"><span class="header-section-number">5.4</span> Independencia de variables aleatorias</h2>
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd -->
+<div id="def-independencia-va" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.2 (Independencia)</strong></span> Las variables <span class="math inline">\(X_1,\ldots,X_n\)</span> son <strong>independientes</strong> si, para todos los borelianos <span class="math inline">\(B_1,\ldots,B_n\)</span> de <span class="math inline">\(\mathbb{R}\)</span>, <span class="math display">\[
+P(X_1\in B_1,\ldots,X_n\in B_n)=P(X_1\in B_1)\cdots P(X_n\in B_n).
+\]</span> Una sucesión infinita de variables es independiente si lo es cada subfamilia finita.</p>
+</div>
+<p>Es la independencia de sucesos del capítulo 2, exigida para <strong>todos</strong> los sucesos que se pueden describir con cada variable. Como en la medibilidad, basta comprobarla en una familia de generadores.</p>
+<div id="thm-independencia-criterio" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 5.1 (Criterios de independencia)</strong></span> &nbsp;</p>
+<ol type="a">
+<li><span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes si y solo si <span class="math inline">\(F_{XY}(x,y)=F_X(x)F_Y(y)\)</span> para todo <span class="math inline">\((x,y)\in\mathbb{R}^2\)</span>.</li>
+<li>Si son discretas, son independientes si y solo si <span class="math inline">\(p(x,y)=p_X(x)p_Y(y)\)</span> para todo par <span class="math inline">\((x,y)\)</span>.</li>
+<li>Si <span class="math inline">\((X,Y)\)</span> tiene densidad, son independientes si y solo si <span class="math inline">\(f(x,y)=f_X(x)f_Y(y)\)</span> para casi todo <span class="math inline">\((x,y)\)</span>.</li>
+<li>Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes y <span class="math inline">\(g,h\)</span> son funciones borelianas, <span class="math inline">\(g(X)\)</span> y <span class="math inline">\(h(Y)\)</span> son independientes.</li>
+</ol>
+</div>
+<p>La demostración de (a) usa que la familia de borelianos que cumplen la igualdad contiene a las semirrectas y es cerrada para las operaciones de conjuntos adecuadas (un argumento de clases monótonas); (c) es el teorema de Fubini. Ver <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, Teorema 8.1, p.&nbsp;88, y Teorema 8.3, p.&nbsp;90)</span>. El apartado (d) es inmediato con la definición: <span class="math inline">\(\{g(X)\in B\}=\{X\in g^{-1}(B)\}\)</span>.</p>
+<p><strong>Ejemplo.</strong> En la tabla de fallos, <span class="math inline">\(p(0,0)=0{,}35\)</span> y <span class="math inline">\(p_X(0)p_Y(0)=0{,}55\cdot0{,}50=0{,}275\)</span>: <strong>no</strong> son independientes. Basta una celda en la que falle la igualdad para negar la independencia; para afirmarla hay que comprobar todas.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pX <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(p); pY <span class="ot">&lt;-</span> <span class="fu">colSums</span>(p)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>p <span class="sc">-</span> <span class="fu">outer</span>(pX, pY)              <span class="co"># todas cero si fueran independientes</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Y
+X        0       1       2
+  0  0.075 -0.0425 -0.0325
+  1 -0.075  0.0425  0.0325</code></pre>
+</div>
+</div>
+<p>En el triángulo, <span class="math inline">\(f(x,y)=2\ne f_X(x)f_Y(y)=4x(1-y)\)</span>: el máximo y el mínimo no son independientes, como era de esperar (el mínimo nunca supera al máximo). Un criterio rápido: si el <strong>soporte</strong> de la densidad conjunta no es un rectángulo, las variables no pueden ser independientes.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Independencia dos a dos no es independencia
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sean <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> dos bits independientes y equiprobables, y <span class="math inline">\(C=1\)</span> si <span class="math inline">\(A\ne B\)</span> y <span class="math inline">\(C=0\)</span> si <span class="math inline">\(A=B\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 4)</span>. Cada par de las tres variables es independiente, pero <span class="math inline">\(P(A=0,B=0,C=0)=\frac14\ne\frac18=P(A=0)P(B=0)P(C=0)\)</span>. Es el mismo fenómeno que vimos con sucesos en el capítulo 2.</p>
+</div>
+</div>
 </section>
 <section id="esperanza-de-funciones-de-variables-aleatorias" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="esperanza-de-funciones-de-variables-aleatorias"><span class="header-section-number">5.5</span> Esperanza de funciones de variables aleatorias</h2>
 <!-- Fuente: Old_Rmd/Tema_5_Varias_Variables.Rmd; Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd -->
+<div id="thm-esperanza-funcion-vector" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 5.2 (Esperanza de una función de un vector)</strong></span> Sea <span class="math inline">\(g:\mathbb{R}^2\to\mathbb{R}\)</span> boreliana. Siempre que la suma o la integral converjan absolutamente, <span class="math display">\[
+\mathrm{E}\big(g(X,Y)\big)=\sum_{x,y}g(x,y)\,p(x,y)\quad\text{(discreto)},\qquad
+\mathrm{E}\big(g(X,Y)\big)=\iint g(x,y)f(x,y)\,dx\,dy\quad\text{(continuo)}.
+\]</span></p>
+</div>
+<p>Es el mismo teorema que en una variable (capítulo 3): la esperanza se calcula con la distribución de <span class="math inline">\((X,Y)\)</span> sin necesidad de hallar antes la distribución de <span class="math inline">\(g(X,Y)\)</span> <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 5</a>, medida imagen)</span>. Dos consecuencias que usaremos constantemente:</p>
+<div id="prp-esperanza-suma-producto" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 5.1 (Esperanza de sumas y productos)</strong></span> &nbsp;</p>
+<ol type="a">
+<li><span class="math inline">\(\mathrm{E}(aX+bY)=a\,\mathrm{E}(X)+b\,\mathrm{E}(Y)\)</span>, sean o no independientes.</li>
+<li>Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes y tienen esperanza, <span class="math inline">\(\mathrm{E}(XY)=\mathrm{E}(X)\,\mathrm{E}(Y)\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración (caso discreto)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li><span class="math inline">\(\sum_{x,y}(ax+by)p(x,y)=a\sum_xx\sum_yp(x,y)+b\sum_yy\sum_xp(x,y)=a\,\mathrm{E}(X)+b\,\mathrm{E}(Y)\)</span>, usando las marginales. (b) <span class="math inline">\(\sum_{x,y}xy\,p_X(x)p_Y(y)=\big(\sum_xx\,p_X(x)\big)\big(\sum_yy\,p_Y(y)\big)\)</span>. El reordenamiento de las series es lícito por la convergencia absoluta. El caso continuo es igual con integrales y el teorema de Fubini.</li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="covarianza" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="covarianza"><span class="header-section-number">5.6</span> Covarianza</h2>
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+<div id="def-covarianza-va" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.3 (Covarianza)</strong></span> Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> tienen varianza finita, su <strong>covarianza</strong> es <span class="math display">\[
+\operatorname{Cov}(X,Y)=\mathrm{E}\big[(X-\mathrm{E}X)(Y-\mathrm{E}Y)\big]=\mathrm{E}(XY)-\mathrm{E}(X)\,\mathrm{E}(Y).
+\]</span></p>
+</div>
+<p>Es la covarianza de los datos del capítulo 1, cambiando la media de los productos de las desviaciones por su esperanza. Su signo indica si los valores grandes de <span class="math inline">\(X\)</span> tienden a ir con valores grandes (<span class="math inline">\(+\)</span>) o pequeños (<span class="math inline">\(-\)</span>) de <span class="math inline">\(Y\)</span>.</p>
+<div id="prp-varianza-suma" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 5.2 (Propiedades de la covarianza)</strong></span> &nbsp;</p>
+<ol type="a">
+<li><span class="math inline">\(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\)</span> y <span class="math inline">\(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\)</span>.</li>
+<li>Es bilineal: <span class="math inline">\(\operatorname{Cov}(aX+b,\,cY+d)=ac\operatorname{Cov}(X,Y)\)</span> y <span class="math inline">\(\operatorname{Cov}(X_1+X_2,Y)=\operatorname{Cov}(X_1,Y)+\operatorname{Cov}(X_2,Y)\)</span>.</li>
+<li><span class="math inline">\(\operatorname{Var}(X_1+\cdots+X_n)=\sum_i\operatorname{Var}(X_i)+2\sum_{i&lt;j}\operatorname{Cov}(X_i,X_j)\)</span>.</li>
+<li>Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes, <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>. En consecuencia, la varianza de una suma de variables independientes es la suma de las varianzas.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li>y (b) son consecuencia directa de la linealidad de la esperanza. (c) es (b) aplicada a <span class="math inline">\(\operatorname{Cov}\big(\sum_iX_i,\sum_jX_j\big)=\sum_{i,j}\operatorname{Cov}(X_i,X_j)\)</span>. (d) es la <a href="#prp-esperanza-suma-producto" class="quarto-xref">Proposición&nbsp;<span>5.1</span></a> (b).</li>
+</ol>
+</div>
+</div>
+</div>
+<p>El apartado (d) es el que justifica la varianza <span class="math inline">\(np(1-p)\)</span> de la binomial del capítulo 4, y será la clave del capítulo 6: la varianza de la media de <span class="math inline">\(n\)</span> variables independientes con varianza <span class="math inline">\(\sigma^2\)</span> es <span class="math inline">\(\sigma^2/n\)</span>.</p>
+<p><strong>Ejemplo (fallos).</strong> Con la tabla anterior:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">rownames</span>(p)); y <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">colnames</span>(p))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>EX <span class="ot">&lt;-</span> <span class="fu">sum</span>(x <span class="sc">*</span> pX); EY <span class="ot">&lt;-</span> <span class="fu">sum</span>(y <span class="sc">*</span> pY)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>EXY <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="fu">outer</span>(x, y) <span class="sc">*</span> p)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">EX =</span> EX, <span class="at">EY =</span> EY, <span class="at">EXY =</span> EXY, <span class="at">Cov =</span> EXY <span class="sc">-</span> EX <span class="sc">*</span> EY)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    EX     EY    EXY    Cov 
+0.4500 0.6500 0.4000 0.1075 </code></pre>
+</div>
+</div>
+<p>La covarianza es positiva: los días con fallo de hardware tienden a tener más fallos de software.</p>
 </section>
 <section id="correlación" class="level2" data-number="5.7">
 <h2 data-number="5.7" class="anchored" data-anchor-id="correlación"><span class="header-section-number">5.7</span> Correlación</h2>
 <!-- Fuente: Tema_4_Vectores_Aleatorios_2026.Rmd; Old_Rmd/Tema_5_Varias_Variables.Rmd -->
+<p>La covarianza depende de las unidades. Para medir la intensidad de la relación lineal se normaliza.</p>
+<div id="def-correlacion-va" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5.4 (Coeficiente de correlación)</strong></span> Si <span class="math inline">\(0&lt;\operatorname{Var}(X),\operatorname{Var}(Y)&lt;\infty\)</span>, <span class="math display">\[
+\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}.
+\]</span></p>
+</div>
+<div id="thm-correlacion" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 5.3 (Propiedades de la correlación)</strong></span> &nbsp;</p>
+<ol type="a">
+<li><span class="math inline">\(-1\le\rho(X,Y)\le1\)</span>.</li>
+<li><span class="math inline">\(|\rho(X,Y)|=1\)</span> si y solo si existen <span class="math inline">\(a\ne0\)</span> y <span class="math inline">\(b\)</span> tales que <span class="math inline">\(Y=aX+b\)</span> con probabilidad <span class="math inline">\(1\)</span>; el signo de <span class="math inline">\(\rho\)</span> es el de <span class="math inline">\(a\)</span>.</li>
+<li><span class="math inline">\(\rho(aX+b,cY+d)=\operatorname{sign}(ac)\,\rho(X,Y)\)</span>: no depende de las unidades.</li>
+<li>La recta <span class="math inline">\(Y^*=\alpha+\beta X\)</span> que minimiza el error cuadrático medio <span class="math inline">\(\mathrm{E}\big[(Y-\alpha-\beta X)^2\big]\)</span> tiene <span class="math inline">\(\beta=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)\)</span> y <span class="math inline">\(\alpha=\mathrm{E}Y-\beta\,\mathrm{E}X\)</span>, y su error es <span class="math inline">\(\operatorname{Var}(Y)(1-\rho^2)\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sean <span class="math inline">\(X_0=X-\mathrm{E}X\)</span> e <span class="math inline">\(Y_0=Y-\mathrm{E}Y\)</span>. Para todo <span class="math inline">\(t\in\mathbb{R}\)</span>, <span class="math inline">\(0\le\mathrm{E}\big[(Y_0-tX_0)^2\big]=\operatorname{Var}(Y)-2t\operatorname{Cov}(X,Y)+t^2\operatorname{Var}(X)\)</span>. Un polinomio de segundo grado no negativo tiene discriminante <span class="math inline">\(\le0\)</span>: <span class="math inline">\(\operatorname{Cov}(X,Y)^2\le\operatorname{Var}(X)\operatorname{Var}(Y)\)</span>, que es (a) (la desigualdad de Cauchy–Schwarz). Hay igualdad si y solo si el polinomio tiene una raíz <span class="math inline">\(t_0\)</span>, es decir, <span class="math inline">\(\mathrm{E}[(Y_0-t_0X_0)^2]=0\)</span>, y eso equivale a <span class="math inline">\(Y_0=t_0X_0\)</span> con probabilidad <span class="math inline">\(1\)</span>: es (b). (c) es la bilinealidad de la covarianza. Para (d), el mínimo en <span class="math inline">\(t\)</span> del polinomio se alcanza en <span class="math inline">\(t=\beta\)</span> y vale <span class="math inline">\(\operatorname{Var}(Y)-\operatorname{Cov}(X,Y)^2/\operatorname{Var}(X)=\operatorname{Var}(Y)(1-\rho^2)\)</span>; la elección de <span class="math inline">\(\alpha\)</span> anula el término <span class="math inline">\((\mathrm{E}Y-\alpha-\beta\mathrm{E}X)^2\)</span>.</p>
+</div>
+</div>
+</div>
+<p>La demostración es exactamente la del capítulo 1 para la correlación de unos datos; de hecho, aquel resultado es un caso particular de este, tomando como <span class="math inline">\((X,Y)\)</span> un par elegido al azar entre los datos (la observación del capítulo 3: toda tabla de frecuencias es la distribución de una variable aleatoria). El apartado (d) dice que <span class="math inline">\(\rho^2\)</span> es la <strong>proporción de la varianza de <span class="math inline">\(Y\)</span> que explica la mejor recta</strong>, y anticipa la regresión lineal.</p>
 </section>
 <section id="interpretación-matemática-y-estadística-de-la-correlación" class="level2" data-number="5.8">
 <h2 data-number="5.8" class="anchored" data-anchor-id="interpretación-matemática-y-estadística-de-la-correlación"><span class="header-section-number">5.8</span> Interpretación matemática y estadística de la correlación</h2>
 <!-- Fuente: Old_Rmd/Tema_5_Varias_Variables.Rmd; PARTE1/DatosyTablas/contra_ejemplo_correlacion_0_no_implica_independencia.Rmd -->
+<p><strong>Incorrelación no es independencia.</strong> Si <span class="math inline">\(X\)</span> es uniforme en <span class="math inline">\([-1,1]\)</span> e <span class="math inline">\(Y=X^2\)</span>, entonces <span class="math inline">\(\operatorname{Cov}(X,Y)=\mathrm{E}(X^3)-\mathrm{E}(X)\mathrm{E}(X^2)=0\)</span>, aunque <span class="math inline">\(Y\)</span> es una función de <span class="math inline">\(X\)</span>: conocer <span class="math inline">\(X\)</span> determina <span class="math inline">\(Y\)</span> por completo. La correlación solo mide la relación <strong>lineal</strong>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">300</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n)</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>pares <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">lineal =</span> <span class="fu">cbind</span>(z, <span class="fl">0.7</span> <span class="sc">*</span> z <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.49</span>) <span class="sc">*</span> <span class="fu">rnorm</span>(n)),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">curva =</span> { u <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, <span class="dv">0</span>, <span class="dv">3</span>); <span class="fu">cbind</span>(u, u<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fu">rnorm</span>(n, <span class="dv">0</span>, <span class="fl">1.2</span>)) },</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">grupos =</span> { g <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">each =</span> n <span class="sc">/</span> <span class="dv">2</span>); <span class="fu">cbind</span>(<span class="fu">rnorm</span>(n) <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> g, <span class="fu">rnorm</span>(n) <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> g) },</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">atipico =</span> { v <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(n <span class="sc">-</span> <span class="dv">3</span>), <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>); <span class="fu">cbind</span>(v, <span class="fu">c</span>(<span class="fu">rnorm</span>(n <span class="sc">-</span> <span class="dv">3</span>), <span class="dv">8</span>, <span class="dv">9</span>, <span class="dv">10</span>)) }</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (nm <span class="cf">in</span> <span class="fu">names</span>(pares)) {</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(pares[[nm]], <span class="at">pch =</span> <span class="dv">20</span>, <span class="at">cex =</span> <span class="fl">0.5</span>, <span class="at">xlab =</span> <span class="st">"X"</span>, <span class="at">ylab =</span> <span class="st">"Y"</span>,</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste0</span>(nm, <span class="st">": r = "</span>, <span class="fu">round</span>(<span class="fu">cor</span>(pares[[nm]])[<span class="dv">1</span>, <span class="dv">2</span>], <span class="dv">2</span>)))</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="05_variables_conjuntas_correlacion_files/figure-html/cap5-incorrelacion-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Cuatro pares de variables simuladas con correlación prácticamente igual a 0,7 y relaciones muy distintas.</figcaption>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Los cuatro coeficientes son parecidos y las cuatro situaciones son muy diferentes: una relación lineal con ruido, una curva, dos grupos sin relación dentro de cada uno, y unos pocos valores extremos que crean casi toda la correlación. <strong>Antes de interpretar un coeficiente de correlación, hay que dibujar los datos.</strong> Es el mismo mensaje del capítulo 1 y de los datos de <span class="citation" data-cites="anscombe1973">Anscombe (<a href="references.html#ref-anscombe1973" role="doc-biblioref">1973</a>)</span>.</p>
+<p><strong>Cuando sí equivalen.</strong> Si <span class="math inline">\((X,Y)\)</span> es <strong>normal bidimensional</strong> (densidad proporcional a <span class="math inline">\(\exp\)</span> de una forma cuadrática negativa en <span class="math inline">\((x-\mu_X,y-\mu_Y)\)</span>), entonces <span class="math inline">\(\rho=0\)</span> implica independencia. Es una propiedad especial de la normal, que se estudia en la asignatura Probabilidad (ampliación); no vale en general.</p>
 </section>
 <section id="correlación-y-causalidad" class="level2" data-number="5.9">
 <h2 data-number="5.9" class="anchored" data-anchor-id="correlación-y-causalidad"><span class="header-section-number">5.9</span> Correlación y causalidad</h2>
 <!-- Fuente: nuevo -->
+<p>Una correlación entre <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> puede deberse a que <span class="math inline">\(X\)</span> influye en <span class="math inline">\(Y\)</span>, a que <span class="math inline">\(Y\)</span> influye en <span class="math inline">\(X\)</span>, a que una tercera variable <span class="math inline">\(Z\)</span> influye en las dos (<strong>variable de confusión</strong>) o, simplemente, al azar. Los datos de observación por sí solos no distinguen estas situaciones.</p>
+<p>Los pingüinos de Palmer <span class="citation" data-cites="horst2020">(<a href="references.html#ref-horst2020" role="doc-biblioref">Horst, Hill, y Gorman 2020</a>)</span> dan un ejemplo de confusión. La longitud y la profundidad del pico tienen correlación negativa en el conjunto de los datos, pero positiva dentro de cada especie: la especie es una variable de confusión (es la paradoja de Simpson del capítulo 1, ahora con variables continuas).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>ping <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/pinguinos_palmer.csv"</span>, <span class="at">na.strings =</span> <span class="st">""</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>ping <span class="ot">&lt;-</span> ping[<span class="fu">complete.cases</span>(ping[, <span class="fu">c</span>(<span class="st">"bill_length_mm"</span>, <span class="st">"bill_depth_mm"</span>)]), ]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(ping<span class="sc">$</span>bill_length_mm, ping<span class="sc">$</span>bill_depth_mm)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.2350529</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">split</span>(ping, ping<span class="sc">$</span>species), \(d) <span class="fu">cor</span>(d<span class="sc">$</span>bill_length_mm, d<span class="sc">$</span>bill_depth_mm))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Adelie Chinstrap    Gentoo 
+0.3914917 0.6535362 0.6433839 </code></pre>
+</div>
+</div>
+<p>Para afirmar que una variable <strong>causa</strong> cambios en otra hace falta un <strong>experimento</strong>, en el que se asigna al azar el valor de la causa (como en un ensayo clínico), o un modelo causal justificado fuera de los datos. Un asistente de IA que concluye «<span class="math inline">\(X\)</span> causa <span class="math inline">\(Y\)</span>» a partir de una correlación comete el error más frecuente de la estadística aplicada.</p>
 </section>
 <section id="ejemplos-simulados-y-datos-reales" class="level2" data-number="5.10">
 <h2 data-number="5.10" class="anchored" data-anchor-id="ejemplos-simulados-y-datos-reales"><span class="header-section-number">5.10</span> Ejemplos simulados y datos reales</h2>
 <!-- Fuente: nuevo; datasets PARTE2/datasets -->
+<p><strong>Comprobar la teoría con simulación.</strong> Simulamos la tabla de fallos y comparamos la covarianza simulada con la exacta:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>celdas <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">X =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">Y =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>probs <span class="ot">&lt;-</span> <span class="fu">c</span>(p)                      <span class="co"># en el orden de expand.grid (columnas)</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">nrow</span>(celdas), <span class="fl">1e5</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> probs)</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> celdas[idx, ]</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">cov_simulada =</span> <span class="fu">cov</span>(sim<span class="sc">$</span>X, sim<span class="sc">$</span>Y), <span class="at">cov_exacta =</span> EXY <span class="sc">-</span> EX <span class="sc">*</span> EY,</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">cor_simulada =</span> <span class="fu">cor</span>(sim<span class="sc">$</span>X, sim<span class="sc">$</span>Y))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cov_simulada   cov_exacta cor_simulada 
+   0.1065801    0.1075000    0.2950396 </code></pre>
+</div>
+</div>
+<p><strong>Los primos otra vez.</strong> En el capítulo 1 calculamos la correlación entre huecos consecutivos de primos, <span class="math inline">\(d_n\)</span> y <span class="math inline">\(d_{n+1}\)</span>, y salió ligeramente negativa (<span class="math inline">\(-0{,}043\)</span> hasta <span class="math inline">\(10^7\)</span>). En el modelo de Cramér, donde los «primos» se eligen de forma independiente, la correlación es casi nula. La pequeña correlación negativa real es otra huella de las congruencias que vimos en el capítulo 4: después de un hueco de longitud <span class="math inline">\(2\)</span> (gemelos <span class="math inline">\(p,p+2\)</span>), <span class="math inline">\(p+4\)</span> no puede ser primo si <span class="math inline">\(p&gt;3\)</span> (uno de <span class="math inline">\(p,p+2,p+4\)</span> es múltiplo de <span class="math inline">\(3\)</span>), así que el siguiente hueco no puede ser <span class="math inline">\(2\)</span> <span class="citation" data-cites="lemkeoliver2016">(<a href="references.html#ref-lemkeoliver2016" role="doc-biblioref">Lemke Oliver y Soundararajan 2016</a>)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>primos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/primos_hasta_1e6.csv"</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> primos<span class="sc">$</span>hueco[primos<span class="sc">$</span>primo <span class="sc">&gt;</span> <span class="dv">100</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(primos<span class="sc">$</span>hueco)]</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">head</span>(d, <span class="sc">-</span><span class="dv">1</span>), <span class="fu">tail</span>(d, <span class="sc">-</span><span class="dv">1</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.04338496</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(<span class="at">anterior =</span> <span class="fu">head</span>(d, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">==</span> <span class="dv">2</span>, <span class="at">siguiente =</span> <span class="fu">tail</span>(d, <span class="sc">-</span><span class="dv">1</span>) <span class="sc">==</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        siguiente
+anterior FALSE  TRUE
+   FALSE 62150  8160
+   TRUE   8161     0</code></pre>
+</div>
+</div>
+<p>La tabla confirma el razonamiento: entre los primos mayores que 100, un hueco <span class="math inline">\(2\)</span> <strong>nunca</strong> va seguido de otro hueco <span class="math inline">\(2\)</span>. Un resultado exacto de la teoría de números aparece como una casilla vacía en una tabla de contingencia.</p>
+<p>El mismo cálculo en Python, de forma independiente:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">10</span><span class="op">**</span><span class="dv">6</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>es <span class="op">=</span> np.ones(N <span class="op">+</span> <span class="dv">1</span>, dtype<span class="op">=</span><span class="bu">bool</span>)<span class="op">;</span> es[:<span class="dv">2</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="bu">int</span>(N<span class="op">**</span><span class="fl">0.5</span>) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> es[k]:</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>        es[k<span class="op">*</span>k::k] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.nonzero(es)[<span class="dv">0</span>]</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> np.diff(p[p <span class="op">&gt;</span> <span class="dv">100</span>])</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.corrcoef(d[:<span class="op">-</span><span class="dv">1</span>], d[<span class="dv">1</span>:])[<span class="dv">0</span>, <span class="dv">1</span>], np.<span class="bu">sum</span>((d[:<span class="op">-</span><span class="dv">1</span>] <span class="op">==</span> <span class="dv">2</span>) <span class="op">&amp;</span> (d[<span class="dv">1</span>:] <span class="op">==</span> <span class="dv">2</span>)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>-0.04338496298044577 0</code></pre>
+</div>
+</div>
 </section>
 <section id="práctica-de-r-asociada" class="level2" data-number="5.11">
 <h2 data-number="5.11" class="anchored" data-anchor-id="práctica-de-r-asociada"><span class="header-section-number">5.11</span> Práctica de R asociada</h2>
 <!-- P5 variables conjuntas y correlación -->
+<p>La práctica P5 trabaja tablas conjuntas, marginales, covarianza y correlación con datos y por simulación. Las herramientas están en el capítulo 5 de los manuales de <a href="https://ricuib.github.io/FPE/manual-r/05_conjuntas.html">R</a> y de <a href="https://ricuib.github.io/FPE/manual-python/05_conjuntas.html">Python</a>.</p>
+</section>
+<section id="ejercicios-del-capítulo" class="level2" data-number="5.12">
+<h2 data-number="5.12" class="anchored" data-anchor-id="ejercicios-del-capítulo"><span class="header-section-number">5.12</span> Ejercicios del capítulo</h2>
+<ol type="1">
+<li>Con la tabla de errores en dos módulos de <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026</a>, tema 4)</span>, <span class="math inline">\(p(x,y)\)</span> para <span class="math inline">\(x\in\{0,1\}\)</span>, <span class="math inline">\(y\in\{0,1,2,3\}\)</span> con filas <span class="math inline">\((0{,}20;\,0{,}20;\,0{,}05;\,0{,}05)\)</span> y <span class="math inline">\((0{,}20;\,0{,}10;\,0{,}10;\,0{,}10)\)</span>, calcula las marginales, la distribución de <span class="math inline">\(X+Y\)</span>, <span class="math inline">\(\operatorname{Cov}(X,Y)\)</span> y <span class="math inline">\(\rho(X,Y)\)</span>. ¿Son independientes?</li>
+<li>Sea <span class="math inline">\((X,Y)\)</span> uniforme en el disco unidad. Calcula las marginales. Demuestra que <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span> y que <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> no son independientes.</li>
+<li>Lanzamos dos dados; sean <span class="math inline">\(X\)</span> el máximo e <span class="math inline">\(Y\)</span> el mínimo. Calcula la tabla conjunta, <span class="math inline">\(\operatorname{Cov}(X,Y)\)</span> y <span class="math inline">\(\rho(X,Y)\)</span>. Compruébalo por simulación.</li>
+<li>(★) Demuestra que si <span class="math inline">\(X_1,\ldots,X_n\)</span> son independientes con la misma varianza <span class="math inline">\(\sigma^2\)</span>, entonces <span class="math inline">\(\operatorname{Var}(\bar X)=\sigma^2/n\)</span>, y que <span class="math inline">\(\operatorname{Cov}(\bar X,X_i-\bar X)=0\)</span>.</li>
+<li>(★) Demuestra que si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes con densidades <span class="math inline">\(f_X\)</span> y <span class="math inline">\(f_Y\)</span>, la densidad de <span class="math inline">\(X+Y\)</span> es la convolución <span class="math inline">\(f_X*f_Y(z)=\int f_X(x)f_Y(z-x)\,dx\)</span> <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008</a>, Teorema 8.5, p.&nbsp;92)</span>. Aplícalo a dos uniformes en <span class="math inline">\([0,1]\)</span>.</li>
+<li>Simula <span class="math inline">\((X,Y)\)</span> con <span class="math inline">\(X\sim N(0,1)\)</span> e <span class="math inline">\(Y=\rho X+\sqrt{1-\rho^2}\,Z\)</span>, con <span class="math inline">\(Z\sim N(0,1)\)</span> independiente de <span class="math inline">\(X\)</span>. Comprueba que <span class="math inline">\(\rho(X,Y)=\rho\)</span> y que la recta de regresión de la <a href="#thm-correlacion" class="quarto-xref">Teorema&nbsp;<span>5.3</span></a> tiene pendiente <span class="math inline">\(\rho\)</span>.</li>
+<li>Con los pingüinos, calcula la matriz de correlaciones de las cuatro variables numéricas en el conjunto y dentro de cada especie. ¿Cambia algún signo?</li>
+<li><strong>Revisa a la IA.</strong> Un asistente afirma: «Como <span class="math inline">\(\operatorname{Cov}(X,Y)=0\)</span>, <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes, y por tanto <span class="math inline">\(\operatorname{Var}(XY)=\operatorname{Var}(X)\operatorname{Var}(Y)\)</span>». Encuentra los dos errores.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente concluye de una correlación de <span class="math inline">\(0{,}8\)</span> entre las ventas de helados y los ahogamientos que «los helados aumentan el riesgo de ahogarse». Propón una variable de confusión y diseña una simulación que produzca esa correlación sin relación causal.</li>
+</ol>
+</section>
+<section id="bibliografía-del-capítulo" class="level2" data-number="5.13">
+<h2 data-number="5.13" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">5.13</span> Bibliografía del capítulo</h2>
+<p>Los ejemplos de fallos de un equipo, errores en dos módulos y los bits proceden de <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026</a>)</span> (tema 4). Para la medida producto, el teorema de Fubini y la independencia, <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 7 y 8)</span>. Los datos de pingüinos son de <span class="citation" data-cites="horst2020">Horst, Hill, y Gorman (<a href="references.html#ref-horst2020" role="doc-biblioref">2020</a>)</span>; los cuatro pares de correlación parecida siguen la idea de <span class="citation" data-cites="anscombe1973">Anscombe (<a href="references.html#ref-anscombe1973" role="doc-biblioref">1973</a>)</span>. Sobre la correlación de huecos consecutivos de primos, <span class="citation" data-cites="lemkeoliver2016">Lemke Oliver y Soundararajan (<a href="references.html#ref-lemkeoliver2016" role="doc-biblioref">2016</a>)</span>. Para más ejemplos, <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019, cap. 7</a>)</span> y <span class="citation" data-cites="diez2019">Diez, Çetinkaya-Rundel, y Barr (<a href="references.html#ref-diez2019" role="doc-biblioref">2019</a>)</span>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-alberich_mat3" class="csl-entry" role="listitem">
+Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica (<span>MAT3</span>)»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
+</div>
+<div id="ref-anscombe1973" class="csl-entry" role="listitem">
+Anscombe, Francis J. 1973. <span>«Graphs in Statistical Analysis»</span>. <em>The American Statistician</em> 27 (1): 17-21. <a href="https://doi.org/10.1080/00031305.1973.10478966">https://doi.org/10.1080/00031305.1973.10478966</a>.
+</div>
+<div id="ref-blitzstein2019" class="csl-entry" role="listitem">
+Blitzstein, Joseph K., y Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2.ª ed. CRC Press.
+</div>
+<div id="ref-diez2019" class="csl-entry" role="listitem">
+Diez, David M., Mine Çetinkaya-Rundel, y Christopher D. Barr. 2019. <em><span>OpenIntro</span> Statistics</em>. 4.ª ed. OpenIntro. <a href="https://www.openintro.org/book/os/">https://www.openintro.org/book/os/</a>.
+</div>
+<div id="ref-garcianogales2008" class="csl-entry" role="listitem">
+García Nogales, Agustín. 2008. <em>Teor<span>í</span>as de la medida y de la probabilidad</em>. Manuales UEX 57. Universidad de Extremadura, Servicio de Publicaciones.
+</div>
+<div id="ref-horst2020" class="csl-entry" role="listitem">
+Horst, Allison Marie, Alison Presmanes Hill, y Kristen B. Gorman. 2020. <span>«<span>palmerpenguins</span>: Palmer Archipelago (Antarctica) penguin data»</span>. <a href="https://doi.org/10.5281/zenodo.3960218">https://doi.org/10.5281/zenodo.3960218</a>.
+</div>
+<div id="ref-lemkeoliver2016" class="csl-entry" role="listitem">
+Lemke Oliver, Robert J., y Kannan Soundararajan. 2016. <span>«Unexpected biases in the distribution of consecutive primes»</span>. <em>Proceedings of the National Academy of Sciences</em> 113 (31): E4446-54. <a href="https://doi.org/10.1073/pnas.1605366113">https://doi.org/10.1073/pnas.1605366113</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

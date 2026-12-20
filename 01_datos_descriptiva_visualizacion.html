@@ -239,6 +239,18 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./07_inferencia_basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./material.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Material del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referencias</span></a>
   </div>
@@ -330,7 +342,7 @@ window.Quarto = {
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(primos <span class="ot">&lt;-</span> <span class="fu">criba</span>(N))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   user  system elapsed 
-  0.162   0.029   0.201 </code></pre>
+  0.196   0.044   0.244 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(primos)      <span class="co"># cuántos primos hay hasta 10^7</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -1582,7 +1594,8 @@ Figura&nbsp;1.9: Error π(x) − li(x) para 2657 ≤ x ≤ 10^7, junto con las c
 </div>
 <p>En el rango que podemos calcular, el error se mantiene dentro de las cotas y, además, es negativo: <span class="math inline">\(\operatorname{li}(x)\)</span> sobreestima a <span class="math inline">\(\pi(x)\)</span>. El gráfico <em>ilustra</em> la desigualdad, pero no la demuestra: que se cumpla hasta <span class="math inline">\(10^7\)</span> no dice nada sobre lo que ocurre para valores de <span class="math inline">\(x\)</span> mucho mayores.</p>
 <!-- Estado de la HR -->
-<p>En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre de 2026, Levent Alpöge (Anthropic) anunció una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y formalizada en Lean. Andrew Sutherland (MIT), entre otros, la verificó de forma independiente, y la Lean FRO y Mathlib publicaron el 21 de noviembre un comunicado que certifica el enunciado y la prueba <span class="citation" data-cites="moskowitz2026">(<a href="references.html#ref-moskowitz2026" role="doc-biblioref">Moskowitz 2026</a>)</span>. El mismo 20 de noviembre apareció una prueba distinta, escrita solo por humanos, de Alessandro Masullo, anunciada por Ravi Vakil (Stanford) <span class="citation" data-cites="castelvecchi2026">(<a href="references.html#ref-castelvecchi2026" role="doc-biblioref">Castelvecchi 2026</a>)</span>. La comunidad matemática todavía está digiriendo estos resultados, así que conviene seguir su evolución con prudencia.</p>
+<p>En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre, Levent Alpöge (Anthropic) publicó una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y escrita como una biblioteca de Lean, un asistente de demostraciones que comprueba cada paso de forma automática. Al día siguiente, la Lean FRO y la iniciativa Mathlib publicaron un comunicado conjunto en el que certifican que el enunciado formalizado es el de la hipótesis de Riemann y que la prueba es correcta para Lean <span class="citation" data-cites="leanfro2026">(<a href="references.html#ref-leanfro2026" role="doc-biblioref">Lean FRO y Mathlib Initiative 2026</a>)</span>; matemáticos como Andrew Sutherland (MIT) participaron en esa comprobación <span class="citation" data-cites="moskowitz2026">(<a href="references.html#ref-moskowitz2026" role="doc-biblioref">Moskowitz 2026</a>)</span>. El mismo día, Ravi Vakil (Stanford) dio a conocer una propuesta de demostración distinta, escrita solo por humanos, de Alessandro Masullo <span class="citation" data-cites="castelvecchi2026">(<a href="references.html#ref-castelvecchi2026" role="doc-biblioref">Castelvecchi 2026</a>)</span>, que todavía está en proceso de revisión.</p>
+<p>Conviene distinguir dos cosas. Una <strong>verificación formal</strong> garantiza que cada paso se deduce de los anteriores según las reglas de Lean, siempre que el enunciado esté bien formalizado. La <strong>revisión humana</strong> busca, además, entender la demostración y comprobar que el enunciado formal dice lo que se pretende. En diciembre de 2026 la primera está hecha para la prueba de Alpöge y la segunda sigue en curso para las dos propuestas, así que conviene seguir su evolución con prudencia. Es, además, un ejemplo muy actual del objetivo de esta asignatura: saber dirigir y evaluar el trabajo de una IA.</p>
 </section>
 <section id="el-mismo-análisis-en-python-opcional" class="level3" data-number="1.1.9">
 <h3 data-number="1.1.9" class="anchored" data-anchor-id="el-mismo-análisis-en-python-opcional"><span class="header-section-number">1.1.9</span> El mismo análisis en Python (opcional)</h3>
@@ -2424,6 +2437,9 @@ Cramér, Harald. 1936. <span>«On the order of magnitude of the difference betwe
 </div>
 <div id="ref-derbyshire2003" class="csl-entry" role="listitem">
 Derbyshire, John. 2003. <em>Prime Obsession: <span>B</span>ernhard <span>R</span>iemann and the Greatest Unsolved Problem in Mathematics</em>. Washington, D.C.: Joseph Henry Press.
+</div>
+<div id="ref-leanfro2026" class="csl-entry" role="listitem">
+Lean FRO, y Mathlib Initiative. 2026. <span>«Lean verification of the <span>R</span>iemann Hypothesis»</span>. Blog de la comunidad Lean. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a>.
 </div>
 <div id="ref-lemkeoliver2016" class="csl-entry" role="listitem">
 Lemke Oliver, Robert J., y Kannan Soundararajan. 2016. <span>«Unexpected biases in the distribution of consecutive primes»</span>. <em>Proceedings of the National Academy of Sciences</em> 113 (31): E4446-54. <a href="https://doi.org/10.1073/pnas.1605366113">https://doi.org/10.1073/pnas.1605366113</a>.

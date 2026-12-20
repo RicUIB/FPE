@@ -1,0 +1,462 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Manual de R (tidyverse) para FPE 23206",
+    "section": "",
+    "text": "Presentación\nEste manual acompaña al libro Fundamentos de la Probabilidad y de la Estadística y sigue su mismo índice: el capítulo \\(k\\) del manual contiene las herramientas de R que se necesitan en el capítulo \\(k\\) del libro. Hay un manual paralelo de Python con los mismos capítulos.\nEl libro usa sobre todo R base, para que se vea cada paso. Aquí usamos el tidyverse (Wickham, Çetinkaya-Rundel, y Grolemund 2023), la colección de paquetes (readr, dplyr, tidyr, ggplot2, purrr…) con la que se trabaja hoy en día en análisis de datos con R.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#cómo-usar-este-manual",
+    "href": "index.html#cómo-usar-este-manual",
+    "title": "Manual de R (tidyverse) para FPE 23206",
+    "section": "Cómo usar este manual",
+    "text": "Cómo usar este manual\n\nLeer código antes que memorizarlo. El objetivo no es recordar la sintaxis, sino saber leer un fragmento de código, predecir qué hará y comprobar que lo hace. Es lo que tendréis que hacer con el código que os proponga un asistente de IA.\nComprobar. Cada resultado importante se comprueba de dos maneras: con la teoría y con una simulación, o con el tidyverse y con R base, o con R y con Python.\nSemilla fija. Toda simulación empieza con set.seed(23206).",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#instalación",
+    "href": "index.html#instalación",
+    "title": "Manual de R (tidyverse) para FPE 23206",
+    "section": "Instalación",
+    "text": "Instalación\nHace falta R, RStudio y Quarto (ver la práctica 1). Los paquetes del curso:\n\ninstall.packages(c(\"tidyverse\", \"palmerpenguins\", \"knitr\"))\n\n\nlibrary(tidyverse)",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#los-datos",
+    "href": "index.html#los-datos",
+    "title": "Manual de R (tidyverse) para FPE 23206",
+    "section": "Los datos",
+    "text": "Los datos\nLos conjuntos de datos están en la carpeta datos/ del repositorio, con su origen y licencia en datos/LEEME.md. Se pueden leer desde el ordenador (si se ha descargado el repositorio) o directamente desde la web:\n\nbase &lt;- \"https://raw.githubusercontent.com/RicUIB/FPE/main/datos/\"\nping &lt;- read_csv(paste0(base, \"pinguinos_palmer.csv\"))\n\nEn este manual se leen con la ruta relativa ../datos/.\n\n\n\n\nWickham, Hadley, Mine Çetinkaya-Rundel, y Garrett Grolemund. 2023. R for Data Science. 2.ª ed. O’Reilly Media. https://r4ds.hadley.nz/.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "01_datos.html",
+    "href": "01_datos.html",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "",
+    "text": "1.1 Tablas de datos (tibbles)\nHerramientas para el capítulo 1 del libro: leer una tabla de datos, transformarla, resumirla y dibujarla.\nUn tibble es una tabla de datos: una fila por individuo, una columna por variable. glimpse() muestra el tipo de cada columna.\nglimpse(ping)\n\nRows: 344\nColumns: 8\n$ species           &lt;chr&gt; \"Adelie\", \"Adelie\", \"Adelie\", \"Adelie\", \"Adelie\", \"A…\n$ island            &lt;chr&gt; \"Torgersen\", \"Torgersen\", \"Torgersen\", \"Torgersen\", …\n$ bill_length_mm    &lt;dbl&gt; 39.1, 39.5, 40.3, NA, 36.7, 39.3, 38.9, 39.2, 34.1, …\n$ bill_depth_mm     &lt;dbl&gt; 18.7, 17.4, 18.0, NA, 19.3, 20.6, 17.8, 19.6, 18.1, …\n$ flipper_length_mm &lt;dbl&gt; 181, 186, 195, NA, 193, 190, 181, 195, 193, 190, 186…\n$ body_mass_g       &lt;dbl&gt; 3750, 3800, 3250, NA, 3450, 3650, 3625, 4675, 3475, …\n$ sex               &lt;chr&gt; \"male\", \"female\", \"female\", NA, \"female\", \"male\", \"f…\n$ year              &lt;dbl&gt; 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007, 2007…\nLas variables cualitativas se leen como texto (chr). Para que R las trate como categorías, con un orden fijado, se convierten en factores:\nping &lt;- ping |&gt; mutate(species = factor(species),\n                       sex = factor(sex, levels = c(\"female\", \"male\"),\n                                    labels = c(\"hembra\", \"macho\")))\nlevels(ping$sex)\n\n[1] \"hembra\" \"macho\"",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#transformar-los-cinco-verbos-de-dplyr",
+    "href": "01_datos.html#transformar-los-cinco-verbos-de-dplyr",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.2 Transformar: los cinco verbos de dplyr",
+    "text": "1.2 Transformar: los cinco verbos de dplyr\n\n\n\nVerbo\nQué hace\nR base aproximado\n\n\n\n\nfilter(cond)\nfilas que cumplen cond\nx[cond, ]\n\n\nselect(cols)\ncolumnas\nx[, cols]\n\n\nmutate(nueva = ...)\ncolumnas nuevas\nx$nueva &lt;- ...\n\n\nsummarise(...)\nresume en una fila\nsapply(...)\n\n\narrange(col)\nordena\nx[order(x$col), ]\n\n\n\nSe encadenan con la tubería |&gt;: x |&gt; f(y) es lo mismo que f(x, y).\n\nping |&gt;\n  filter(species == \"Gentoo\", !is.na(body_mass_g)) |&gt;\n  mutate(masa_kg = body_mass_g / 1000) |&gt;\n  select(island, sex, masa_kg) |&gt;\n  arrange(desc(masa_kg)) |&gt;\n  head(4)\n\n# A tibble: 4 × 3\n  island sex   masa_kg\n  &lt;chr&gt;  &lt;fct&gt;   &lt;dbl&gt;\n1 Biscoe macho    6.3 \n2 Biscoe macho    6.05\n3 Biscoe macho    6   \n4 Biscoe macho    6   \n\n\n\n1.2.1 Resúmenes por grupos\ngroup_by() parte la tabla en grupos y summarise() calcula en cada uno.\n\nping |&gt;\n  filter(!is.na(body_mass_g)) |&gt;\n  group_by(species) |&gt;\n  summarise(n = n(), media = mean(body_mass_g), sd = sd(body_mass_g),\n            mediana = median(body_mass_g), IQR = IQR(body_mass_g))\n\n# A tibble: 3 × 6\n  species       n media    sd mediana   IQR\n  &lt;fct&gt;     &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;\n1 Adelie      151 3701.  459.    3700  650 \n2 Chinstrap    68 3733.  384.    3700  462.\n3 Gentoo      123 5076.  504.    5000  800 \n\n\n\n\n\n\n\n\nVarianza con \\(n\\) o con \\(n-1\\)\n\n\n\nvar() y sd() dividen por \\(n-1\\) (cuasivarianza). La varianza del capítulo 1 del libro divide por \\(n\\). Para pasar de una a otra se multiplica por \\((n-1)/n\\). Con muestras grandes la diferencia es pequeña, pero un asistente de IA puede confundirlas: conviene comprobar siempre cuál se usa.\n\n\n\n\n1.2.2 Tablas de frecuencias\n\nping |&gt; count(island, species)\n\n# A tibble: 5 × 3\n  island    species       n\n  &lt;chr&gt;     &lt;fct&gt;     &lt;int&gt;\n1 Biscoe    Adelie       44\n2 Biscoe    Gentoo      124\n3 Dream     Adelie       56\n4 Dream     Chinstrap    68\n5 Torgersen Adelie       52\n\nping |&gt; count(island, species) |&gt;\n  group_by(island) |&gt; mutate(frec_cond = n / sum(n))\n\n# A tibble: 5 × 4\n# Groups:   island [3]\n  island    species       n frec_cond\n  &lt;chr&gt;     &lt;fct&gt;     &lt;int&gt;     &lt;dbl&gt;\n1 Biscoe    Adelie       44     0.262\n2 Biscoe    Gentoo      124     0.738\n3 Dream     Adelie       56     0.452\n4 Dream     Chinstrap    68     0.548\n5 Torgersen Adelie       52     1    \n\n\nY en forma de tabla de doble entrada, con tidyr::pivot_wider():\n\nping |&gt; count(island, species) |&gt;\n  pivot_wider(names_from = species, values_from = n, values_fill = 0)\n\n# A tibble: 3 × 4\n  island    Adelie Gentoo Chinstrap\n  &lt;chr&gt;      &lt;int&gt;  &lt;int&gt;     &lt;int&gt;\n1 Biscoe        44    124         0\n2 Dream         56      0        68\n3 Torgersen     52      0         0\n\n\npivot_longer() hace lo contrario: pasa columnas a filas. Es útil para dibujar varias variables a la vez.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#medidas-de-una-variable",
+    "href": "01_datos.html#medidas-de-una-variable",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.3 Medidas de una variable",
+    "text": "1.3 Medidas de una variable\n\nx &lt;- ping$flipper_length_mm\nc(media = mean(x, na.rm = TRUE), mediana = median(x, na.rm = TRUE),\n  sd = sd(x, na.rm = TRUE))\n\n    media   mediana        sd \n200.91520 197.00000  14.06171 \n\nx6 &lt;- head(na.omit(x), 6)            # con pocos datos se nota la diferencia\nquantile(x6, c(0.25, 0.5, 0.75))           # tipo 7, el de R por defecto\n\n   25%    50%    75% \n182.25 188.00 192.25 \n\nquantile(x6, c(0.25, 0.5, 0.75), type = 1) # la definición del libro\n\n25% 50% 75% \n181 186 193",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#visualizar-con-ggplot2",
+    "href": "01_datos.html#visualizar-con-ggplot2",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.4 Visualizar con ggplot2",
+    "text": "1.4 Visualizar con ggplot2\nUn gráfico se construye por capas: ggplot(datos, aes(...)) fija los datos y qué variable va a cada eje o color; cada geom_*() añade una capa.\n\nggplot(ping, aes(flipper_length_mm, fill = species)) +\n  geom_histogram(binwidth = 3, alpha = 0.6, position = \"identity\") +\n  labs(x = \"Longitud de la aleta (mm)\", y = \"Frecuencia\", fill = \"Especie\")\n\n\n\n\nHistograma de la longitud de la aleta por especie.\n\n\n\n\n\nping |&gt; filter(!is.na(sex)) |&gt;\n  ggplot(aes(species, body_mass_g, fill = sex)) +\n  geom_boxplot() +\n  labs(x = NULL, y = \"Masa (g)\", fill = \"Sexo\")\n\n\n\n\nDiagramas de caja de la masa por especie y sexo.\n\n\n\n\n\nggplot(ping, aes(bill_length_mm, bill_depth_mm)) +\n  geom_point(aes(color = species)) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"black\") +\n  geom_smooth(aes(color = species), method = \"lm\", se = FALSE) +\n  labs(x = \"Longitud del pico (mm)\", y = \"Profundidad del pico (mm)\", color = \"Especie\")\n\n\n\n\nLongitud frente a profundidad del pico. La recta global tiene pendiente negativa; dentro de cada especie, positiva.\n\n\n\n\nLa correlación global y por especie confirma lo que se ve (un caso de paradoja de Simpson):\n\nping |&gt; summarise(r = cor(bill_length_mm, bill_depth_mm, use = \"complete.obs\"))\n\n# A tibble: 1 × 1\n       r\n   &lt;dbl&gt;\n1 -0.235\n\nping |&gt; group_by(species) |&gt;\n  summarise(r = cor(bill_length_mm, bill_depth_mm, use = \"complete.obs\"))\n\n# A tibble: 3 × 2\n  species       r\n  &lt;fct&gt;     &lt;dbl&gt;\n1 Adelie    0.391\n2 Chinstrap 0.654\n3 Gentoo    0.643",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#los-primos-con-el-tidyverse",
+    "href": "01_datos.html#los-primos-con-el-tidyverse",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.5 Los primos con el tidyverse",
+    "text": "1.5 Los primos con el tidyverse\nEl estudio de los huecos entre primos del capítulo 1, reescrito con dplyr y ggplot2:\n\nhuecos &lt;- primos |&gt; filter(!is.na(hueco), primo &gt; 1000) |&gt;\n  mutate(normalizado = hueco / log(primo))\nhuecos |&gt; summarise(media = mean(normalizado), sd = sd(normalizado))\n\n# A tibble: 1 × 2\n  media    sd\n  &lt;dbl&gt; &lt;dbl&gt;\n1  1.00 0.798\n\nggplot(huecos, aes(normalizado)) +\n  stat_ecdf() +\n  geom_function(fun = \\(x) 1 - exp(-x), color = \"red\", linetype = 2) +\n  xlim(0, 6) + labs(x = expression(d[n] / log(p[n])), y = \"F(x)\")\n\n\n\n\nDistribución empírica de los huecos normalizados \\(d_n/\\log p_n\\) y la curva \\(1-e^{-x}\\).",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#ejercicios",
+    "href": "01_datos.html#ejercicios",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.6 Ejercicios",
+    "text": "1.6 Ejercicios\n\nReescribe con R base (sin tidyverse) la tabla de medias por especie y comprueba que da lo mismo.\nCon pivot_longer(), pon en formato largo las cuatro medidas numéricas de los pingüinos y dibuja un panel de histogramas con facet_wrap(~ name, scales = \"free\").\nRevisa a la IA. Un asistente escribe ping |&gt; group_by(species) |&gt; summarise(media = mean(body_mass_g)) y obtiene NA en dos especies. Explica por qué y corrígelo de dos maneras.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html",
+    "href": "02_probabilidad.html",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "",
+    "text": "2.1 Contar\nHerramientas para el capítulo 2 del libro: contar, simular experimentos aleatorios y comparar la frecuencia simulada con la probabilidad calculada.\nchoose(52, 5)                      # manos de póquer\n\n[1] 2598960\n\nexpand_grid(d1 = 1:6, d2 = 1:6) |&gt; # dos dados\n  mutate(suma = d1 + d2) |&gt;\n  count(suma) |&gt; mutate(p = n / 36) |&gt; head(4)\n\n# A tibble: 4 × 3\n   suma     n      p\n  &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;\n1     2     1 0.0278\n2     3     2 0.0556\n3     4     3 0.0833\n4     5     4 0.111",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#contar",
+    "href": "02_probabilidad.html#contar",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "",
+    "text": "Cálculo\nR\n\n\n\n\n\\(n!\\)\nfactorial(n)\n\n\n\\(\\binom{n}{k}\\)\nchoose(n, k)\n\n\ntodas las combinaciones\ncombn(x, k)\n\n\nvariaciones con repetición\nexpand_grid(a = x, b = x)\n\n\n\\(\\log n!\\) para \\(n\\) grande\nlfactorial(n)",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#simular-un-experimento",
+    "href": "02_probabilidad.html#simular-un-experimento",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.2 Simular un experimento",
+    "text": "2.2 Simular un experimento\nsample(x, n, replace = TRUE) elige al azar. Para repetir un experimento muchas veces hay dos estilos: vectorizado (todo de golpe) y con replicate() o purrr::map().\n\nn &lt;- 10000\n# Probabilidad de que la suma de dos dados sea 7\nd1 &lt;- sample(1:6, n, replace = TRUE)\nd2 &lt;- sample(1:6, n, replace = TRUE)\nmean(d1 + d2 == 7)   # la media de un vector lógico es una proporción\n\n[1] 0.1663\n\n1 / 6\n\n[1] 0.1666667\n\n\nCon un experimento más complicado, se escribe una función que hace una repetición y se repite:\n\n# Cumpleaños: ¿algún día repetido entre k personas?\ncoincide &lt;- function(k) any(duplicated(sample(1:365, k, replace = TRUE)))\nsim &lt;- tibble(k = seq(10, 60, by = 10)) |&gt;\n  mutate(simulada = map_dbl(k, \\(k) mean(replicate(5000, coincide(k)))),\n         exacta = 1 - map_dbl(k, \\(k) prod((365 - 0:(k - 1)) / 365)))\nsim\n\n# A tibble: 6 × 3\n      k simulada exacta\n  &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;\n1    10    0.116  0.117\n2    20    0.412  0.411\n3    30    0.710  0.706\n4    40    0.889  0.891\n5    50    0.966  0.970\n6    60    0.994  0.994",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#error-de-simulación",
+    "href": "02_probabilidad.html#error-de-simulación",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.3 Error de simulación",
+    "text": "2.3 Error de simulación\nUna proporción simulada \\(\\hat p\\) con \\(n\\) repeticiones tiene un error estándar (SE) de aproximadamente \\(\\sqrt{\\hat p(1-\\hat p)/n}\\). Una diferencia entre teoría y simulación mayor que dos o tres SE indica un error en una de las dos.\n\nsim |&gt; mutate(SE = sqrt(simulada * (1 - simulada) / 5000),\n              z = (simulada - exacta) / SE)\n\n# A tibble: 6 × 5\n      k simulada exacta      SE       z\n  &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;\n1    10    0.116  0.117 0.00453 -0.209 \n2    20    0.412  0.411 0.00696  0.0807\n3    30    0.710  0.706 0.00642  0.605 \n4    40    0.889  0.891 0.00444 -0.458 \n5    50    0.966  0.970 0.00257 -1.78  \n6    60    0.994  0.994 0.00107  0.0720",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#probabilidad-condicionada-por-simulación",
+    "href": "02_probabilidad.html#probabilidad-condicionada-por-simulación",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.4 Probabilidad condicionada por simulación",
+    "text": "2.4 Probabilidad condicionada por simulación\nSe simula el experimento completo y se calcula la proporción solo entre los casos en que ocurre la condición:\n\n# Prueba diagnóstica: prevalencia 0,02, sensibilidad 0,95, especificidad 0,90\npob &lt;- tibble(enfermo = runif(1e5) &lt; 0.02) |&gt;\n  mutate(positivo = if_else(enfermo, runif(n()) &lt; 0.95, runif(n()) &lt; 0.10))\npob |&gt; filter(positivo) |&gt; summarise(P_enf_si_pos = mean(enfermo))\n\n# A tibble: 1 × 1\n  P_enf_si_pos\n         &lt;dbl&gt;\n1        0.157\n\n0.02 * 0.95 / (0.02 * 0.95 + 0.98 * 0.10)   # Bayes\n\n[1] 0.1623932",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#ejercicios",
+    "href": "02_probabilidad.html#ejercicios",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.5 Ejercicios",
+    "text": "2.5 Ejercicios\n\nSimula el problema de Monty Hall con tibble y mutate (una fila por partida) y estima la probabilidad de ganar cambiando.\nComprueba por enumeración con expand_grid que, para un número al azar entre 1 y 210, «divisible por 2» y «divisible por 3» son independientes.\nRevisa a la IA. Un asistente estima \\(P(\\text{suma}=7)\\) con mean(sample(2:12, 10000, replace = TRUE) == 7) y obtiene \\(0{,}09\\). ¿Dónde está el error?",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html",
+    "href": "03_variables_aleatorias.html",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "",
+    "text": "3.1 Las cuatro funciones de cada distribución\nHerramientas para el capítulo 3 del libro.\nPara cada distribución con nombre nombre, R tiene cuatro funciones:\nNombres: binom, pois, geom, hyper, nbinom, unif, exp, norm, gamma, beta, t, chisq, f, cauchy.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#las-cuatro-funciones-de-cada-distribución",
+    "href": "03_variables_aleatorias.html#las-cuatro-funciones-de-cada-distribución",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "",
+    "text": "Función\nQué calcula\nEjemplo (exponencial de parámetro 1)\n\n\n\n\ndnombre(x)\ndensidad \\(f(x)\\) o probabilidad \\(P(X=x)\\)\ndexp(1) = 0.3678794\n\n\npnombre(x)\nfunción de distribución \\(F(x)=P(X\\le x)\\)\npexp(1) = 0.6321206\n\n\nqnombre(p)\ncuantil \\(Q(p)\\)\nqexp(0.5) = 0.6931472\n\n\nrnombre(n)\n\\(n\\) valores simulados\nrexp(3)\n\n\n\n\n\n\n\n\n\n\nCuidado con los parámetros\n\n\n\nrexp(n, rate) usa la tasa \\(\\lambda\\) (media \\(1/\\lambda\\)), no la media. dgeom cuenta los fracasos antes del primer éxito (empieza en \\(0\\)), no el número de intentos. dnorm(x, mean, sd) usa la desviación típica, no la varianza. Estos son errores frecuentes, también en el código generado por IA.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#dibujar-una-distribución",
+    "href": "03_variables_aleatorias.html#dibujar-una-distribución",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "3.2 Dibujar una distribución",
+    "text": "3.2 Dibujar una distribución\n\nbinom &lt;- tibble(x = 0:10, p = dbinom(x, 10, 0.3), F = pbinom(x, 10, 0.3))\np1 &lt;- ggplot(binom, aes(x, p)) + geom_col(width = 0.1) + labs(y = \"P(X = x)\")\np2 &lt;- ggplot(binom, aes(x, F)) + geom_step() + labs(y = \"F(x)\")\np1; p2\n\n\n\n\nFunción de probabilidad y función de distribución de una binomial(10; 0,3).\n\n\n\n\n\n\n\nFunción de probabilidad y función de distribución de una binomial(10; 0,3).\n\n\n\n\n\nggplot() + xlim(0, 5) +\n  geom_function(fun = dexp, args = list(rate = 0.5), aes(color = \"0,5\")) +\n  geom_function(fun = dexp, args = list(rate = 1), aes(color = \"1\")) +\n  geom_function(fun = dexp, args = list(rate = 2), aes(color = \"2\")) +\n  labs(x = \"x\", y = \"f(x)\", color = \"λ\")\n\n\n\n\nDensidades de la exponencial con tasas 0,5, 1 y 2.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#simulación-frente-a-teoría",
+    "href": "03_variables_aleatorias.html#simulación-frente-a-teoría",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "3.3 Simulación frente a teoría",
+    "text": "3.3 Simulación frente a teoría\nLa comprobación básica: simular, y comparar media, varianza y función de distribución con las teóricas.\n\nx &lt;- rexp(10000, rate = 2)\ntibble(media = mean(x), teor_media = 1 / 2, var = var(x), teor_var = 1 / 4)\n\n# A tibble: 1 × 4\n  media teor_media   var teor_var\n  &lt;dbl&gt;      &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;\n1 0.501        0.5 0.264     0.25\n\n\n\ntibble(x = rexp(200, 2)) |&gt;\n  ggplot(aes(x)) + stat_ecdf() +\n  geom_function(fun = pexp, args = list(rate = 2), color = \"red\", linetype = 2)\n\n\n\n\nFunción de distribución empírica de 200 valores simulados y la teórica.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#transformada-inversa",
+    "href": "03_variables_aleatorias.html#transformada-inversa",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "3.4 Transformada inversa",
+    "text": "3.4 Transformada inversa\nSi \\(U\\) es uniforme en \\((0,1)\\), \\(Q(U)\\) tiene función de distribución \\(F\\). Para una variable discreta cualquiera, sample con prob hace lo mismo:\n\nu &lt;- runif(10000)\nx &lt;- -log(1 - u) / 2       # exponencial de tasa 2 a mano\nc(mean(x), var(x))\n\n[1] 0.5018320 0.2464047\n\ny &lt;- sample(c(0, 1, 3), 10000, replace = TRUE, prob = c(0.2, 0.5, 0.3))\ntable(y) / 10000\n\ny\n     0      1      3 \n0.2036 0.5013 0.2951",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#esperanza-por-integración-numérica",
+    "href": "03_variables_aleatorias.html#esperanza-por-integración-numérica",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "3.5 Esperanza por integración numérica",
+    "text": "3.5 Esperanza por integración numérica\n\nintegrate(\\(x) x * dexp(x, 2), 0, Inf)$value\n\n[1] 0.5\n\nsum((0:10) * dbinom(0:10, 10, 0.3))\n\n[1] 3",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#ejercicios",
+    "href": "03_variables_aleatorias.html#ejercicios",
+    "title": "3  Variables aleatorias: las funciones d, p, q, r",
+    "section": "3.6 Ejercicios",
+    "text": "3.6 Ejercicios\n\nCon dgeom, calcula \\(P(X=3)\\) para el número de lanzamientos hasta la primera cara (no de fracasos). Comprueba con una simulación.\nDibuja juntas la función de distribución de una Poisson(3) y la empírica de 500 simulaciones.\nRevisa a la IA. Un asistente simula una exponencial de media 5 con rexp(1000, 5) y obtiene media \\(0{,}2\\). ¿Qué ha pasado?",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html",
+    "href": "04_modelos.html",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "",
+    "text": "4.1 Tabla de modelos\nHerramientas para el capítulo 4 del libro: los modelos discretos y continuos más usados, sus parámetros en R y cómo comprobar que un modelo se ajusta a unos datos.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#tabla-de-modelos",
+    "href": "04_modelos.html#tabla-de-modelos",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "",
+    "text": "Modelo\nR\nMedia\nVarianza\n\n\n\n\nBernoulli(\\(p\\))\ndbinom(x, 1, p)\n\\(p\\)\n\\(p(1-p)\\)\n\n\nBinomial(\\(n,p\\))\ndbinom(x, n, p)\n\\(np\\)\n\\(np(1-p)\\)\n\n\nGeométrica(\\(p\\)), fracasos\ndgeom(x, p)\n\\((1-p)/p\\)\n\\((1-p)/p^2\\)\n\n\nHipergeométrica\ndhyper(x, m, n, k)\n\\(k\\frac{m}{m+n}\\)\n\\(k\\frac{m}{m+n}\\frac{n}{m+n}\\frac{m+n-k}{m+n-1}\\)\n\n\nPoisson(\\(\\lambda\\))\ndpois(x, lambda)\n\\(\\lambda\\)\n\\(\\lambda\\)\n\n\nUniforme(\\(a,b\\))\ndunif(x, a, b)\n\\(\\frac{a+b}2\\)\n\\(\\frac{(b-a)^2}{12}\\)\n\n\nExponencial(\\(\\lambda\\))\ndexp(x, rate)\n\\(1/\\lambda\\)\n\\(1/\\lambda^2\\)\n\n\nNormal(\\(\\mu,\\sigma\\))\ndnorm(x, mean, sd)\n\\(\\mu\\)\n\\(\\sigma^2\\)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#comprobar-la-tabla-por-simulación",
+    "href": "04_modelos.html#comprobar-la-tabla-por-simulación",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.2 Comprobar la tabla por simulación",
+    "text": "4.2 Comprobar la tabla por simulación\nUna forma rápida de verificar fórmulas (o de detectar un error de parámetros):\n\nn &lt;- 1e5\ntibble(\n  modelo = c(\"binom(20; 0,3)\", \"geom(0,25)\", \"pois(4)\", \"unif(2, 5)\", \"exp(0,5)\", \"norm(10, 3)\"),\n  simulada = list(rbinom(n, 20, 0.3), rgeom(n, 0.25), rpois(n, 4),\n                  runif(n, 2, 5), rexp(n, 0.5), rnorm(n, 10, 3)),\n  media_teor = c(6, 3, 4, 3.5, 2, 10),\n  var_teor = c(4.2, 12, 4, 0.75, 4, 9)\n) |&gt;\n  mutate(media = map_dbl(simulada, mean), var = map_dbl(simulada, var)) |&gt;\n  select(-simulada)\n\n# A tibble: 6 × 5\n  modelo         media_teor var_teor media    var\n  &lt;chr&gt;               &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n1 binom(20; 0,3)        6       4.2   6.00  4.21 \n2 geom(0,25)            3      12     2.99 11.8  \n3 pois(4)               4       4     4.01  4.01 \n4 unif(2, 5)            3.5     0.75  3.50  0.749\n5 exp(0,5)              2       4     2.00  3.94 \n6 norm(10, 3)          10       9    10.0   9.06",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#la-binomial-se-parece-a-la-poisson-y-a-la-normal",
+    "href": "04_modelos.html#la-binomial-se-parece-a-la-poisson-y-a-la-normal",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.3 La binomial se parece a la Poisson y a la normal",
+    "text": "4.3 La binomial se parece a la Poisson y a la normal\n\ntibble(x = 0:12, binomial = dbinom(x, 100, 0.03), Poisson = dpois(x, 3)) |&gt;\n  pivot_longer(-x) |&gt;\n  ggplot(aes(x, value, fill = name)) + geom_col(position = \"dodge\") +\n  labs(y = \"P(X = x)\", fill = NULL)\n\n\n\n\nBinomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza.\n\n\n\ntibble(x = 25:55, p = dbinom(x, 100, 0.4)) |&gt;\n  ggplot(aes(x, p)) + geom_col(width = 0.3) +\n  geom_function(fun = dnorm, args = list(mean = 40, sd = sqrt(24)), color = \"red\")\n\n\n\n\nBinomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#se-ajusta-un-modelo-a-unos-datos",
+    "href": "04_modelos.html#se-ajusta-un-modelo-a-unos-datos",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.4 ¿Se ajusta un modelo a unos datos?",
+    "text": "4.4 ¿Se ajusta un modelo a unos datos?\nGráficamente: comparar frecuencias observadas con las probabilidades del modelo (discretas) o el histograma con la densidad y los cuantiles observados con los teóricos (continuas, gráfico Q-Q).\n\nping &lt;- read_csv(\"../datos/pinguinos_palmer.csv\", show_col_types = FALSE)\nping |&gt; filter(species == \"Gentoo\") |&gt;\n  ggplot(aes(sample = body_mass_g)) + stat_qq() + stat_qq_line(color = \"red\")\n\n\n\n\nGráfico Q-Q de la masa de los pingüinos Gentoo frente a la normal.\n\n\n\n\nCon los primos: según el modelo de Cramér (ver el libro), el número de primos en un intervalo de longitud \\(L\\) alrededor de \\(x\\) grande debería parecerse a una Poisson de media \\(L/\\log x\\). Lo comprobamos con bloques de longitud \\(100\\) entre \\(5\\cdot10^5\\) y \\(10^6\\):\n\nprimos &lt;- read_csv(\"../datos/primos_hasta_1e6.csv\", show_col_types = FALSE)\nL &lt;- 100\ncuentas &lt;- primos |&gt; filter(primo &gt; 5e5) |&gt;\n  count(bloque = primo %/% L) |&gt;\n  right_join(tibble(bloque = 5000:9999), by = \"bloque\") |&gt;\n  mutate(n = replace_na(n, 0))\nlambda &lt;- L / log(7.5e5)\ncuentas |&gt; count(n, name = \"obs\") |&gt;\n  mutate(frec = obs / sum(obs), poisson = dpois(n, lambda)) |&gt;\n  head(10)\n\n# A tibble: 10 × 4\n       n   obs   frec poisson\n   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;   &lt;dbl&gt;\n 1     2    23 0.0046  0.0168\n 2     3    92 0.0184  0.0415\n 3     4   248 0.0496  0.0766\n 4     5   518 0.104   0.113 \n 5     6   793 0.159   0.140 \n 6     7   994 0.199   0.147 \n 7     8   897 0.179   0.136 \n 8     9   691 0.138   0.112 \n 9    10   407 0.0814  0.0827\n10    11   219 0.0438  0.0556\n\ncuentas |&gt; summarise(media = mean(n), varianza = var(n), lambda = lambda)\n\n# A tibble: 1 × 3\n  media varianza lambda\n  &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;\n1  7.39     4.15   7.39\n\n\nEl ajuste no es bueno: la media coincide, pero la varianza observada es bastante menor que la de la Poisson y las frecuencias se concentran más alrededor de la media. El modelo de Cramér trata cada entero como posible primo, pero los primos (salvo el 2) son impares y no son múltiplos de 3, 5, … : la divisibilidad por primos pequeños hace los recuentos más regulares que los de una Poisson. Es un buen ejemplo de que un modelo que acierta en la media puede fallar en la variabilidad, y de que conviene comprobar siempre más de un resumen.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#ejercicios",
+    "href": "04_modelos.html#ejercicios",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.5 Ejercicios",
+    "text": "4.5 Ejercicios\n\nComprueba la fórmula de la varianza de la hipergeométrica por simulación con rhyper.\nDibuja la densidad de la normal estándar y marca el área \\(P(-1{,}96\\le Z\\le1{,}96)\\) con geom_area. Calcula el área con pnorm.\nRevisa a la IA. Un asistente dice que, para una normal de media 10 y varianza 9, \\(P(X&gt;16)\\) es 1 - pnorm(16, 10, 9). Corrige el código y explica cuánto cambia el resultado.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html",
+    "href": "05_conjuntas.html",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "",
+    "text": "5.1 Distribución conjunta discreta\nHerramientas para el capítulo 5 del libro.\nUna tabla de probabilidades conjuntas se guarda en formato largo (una fila por par \\((x,y)\\)) y se resume con dplyr:\nconj &lt;- expand_grid(d1 = 1:6, d2 = 1:6) |&gt;\n  mutate(X = pmax(d1, d2), Y = pmin(d1, d2)) |&gt;\n  count(X, Y) |&gt; mutate(p = n / 36)\nconj |&gt; pivot_wider(id_cols = X, names_from = Y, values_from = p, values_fill = 0)\n\n# A tibble: 6 × 7\n      X    `1`    `2`    `3`    `4`    `5`    `6`\n  &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;\n1     1 0.0278 0      0      0      0      0     \n2     2 0.0556 0.0278 0      0      0      0     \n3     3 0.0556 0.0556 0.0278 0      0      0     \n4     4 0.0556 0.0556 0.0556 0.0278 0      0     \n5     5 0.0556 0.0556 0.0556 0.0556 0.0278 0     \n6     6 0.0556 0.0556 0.0556 0.0556 0.0556 0.0278\n\n# marginal de X, esperanzas, covarianza\nmom &lt;- conj |&gt; summarise(EX = sum(X * p), EY = sum(Y * p), EXY = sum(X * Y * p),\n                         EX2 = sum(X^2 * p), EY2 = sum(Y^2 * p)) |&gt;\n  mutate(cov = EXY - EX * EY, r = cov / sqrt((EX2 - EX^2) * (EY2 - EY^2)))\nmom\n\n# A tibble: 1 × 7\n     EX    EY   EXY   EX2   EY2   cov     r\n  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1  4.47  2.53  12.2  22.0  8.36 0.945 0.479",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#simular-un-vector-aleatorio",
+    "href": "05_conjuntas.html#simular-un-vector-aleatorio",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.2 Simular un vector aleatorio",
+    "text": "5.2 Simular un vector aleatorio\n\nsim &lt;- tibble(d1 = sample(1:6, 1e5, TRUE), d2 = sample(1:6, 1e5, TRUE)) |&gt;\n  mutate(X = pmax(d1, d2), Y = pmin(d1, d2))\nsim |&gt; summarise(cov = cov(X, Y), r = cor(X, Y))\n\n# A tibble: 1 × 2\n    cov     r\n  &lt;dbl&gt; &lt;dbl&gt;\n1 0.949 0.481",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#normal-bivariante",
+    "href": "05_conjuntas.html#normal-bivariante",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.3 Normal bivariante",
+    "text": "5.3 Normal bivariante\nSi \\(Z_1, Z_2\\) son normales estándar independientes, \\(X=Z_1\\) e \\(Y=\\rho Z_1+\\sqrt{1-\\rho^2}\\,Z_2\\) forman una normal bivariante con correlación \\(\\rho\\).\n\nnormbiv &lt;- function(n, rho) {\n  z1 &lt;- rnorm(n); z2 &lt;- rnorm(n)\n  tibble(x = z1, y = rho * z1 + sqrt(1 - rho^2) * z2, rho = rho)\n}\nbind_rows(map(c(-0.8, 0, 0.8), \\(r) normbiv(500, r))) |&gt;\n  ggplot(aes(x, y)) + geom_point(alpha = 0.4, size = 0.8) +\n  facet_wrap(~ rho, labeller = label_both) + coord_equal()\n\n\n\n\nNormales bivariantes con correlaciones −0,8, 0 y 0,8.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#matriz-de-covarianzas-y-de-correlaciones",
+    "href": "05_conjuntas.html#matriz-de-covarianzas-y-de-correlaciones",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.4 Matriz de covarianzas y de correlaciones",
+    "text": "5.4 Matriz de covarianzas y de correlaciones\n\nping &lt;- read_csv(\"../datos/pinguinos_palmer.csv\", show_col_types = FALSE)\nnum &lt;- ping |&gt; select(bill_length_mm:body_mass_g) |&gt; drop_na()\nround(cov(num), 1)\n\n                  bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\nbill_length_mm              29.8          -2.5              50.4      2605.6\nbill_depth_mm               -2.5           3.9             -16.2      -747.4\nflipper_length_mm           50.4         -16.2             197.7      9824.4\nbody_mass_g               2605.6        -747.4            9824.4    643131.1\n\nround(cor(num), 3)\n\n                  bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\nbill_length_mm             1.000        -0.235             0.656       0.595\nbill_depth_mm             -0.235         1.000            -0.584      -0.472\nflipper_length_mm          0.656        -0.584             1.000       0.871\nbody_mass_g                0.595        -0.472             0.871       1.000",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#incorrelación-no-es-independencia",
+    "href": "05_conjuntas.html#incorrelación-no-es-independencia",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.5 Incorrelación no es independencia",
+    "text": "5.5 Incorrelación no es independencia\n\nx &lt;- runif(1e5, -1, 1); y &lt;- x^2\ncor(x, y)   # casi 0, pero Y es función de X\n\n[1] 0.008763022",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#ejercicios",
+    "href": "05_conjuntas.html#ejercicios",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.6 Ejercicios",
+    "text": "5.6 Ejercicios\n\nCalcula la covarianza de \\(X=\\) máximo e \\(Y=\\) mínimo de dos dados con la tabla conjunta y compárala con la simulación.\nSimula una normal bivariante con \\(\\rho=0{,}5\\) y comprueba que \\(\\operatorname{Var}(X+Y)=2+2\\rho\\).\nRevisa a la IA. Un asistente concluye que, como cor(x, y) es \\(0{,}01\\) en unos datos, \\(X\\) e \\(Y\\) son independientes. Da un contraejemplo con código.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html",
+    "href": "06_montecarlo.html",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "",
+    "text": "6.1 Estimar una integral por Monte Carlo\nHerramientas para el capítulo 6 del libro: estimar por simulación, medir el error de la estimación y ver en acción la ley de los grandes números y el teorema central del límite.\nSi \\(U\\) es uniforme en \\((0,1)\\), \\(E(g(U))=\\int_0^1 g(x)\\,dx\\). La media de \\(g(U_1),\\ldots,g(U_n)\\) estima la integral y su error estándar es \\(\\mathrm{SE}=s/\\sqrt n\\).\ng &lt;- \\(x) exp(-x^2)\nu &lt;- runif(1e5)\nest &lt;- mean(g(u)); SE &lt;- sd(g(u)) / sqrt(1e5)\nc(estimacion = est, SE = SE, exacta = integrate(g, 0, 1)$value)\n\n  estimacion           SE       exacta \n0.7467380319 0.0006354547 0.7468241328",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#ley-de-los-grandes-números",
+    "href": "06_montecarlo.html#ley-de-los-grandes-números",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.2 Ley de los grandes números",
+    "text": "6.2 Ley de los grandes números\n\nmap(1:5, \\(k) tibble(n = 1:5000, media = cummean(sample(1:6, 5000, TRUE)), sim = k)) |&gt;\n  bind_rows() |&gt;\n  ggplot(aes(n, media, group = sim)) + geom_line(alpha = 0.6) +\n  geom_hline(yintercept = 3.5, color = \"red\") + scale_x_log10()\n\n\n\n\nMedia acumulada de lanzamientos de un dado en cinco simulaciones.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#teorema-central-del-límite",
+    "href": "06_montecarlo.html#teorema-central-del-límite",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.3 Teorema central del límite",
+    "text": "6.3 Teorema central del límite\nLa media de \\(n\\) variables independientes con media \\(\\mu\\) y desviación \\(\\sigma\\) es aproximadamente normal de media \\(\\mu\\) y desviación \\(\\sigma/\\sqrt n\\), sea cual sea la distribución de partida.\n\ncurvas &lt;- expand_grid(n = c(1, 5, 30), x = seq(0, 4, by = 0.01)) |&gt;\n  mutate(y = dnorm(x, 1, 1 / sqrt(n))) |&gt; filter(n &gt; 1, abs(x - 1) &lt;= 4 / sqrt(n))\nmedias &lt;- expand_grid(n = c(1, 5, 30), rep = 1:10000) |&gt;\n  mutate(media = map_dbl(n, \\(n) mean(rexp(n))))\nggplot(medias, aes(media)) +\n  geom_histogram(aes(y = after_stat(density)), bins = 60) +\n  facet_wrap(~ n, scales = \"free\", labeller = label_both) +\n  geom_line(data = curvas, aes(x, y), color = \"red\")\n\n\n\n\nDistribución de la media de n exponenciales de media 1, para n = 1, 5, 30, con la densidad normal aproximada (en rojo, para n = 5 y n = 30).\n\n\n\nmedias |&gt; group_by(n) |&gt;\n  summarise(media_sim = mean(media), sd_sim = sd(media), sd_teorica = 1 / sqrt(first(n)))\n\n# A tibble: 3 × 4\n      n media_sim sd_sim sd_teorica\n  &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;      &lt;dbl&gt;\n1     1     1.01   1.01       1    \n2     5     1.01   0.452      0.447\n3    30     0.999  0.180      0.183\n\n\n\n\n\n\n\n\nUn error típico con summarise\n\n\n\nSi se escribe summarise(media = mean(media), sd = sd(media)), la segunda expresión ya no ve la columna original sino la media recién calculada (un solo número), y sd da NA. Por eso las columnas nuevas llevan otro nombre.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#cuando-falla-la-cauchy",
+    "href": "06_montecarlo.html#cuando-falla-la-cauchy",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.4 Cuando falla: la Cauchy",
+    "text": "6.4 Cuando falla: la Cauchy\n\ntibble(n = 1:1e4, media = cummean(rcauchy(1e4))) |&gt;\n  ggplot(aes(n, media)) + geom_line()\n\n\n\n\nMedia acumulada de una Cauchy: no se estabiliza.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#ejercicios",
+    "href": "06_montecarlo.html#ejercicios",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.5 Ejercicios",
+    "text": "6.5 Ejercicios\n\nEstima \\(\\pi\\) con puntos al azar en el cuadrado \\([0,1]^2\\) y da el SE de la estimación. ¿Cuántos puntos hacen falta para tener tres cifras correctas con alta probabilidad?\nRepite el experimento del teorema central con la variable de los huecos normalizados entre primos (../datos/primos_hasta_1e6.csv), tomando medias de bloques consecutivos de 30 huecos.\nRevisa a la IA. Un asistente afirma que «por el teorema central del límite, con \\(n=1000\\) la media de una Cauchy es casi normal». Compruébalo con una simulación y explica el error.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html",
+    "href": "07_inferencia.html",
+    "title": "7  Inferencia básica",
+    "section": "",
+    "text": "7.1 Estimadores y error estándar\nHerramientas para el capítulo de cierre de inferencia del libro: estimadores y su error estándar, intervalos de confianza y contrastes con la regla del p-valor de la asignatura.\ngentoo &lt;- ping |&gt; filter(species == \"Gentoo\") |&gt; pull(body_mass_g) |&gt; na.omit()\nn &lt;- length(gentoo)\nc(n = n, media = mean(gentoo), s = sd(gentoo), SE = sd(gentoo) / sqrt(n))\n\n         n      media          s         SE \n 123.00000 5076.01626  504.11624   45.45463",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#intervalo-de-confianza-para-la-media",
+    "href": "07_inferencia.html#intervalo-de-confianza-para-la-media",
+    "title": "7  Inferencia básica",
+    "section": "7.2 Intervalo de confianza para la media",
+    "text": "7.2 Intervalo de confianza para la media\n\\(\\bar x\\pm t_{n-1,\\,1-\\alpha/2}\\,\\frac{s}{\\sqrt n}\\). A mano y con t.test():\n\nmean(gentoo) + c(-1, 1) * qt(0.975, n - 1) * sd(gentoo) / sqrt(n)\n\n[1] 4986.034 5165.998\n\nt.test(gentoo)$conf.int\n\n[1] 4986.034 5165.998\nattr(,\"conf.level\")\n[1] 0.95\n\n\n\n7.2.1 ¿Qué significa el 95 %? Una simulación\n\nic &lt;- map(1:100, \\(i) {\n  x &lt;- rnorm(20, 10, 3)\n  tibble(i = i, inf = t.test(x)$conf.int[1], sup = t.test(x)$conf.int[2])\n}) |&gt; bind_rows() |&gt; mutate(cubre = inf &lt;= 10 & 10 &lt;= sup)\nmean(ic$cubre)\n\n[1] 0.96\n\nggplot(ic, aes(y = i, xmin = inf, xmax = sup, color = cubre)) +\n  geom_errorbarh(height = 0) + geom_vline(xintercept = 10) +\n  scale_color_manual(values = c(\"red\", \"grey40\")) + labs(x = NULL, y = NULL)\n\n\n\n\n100 intervalos de confianza del 95 % para la media de una normal(10, 3) con n = 20. En rojo, los que no contienen el 10.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#intervalo-para-una-proporción",
+    "href": "07_inferencia.html#intervalo-para-una-proporción",
+    "title": "7  Inferencia básica",
+    "section": "7.3 Intervalo para una proporción",
+    "text": "7.3 Intervalo para una proporción\n\nx &lt;- sum(ping$sex == \"female\", na.rm = TRUE); n &lt;- sum(!is.na(ping$sex))\np_hat &lt;- x / n\np_hat + c(-1, 1) * qnorm(0.975) * sqrt(p_hat * (1 - p_hat) / n)  # Wald\n\n[1] 0.441795 0.549196\n\nprop.test(x, n)$conf.int                                         # Wilson con corrección\n\n[1] 0.4406707 0.5504259\nattr(,\"conf.level\")\n[1] 0.95\n\nbinom.test(x, n)$conf.int                                        # exacto\n\n[1] 0.4405416 0.5505302\nattr(,\"conf.level\")\n[1] 0.95",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#contrastes",
+    "href": "07_inferencia.html#contrastes",
+    "title": "7  Inferencia básica",
+    "section": "7.4 Contrastes",
+    "text": "7.4 Contrastes\n¿Es la masa media de los Gentoo de 5000 g? \\(H_0:\\mu=5000\\) frente a \\(H_1:\\mu\\ne5000\\).\n\nt.test(gentoo, mu = 5000)\n\n\n    One Sample t-test\n\ndata:  gentoo\nt = 1.6724, df = 122, p-value = 0.09702\nalternative hypothesis: true mean is not equal to 5000\n95 percent confidence interval:\n 4986.034 5165.998\nsample estimates:\nmean of x \n 5076.016 \n\n\n¿Pesan lo mismo en media los machos y las hembras Adelie?\n\nadelie &lt;- ping |&gt; filter(species == \"Adelie\", !is.na(sex))\nt.test(body_mass_g ~ sex, data = adelie)\n\n\n    Welch Two Sample t-test\n\ndata:  body_mass_g by sex\nt = -13.126, df = 135.69, p-value &lt; 2.2e-16\nalternative hypothesis: true difference in means between group female and group male is not equal to 0\n95 percent confidence interval:\n -776.3012 -573.0139\nsample estimates:\nmean in group female   mean in group male \n            3368.836             4043.493 \n\n\n¿Es \\(1/2\\) la proporción de hembras?\n\nbinom.test(x, n, p = 0.5)$p.value\n\n[1] 0.9127487\n\n\nAplicando la regla de la asignatura a cada p-valor se decide: rechazar, penumbra o no rechazar.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#ejercicios",
+    "href": "07_inferencia.html#ejercicios",
+    "title": "7  Inferencia básica",
+    "section": "7.5 Ejercicios",
+    "text": "7.5 Ejercicios\n\nCalcula a mano (con qt, pt) el estadístico y el p-valor del contraste sobre la masa de los Gentoo y comprueba el resultado de t.test.\nRepite la simulación de los 100 intervalos con datos exponenciales y \\(n=5\\). ¿Sigue la cobertura cerca del 95 %? ¿Y con \\(n=50\\)?\nRevisa a la IA. Un asistente concluye: «el p-valor es 0,07, así que la hipótesis nula es cierta con probabilidad 0,93». Explica los dos errores y di qué recomienda la regla de la asignatura.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "referencias.html",
+    "href": "referencias.html",
+    "title": "Referencias",
+    "section": "",
+    "text": "Wickham, Hadley, Mine Çetinkaya-Rundel, and Garrett Grolemund. 2023.\nR for Data Science. 2nd ed. O’Reilly Media. https://r4ds.hadley.nz/.",
+    "crumbs": [
+      "Referencias"
+    ]
+  }
+]

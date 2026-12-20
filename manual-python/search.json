@@ -1,0 +1,412 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Manual de Python para FPE 23206",
+    "section": "",
+    "text": "Presentación\nEste manual acompaña al libro Fundamentos de la Probabilidad y de la Estadística y al manual de R, con los mismos capítulos. Es algo más breve: donde el manual de R ya explica una idea, aquí solo se muestra cómo se hace en Python.\nSe usan cuatro bibliotecas: NumPy (vectores y números aleatorios), pandas (tablas de datos), Matplotlib (gráficos) y SciPy (scipy.stats, distribuciones y contrastes).",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#cómo-usar-este-manual",
+    "href": "index.html#cómo-usar-este-manual",
+    "title": "Manual de Python para FPE 23206",
+    "section": "Cómo usar este manual",
+    "text": "Cómo usar este manual\n\nPython puro. El código de Python no recibe variables de R: lee los datos y simula por su cuenta. Así se puede comparar un resultado de R con uno de Python obtenido de forma independiente.\nSemilla fija. Toda simulación usa un generador con semilla: rng = np.random.default_rng(23206). Los generadores de R y de NumPy son distintos, así que los números simulados no coinciden entre los dos lenguajes, pero las conclusiones sí deben coincidir.\nLeer y comprobar. Igual que en el manual de R: cada resultado se comprueba con la teoría o con otra forma de calcularlo.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#instalación",
+    "href": "index.html#instalación",
+    "title": "Manual de Python para FPE 23206",
+    "section": "Instalación",
+    "text": "Instalación\nLo más sencillo es instalar Python desde https://www.python.org y después, en una terminal:\npip install numpy pandas matplotlib scipy jupyter\nEn RStudio se pueden ejecutar bloques de Python dentro de un documento Quarto (con el paquete reticulate); también se puede trabajar en VS Code o en Jupyter.\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom scipy import stats\nprint(np.__version__, pd.__version__)\n\n2.5.3 3.0.5",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "index.html#los-datos",
+    "href": "index.html#los-datos",
+    "title": "Manual de Python para FPE 23206",
+    "section": "Los datos",
+    "text": "Los datos\nLos conjuntos de datos están en la carpeta datos/ del repositorio y se pueden leer desde la web:\n\nbase = \"https://raw.githubusercontent.com/RicUIB/FPE/main/datos/\"\nping = pd.read_csv(base + \"pinguinos_palmer.csv\")\n\nEn este manual se leen con la ruta relativa ../datos/.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "01_datos.html",
+    "href": "01_datos.html",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "",
+    "text": "1.1 Transformar con pandas\nLo mismo que el capítulo 1 del manual de R, con pandas y Matplotlib.\n(ping.query(\"species == 'Gentoo'\")\n     .assign(masa_kg=lambda d: d.body_mass_g / 1000)\n     [[\"island\", \"sex\", \"masa_kg\"]]\n     .sort_values(\"masa_kg\", ascending=False)\n     .head(4))\n\n\n\n\n\n\n\n\nisland\nsex\nmasa_kg\n\n\n\n\n169\nBiscoe\nmale\n6.30\n\n\n185\nBiscoe\nmale\n6.05\n\n\n229\nBiscoe\nmale\n6.00\n\n\n269\nBiscoe\nmale\n6.00\nping.groupby(\"species\")[\"body_mass_g\"].agg([\"count\", \"mean\", \"std\", \"median\"])\n\n\n\n\n\n\n\n\ncount\nmean\nstd\nmedian\n\n\nspecies\n\n\n\n\n\n\n\n\nAdelie\n151\n3700.662252\n458.566126\n3700.0\n\n\nChinstrap\n68\n3733.088235\n384.335081\n3700.0\n\n\nGentoo\n123\n5076.016260\n504.116237\n5000.0\nx = ping[\"flipper_length_mm\"].dropna().to_numpy()\nprint(np.std(x), np.std(x, ddof=1), ping[\"flipper_length_mm\"].std())\n\n14.0411405685891 14.061713679356886 14.061713679356888",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#transformar-con-pandas",
+    "href": "01_datos.html#transformar-con-pandas",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "",
+    "text": "dplyr\npandas\n\n\n\n\nfilter(cond)\ndf[cond] o df.query(\"...\")\n\n\nselect(cols)\ndf[[\"a\", \"b\"]]\n\n\nmutate(nueva = ...)\ndf.assign(nueva = ...)\n\n\ngroup_by(g) \\|&gt; summarise(...)\ndf.groupby(\"g\").agg(...)\n\n\narrange(desc(x))\ndf.sort_values(\"x\", ascending=False)\n\n\ncount(a, b)\ndf.value_counts([\"a\", \"b\"]) o pd.crosstab(df.a, df.b)\n\n\n\n\n\n\n\n\n\n\n\nVarianza con \\(n\\) o con \\(n-1\\)\n\n\n\nEn pandas, std() y var() dividen por \\(n-1\\) (como R). En NumPy, np.std(x) y np.var(x) dividen por \\(n\\), salvo que se ponga ddof=1. Es una fuente frecuente de discrepancias entre códigos.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#tablas-de-frecuencias",
+    "href": "01_datos.html#tablas-de-frecuencias",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.2 Tablas de frecuencias",
+    "text": "1.2 Tablas de frecuencias\n\ntabla = pd.crosstab(ping.island, ping.species)\nprint(tabla)\nprint(pd.crosstab(ping.island, ping.species, normalize=\"index\").round(3))\n\nspecies    Adelie  Chinstrap  Gentoo\nisland                              \nBiscoe         44          0     124\nDream          56         68       0\nTorgersen      52          0       0\nspecies    Adelie  Chinstrap  Gentoo\nisland                              \nBiscoe      0.262      0.000   0.738\nDream       0.452      0.548   0.000\nTorgersen   1.000      0.000   0.000",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#cuantiles",
+    "href": "01_datos.html#cuantiles",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.3 Cuantiles",
+    "text": "1.3 Cuantiles\nnp.quantile(x, q, method=\"inverted_cdf\") es la definición del libro (el type = 1 de R); el método por defecto, \"linear\", es el type = 7 de R.\n\nx6 = x[:6]\nprint(np.quantile(x6, [0.25, 0.5, 0.75]))\nprint(np.quantile(x6, [0.25, 0.5, 0.75], method=\"inverted_cdf\"))\n\n[182.25 188.   192.25]\n[181. 186. 193.]",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#gráficos-con-matplotlib",
+    "href": "01_datos.html#gráficos-con-matplotlib",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.4 Gráficos con Matplotlib",
+    "text": "1.4 Gráficos con Matplotlib\n\nfig, ax = plt.subplots()\nfor esp, d in ping.groupby(\"species\"):\n    ax.hist(d.flipper_length_mm.dropna(), bins=range(170, 235, 3), alpha=0.6, label=esp)\nax.set_xlabel(\"Longitud de la aleta (mm)\"); ax.set_ylabel(\"Frecuencia\"); ax.legend()\nplt.show()\n\n\n\n\nHistograma de la longitud de la aleta por especie.\n\n\n\n\n\ndatos = [d.body_mass_g.dropna() for _, d in ping.groupby(\"species\")]\nfig, ax = plt.subplots()\nax.boxplot(datos, tick_labels=sorted(ping.species.unique()))\nax.set_ylabel(\"Masa (g)\")\nplt.show()\n\n\n\n\nDiagramas de caja de la masa por especie.\n\n\n\n\n\nfig, ax = plt.subplots()\nfor esp, d in ping.groupby(\"species\"):\n    ax.scatter(d.bill_length_mm, d.bill_depth_mm, s=10, label=esp)\nax.set_xlabel(\"Longitud del pico (mm)\"); ax.set_ylabel(\"Profundidad del pico (mm)\"); ax.legend()\nplt.show()\nprint(ping[[\"bill_length_mm\", \"bill_depth_mm\"]].corr().iloc[0, 1])\nprint(ping.groupby(\"species\")[[\"bill_length_mm\", \"bill_depth_mm\"]].corr().xs(\"bill_length_mm\", level=1)[\"bill_depth_mm\"])\n\n\n\n\nLongitud frente a profundidad del pico, por especie.\n\n\n\n\n-0.2350528703555336\nspecies\nAdelie       0.391492\nChinstrap    0.653536\nGentoo       0.643384\nName: bill_depth_mm, dtype: float64",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#los-primos",
+    "href": "01_datos.html#los-primos",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.5 Los primos",
+    "text": "1.5 Los primos\n\nh = primos.dropna().query(\"primo &gt; 1000\")\nnorm = (h.hueco / np.log(h.primo)).to_numpy()\nprint(norm.mean(), norm.std(ddof=1))\nxs = np.sort(norm)\nfig, ax = plt.subplots()\nax.step(xs, np.arange(1, len(xs) + 1) / len(xs), where=\"post\", label=\"empírica\")\nt = np.linspace(0, 6, 200)\nax.plot(t, 1 - np.exp(-t), \"r--\", label=\"1 - exp(-x)\")\nax.set_xlim(0, 6); ax.legend()\nplt.show()\n\n1.0015185975054526 0.7984220641205496\n\n\n\n\n\nDistribución empírica de los huecos normalizados y la curva \\(1-e^{-x}\\).",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "01_datos.html#ejercicios",
+    "href": "01_datos.html#ejercicios",
+    "title": "1  Datos, descriptiva y visualización",
+    "section": "1.6 Ejercicios",
+    "text": "1.6 Ejercicios\n\nRepite la tabla de medias por especie con numpy solamente (sin groupby).\nComprueba que la media y la desviación de los huecos normalizados coinciden con las del manual de R.\nRevisa a la IA. Un asistente calcula la desviación típica de la masa con np.std(ping.body_mass_g) y obtiene un número distinto al de R. ¿Por qué? (Hay dos motivos posibles: piensa en los NA y en ddof.)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Datos, descriptiva y visualización</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html",
+    "href": "02_probabilidad.html",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "",
+    "text": "2.1 Contar\nLo mismo que el capítulo 2 del manual de R.\nprint(comb(52, 5), factorial(10))\nsumas = [a + b for a, b in product(range(1, 7), repeat=2)]\nprint({s: sumas.count(s) / 36 for s in range(2, 7)})\n\n2598960 3628800\n{2: 0.027777777777777776, 3: 0.05555555555555555, 4: 0.08333333333333333, 5: 0.1111111111111111, 6: 0.1388888888888889}",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#simular",
+    "href": "02_probabilidad.html#simular",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.2 Simular",
+    "text": "2.2 Simular\nEn NumPy se simula todo de golpe, con vectores: rng.integers(1, 7, size=n) lanza \\(n\\) dados (el extremo superior no se incluye).\n\nn = 10_000\nd1 = rng.integers(1, 7, n); d2 = rng.integers(1, 7, n)\nprint(np.mean(d1 + d2 == 7), 1 / 6)\n\n0.1661 0.16666666666666666\n\n\n\ndef coincide(k, rep):\n    dias = rng.integers(0, 365, size=(rep, k))\n    dias.sort(axis=1)\n    return np.mean((np.diff(dias, axis=1) == 0).any(axis=1))\n\nfor k in range(10, 61, 10):\n    sim = coincide(k, 5000)\n    exacta = 1 - prod((365 - i) / 365 for i in range(k))\n    SE = np.sqrt(sim * (1 - sim) / 5000)\n    print(k, round(sim, 3), round(exacta, 3), \"z =\", round((sim - exacta) / SE, 2))\n\n10 0.114 0.117 z = -0.66\n20 0.397 0.411 z = -2.03\n30 0.699 0.706 z = -1.1\n40 0.888 0.891 z = -0.81\n50 0.973 0.97 z = 1.15\n60 0.994 0.994 z = -0.11",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#probabilidad-condicionada",
+    "href": "02_probabilidad.html#probabilidad-condicionada",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.3 Probabilidad condicionada",
+    "text": "2.3 Probabilidad condicionada\n\nN = 100_000\nenfermo = rng.random(N) &lt; 0.02\npositivo = np.where(enfermo, rng.random(N) &lt; 0.95, rng.random(N) &lt; 0.10)\nprint(enfermo[positivo].mean(), 0.02 * 0.95 / (0.02 * 0.95 + 0.98 * 0.10))\n\n0.16294227188081936 0.16239316239316237",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "02_probabilidad.html#ejercicios",
+    "href": "02_probabilidad.html#ejercicios",
+    "title": "2  Probabilidad: conteo y simulación",
+    "section": "2.4 Ejercicios",
+    "text": "2.4 Ejercicios\n\nSimula Monty Hall con vectores de NumPy, sin bucles.\nRevisa a la IA. Un asistente lanza un dado con rng.integers(1, 6, n) y obtiene una media cercana a \\(3\\). ¿Qué error ha cometido?",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html",
+    "href": "03_variables_aleatorias.html",
+    "title": "3  Variables aleatorias: scipy.stats",
+    "section": "",
+    "text": "3.1 Equivalencias con R\nLo mismo que el capítulo 3 del manual de R.\nEn scipy.stats cada distribución es un objeto con métodos:\nprint(stats.expon.pdf(1), stats.expon.cdf(1), stats.expon.ppf(0.5))\nprint(stats.geom.pmf(1, 0.5), \"frente a dgeom(1, 0.5) de R = 0.25\")\nX = stats.binom(10, 0.3)            # distribución «congelada»\nprint(X.mean(), X.var(), X.ppf(0.5))\n\n0.36787944117144233 0.6321205588285577 0.6931471805599453\n0.5 frente a dgeom(1, 0.5) de R = 0.25\n3.0 2.1 3.0",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#equivalencias-con-r",
+    "href": "03_variables_aleatorias.html#equivalencias-con-r",
+    "title": "3  Variables aleatorias: scipy.stats",
+    "section": "",
+    "text": "R\nSciPy\n\n\n\n\ndbinom(x, n, p)\nstats.binom.pmf(x, n, p)\n\n\ndexp(x, rate)\nstats.expon.pdf(x, scale=1/rate)\n\n\npnorm(x, m, s)\nstats.norm.cdf(x, loc=m, scale=s)\n\n\nqnorm(p)\nstats.norm.ppf(p)\n\n\nrpois(n, l)\nrng.poisson(l, n) o stats.poisson.rvs(l, size=n, random_state=rng)\n\n\n1 - pnorm(x)\nstats.norm.sf(x)\n\n\n\n\n\n\n\n\n\nParámetros distintos de R\n\n\n\nLa exponencial de SciPy se da con scale \\(=1/\\lambda\\) (la media), no con la tasa. stats.geom cuenta los intentos hasta el primer éxito (empieza en \\(1\\)), mientras que dgeom de R cuenta los fracasos (empieza en \\(0\\)). Al traducir código entre lenguajes, o al revisar el de un asistente, hay que comprobarlo.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#dibujar",
+    "href": "03_variables_aleatorias.html#dibujar",
+    "title": "3  Variables aleatorias: scipy.stats",
+    "section": "3.2 Dibujar",
+    "text": "3.2 Dibujar\n\nx = np.arange(11)\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))\na1.vlines(x, 0, X.pmf(x)); a1.set_ylabel(\"P(X = x)\")\na2.step(x, X.cdf(x), where=\"post\"); a2.set_ylabel(\"F(x)\")\nplt.show()\n\n\n\n\nFunción de probabilidad y de distribución de una binomial(10; 0,3).",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#simulación-frente-a-teoría",
+    "href": "03_variables_aleatorias.html#simulación-frente-a-teoría",
+    "title": "3  Variables aleatorias: scipy.stats",
+    "section": "3.3 Simulación frente a teoría",
+    "text": "3.3 Simulación frente a teoría\n\nx = rng.exponential(scale=1 / 2, size=10_000)   # tasa 2\nprint(x.mean(), x.var(ddof=1), \"teoría:\", 0.5, 0.25)\nu = rng.random(10_000)\ny = -np.log(1 - u) / 2                          # transformada inversa\nprint(y.mean(), y.var(ddof=1))\nz = rng.choice([0, 1, 3], size=10_000, p=[0.2, 0.5, 0.3])\nprint({v: float(np.mean(z == v)) for v in (0, 1, 3)})\n\n0.49716407267803386 0.2415166153451324 teoría: 0.5 0.25\n0.5012645460978119 0.24997486360460408\n{0: 0.1979, 1: 0.4988, 3: 0.3033}",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#esperanza-por-integración-numérica",
+    "href": "03_variables_aleatorias.html#esperanza-por-integración-numérica",
+    "title": "3  Variables aleatorias: scipy.stats",
+    "section": "3.4 Esperanza por integración numérica",
+    "text": "3.4 Esperanza por integración numérica\n\nfrom scipy.integrate import quad\nprint(quad(lambda t: t * stats.expon.pdf(t, scale=0.5), 0, np.inf)[0])\nprint(stats.expon(scale=0.5).expect(lambda t: t))\n\n0.4999999999999997\n0.5",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
+    ]
+  },
+  {
+    "objectID": "03_variables_aleatorias.html#ejercicios",
+    "href": "03_variables_aleatorias.html#ejercicios",
+    "title": "3  Variables aleatorias: scipy.stats",
+    "section": "3.5 Ejercicios",
+    "text": "3.5 Ejercicios\n\nTraduce a Python el ejercicio de la geométrica del manual de R y comprueba que das el mismo número.\nRevisa a la IA. Un asistente escribe stats.expon.rvs(5, size=1000) para simular una exponencial de media 5 y obtiene media \\(6\\). ¿Qué hace realmente ese código? (Mira qué es el primer argumento posicional.)",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html",
+    "href": "04_modelos.html",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "",
+    "text": "4.1 Comprobar medias y varianzas por simulación\nLo mismo que el capítulo 4 del manual de R.\nn = 100_000\nmodelos = {\n    \"binom(20; 0,3)\": (rng.binomial(20, 0.3, n), 6, 4.2),\n    \"geom(0,25), intentos\": (rng.geometric(0.25, n), 4, 12),\n    \"pois(4)\": (rng.poisson(4, n), 4, 4),\n    \"unif(2, 5)\": (rng.uniform(2, 5, n), 3.5, 0.75),\n    \"exp(tasa 0,5)\": (rng.exponential(2, n), 2, 4),\n    \"norm(10, 3)\": (rng.normal(10, 3, n), 10, 9),\n}\npd.DataFrame({k: {\"media\": v[0].mean(), \"media_teor\": v[1],\n                  \"var\": v[0].var(ddof=1), \"var_teor\": v[2]}\n              for k, v in modelos.items()}).T.round(3)\n\n\n\n\n\n\n\n\nmedia\nmedia_teor\nvar\nvar_teor\n\n\n\n\nbinom(20; 0,3)\n6.001\n6.0\n4.187\n4.20\n\n\ngeom(0,25), intentos\n4.008\n4.0\n11.982\n12.00\n\n\npois(4)\n3.997\n4.0\n3.998\n4.00\n\n\nunif(2, 5)\n3.499\n3.5\n0.749\n0.75\n\n\nexp(tasa 0,5)\n1.995\n2.0\n3.969\n4.00\n\n\nnorm(10, 3)\n9.991\n10.0\n8.981\n9.00\nObserva que rng.geometric cuenta intentos (media \\(1/p=4\\)), no fracasos como rgeom de R (media \\(3\\)).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#aproximaciones",
+    "href": "04_modelos.html#aproximaciones",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.2 Aproximaciones",
+    "text": "4.2 Aproximaciones\n\nx = np.arange(13)\nplt.bar(x - 0.2, stats.binom.pmf(x, 100, 0.03), 0.4, label=\"binomial\")\nplt.bar(x + 0.2, stats.poisson.pmf(x, 3), 0.4, label=\"Poisson\")\nplt.legend(); plt.show()\n\n\n\n\nBinomial(100; 0,03) frente a Poisson(3).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#gráfico-q-q",
+    "href": "04_modelos.html#gráfico-q-q",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.3 Gráfico Q-Q",
+    "text": "4.3 Gráfico Q-Q\n\nping = pd.read_csv(\"../datos/pinguinos_palmer.csv\")\ng = ping.query(\"species == 'Gentoo'\").body_mass_g.dropna()\nstats.probplot(g, dist=\"norm\", plot=plt); plt.show()\n\n\n\n\nGráfico Q-Q de la masa de los Gentoo frente a la normal.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#los-primos-en-bloques-poisson",
+    "href": "04_modelos.html#los-primos-en-bloques-poisson",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.4 Los primos en bloques: ¿Poisson?",
+    "text": "4.4 Los primos en bloques: ¿Poisson?\n\nprimos = pd.read_csv(\"../datos/primos_hasta_1e6.csv\")\np = primos.primo[primos.primo &gt; 5e5].to_numpy()\ncuentas = np.bincount(p // 100 - 5000, minlength=5000)\nlam = 100 / np.log(7.5e5)\nprint(cuentas.mean(), cuentas.var(ddof=1), lam)\n\n7.392 4.1491658331666335 7.392169416332718\n\n\nLa media coincide con la de la Poisson del modelo de Cramér, pero la varianza es mucho menor: el mismo resultado que en el manual de R, obtenido de forma independiente.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "04_modelos.html#ejercicios",
+    "href": "04_modelos.html#ejercicios",
+    "title": "4  Modelos probabilísticos básicos",
+    "section": "4.5 Ejercicios",
+    "text": "4.5 Ejercicios\n\nRevisa a la IA. Un asistente calcula \\(P(X&gt;16)\\) para una normal de media 10 y varianza 9 con 1 - stats.norm.cdf(16, 10, 9). Corrígelo y usa sf en lugar de 1 - cdf.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html",
+    "href": "05_conjuntas.html",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "",
+    "text": "5.1 Tabla conjunta del máximo y el mínimo de dos dados\nLo mismo que el capítulo 5 del manual de R.\nd = pd.DataFrame(list(product(range(1, 7), repeat=2)), columns=[\"d1\", \"d2\"])\nd[\"X\"] = d[[\"d1\", \"d2\"]].max(axis=1); d[\"Y\"] = d[[\"d1\", \"d2\"]].min(axis=1)\nconj = pd.crosstab(d.X, d.Y, normalize=True)\nprint(conj.round(4))\nEX, EY = (d.X).mean(), (d.Y).mean()\ncov = (d.X * d.Y).mean() - EX * EY\nprint(EX, EY, cov, cov / np.sqrt(d.X.var(ddof=0) * d.Y.var(ddof=0)))\n\nY       1       2       3       4       5       6\nX                                                \n1  0.0278  0.0000  0.0000  0.0000  0.0000  0.0000\n2  0.0556  0.0278  0.0000  0.0000  0.0000  0.0000\n3  0.0556  0.0556  0.0278  0.0000  0.0000  0.0000\n4  0.0556  0.0556  0.0556  0.0278  0.0000  0.0000\n5  0.0556  0.0556  0.0556  0.0556  0.0278  0.0000\n6  0.0556  0.0556  0.0556  0.0556  0.0556  0.0278\n4.472222222222222 2.5277777777777777 0.9452160493827169 0.47945205479452097",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#simulación-y-normal-bivariante",
+    "href": "05_conjuntas.html#simulación-y-normal-bivariante",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.2 Simulación y normal bivariante",
+    "text": "5.2 Simulación y normal bivariante\n\nfig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True)\nfor ax, rho in zip(axs, [-0.8, 0, 0.8]):\n    xy = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=500)\n    ax.scatter(xy[:, 0], xy[:, 1], s=4); ax.set_title(f\"rho = {rho}\")\n    ax.set_aspect(\"equal\")\nplt.show()\n\n\n\n\nNormales bivariantes con correlaciones −0,8, 0 y 0,8.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#matriz-de-correlaciones",
+    "href": "05_conjuntas.html#matriz-de-correlaciones",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.3 Matriz de correlaciones",
+    "text": "5.3 Matriz de correlaciones\n\nping = pd.read_csv(\"../datos/pinguinos_palmer.csv\")\nnum = ping[[\"bill_length_mm\", \"bill_depth_mm\", \"flipper_length_mm\", \"body_mass_g\"]].dropna()\nprint(num.corr().round(3))\n\n                   bill_length_mm  bill_depth_mm  flipper_length_mm  \\\nbill_length_mm              1.000         -0.235              0.656   \nbill_depth_mm              -0.235          1.000             -0.584   \nflipper_length_mm           0.656         -0.584              1.000   \nbody_mass_g                 0.595         -0.472              0.871   \n\n                   body_mass_g  \nbill_length_mm           0.595  \nbill_depth_mm           -0.472  \nflipper_length_mm        0.871  \nbody_mass_g              1.000",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#incorrelación-no-es-independencia",
+    "href": "05_conjuntas.html#incorrelación-no-es-independencia",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.4 Incorrelación no es independencia",
+    "text": "5.4 Incorrelación no es independencia\n\nx = rng.uniform(-1, 1, 100_000)\nprint(np.corrcoef(x, x**2)[0, 1])\n\n-0.0006742414305586941",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "05_conjuntas.html#ejercicios",
+    "href": "05_conjuntas.html#ejercicios",
+    "title": "5  Variables conjuntas, covarianza y correlación",
+    "section": "5.5 Ejercicios",
+    "text": "5.5 Ejercicios\n\nRevisa a la IA. Un asistente usa np.cov(x, y)[0, 1] y pd.Series(x).cov(pd.Series(y)) y dice que dan lo mismo que la covarianza del capítulo 5 del libro. ¿Dividen por \\(n\\) o por \\(n-1\\)? Compruébalo.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html",
+    "href": "06_montecarlo.html",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "",
+    "text": "6.1 Integral por Monte Carlo\nLo mismo que el capítulo 6 del manual de R.\ng = lambda x: np.exp(-x**2)\nu = rng.random(100_000)\nest, SE = g(u).mean(), g(u).std(ddof=1) / np.sqrt(len(u))\nprint(est, SE, quad(g, 0, 1)[0])\n\n0.7467383875836225 0.0006345801121748852 0.7468241328124271",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#ley-de-los-grandes-números",
+    "href": "06_montecarlo.html#ley-de-los-grandes-números",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.2 Ley de los grandes números",
+    "text": "6.2 Ley de los grandes números\n\nn = np.arange(1, 5001)\nfor _ in range(5):\n    plt.plot(n, np.cumsum(rng.integers(1, 7, 5000)) / n, alpha=0.6)\nplt.axhline(3.5, color=\"red\"); plt.xscale(\"log\"); plt.show()\n\n\n\n\nMedia acumulada de lanzamientos de un dado en cinco simulaciones.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#teorema-central-del-límite",
+    "href": "06_montecarlo.html#teorema-central-del-límite",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.3 Teorema central del límite",
+    "text": "6.3 Teorema central del límite\n\nfig, axs = plt.subplots(1, 3, figsize=(9, 3))\nfor ax, k in zip(axs, [1, 5, 30]):\n    m = rng.exponential(1, size=(10_000, k)).mean(axis=1)\n    ax.hist(m, bins=60, density=True)\n    t = np.linspace(m.min(), m.max(), 200)\n    if k &gt; 1:\n        ax.plot(t, stats.norm.pdf(t, 1, 1 / np.sqrt(k)), \"r\")\n    ax.set_title(f\"n = {k}\")\n    print(k, m.mean().round(3), m.std(ddof=1).round(3), round(1 / np.sqrt(k), 3))\nplt.show()\n\n1 1.007 0.991 1.0\n5 1.002 0.449 0.447\n30 0.999 0.184 0.183\n\n\n\n\n\nMedia de n exponenciales de media 1, con la densidad normal aproximada.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#la-cauchy-no-cumple-la-ley",
+    "href": "06_montecarlo.html#la-cauchy-no-cumple-la-ley",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.4 La Cauchy no cumple la ley",
+    "text": "6.4 La Cauchy no cumple la ley\n\nc = rng.standard_cauchy(10_000)\nplt.plot(np.cumsum(c) / np.arange(1, 10_001)); plt.show()\n\n\n\n\nMedia acumulada de una Cauchy.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "06_montecarlo.html#ejercicios",
+    "href": "06_montecarlo.html#ejercicios",
+    "title": "6  Monte Carlo y resultados límite",
+    "section": "6.5 Ejercicios",
+    "text": "6.5 Ejercicios\n\nEstima \\(\\pi\\) por Monte Carlo y da el SE. Compara con el resultado del manual de R.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Monte Carlo y resultados límite</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html",
+    "href": "07_inferencia.html",
+    "title": "7  Inferencia básica",
+    "section": "",
+    "text": "7.1 Estimador, SE e intervalo para la media\nLo mismo que el capítulo 7 del manual de R. La regla del p-valor es la de la asignatura: \\(p&lt;0{,}05\\) se rechaza; \\(0{,}05\\le p&lt;0{,}1\\), penumbra (ampliar el estudio); \\(p\\ge0{,}1\\) no se rechaza.\nm, s = gentoo.mean(), gentoo.std(ddof=1)\nSE = s / np.sqrt(n)\nt = stats.t.ppf(0.975, n - 1)\nprint(n, m, s, SE)\nprint(m - t * SE, m + t * SE)\nprint(stats.ttest_1samp(gentoo, 5000).confidence_interval())\n\n123 5076.016260162602 504.11623665709163 45.454630293652066\n4986.034279556633 5165.99824076857\nConfidenceInterval(low=np.float64(4986.034279556633), high=np.float64(5165.99824076857))",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#cobertura-por-simulación",
+    "href": "07_inferencia.html#cobertura-por-simulación",
+    "title": "7  Inferencia básica",
+    "section": "7.2 Cobertura por simulación",
+    "text": "7.2 Cobertura por simulación\n\ncubre = 0\nfor _ in range(1000):\n    x = rng.normal(10, 3, 20)\n    lo, hi = stats.ttest_1samp(x, 10).confidence_interval()\n    cubre += lo &lt;= 10 &lt;= hi\nprint(cubre / 1000)\n\n0.948",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#proporción",
+    "href": "07_inferencia.html#proporción",
+    "title": "7  Inferencia básica",
+    "section": "7.3 Proporción",
+    "text": "7.3 Proporción\n\nsexo = ping.sex.dropna()\nx, n2 = (sexo == \"female\").sum(), len(sexo)\nr = stats.binomtest(x, n2, p=0.5)\nprint(x / n2, r.proportion_ci(method=\"exact\"), r.pvalue)\n\n0.4954954954954955 ConfidenceInterval(low=np.float64(0.4405416054603671), high=np.float64(0.5505301935267314)) 0.912748730725693",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#contrastes",
+    "href": "07_inferencia.html#contrastes",
+    "title": "7  Inferencia básica",
+    "section": "7.4 Contrastes",
+    "text": "7.4 Contrastes\n\nprint(stats.ttest_1samp(gentoo, 5000))\nad = ping.query(\"species == 'Adelie'\").dropna(subset=[\"sex\", \"body_mass_g\"])\nprint(stats.ttest_ind(ad.body_mass_g[ad.sex == \"female\"],\n                      ad.body_mass_g[ad.sex == \"male\"], equal_var=False))\n\nTtestResult(statistic=np.float64(1.6723546021936868), pvalue=np.float64(0.09701712995095352), df=np.int64(122))\nTtestResult(statistic=np.float64(-13.126285923485874), pvalue=np.float64(6.402319748031804e-26), df=np.float64(135.69357893530383))\n\n\nLos p-valores coinciden con los de t.test() y binom.test() de R.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  },
+  {
+    "objectID": "07_inferencia.html#ejercicios",
+    "href": "07_inferencia.html#ejercicios",
+    "title": "7  Inferencia básica",
+    "section": "7.5 Ejercicios",
+    "text": "7.5 Ejercicios\n\nRevisa a la IA. Un asistente usa stats.ttest_ind(a, b) sin más argumentos y dice que es «el contraste de Welch, como en R». ¿Es cierto? Mira el valor por defecto de equal_var.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
+    ]
+  }
+]

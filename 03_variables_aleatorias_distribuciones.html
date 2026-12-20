@@ -20,7 +20,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -69,6 +123,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -156,6 +239,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./07_inferencia_basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./material.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Material del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referencias</span></a>
   </div>
@@ -183,6 +278,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#cuantiles-de-una-distribución" id="toc-cuantiles-de-una-distribución" class="nav-link" data-scroll-target="#cuantiles-de-una-distribución"><span class="header-section-number">3.11</span> Cuantiles de una distribución</a></li>
   <li><a href="#transformaciones-sencillas-de-variables-aleatorias" id="toc-transformaciones-sencillas-de-variables-aleatorias" class="nav-link" data-scroll-target="#transformaciones-sencillas-de-variables-aleatorias"><span class="header-section-number">3.12</span> Transformaciones sencillas de variables aleatorias</a></li>
   <li><a href="#uso-de-r-para-calcular-simular-y-visualizar-distribuciones" id="toc-uso-de-r-para-calcular-simular-y-visualizar-distribuciones" class="nav-link" data-scroll-target="#uso-de-r-para-calcular-simular-y-visualizar-distribuciones"><span class="header-section-number">3.13</span> Uso de R para calcular, simular y visualizar distribuciones</a></li>
+  <li><a href="#ejercicios-del-capítulo" id="toc-ejercicios-del-capítulo" class="nav-link" data-scroll-target="#ejercicios-del-capítulo"><span class="header-section-number">3.14</span> Ejercicios del capítulo</a></li>
+  <li><a href="#bibliografía-del-capítulo" id="toc-bibliografía-del-capítulo" class="nav-link" data-scroll-target="#bibliografía-del-capítulo"><span class="header-section-number">3.15</span> Bibliografía del capítulo</a></li>
   </ul>
 </nav>
     </div>
@@ -209,59 +306,618 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; momentos: PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd. Problemas: PARTE1/Problemas_2026/Tema2_Variables_Aleatorias, PARTE1/Propuestos/Tema-2---Variables-Aleatorias_v1_0.Rmd, Tema 4 - Momentos*.Rmd -->
+<p>En el capítulo 1 una variable era una función que asigna un número a cada objeto observado. En el capítulo 2 construimos el marco general de la probabilidad, <span class="math inline">\((\Omega,\mathcal{F},P)\)</span>. Una <strong>variable aleatoria</strong> junta las dos ideas: es una función sobre el espacio muestral, y su comportamiento se describe con probabilidades en lugar de con frecuencias.</p>
+<p>Seguimos el mismo orden que en el capítulo 2: primero la definición general (variable aleatoria como aplicación medible, distribución, función de distribución) y después los dos casos que usaremos en la práctica, las variables discretas y las continuas. Los ejemplos proceden de los apuntes de MAT3 <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>, y las demostraciones técnicas se remiten a <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008, cap. 2</a>)</span>.</p>
 <section id="variable-aleatoria-como-función-sobre-el-espacio-muestral" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="variable-aleatoria-como-función-sobre-el-espacio-muestral"><span class="header-section-number">3.1</span> Variable aleatoria como función sobre el espacio muestral</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+<p><strong>Motivación.</strong> Al lanzar tres monedas, el resultado es una secuencia como <span class="math inline">\((\text{c},\text{x},\text{c})\)</span>, pero muchas veces solo nos interesa un número asociado: cuántas caras han salido. Al elegir una página de un libro, nos interesa el número de erratas; al ejecutar un proceso, su tiempo de ejecución. En todos los casos hay un experimento aleatorio y una regla que asigna a cada resultado un número real.</p>
+<p><strong>Ejemplo (tres monedas).</strong> Con <span class="math inline">\(\Omega=\{\text{c},\text{x}\}^3\)</span> (8 resultados equiprobables), la función <span class="math inline">\(X(\omega)=\)</span> «número de caras de <span class="math inline">\(\omega\)</span>» toma los valores <span class="math inline">\(0,1,2,3\)</span>. El suceso «salen exactamente dos caras» es <span class="math display">\[
+\{X=2\}=\{\omega\in\Omega: X(\omega)=2\}=\{(\text{c},\text{c},\text{x}),(\text{c},\text{x},\text{c}),(\text{x},\text{c},\text{c})\},
+\]</span> con probabilidad <span class="math inline">\(3/8\)</span>. La notación <span class="math inline">\(\{X=2\}\)</span> abrevia la <strong>imagen inversa</strong> <span class="math inline">\(X^{-1}(\{2\})\)</span>: todas las preguntas sobre <span class="math inline">\(X\)</span> se traducen en sucesos de <span class="math inline">\(\Omega\)</span>.</p>
+<p><strong>Ejemplo (primos).</strong> Elegimos al azar, con la regla de Laplace, uno de los primos <span class="math inline">\(p\le10^7\)</span>, y sea <span class="math inline">\(X\)</span> la distancia al primo siguiente. Entonces <span class="math inline">\(X\)</span> es una variable aleatoria, y <span class="math inline">\(P(X=2)\)</span> es exactamente la frecuencia relativa de las distancias iguales a <span class="math inline">\(2\)</span> que calculamos en el capítulo 1. Así, <strong>toda tabla de frecuencias relativas es la distribución de una variable aleatoria</strong>: la que se obtiene eligiendo al azar uno de los datos. Esta observación conecta la estadística descriptiva con la probabilidad, y la usaremos a menudo.</p>
 </section>
 <section id="definición-formal-de-variable-aleatoria-real-como-aplicación-medible" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="definición-formal-de-variable-aleatoria-real-como-aplicación-medible"><span class="header-section-number">3.2</span> Definición formal de variable aleatoria real como aplicación medible</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd (comprobar si ya lo incluye); si no, nuevo -->
+<p>Para poder calcular <span class="math inline">\(P(X\le x)\)</span> hace falta que <span class="math inline">\(\{X\le x\}\)</span> sea un suceso, es decir, que esté en <span class="math inline">\(\mathcal{F}\)</span>.</p>
+<div id="def-variable-aleatoria" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.1 (Variable aleatoria)</strong></span> Sea <span class="math inline">\((\Omega,\mathcal{F},P)\)</span> un espacio de probabilidad. Una <strong>variable aleatoria</strong> (real) es una aplicación <span class="math inline">\(X:\Omega\to\mathbb{R}\)</span> tal que <span class="math display">\[
+X^{-1}(B)=\{\omega\in\Omega: X(\omega)\in B\}\in\mathcal{F}\quad\text{para todo boreliano } B\in\mathcal{B}(\mathbb{R}).
+\]</span> Se dice que <span class="math inline">\(X\)</span> es una aplicación <strong>medible</strong> de <span class="math inline">\((\Omega,\mathcal{F})\)</span> en <span class="math inline">\((\mathbb{R},\mathcal{B}(\mathbb{R}))\)</span>.</p>
+</div>
+<p>Comprobar la condición para <strong>todos</strong> los borelianos parece imposible, pero basta con una familia de generadores.</p>
+<div id="prp-medibilidad-generadores" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 3.1 (Basta comprobarlo en las semirrectas)</strong></span> <span class="math inline">\(X:\Omega\to\mathbb{R}\)</span> es una variable aleatoria si y solo si <span class="math inline">\(\{X\le x\}\in\mathcal{F}\)</span> para todo <span class="math inline">\(x\in\mathbb{R}\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Una implicación es inmediata, porque <span class="math inline">\((-\infty,x]\)</span> es boreliano. Para la otra, sea <span class="math inline">\(\mathcal{G}=\{B\in\mathcal{B}(\mathbb{R}): X^{-1}(B)\in\mathcal{F}\}\)</span>. La imagen inversa conserva complementarios y uniones, <span class="math inline">\(X^{-1}(B^c)=X^{-1}(B)^c\)</span> y <span class="math inline">\(X^{-1}(\bigcup_nB_n)=\bigcup_nX^{-1}(B_n)\)</span>, así que <span class="math inline">\(\mathcal{G}\)</span> es una <span class="math inline">\(\sigma\)</span>-álgebra. Por hipótesis contiene a las semirrectas <span class="math inline">\((-\infty,x]\)</span>, que generan <span class="math inline">\(\mathcal{B}(\mathbb{R})\)</span> (<a href="02_experimentos_aleatorios_probabilidad.html#prp-generadores-borel" class="quarto-xref">Proposición&nbsp;<span>2.3</span></a>). Por tanto <span class="math inline">\(\mathcal{G}\supseteq\mathcal{B}(\mathbb{R})\)</span>. Es el argumento típico de la teoría de la medida: «la familia de conjuntos buenos es una <span class="math inline">\(\sigma\)</span>-álgebra que contiene a los generadores» <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 2</a>)</span>.</p>
+</div>
+</div>
+</div>
+<p>Consecuencias útiles, que se demuestran con el mismo tipo de argumento <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 2</a>)</span>:</p>
+<ul>
+<li>si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son variables aleatorias, también lo son <span class="math inline">\(X+Y\)</span>, <span class="math inline">\(XY\)</span>, <span class="math inline">\(aX+b\)</span>, <span class="math inline">\(\max(X,Y)\)</span> y <span class="math inline">\(\min(X,Y)\)</span>;</li>
+<li>si <span class="math inline">\(g:\mathbb{R}\to\mathbb{R}\)</span> es continua (o, más en general, boreliana), <span class="math inline">\(g(X)\)</span> es una variable aleatoria;</li>
+<li>el límite puntual de una sucesión de variables aleatorias, si existe, es una variable aleatoria.</li>
+</ul>
+<p>Si <span class="math inline">\(\Omega\)</span> es finito o numerable y <span class="math inline">\(\mathcal{F}=2^\Omega\)</span>, cualquier función <span class="math inline">\(X:\Omega\to\mathbb{R}\)</span> es una variable aleatoria: la condición solo tiene contenido cuando <span class="math inline">\(\mathcal{F}\)</span> no es el conjunto de partes.</p>
 </section>
 <section id="interpretación-de-la-condición-de-medibilidad" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="interpretación-de-la-condición-de-medibilidad"><span class="header-section-number">3.3</span> Interpretación de la condición de medibilidad</h2>
 <!-- Fuente: nuevo / Tema_2_VA_2026.qmd -->
+<p>En el capítulo 2 interpretamos una <span class="math inline">\(\sigma\)</span>-álgebra como el <strong>catálogo de preguntas que podemos responder</strong>. La medibilidad dice que toda pregunta sobre el valor de <span class="math inline">\(X\)</span> («¿está <span class="math inline">\(X\)</span> en <span class="math inline">\(B\)</span>?») es una pregunta del catálogo. Si solo observamos la información de <span class="math inline">\(\mathcal{F}\)</span>, podemos saber cuánto vale <span class="math inline">\(X\)</span>.</p>
+<p><strong>Ejemplo.</strong> Lanzamos un dado y solo observamos si sale par o impar: <span class="math inline">\(\mathcal{F}=\{\emptyset,\{2,4,6\},\{1,3,5\},\Omega\}\)</span>. La función <span class="math inline">\(Y=\)</span> «<span class="math inline">\(1\)</span> si par, <span class="math inline">\(0\)</span> si impar» es medible respecto de <span class="math inline">\(\mathcal{F}\)</span>, pero <span class="math inline">\(X=\)</span> «resultado del dado» no: <span class="math inline">\(\{X=2\}=\{2\}\notin\mathcal{F}\)</span>. Con esa información no podemos saber el resultado.</p>
+<p>La medibilidad es, pues, una condición sobre la <strong>información</strong>: <span class="math inline">\(X\)</span> es <span class="math inline">\(\mathcal{F}\)</span>-medible si su valor está determinado por la información contenida en <span class="math inline">\(\mathcal{F}\)</span>. La menor <span class="math inline">\(\sigma\)</span>-álgebra que hace medible a <span class="math inline">\(X\)</span>, <span class="math inline">\(\sigma(X)=\{X^{-1}(B):B\in\mathcal{B}(\mathbb{R})\}\)</span>, es la información que proporciona <span class="math inline">\(X\)</span>. Esta interpretación será central en la asignatura de Probabilidad, al estudiar la esperanza condicionada.</p>
 </section>
 <section id="distribución-de-una-variable-aleatoria" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="distribución-de-una-variable-aleatoria"><span class="header-section-number">3.4</span> Distribución de una variable aleatoria</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+<div id="def-distribucion" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.2 (Distribución)</strong></span> La <strong>distribución</strong> (o ley) de una variable aleatoria <span class="math inline">\(X\)</span> es la aplicación <span class="math display">\[
+P_X(B)=P(X\in B)=P\bigl(X^{-1}(B)\bigr),\qquad B\in\mathcal{B}(\mathbb{R}).
+\]</span></p>
+</div>
+<div id="prp-distribucion-probabilidad" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 3.2 (La distribución es una probabilidad sobre <span class="math inline">\(\mathbb{R}\)</span>)</strong></span> <span class="math inline">\(P_X\)</span> es una probabilidad sobre <span class="math inline">\((\mathbb{R},\mathcal{B}(\mathbb{R}))\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P_X(\mathbb{R})=P(\Omega)=1\)</span>, y si los <span class="math inline">\(B_n\)</span> son disjuntos, las imágenes inversas <span class="math inline">\(X^{-1}(B_n)\)</span> también lo son y <span class="math inline">\(X^{-1}(\bigcup_nB_n)=\bigcup_nX^{-1}(B_n)\)</span>, así que <span class="math inline">\(P_X(\bigcup_nB_n)=\sum_nP_X(B_n)\)</span>.</p>
+</div>
+</div>
+</div>
+<p>La distribución <strong>transporta</strong> la probabilidad de <span class="math inline">\(\Omega\)</span> a la recta real. Muchas veces el espacio <span class="math inline">\(\Omega\)</span> es complicado (todas las secuencias posibles de un experimento), pero solo nos interesa <span class="math inline">\(P_X\)</span>. Dos variables definidas en espacios distintos pueden tener la misma distribución: el número de caras en tres lanzamientos y el número de hijas en una familia de tres hijos (con probabilidad <span class="math inline">\(1/2\)</span> cada sexo) son variables distintas con la misma distribución. En estadística, casi siempre trabajaremos directamente con distribuciones, sin especificar <span class="math inline">\(\Omega\)</span>.</p>
 </section>
 <section id="función-de-distribución" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="función-de-distribución"><span class="header-section-number">3.5</span> Función de distribución</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+<p>Una probabilidad sobre <span class="math inline">\(\mathcal{B}(\mathbb{R})\)</span> es un objeto complicado (una función definida sobre conjuntos). Afortunadamente, queda determinada por una función de una variable real.</p>
+<div id="def-funcion-distribucion" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.3 (Función de distribución)</strong></span> La <strong>función de distribución</strong> de <span class="math inline">\(X\)</span> es <span class="math inline">\(F_X(x)=P(X\le x)\)</span>, <span class="math inline">\(x\in\mathbb{R}\)</span>.</p>
+</div>
+<div id="thm-propiedades-F" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 3.1 (Propiedades de la función de distribución)</strong></span> Toda función de distribución <span class="math inline">\(F\)</span> cumple:</p>
+<ol type="1">
+<li>es <strong>creciente</strong>: si <span class="math inline">\(x&lt;y\)</span>, <span class="math inline">\(F(x)\le F(y)\)</span>;</li>
+<li>es <strong>continua por la derecha</strong>: <span class="math inline">\(\lim_{h\to0^+}F(x+h)=F(x)\)</span>;</li>
+<li><span class="math inline">\(\lim_{x\to-\infty}F(x)=0\)</span> y <span class="math inline">\(\lim_{x\to+\infty}F(x)=1\)</span>;</li>
+<li>tiene <strong>límite por la izquierda</strong> en cada punto, <span class="math inline">\(F(x^-)=P(X&lt;x)\)</span>, y el salto en <span class="math inline">\(x\)</span> es <span class="math inline">\(F(x)-F(x^-)=P(X=x)\)</span>.</li>
+</ol>
+<p>Recíprocamente, toda función con las propiedades 1–3 es la función de distribución de alguna variable aleatoria, y dos variables con la misma función de distribución tienen la misma distribución.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Si <span class="math inline">\(x&lt;y\)</span>, <span class="math inline">\(\{X\le x\}\subseteq\{X\le y\}\)</span>; monotonía de <span class="math inline">\(P\)</span>.</li>
+<li>Si <span class="math inline">\(h_n\downarrow0\)</span>, los sucesos <span class="math inline">\(\{X\le x+h_n\}\)</span> decrecen hacia <span class="math inline">\(\{X\le x\}\)</span>; continuidad de la probabilidad (<a href="02_experimentos_aleatorios_probabilidad.html#thm-continuidad" class="quarto-xref">Teorema&nbsp;<span>2.4</span></a>).</li>
+<li><span class="math inline">\(\{X\le -n\}\)</span> decrece hacia <span class="math inline">\(\emptyset\)</span> y <span class="math inline">\(\{X\le n\}\)</span> crece hacia <span class="math inline">\(\Omega\)</span>.</li>
+<li><span class="math inline">\(\{X\le x-1/n\}\)</span> crece hacia <span class="math inline">\(\{X&lt;x\}\)</span>, y <span class="math inline">\(P(X=x)=P(X\le x)-P(X&lt;x)\)</span>.</li>
+</ol>
+<p>El recíproco y la unicidad son consecuencia del teorema de extensión de Carathéodory, aplicado a la medida que asigna <span class="math inline">\(F(b)-F(a)\)</span> a cada intervalo <span class="math inline">\((a,b]\)</span> <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 3</a>)</span>. La misma construcción, con <span class="math inline">\(F(x)=x\)</span> en <span class="math inline">\([0,1]\)</span>, da la medida de Lebesgue.</p>
+</div>
+</div>
+</div>
+<p>Con la función de distribución se calcula la probabilidad de cualquier intervalo: <span class="math display">\[
+P(a&lt;X\le b)=F(b)-F(a),\quad P(X&lt;a)=F(a^-),\quad P(X=a)=F(a)-F(a^-),\quad P(X&gt;a)=1-F(a).
+\]</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Desigualdades estrictas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P(X\le a)\)</span> y <span class="math inline">\(P(X&lt;a)\)</span> solo coinciden si <span class="math inline">\(F\)</span> es continua en <span class="math inline">\(a\)</span>, es decir, si <span class="math inline">\(P(X=a)=0\)</span>. En las variables discretas hay que distinguirlas siempre; en las continuas, nunca hace falta.</p>
+</div>
+</div>
+<p>La función de distribución empírica del capítulo 1 es justamente la función de distribución de la variable «elegir al azar uno de los datos», y por eso tiene las mismas propiedades.</p>
 </section>
 <section id="variables-aleatorias-discretas" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="variables-aleatorias-discretas"><span class="header-section-number">3.6</span> Variables aleatorias discretas</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+<div id="def-va-discreta" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.4 (Variable discreta)</strong></span> <span class="math inline">\(X\)</span> es <strong>discreta</strong> si existe un conjunto finito o numerable <span class="math inline">\(D\subseteq\mathbb{R}\)</span> con <span class="math inline">\(P(X\in D)=1\)</span>. El menor de esos conjuntos, <span class="math inline">\(D_X=\{x:P(X=x)&gt;0\}\)</span>, es su <strong>soporte</strong>, y <span class="math inline">\(p_X(x)=P(X=x)\)</span> es su <strong>función de probabilidad</strong>.</p>
+</div>
+<p>Por la <a href="02_experimentos_aleatorios_probabilidad.html#prp-probabilidad-discreta" class="quarto-xref">Proposición&nbsp;<span>2.5</span></a> del capítulo 2, la distribución de una variable discreta queda determinada por su función de probabilidad: <span class="math inline">\(P(X\in B)=\sum_{x\in B\cap D_X}p_X(x)\)</span>. Una función <span class="math inline">\(p:D\to[0,1]\)</span> es la función de probabilidad de alguna variable si y solo si <span class="math inline">\(\sum_{x\in D}p(x)=1\)</span>. La función de distribución es escalonada: <span class="math inline">\(F_X(x)=\sum_{y\le x}p_X(y)\)</span>, con saltos de altura <span class="math inline">\(p_X(y)\)</span> en cada punto del soporte.</p>
+<p><strong>Ejemplo (erratas).</strong> Sea <span class="math inline">\(X\)</span> el número de erratas de una página elegida al azar, con <span class="math inline">\(p_X(0)=0{,}42\)</span>, <span class="math inline">\(p_X(1)=0{,}40\)</span>, <span class="math inline">\(p_X(2)=0{,}18\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>; p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.42</span>, <span class="fl">0.40</span>, <span class="fl">0.18</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, p, <span class="at">type =</span> <span class="st">"h"</span>, <span class="at">lwd =</span> <span class="dv">3</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"número de erratas"</span>, <span class="at">ylab =</span> <span class="st">"P(X = x)"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(x, p, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>F <span class="ot">&lt;-</span> <span class="fu">stepfun</span>(x, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">cumsum</span>(p)))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(F, <span class="at">verticals =</span> <span class="cn">FALSE</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">main =</span> <span class="st">""</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"x"</span>, <span class="at">ylab =</span> <span class="st">"F(x)"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03_variables_aleatorias_distribuciones_files/figure-html/cap3-erratas-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Función de probabilidad (izquierda) y función de distribución (derecha) del número de erratas por página.</figcaption>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><strong>Ejemplo (paleta de colores).</strong> Una paleta tiene dos botones idénticos, uno rojo y otro azul, asignados al azar cada vez que se abre. Sea <span class="math inline">\(X\)</span> el número de veces que sale rojo antes del primer azul. Entonces <span class="math inline">\(p_X(x)=(1/2)^{x+1}\)</span>, <span class="math inline">\(x=0,1,2,\ldots\)</span>, y <span class="math inline">\(\sum_{x\ge0}(1/2)^{x+1}=1\)</span> por la suma de la serie geométrica. Es una variable discreta con soporte infinito <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
 </section>
 <section id="variables-aleatorias-continuas" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="variables-aleatorias-continuas"><span class="header-section-number">3.7</span> Variables aleatorias continuas</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+<div id="def-va-continua" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.5 (Variable continua (con densidad))</strong></span> <span class="math inline">\(X\)</span> es <strong>(absolutamente) continua</strong> si existe una función <span class="math inline">\(f_X:\mathbb{R}\to[0,\infty)\)</span>, integrable, tal que <span class="math display">\[
+F_X(x)=\int_{-\infty}^xf_X(t)\,dt\qquad\text{para todo }x\in\mathbb{R}.
+\]</span> La función <span class="math inline">\(f_X\)</span> es una <strong>densidad</strong> de <span class="math inline">\(X\)</span>.</p>
+</div>
+<p>Si <span class="math inline">\(X\)</span> es continua, <span class="math inline">\(F_X\)</span> es continua, así que <span class="math inline">\(P(X=x)=0\)</span> para todo <span class="math inline">\(x\)</span>: la probabilidad no está en los puntos, sino repartida a lo largo de la recta, como la masa de una varilla. Además, en los puntos donde <span class="math inline">\(f_X\)</span> es continua, <span class="math inline">\(F_X'(x)=f_X(x)\)</span> (teorema fundamental del cálculo).</p>
+<p><strong>Ejemplo (uniforme).</strong> Si <span class="math inline">\(X\)</span> es un punto al azar en <span class="math inline">\([0,1]\)</span> (la medida de Lebesgue del capítulo 2), <span class="math inline">\(F_X(x)=x\)</span> para <span class="math inline">\(x\in[0,1]\)</span>, <span class="math inline">\(0\)</span> a la izquierda y <span class="math inline">\(1\)</span> a la derecha, y <span class="math inline">\(f_X(x)=1\)</span> en <span class="math inline">\((0,1)\)</span> y <span class="math inline">\(0\)</span> fuera. Si <span class="math inline">\(X\)</span> es el tiempo de ejecución de un proceso, uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(F_X(x)=x/2\)</span> en <span class="math inline">\([0,2]\)</span> y <span class="math inline">\(f_X(x)=1/2\)</span> en <span class="math inline">\((0,2)\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Ni discretas ni continuas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay variables que no son ni lo uno ni lo otro. Si <span class="math inline">\(U\)</span> es uniforme en <span class="math inline">\([0,1]\)</span>, <span class="math inline">\(Y=\max(U,1/2)\)</span> vale <span class="math inline">\(1/2\)</span> con probabilidad <span class="math inline">\(1/2\)</span> y se reparte de forma continua en <span class="math inline">\((1/2,1]\)</span>: es <strong>mixta</strong>. Su función de distribución tiene un salto en <span class="math inline">\(1/2\)</span> y es continua en el resto. Más sorprendente aún, existe una función de distribución continua cuya derivada es <span class="math inline">\(0\)</span> en casi todo punto, la <strong>función de Cantor</strong>, asociada al conjunto de Cantor del capítulo 2: corresponde a una variable que no tiene átomos ni densidad. En este curso solo trabajaremos con variables discretas, continuas y, ocasionalmente, mixtas.</p>
+</div>
+</div>
 </section>
 <section id="función-de-probabilidad-y-función-de-densidad" class="level2" data-number="3.8">
 <h2 data-number="3.8" class="anchored" data-anchor-id="función-de-probabilidad-y-función-de-densidad"><span class="header-section-number">3.8</span> Función de probabilidad y función de densidad</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->
+<p>Las dos funciones desempeñan el mismo papel en los dos mundos, con sumas en uno e integrales en el otro:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Discreta</th>
+<th>Continua</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Función que describe la distribución</td>
+<td><span class="math inline">\(p_X(x)=P(X=x)\)</span></td>
+<td><span class="math inline">\(f_X(x)\)</span> (no es una probabilidad)</td>
+</tr>
+<tr class="even">
+<td>Condiciones</td>
+<td><span class="math inline">\(p_X\ge0\)</span>, <span class="math inline">\(\sum_xp_X(x)=1\)</span></td>
+<td><span class="math inline">\(f_X\ge0\)</span>, <span class="math inline">\(\int_{\mathbb{R}}f_X=1\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P(X\in B)\)</span></td>
+<td><span class="math inline">\(\sum_{x\in B}p_X(x)\)</span></td>
+<td><span class="math inline">\(\int_Bf_X(x)\,dx\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(F_X(x)\)</span></td>
+<td><span class="math inline">\(\sum_{y\le x}p_X(y)\)</span></td>
+<td><span class="math inline">\(\int_{-\infty}^xf_X(t)\,dt\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P(X=a)\)</span></td>
+<td><span class="math inline">\(p_X(a)\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+La densidad no es una probabilidad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(f_X(x)\)</span> puede ser mayor que <span class="math inline">\(1\)</span>: la uniforme en <span class="math inline">\([0,1/2]\)</span> tiene densidad <span class="math inline">\(2\)</span>. Lo que es una probabilidad es el <strong>área</strong> bajo <span class="math inline">\(f_X\)</span>: para <span class="math inline">\(h\)</span> pequeño, <span class="math inline">\(P(x&lt;X\le x+h)\approx f_X(x)\,h\)</span>. Es exactamente lo que vimos con el histograma en escala de densidad del capítulo 1, que es la versión empírica de una densidad.</p>
+</div>
+</div>
+<p>La densidad no es única: cambiarla en un conjunto de medida nula (por ejemplo, en un punto) no cambia ninguna integral. Por eso hablamos de «una» densidad.</p>
 </section>
 <section id="esperanza-matemática" class="level2" data-number="3.9">
 <h2 data-number="3.9" class="anchored" data-anchor-id="esperanza-matemática"><span class="header-section-number">3.9</span> Esperanza matemática</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd -->
+<p><strong>Motivación.</strong> Si repetimos muchas veces el experimento, ¿cuál será la media de los valores de <span class="math inline">\(X\)</span>? Si <span class="math inline">\(X\)</span> toma el valor <span class="math inline">\(x\)</span> con frecuencia aproximada <span class="math inline">\(p_X(x)\)</span>, la media será aproximadamente <span class="math inline">\(\sum_xx\,p_X(x)\)</span>.</p>
+<div id="def-esperanza" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.6 (Esperanza)</strong></span> &nbsp;</p>
+<ul>
+<li>Si <span class="math inline">\(X\)</span> es discreta, <span class="math inline">\(\mathrm{E}(X)=\sum_{x\in D_X}x\,p_X(x)\)</span>.</li>
+<li>Si <span class="math inline">\(X\)</span> es continua con densidad <span class="math inline">\(f_X\)</span>, <span class="math inline">\(\mathrm{E}(X)=\int_{-\infty}^{\infty}x\,f_X(x)\,dx\)</span>.</li>
+</ul>
+<p>En ambos casos se exige que la serie o la integral converjan <strong>absolutamente</strong>, <span class="math inline">\(\sum|x|p_X(x)&lt;\infty\)</span> o <span class="math inline">\(\int|x|f_X(x)\,dx&lt;\infty\)</span>; si no, decimos que <span class="math inline">\(X\)</span> no tiene esperanza.</p>
+</div>
+<p>Las dos fórmulas son casos particulares de una única definición, la integral de Lebesgue de <span class="math inline">\(X\)</span> respecto de <span class="math inline">\(P\)</span>, <span class="math inline">\(\mathrm{E}(X)=\int_\Omega X\,dP\)</span>, que se construye con las franjas horizontales del capítulo 2 <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 4</a>)</span>.</p>
+<p><strong>Ejemplos.</strong> En las erratas, <span class="math inline">\(\mathrm{E}(X)=0\cdot0{,}42+1\cdot0{,}40+2\cdot0{,}18=0{,}76\)</span>. En la uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(\mathrm{E}(X)=\int_0^2x/2\,dx=1\)</span>. En la paleta, <span class="math inline">\(\mathrm{E}(X)=\sum_{x\ge0}x(1/2)^{x+1}=1\)</span>. Y si <span class="math inline">\(X\)</span> es la distancia de un primo <span class="math inline">\(p\le10^7\)</span> elegido al azar al siguiente primo, <span class="math inline">\(\mathrm{E}(X)\)</span> es la media de las distancias del capítulo 1, unos <span class="math inline">\(15{,}05\)</span>.</p>
+<p><strong>Una variable sin esperanza.</strong> Si <span class="math inline">\(p_X(n)=\frac{6}{\pi^2n^2}\)</span>, <span class="math inline">\(n\ge1\)</span> (la constante del capítulo 2), entonces <span class="math inline">\(\sum_nn\,p_X(n)=\frac{6}{\pi^2}\sum_n\frac1n=\infty\)</span>. La variable está bien definida, pero su media no existe: en una simulación, la media de los valores observados no se estabiliza.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fl">1e5</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">runif</span>(m, <span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># para simular P(X = n) = 6/(pi^2 n^2) invertimos la función de distribución (ver más adelante)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>Fn <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(<span class="dv">6</span> <span class="sc">/</span> (pi<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span><span class="sc">:</span><span class="fl">1e6</span>)<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">findInterval</span>(<span class="fu">runif</span>(m), Fn) <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">cumsum</span>(u) <span class="sc">/</span> <span class="fu">seq_len</span>(m), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">"media"</span>, <span class="at">log =</span> <span class="st">"x"</span>); <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">lty =</span> <span class="dv">2</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">cumsum</span>(x) <span class="sc">/</span> <span class="fu">seq_len</span>(m), <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">lwd =</span> <span class="dv">2</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"número de simulaciones"</span>, <span class="at">ylab =</span> <span class="st">"media"</span>, <span class="at">log =</span> <span class="st">"x"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03_variables_aleatorias_distribuciones_files/figure-html/cap3-sin-esperanza-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Media acumulada de simulaciones de una variable con esperanza finita (uniforme en [0, 2], arriba) y de una variable sin esperanza (P(X = n) proporcional a 1/n², abajo).</figcaption>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="thm-propiedades-esperanza" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 3.2 (Propiedades de la esperanza)</strong></span> Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> tienen esperanza y <span class="math inline">\(a,b\in\mathbb{R}\)</span>:</p>
+<ol type="1">
+<li><strong>Linealidad:</strong> <span class="math inline">\(\mathrm{E}(aX+bY)=a\,\mathrm{E}(X)+b\,\mathrm{E}(Y)\)</span>.</li>
+<li><strong>Monotonía:</strong> si <span class="math inline">\(X\le Y\)</span>, <span class="math inline">\(\mathrm{E}(X)\le\mathrm{E}(Y)\)</span>; en particular, si <span class="math inline">\(X\ge0\)</span>, <span class="math inline">\(\mathrm{E}(X)\ge0\)</span>.</li>
+<li><strong>Esperanza de una indicadora:</strong> <span class="math inline">\(\mathrm{E}(\mathbf{1}_A)=P(A)\)</span>.</li>
+<li><strong>Esperanza de una función</strong> (sin calcular la distribución de <span class="math inline">\(g(X)\)</span>): <span class="math display">\[
+\mathrm{E}[g(X)]=\sum_xg(x)\,p_X(x)\quad\text{o}\quad\mathrm{E}[g(X)]=\int g(x)\,f_X(x)\,dx,
+\]</span> siempre que la serie o la integral converjan absolutamente.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración (caso discreto)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol start="4" type="1">
+<li>Agrupando por valores de <span class="math inline">\(g\)</span>: <span class="math inline">\(\mathrm{E}[g(X)]=\sum_yy\,P(g(X)=y)=\sum_yy\sum_{x:g(x)=y}p_X(x)=\sum_xg(x)p_X(x)\)</span>; la reordenación es lícita por la convergencia absoluta. (3) <span class="math inline">\(\mathbf{1}_A\)</span> vale <span class="math inline">\(1\)</span> con probabilidad <span class="math inline">\(P(A)\)</span> y <span class="math inline">\(0\)</span> en otro caso. (1) Con (4) aplicado al vector <span class="math inline">\((X,Y)\)</span>, que veremos en el capítulo 5: <span class="math inline">\(\mathrm{E}(aX+bY)=\sum_{x,y}(ax+by)P(X=x,Y=y)=a\sum_xxP(X=x)+b\sum_yyP(Y=y)\)</span>. (2) Si <span class="math inline">\(X\le Y\)</span>, <span class="math inline">\(Y-X\ge0\)</span> tiene esperanza no negativa y se aplica (1). El caso general se demuestra con la integral de Lebesgue <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 4</a>)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p><strong>Ejemplo (pago por erratas).</strong> Si el editor paga <span class="math inline">\(2\)</span> euros por cada página con una errata y <span class="math inline">\(3\)</span> euros por cada página con dos, el pago medio es <span class="math inline">\(\mathrm{E}[g(X)]=0\cdot0{,}42+2\cdot0{,}40+3\cdot0{,}18=1{,}34\)</span> euros <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<p><strong>Ejemplo (contar con indicadoras).</strong> En el problema de los sombreros del capítulo 2, sea <span class="math inline">\(X\)</span> el número de personas que recuperan su sombrero. Entonces <span class="math inline">\(X=\sum_{i=1}^n\mathbf{1}_{A_i}\)</span> y, por linealidad, <span class="math inline">\(\mathrm{E}(X)=\sum_iP(A_i)=n\cdot\frac1n=1\)</span>, sea cual sea <span class="math inline">\(n\)</span>. No hace falta conocer la distribución de <span class="math inline">\(X\)</span>, que es complicada. Esta técnica, escribir una variable como suma de indicadoras, es una de las más útiles del curso.</p>
 </section>
 <section id="varianza-y-desviación-típica" class="level2" data-number="3.10">
 <h2 data-number="3.10" class="anchored" data-anchor-id="varianza-y-desviación-típica"><span class="header-section-number">3.10</span> Varianza y desviación típica</h2>
 <!-- Fuente: Tema_2_VA_2026.qmd; Old_Rmd/Tema_4_Momentos.Rmd -->
+<div id="def-varianza" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.7 (Varianza y momentos)</strong></span> Si <span class="math inline">\(\mathrm{E}(X^2)&lt;\infty\)</span>, la <strong>varianza</strong> de <span class="math inline">\(X\)</span> es <span class="math inline">\(\mathrm{Var}(X)=\mathrm{E}\bigl[(X-\mathrm{E}X)^2\bigr]\)</span> y su <strong>desviación típica</strong> es <span class="math inline">\(\sigma_X=\sqrt{\mathrm{Var}(X)}\)</span>. Más en general, <span class="math inline">\(\mathrm{E}(X^k)\)</span> es el <strong>momento de orden <span class="math inline">\(k\)</span></strong> y <span class="math inline">\(\mathrm{E}[(X-\mathrm{E}X)^k]\)</span> el <strong>momento central</strong> de orden <span class="math inline">\(k\)</span>.</p>
+</div>
+<div id="prp-propiedades-varianza" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 3.3 (Propiedades de la varianza)</strong></span> &nbsp;</p>
+<ol type="1">
+<li><span class="math inline">\(\mathrm{Var}(X)=\mathrm{E}(X^2)-\mathrm{E}(X)^2\)</span> (fórmula de König).</li>
+<li><span class="math inline">\(\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)\)</span>.</li>
+<li><span class="math inline">\(\mathrm{Var}(X)=0\)</span> si y solo si <span class="math inline">\(P(X=c)=1\)</span> para alguna constante <span class="math inline">\(c\)</span>.</li>
+<li><span class="math inline">\(\mathrm{E}[(X-a)^2]=\mathrm{Var}(X)+(\mathrm{E}X-a)^2\)</span>, que es mínima en <span class="math inline">\(a=\mathrm{E}(X)\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>y (4): desarrollar el cuadrado y usar la linealidad, como en el capítulo 1. (2) <span class="math inline">\(aX+b-\mathrm{E}(aX+b)=a(X-\mathrm{E}X)\)</span>. (3) Si <span class="math inline">\(\mathrm{Var}(X)=0\)</span>, la desigualdad de Chebyshev (más abajo) da <span class="math inline">\(P(|X-\mathrm{E}X|\ge\varepsilon)=0\)</span> para todo <span class="math inline">\(\varepsilon&gt;0\)</span>, y por continuidad <span class="math inline">\(P(X\ne\mathrm{E}X)=0\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>La propiedad 4 es la versión teórica de la <a href="01_datos_descriptiva_visualizacion.html#prp-media-mediana-optimas" class="quarto-xref">Proposición&nbsp;<span>1.1</span></a> del capítulo 1: la esperanza es la constante que mejor aproxima a <span class="math inline">\(X\)</span> en media cuadrática, y la varianza es el error que se comete. Todas las fórmulas del capítulo 1 para datos son las de este capítulo aplicadas a la distribución empírica.</p>
+<p><strong>Ejemplos.</strong> En las erratas, <span class="math inline">\(\mathrm{E}(X^2)=0{,}40+4\cdot0{,}18=1{,}12\)</span> y <span class="math inline">\(\mathrm{Var}(X)=1{,}12-0{,}76^2=0{,}5424\)</span>. En la uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(\mathrm{E}(X^2)=\int_0^2x^2/2\,dx=4/3\)</span> y <span class="math inline">\(\mathrm{Var}(X)=4/3-1=1/3\)</span>. Si los litros de vino vendidos al año, <span class="math inline">\(X\)</span>, tienen <span class="math inline">\(\mathrm{E}(X)=10\,000\)</span> y <span class="math inline">\(\mathrm{Var}(X)=100\)</span>, el beneficio <span class="math inline">\(T=10X-50\,000\)</span> tiene <span class="math inline">\(\mathrm{E}(T)=50\,000\)</span> euros y <span class="math inline">\(\mathrm{Var}(T)=10^2\cdot100=10\,000\)</span> euros<span class="math inline">\(^2\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<p><strong>Desigualdades de Markov y Chebyshev.</strong> La varianza controla la probabilidad de alejarse de la media, sea cual sea la distribución.</p>
+<div id="thm-markov-chebyshev" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 3.3 (Desigualdades de Markov y de Chebyshev)</strong></span> &nbsp;</p>
+<ol type="1">
+<li><strong>Markov:</strong> si <span class="math inline">\(X\ge0\)</span> y <span class="math inline">\(a&gt;0\)</span>, <span class="math inline">\(P(X\ge a)\le\dfrac{\mathrm{E}(X)}{a}\)</span>.</li>
+<li><strong>Chebyshev:</strong> si <span class="math inline">\(\mathrm{Var}(X)&lt;\infty\)</span> y <span class="math inline">\(k&gt;0\)</span>, <span class="math inline">\(P\bigl(|X-\mathrm{E}X|\ge k\bigr)\le\dfrac{\mathrm{Var}(X)}{k^2}\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><span class="math inline">\(a\,\mathbf{1}_{\{X\ge a\}}\le X\)</span>, porque si <span class="math inline">\(X\ge a\)</span> el lado izquierdo vale <span class="math inline">\(a\le X\)</span>, y si no vale <span class="math inline">\(0\le X\)</span>. Tomando esperanzas, <span class="math inline">\(a\,P(X\ge a)\le\mathrm{E}(X)\)</span>. (2) Markov aplicado a <span class="math inline">\((X-\mathrm{E}X)^2\)</span> y <span class="math inline">\(a=k^2\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>Es la misma desigualdad que la del capítulo 1 para datos (aquella es el caso particular de la distribución empírica). Con <span class="math inline">\(k=2\sigma\)</span>, al menos el 75 % de la probabilidad está a menos de dos desviaciones típicas de la media; para distribuciones concretas, como la normal, la proporción real es mucho mayor (el 95 %).</p>
 </section>
 <section id="cuantiles-de-una-distribución" class="level2" data-number="3.11">
 <h2 data-number="3.11" class="anchored" data-anchor-id="cuantiles-de-una-distribución"><span class="header-section-number">3.11</span> Cuantiles de una distribución</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd (cuantiles) -->
+<div id="def-cuantil-teorico" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3.8 (Función cuantil)</strong></span> La <strong>función cuantil</strong> de <span class="math inline">\(X\)</span> es la inversa generalizada de <span class="math inline">\(F_X\)</span>: <span class="math display">\[
+Q_X(q)=\inf\{x\in\mathbb{R}: F_X(x)\ge q\},\qquad 0&lt;q&lt;1.
+\]</span> <span class="math inline">\(Q_X(1/2)\)</span> es la <strong>mediana</strong>, y <span class="math inline">\(Q_X(1/4)\)</span> y <span class="math inline">\(Q_X(3/4)\)</span> son los <strong>cuartiles</strong>.</p>
+</div>
+<p>Si <span class="math inline">\(F_X\)</span> es continua y estrictamente creciente, <span class="math inline">\(Q_X=F_X^{-1}\)</span> es la inversa ordinaria. La definición general cubre el caso de saltos (variables discretas) y de tramos planos, y coincide con el cuantil empírico del capítulo 1 cuando <span class="math inline">\(F_X\)</span> es la distribución empírica.</p>
+<div id="prp-cuantil-equivalencia" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 3.4 (Propiedad fundamental de la función cuantil)</strong></span> Para todo <span class="math inline">\(q\in(0,1)\)</span> y <span class="math inline">\(x\in\mathbb{R}\)</span>: <span class="math inline">\(\;Q_X(q)\le x\iff q\le F_X(x)\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Si <span class="math inline">\(q\le F_X(x)\)</span>, <span class="math inline">\(x\)</span> pertenece al conjunto del ínfimo, luego <span class="math inline">\(Q_X(q)\le x\)</span>. Recíprocamente, el conjunto <span class="math inline">\(\{y:F_X(y)\ge q\}\)</span> es un intervalo <span class="math inline">\([Q_X(q),\infty)\)</span> cerrado por la izquierda, porque <span class="math inline">\(F_X\)</span> es creciente y continua por la derecha; por tanto, si <span class="math inline">\(Q_X(q)\le x\)</span>, entonces <span class="math inline">\(F_X(x)\ge F_X(Q_X(q))\ge q\)</span>.</p>
+</div>
+</div>
+</div>
+<p>Esta equivalencia tiene una consecuencia práctica muy importante, en la que se basan casi todos los generadores de números aleatorios.</p>
+<div id="thm-transformada-inversa" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 3.4 (Método de la transformada inversa)</strong></span> Si <span class="math inline">\(U\)</span> es uniforme en <span class="math inline">\((0,1)\)</span> y <span class="math inline">\(F\)</span> es una función de distribución cualquiera con función cuantil <span class="math inline">\(Q\)</span>, la variable <span class="math inline">\(X=Q(U)\)</span> tiene función de distribución <span class="math inline">\(F\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Por la proposición anterior, <span class="math inline">\(P(X\le x)=P(Q(U)\le x)=P(U\le F(x))=F(x)\)</span>, porque <span class="math inline">\(U\)</span> es uniforme.</p>
+</div>
+</div>
+</div>
+<p>Así, para simular cualquier variable basta con saber simular uniformes y calcular cuantiles. Es lo que hicimos en la simulación de la variable sin esperanza: <code>findInterval(runif(m), Fn) + 1</code> calcula <span class="math inline">\(Q(U)\)</span> para una distribución discreta.</p>
+<p><strong>Ejemplo.</strong> Si <span class="math inline">\(F(x)=1-e^{-x}\)</span> para <span class="math inline">\(x\ge0\)</span> (la distribución exponencial, que veremos en el capítulo 4 y que ya apareció con las distancias normalizadas entre primos), <span class="math inline">\(Q(q)=-\log(1-q)\)</span>, y <span class="math inline">\(-\log(1-U)\)</span> tiene esa distribución.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">log</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">runif</span>(<span class="dv">10000</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(x, <span class="at">breaks =</span> <span class="dv">50</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> <span class="st">"lightsteelblue"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"x"</span>, <span class="at">ylab =</span> <span class="st">"densidad"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">exp</span>(<span class="sc">-</span>x), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03_variables_aleatorias_distribuciones_files/figure-html/cap3-inversa-1.png" class="img-fluid figure-img" width="624"></p>
+<figcaption>Histograma de 10 000 valores de −log(1 − U), con U uniforme, y la densidad e^{−x}.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">23206</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="op">-</span>np.log(<span class="dv">1</span> <span class="op">-</span> rng.random(<span class="dv">10000</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"media:"</span>, <span class="bu">round</span>(x.mean(), <span class="dv">4</span>), <span class="st">" varianza:"</span>, <span class="bu">round</span>(x.var(), <span class="dv">4</span>))   <span class="co"># ambas cerca de 1</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>media: 0.9874  varianza: 0.998</code></pre>
+</div>
+</div>
 </section>
 <section id="transformaciones-sencillas-de-variables-aleatorias" class="level2" data-number="3.12">
 <h2 data-number="3.12" class="anchored" data-anchor-id="transformaciones-sencillas-de-variables-aleatorias"><span class="header-section-number">3.12</span> Transformaciones sencillas de variables aleatorias</h2>
 <!-- Fuente: Tema_2_VA_2026.qmd; PARTE1/Propuestos/Tema 2 - Variables Aleatorias_parte3_transformación.Rmd -->
+<p>Si <span class="math inline">\(Y=h(X)\)</span>, ¿cuál es la distribución de <span class="math inline">\(Y\)</span>? El principio general es siempre el mismo: <span class="math inline">\(P(Y\in B)=P(X\in h^{-1}(B))\)</span>.</p>
+<p><strong>Caso discreto.</strong> <span class="math inline">\(p_Y(y)=\sum_{x:\,h(x)=y}p_X(x)\)</span>: la probabilidad de cada valor de <span class="math inline">\(Y\)</span> es la suma de las probabilidades de sus preimágenes. <em>Ejemplo (función de dispersión).</em> Una clave <span class="math inline">\(X\)</span> uniforme en <span class="math inline">\(\{0,\ldots,7\}\)</span> se asigna a uno de tres compartimentos con <span class="math inline">\(Y=X\bmod3\)</span>. Las preimágenes son <span class="math inline">\(\{0,3,6\}\)</span>, <span class="math inline">\(\{1,4,7\}\)</span> y <span class="math inline">\(\{2,5\}\)</span>, así que <span class="math inline">\(p_Y=(3/8,3/8,1/4)\)</span>: la asignación no es equilibrada <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<p><strong>Caso continuo: método de la función de distribución.</strong> Se calcula <span class="math inline">\(F_Y(y)=P(h(X)\le y)\)</span> despejando <span class="math inline">\(X\)</span>, y se deriva.</p>
+<div id="thm-cambio-variable" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 3.5 (Cambio de variable monótono)</strong></span> Sea <span class="math inline">\(X\)</span> continua con densidad <span class="math inline">\(f_X\)</span>, y sea <span class="math inline">\(h\)</span> estrictamente monótona y derivable en un intervalo que contiene al soporte de <span class="math inline">\(X\)</span>, con inversa <span class="math inline">\(h^{-1}\)</span>. Entonces <span class="math inline">\(Y=h(X)\)</span> es continua con densidad <span class="math display">\[
+f_Y(y)=f_X\bigl(h^{-1}(y)\bigr)\,\Bigl|\frac{d}{dy}h^{-1}(y)\Bigr|
+\]</span> en el recorrido de <span class="math inline">\(h\)</span>, y <span class="math inline">\(0\)</span> fuera.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Si <span class="math inline">\(h\)</span> es creciente, <span class="math inline">\(F_Y(y)=P(h(X)\le y)=P(X\le h^{-1}(y))=F_X(h^{-1}(y))\)</span>, y derivando con la regla de la cadena se obtiene la fórmula. Si <span class="math inline">\(h\)</span> es decreciente, <span class="math inline">\(F_Y(y)=P(X\ge h^{-1}(y))=1-F_X(h^{-1}(y))\)</span>, y al derivar aparece el signo menos que compensa el valor absoluto.</p>
+</div>
+</div>
+</div>
+<p><strong>Ejemplos.</strong></p>
+<ul>
+<li><strong>Afín.</strong> <span class="math inline">\(Y=aX+b\)</span> con <span class="math inline">\(a\ne0\)</span>: <span class="math inline">\(f_Y(y)=\frac1{|a|}f_X\bigl(\frac{y-b}a\bigr)\)</span>. Si <span class="math inline">\(X\)</span> es uniforme en <span class="math inline">\([0,1]\)</span>, <span class="math inline">\(aX+b\)</span> es uniforme en el intervalo de extremos <span class="math inline">\(b\)</span> y <span class="math inline">\(a+b\)</span>.</li>
+<li><strong>Cuadrado (no monótona).</strong> Si <span class="math inline">\(X\)</span> es uniforme en <span class="math inline">\([-1,1]\)</span> e <span class="math inline">\(Y=X^2\)</span>, para <span class="math inline">\(0&lt;y&lt;1\)</span>: <span class="math inline">\(F_Y(y)=P(-\sqrt y\le X\le\sqrt y)=\sqrt y\)</span>, luego <span class="math inline">\(f_Y(y)=\frac1{2\sqrt y}\)</span>. Fijémonos en que la densidad no está acotada cerca de <span class="math inline">\(0\)</span>, y sin embargo su integral es <span class="math inline">\(1\)</span>.</li>
+<li><strong>Error absoluto.</strong> Si <span class="math inline">\(X\)</span> es el error de una predicción, uniforme en <span class="math inline">\([-1,1]\)</span>, el error absoluto <span class="math inline">\(|X|\)</span> es uniforme en <span class="math inline">\([0,1]\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">20000</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(y, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> <span class="st">"lightsteelblue"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"y"</span>, <span class="at">ylab =</span> <span class="st">"densidad"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>))</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="dv">1</span> <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fu">sqrt</span>(x)), <span class="at">from =</span> <span class="fl">0.005</span>, <span class="at">to =</span> <span class="dv">1</span>, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="03_variables_aleatorias_distribuciones_files/figure-html/cap3-cuadrado-1.png" class="img-fluid figure-img" width="624"></p>
+<figcaption>Simulación de Y = X² con X uniforme en [−1, 1], frente a la densidad 1/(2√y).</figcaption>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="uso-de-r-para-calcular-simular-y-visualizar-distribuciones" class="level2" data-number="3.13">
 <h2 data-number="3.13" class="anchored" data-anchor-id="uso-de-r-para-calcular-simular-y-visualizar-distribuciones"><span class="header-section-number">3.13</span> Uso de R para calcular, simular y visualizar distribuciones</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
+<p>R tiene, para cada distribución con nombre, cuatro funciones con un prefijo común:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Prefijo</th>
+<th>Calcula</th>
+<th>Ejemplo con la uniforme en <span class="math inline">\([0,2]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>d</code></td>
+<td>función de probabilidad o densidad</td>
+<td><code>dunif(0.5, 0, 2)</code> <span class="math inline">\(=0{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td><code>p</code></td>
+<td>función de distribución <span class="math inline">\(F\)</span></td>
+<td><code>punif(0.5, 0, 2)</code> <span class="math inline">\(=0{,}25\)</span></td>
+</tr>
+<tr class="odd">
+<td><code>q</code></td>
+<td>función cuantil <span class="math inline">\(Q\)</span></td>
+<td><code>qunif(0.25, 0, 2)</code> <span class="math inline">\(=0{,}5\)</span></td>
+</tr>
+<tr class="even">
+<td><code>r</code></td>
+<td>simulación</td>
+<td><code>runif(10, 0, 2)</code></td>
+</tr>
+</tbody>
+</table>
+<p>En Python, el módulo <code>scipy.stats</code> tiene los mismos objetos con métodos <code>pmf</code> o <code>pdf</code>, <code>cdf</code>, <code>ppf</code> (cuantil) y <code>rvs</code> (simulación). Las distribuciones con nombre (binomial, Poisson, normal, exponencial…) son el tema del capítulo 4. Para una distribución discreta definida por nosotros, basta con un vector de valores y otro de probabilidades:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>valores <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>; probs <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.42</span>, <span class="fl">0.40</span>, <span class="fl">0.18</span>)         <span class="co"># erratas</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>EX <span class="ot">&lt;-</span> <span class="fu">sum</span>(valores <span class="sc">*</span> probs); VX <span class="ot">&lt;-</span> <span class="fu">sum</span>(valores<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> probs) <span class="sc">-</span> EX<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">esperanza =</span> EX, <span class="at">varianza =</span> VX)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>esperanza  varianza 
+   0.7600    0.5424 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>muestra <span class="ot">&lt;-</span> <span class="fu">sample</span>(valores, <span class="dv">10000</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> probs)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media_simulada =</span> <span class="fu">mean</span>(muestra), <span class="at">varianza_simulada =</span> <span class="fu">mean</span>((muestra <span class="sc">-</span> <span class="fu">mean</span>(muestra))<span class="sc">^</span><span class="dv">2</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   media_simulada varianza_simulada 
+          0.75010           0.52785 </code></pre>
+</div>
+</div>
+<p>La simulación confirma la teoría y la teoría permite comprobar la simulación: es la forma de trabajo que seguiremos en todo el curso, y la que conviene aplicar a cualquier respuesta de un asistente de IA.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>valores <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>])<span class="op">;</span> probs <span class="op">=</span> np.array([<span class="fl">0.42</span>, <span class="fl">0.40</span>, <span class="fl">0.18</span>])</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>EX <span class="op">=</span> (valores <span class="op">*</span> probs).<span class="bu">sum</span>()<span class="op">;</span> VX <span class="op">=</span> (valores<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> probs).<span class="bu">sum</span>() <span class="op">-</span> EX<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">23206</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>muestra <span class="op">=</span> rng.choice(valores, size<span class="op">=</span><span class="dv">10000</span>, p<span class="op">=</span>probs)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(EX, <span class="dv">4</span>), <span class="bu">round</span>(VX, <span class="dv">4</span>), <span class="bu">round</span>(muestra.mean(), <span class="dv">4</span>), <span class="bu">round</span>(muestra.var(), <span class="dv">4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.76 0.5424 0.7522 0.539</code></pre>
+</div>
+</div>
+</section>
+<section id="ejercicios-del-capítulo" class="level2" data-number="3.14">
+<h2 data-number="3.14" class="anchored" data-anchor-id="ejercicios-del-capítulo"><span class="header-section-number">3.14</span> Ejercicios del capítulo</h2>
+<ol type="1">
+<li>Sea <span class="math inline">\(\Omega=\{1,\ldots,6\}\)</span> con <span class="math inline">\(\mathcal{F}=\sigma(\{1,2\},\{3,4\})\)</span>. ¿Cuáles de estas funciones son variables aleatorias respecto de <span class="math inline">\(\mathcal{F}\)</span>: <span class="math inline">\(X(\omega)=\omega\)</span>; <span class="math inline">\(Y(\omega)=\lceil\omega/2\rceil\)</span>; <span class="math inline">\(Z(\omega)=\mathbf{1}_{\{\omega\le4\}}\)</span>?</li>
+<li>Demuestra que si <span class="math inline">\(X\)</span> es una variable aleatoria, <span class="math inline">\(X^2\)</span> y <span class="math inline">\(|X|\)</span> también lo son, usando solo la <a href="#prp-medibilidad-generadores" class="quarto-xref">Proposición&nbsp;<span>3.1</span></a>.</li>
+<li>Sea <span class="math inline">\(F(x)=0\)</span> si <span class="math inline">\(x&lt;0\)</span>, <span class="math inline">\(F(x)=(x+1)/4\)</span> si <span class="math inline">\(0\le x&lt;1\)</span>, <span class="math inline">\(F(x)=1\)</span> si <span class="math inline">\(x\ge1\)</span>. Comprueba que es una función de distribución, calcula <span class="math inline">\(P(X=0)\)</span>, <span class="math inline">\(P(X=1)\)</span>, <span class="math inline">\(P(0&lt;X&lt;1)\)</span> y di de qué tipo es <span class="math inline">\(X\)</span>.</li>
+<li>Calcula la esperanza y la varianza del número de caras en tres lanzamientos de una moneda, primero con la función de probabilidad y después escribiendo <span class="math inline">\(X\)</span> como suma de indicadoras.</li>
+<li>Sea <span class="math inline">\(f(x)=c\,x(1-x)\)</span> en <span class="math inline">\([0,1]\)</span>. Calcula <span class="math inline">\(c\)</span>, la función de distribución, la esperanza, la varianza y la mediana.</li>
+<li>(★) Demuestra que si <span class="math inline">\(X\ge0\)</span> es discreta con valores en <span class="math inline">\(\{0,1,2,\ldots\}\)</span>, entonces <span class="math inline">\(\mathrm{E}(X)=\sum_{n\ge1}P(X\ge n)\)</span>. Aplícalo a la paleta de colores.</li>
+<li>(★) Demuestra que si <span class="math inline">\(X\ge0\)</span> es continua, <span class="math inline">\(\mathrm{E}(X)=\int_0^\infty P(X&gt;x)\,dx\)</span>. (Indicación: escribe <span class="math inline">\(x=\int_0^x dt\)</span> e intercambia las integrales.)</li>
+<li>Si <span class="math inline">\(X\)</span> es uniforme en <span class="math inline">\((0,1)\)</span>, calcula la densidad de <span class="math inline">\(-\log X\)</span>, de <span class="math inline">\(X^2\)</span> y de <span class="math inline">\(1/X\)</span>. ¿Tiene esperanza <span class="math inline">\(1/X\)</span>?</li>
+<li>Simula <span class="math inline">\(10\,000\)</span> valores de la variable con <span class="math inline">\(P(X=n)=6/(\pi^2n^2)\)</span> con el método de la transformada inversa y estima <span class="math inline">\(P(X\ge10)\)</span>. Compáralo con el valor exacto.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente afirma: «Como la densidad de <span class="math inline">\(X\)</span> en el punto <span class="math inline">\(0{,}1\)</span> vale <span class="math inline">\(5\)</span>, la probabilidad de que <span class="math inline">\(X=0{,}1\)</span> es <span class="math inline">\(5\)</span>, lo cual es imposible, así que la densidad está mal». Explica los dos errores.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente calcula la densidad de <span class="math inline">\(Y=X^2\)</span>, con <span class="math inline">\(X\)</span> uniforme en <span class="math inline">\([-1,1]\)</span>, aplicando la fórmula del cambio de variable con <span class="math inline">\(h^{-1}(y)=\sqrt y\)</span>, y obtiene <span class="math inline">\(f_Y(y)=\frac{1}{4\sqrt y}\)</span>. Comprueba con una simulación que es incorrecto y explica qué hipótesis del teorema falla.</li>
+</ol>
+</section>
+<section id="bibliografía-del-capítulo" class="level2" data-number="3.15">
+<h2 data-number="3.15" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">3.15</span> Bibliografía del capítulo</h2>
+<p>Los ejemplos de erratas, paleta de colores, tiempo de ejecución, función de dispersión y gastos de distribución proceden de <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026</a>)</span> (tema 2). Para la teoría de la medida (aplicaciones medibles, integral de Lebesgue, teorema de Carathéodory), <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 2–4)</span>. Para un tratamiento con muchos ejemplos y simulaciones, <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019</a>, caps. 3–5)</span>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-alberich_mat3" class="csl-entry" role="listitem">
+Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica (<span>MAT3</span>)»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
+</div>
+<div id="ref-blitzstein2019" class="csl-entry" role="listitem">
+Blitzstein, Joseph K., y Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2.ª ed. CRC Press.
+</div>
+<div id="ref-garcianogales2008" class="csl-entry" role="listitem">
+García Nogales, Agustín. 2008. <em>Teor<span>í</span>as de la medida y de la probabilidad</em>. Manuales UEX 57. Universidad de Extremadura, Servicio de Publicaciones.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

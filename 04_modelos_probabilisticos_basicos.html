@@ -20,7 +20,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -69,6 +123,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -156,6 +239,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./07_inferencia_basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./material.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Material del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referencias</span></a>
   </div>
@@ -170,17 +265,22 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#distribución-de-bernoulli" id="toc-distribución-de-bernoulli" class="nav-link active" data-scroll-target="#distribución-de-bernoulli"><span class="header-section-number">4.1</span> Distribución de Bernoulli</a></li>
-  <li><a href="#distribución-binomial" id="toc-distribución-binomial" class="nav-link" data-scroll-target="#distribución-binomial"><span class="header-section-number">4.2</span> Distribución binomial</a></li>
-  <li><a href="#distribución-geométrica" id="toc-distribución-geométrica" class="nav-link" data-scroll-target="#distribución-geométrica"><span class="header-section-number">4.3</span> Distribución geométrica</a></li>
-  <li><a href="#distribución-de-poisson-y-procesos-de-poisson" id="toc-distribución-de-poisson-y-procesos-de-poisson" class="nav-link" data-scroll-target="#distribución-de-poisson-y-procesos-de-poisson"><span class="header-section-number">4.4</span> Distribución de Poisson y procesos de Poisson</a></li>
-  <li><a href="#distribución-uniforme-discreta-y-continua" id="toc-distribución-uniforme-discreta-y-continua" class="nav-link" data-scroll-target="#distribución-uniforme-discreta-y-continua"><span class="header-section-number">4.5</span> Distribución uniforme discreta y continua</a></li>
-  <li><a href="#distribución-exponencial" id="toc-distribución-exponencial" class="nav-link" data-scroll-target="#distribución-exponencial"><span class="header-section-number">4.6</span> Distribución exponencial</a></li>
-  <li><a href="#distribución-normal" id="toc-distribución-normal" class="nav-link" data-scroll-target="#distribución-normal"><span class="header-section-number">4.7</span> Distribución normal</a></li>
-  <li><a href="#aproximaciones-entre-distribuciones" id="toc-aproximaciones-entre-distribuciones" class="nav-link" data-scroll-target="#aproximaciones-entre-distribuciones"><span class="header-section-number">4.8</span> Aproximaciones entre distribuciones</a></li>
-  <li><a href="#modelización-de-situaciones-reales-sencillas" id="toc-modelización-de-situaciones-reales-sencillas" class="nav-link" data-scroll-target="#modelización-de-situaciones-reales-sencillas"><span class="header-section-number">4.9</span> Modelización de situaciones reales sencillas</a></li>
-  <li><a href="#comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas" id="toc-comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas" class="nav-link" data-scroll-target="#comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas"><span class="header-section-number">4.10</span> Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas</a></li>
-  <li><a href="#práctica-de-r-asociada" id="toc-práctica-de-r-asociada" class="nav-link" data-scroll-target="#práctica-de-r-asociada"><span class="header-section-number">4.11</span> Práctica de R asociada</a></li>
+  <li><a href="#sec-ensayos-bernoulli" id="toc-sec-ensayos-bernoulli" class="nav-link active" data-scroll-target="#sec-ensayos-bernoulli"><span class="header-section-number">4.1</span> Un modelo general: ensayos de Bernoulli independientes</a></li>
+  <li><a href="#distribución-de-bernoulli" id="toc-distribución-de-bernoulli" class="nav-link" data-scroll-target="#distribución-de-bernoulli"><span class="header-section-number">4.2</span> Distribución de Bernoulli</a></li>
+  <li><a href="#distribución-binomial" id="toc-distribución-binomial" class="nav-link" data-scroll-target="#distribución-binomial"><span class="header-section-number">4.3</span> Distribución binomial</a></li>
+  <li><a href="#distribución-geométrica" id="toc-distribución-geométrica" class="nav-link" data-scroll-target="#distribución-geométrica"><span class="header-section-number">4.4</span> Distribución geométrica</a></li>
+  <li><a href="#distribución-binomial-negativa" id="toc-distribución-binomial-negativa" class="nav-link" data-scroll-target="#distribución-binomial-negativa"><span class="header-section-number">4.5</span> Distribución binomial negativa</a></li>
+  <li><a href="#distribución-hipergeométrica" id="toc-distribución-hipergeométrica" class="nav-link" data-scroll-target="#distribución-hipergeométrica"><span class="header-section-number">4.6</span> Distribución hipergeométrica</a></li>
+  <li><a href="#distribución-de-poisson-y-procesos-de-poisson" id="toc-distribución-de-poisson-y-procesos-de-poisson" class="nav-link" data-scroll-target="#distribución-de-poisson-y-procesos-de-poisson"><span class="header-section-number">4.7</span> Distribución de Poisson y procesos de Poisson</a></li>
+  <li><a href="#distribución-uniforme-discreta-y-continua" id="toc-distribución-uniforme-discreta-y-continua" class="nav-link" data-scroll-target="#distribución-uniforme-discreta-y-continua"><span class="header-section-number">4.8</span> Distribución uniforme discreta y continua</a></li>
+  <li><a href="#distribución-exponencial" id="toc-distribución-exponencial" class="nav-link" data-scroll-target="#distribución-exponencial"><span class="header-section-number">4.9</span> Distribución exponencial</a></li>
+  <li><a href="#distribución-normal" id="toc-distribución-normal" class="nav-link" data-scroll-target="#distribución-normal"><span class="header-section-number">4.10</span> Distribución normal</a></li>
+  <li><a href="#aproximaciones-entre-distribuciones" id="toc-aproximaciones-entre-distribuciones" class="nav-link" data-scroll-target="#aproximaciones-entre-distribuciones"><span class="header-section-number">4.11</span> Aproximaciones entre distribuciones</a></li>
+  <li><a href="#modelización-de-situaciones-reales-sencillas" id="toc-modelización-de-situaciones-reales-sencillas" class="nav-link" data-scroll-target="#modelización-de-situaciones-reales-sencillas"><span class="header-section-number">4.12</span> Modelización de situaciones reales sencillas</a></li>
+  <li><a href="#comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas" id="toc-comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas" class="nav-link" data-scroll-target="#comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas"><span class="header-section-number">4.13</span> Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas</a></li>
+  <li><a href="#práctica-de-r-asociada" id="toc-práctica-de-r-asociada" class="nav-link" data-scroll-target="#práctica-de-r-asociada"><span class="header-section-number">4.14</span> Práctica de R asociada</a></li>
+  <li><a href="#ejercicios-del-capítulo" id="toc-ejercicios-del-capítulo" class="nav-link" data-scroll-target="#ejercicios-del-capítulo"><span class="header-section-number">4.15</span> Ejercicios del capítulo</a></li>
+  <li><a href="#bibliografía-del-capítulo" id="toc-bibliografía-del-capítulo" class="nav-link" data-scroll-target="#bibliografía-del-capítulo"><span class="header-section-number">4.16</span> Bibliografía del capítulo</a></li>
   </ul>
 </nav>
     </div>
@@ -207,51 +307,564 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd y Tema_3_2_Notables_continuas_2026.Rmd; resumen PARTE1/teoria/Tema3_Resúmen_distribuciones_notables.Rmd; formulario Formularios/formulario_Tema_3_distribuciones_notables_2026_beta2.tex -->
-<section id="distribución-de-bernoulli" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="distribución-de-bernoulli"><span class="header-section-number">4.1</span> Distribución de Bernoulli</h2>
-<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<p>En el capítulo 3 vimos qué es una variable aleatoria y cómo se describe su distribución. En la práctica casi nunca se construye una distribución desde cero: se reconoce en el problema un <strong>mecanismo</strong> (repetir un experimento con dos resultados, contar sucesos raros, esperar a que algo ocurra, sumar muchos efectos pequeños) y se usa el modelo que ese mecanismo produce.</p>
+<p>Seguimos el criterio de la asignatura, de lo general a lo particular: primero un único modelo general, la <strong>sucesión de ensayos de Bernoulli independientes</strong>, y de él salen la binomial, la geométrica, la binomial negativa y, como límite, la Poisson y la exponencial. Después vienen la normal y las aproximaciones entre modelos, y terminamos con la pregunta práctica: ¿se ajusta un modelo a unos datos? Los ejemplos proceden de los apuntes de MAT3 <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span>; las demostraciones técnicas se remiten a <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>)</span>.</p>
+<section id="sec-ensayos-bernoulli" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-ensayos-bernoulli"><span class="header-section-number">4.1</span> Un modelo general: ensayos de Bernoulli independientes</h2>
+<p>Una <strong>prueba de Bernoulli</strong> es un experimento con dos resultados, que llamamos éxito (<span class="math inline">\(1\)</span>) y fracaso (<span class="math inline">\(0\)</span>), con <span class="math inline">\(P(\text{éxito})=p\in(0,1)\)</span>. Al repetirla indefinidamente, de forma independiente, el espacio muestral es el de las sucesiones infinitas de ceros y unos, <span class="math inline">\(\Omega=\{0,1\}^{\mathbb{N}}\)</span>.</p>
+<div id="thm-bernoulli-existencia" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 4.1 (Existencia de la sucesión de ensayos)</strong></span> Existe una probabilidad <span class="math inline">\(P\)</span> sobre la <span class="math inline">\(\sigma\)</span>-álgebra <span class="math inline">\(\mathcal{F}\)</span> generada por los cilindros de <span class="math inline">\(\{0,1\}^{\mathbb{N}}\)</span> tal que, para todo <span class="math inline">\(n\)</span> y toda sucesión finita <span class="math inline">\((a_1,\ldots,a_n)\in\{0,1\}^n\)</span>, <span class="math display">\[
+P(\omega_1=a_1,\ldots,\omega_n=a_n)=p^{\,s}(1-p)^{\,n-s},\qquad s=a_1+\cdots+a_n .
+\]</span> Con ella, las variables <span class="math inline">\(X_i(\omega)=\omega_i\)</span> son independientes y todas tienen distribución de Bernoulli de parámetro <span class="math inline">\(p\)</span>.</p>
+</div>
+<p>La demostración es un caso particular del teorema de la probabilidad producto infinita [<span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>)</span>, Teorema 7.3, p.&nbsp;82; ver también el Teorema 8.2, p.&nbsp;89]. Lo importante para nosotros es la consecuencia: <strong>todas las variables de esta sección están definidas en el mismo espacio</strong> y se pueden estudiar juntas. Por ejemplo, el número de éxitos en las 10 primeras pruebas y el número de pruebas hasta el primer éxito son dos funciones de la misma sucesión <span class="math inline">\(\omega\)</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>omega <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(<span class="dv">40</span>, <span class="dv">1</span>, <span class="fl">0.3</span>)   <span class="co"># las 40 primeras coordenadas de una sucesión</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>omega</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] 0 0 0 0 1 0 0 1 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 1 0 1 0 0 0 1 0 0 0 0 0 0 1 0
+[39] 0 0</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(omega[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>])              <span class="co"># éxitos en las 10 primeras pruebas: binomial(10; 0,3)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(omega <span class="sc">==</span> <span class="dv">1</span>)[<span class="dv">1</span>]          <span class="co"># prueba del primer éxito: geométrica</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span>(omega <span class="sc">==</span> <span class="dv">1</span>)[<span class="dv">3</span>]          <span class="co"># prueba del tercer éxito: binomial negativa</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 13</code></pre>
+</div>
+</div>
 </section>
-<section id="distribución-binomial" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="distribución-binomial"><span class="header-section-number">4.2</span> Distribución binomial</h2>
+<section id="distribución-de-bernoulli" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="distribución-de-bernoulli"><span class="header-section-number">4.2</span> Distribución de Bernoulli</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<div id="def-bernoulli" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 4.1 (Bernoulli)</strong></span> <span class="math inline">\(X\sim\mathrm{Ber}(p)\)</span> si <span class="math inline">\(P(X=1)=p\)</span> y <span class="math inline">\(P(X=0)=1-p\)</span>. Entonces <span class="math inline">\(\mathrm{E}(X)=p\)</span> y <span class="math inline">\(\operatorname{Var}(X)=p(1-p)\)</span>.</p>
+</div>
+<p>La varianza es máxima para <span class="math inline">\(p=1/2\)</span> y vale <span class="math inline">\(1/4\)</span>: es la cota que se usa para elegir tamaños de muestra cuando no se sabe nada de <span class="math inline">\(p\)</span> (capítulo de inferencia). Toda función indicadora <span class="math inline">\(\mathbf{1}_A\)</span> es una Bernoulli de parámetro <span class="math inline">\(P(A)\)</span>; por eso las indicadoras del capítulo 3 eran tan útiles para calcular esperanzas.</p>
 </section>
-<section id="distribución-geométrica" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="distribución-geométrica"><span class="header-section-number">4.3</span> Distribución geométrica</h2>
+<section id="distribución-binomial" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="distribución-binomial"><span class="header-section-number">4.3</span> Distribución binomial</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<div id="prp-binomial" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.1 (Número de éxitos en <span class="math inline">\(n\)</span> pruebas)</strong></span> Sea <span class="math inline">\(S_n=X_1+\cdots+X_n\)</span> el número de éxitos en las <span class="math inline">\(n\)</span> primeras pruebas. Entonces <span class="math inline">\(S_n\sim\mathrm{B}(n,p)\)</span>: <span class="math display">\[
+P(S_n=k)=\binom{n}{k}p^k(1-p)^{n-k},\qquad k=0,1,\ldots,n,
+\]</span> con <span class="math inline">\(\mathrm{E}(S_n)=np\)</span> y <span class="math inline">\(\operatorname{Var}(S_n)=np(1-p)\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>El suceso <span class="math inline">\(\{S_n=k\}\)</span> es la unión disjunta de los <span class="math inline">\(\binom nk\)</span> cilindros con exactamente <span class="math inline">\(k\)</span> unos entre las <span class="math inline">\(n\)</span> primeras coordenadas, y cada uno tiene probabilidad <span class="math inline">\(p^k(1-p)^{n-k}\)</span> por el <a href="#thm-bernoulli-existencia" class="quarto-xref">Teorema&nbsp;<span>4.1</span></a>. La esperanza es la suma de las esperanzas de las <span class="math inline">\(X_i\)</span>. Para la varianza, <span class="math inline">\(\operatorname{Var}(S_n)=\sum_i\operatorname{Var}(X_i)\)</span> porque las <span class="math inline">\(X_i\)</span> son independientes (lo demostraremos en el capítulo 5, <a href="05_variables_conjuntas_correlacion.html#prp-varianza-suma" class="quarto-xref">Proposición&nbsp;<span>5.2</span></a>).</p>
+</div>
+</div>
+</div>
+<p><strong>Ejemplo (Monty Hall repetido).</strong> Si se juega 20 veces al juego de Monty Hall del capítulo 2 cambiando siempre de puerta, el número de victorias es <span class="math inline">\(\mathrm{B}(20,2/3)\)</span>. La probabilidad de ganar al menos 15 veces es</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pbinom</span>(<span class="dv">14</span>, <span class="dv">20</span>, <span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)   <span class="co"># P(S &gt;= 15) = 1 - P(S &lt;= 14)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2972139</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">dbinom</span>(<span class="dv">15</span><span class="sc">:</span><span class="dv">20</span>, <span class="dv">20</span>, <span class="dv">2</span><span class="sc">/</span><span class="dv">3</span>))               <span class="co"># la misma, sumando la función de probabilidad</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.2972139</code></pre>
+</div>
+</div>
 </section>
-<section id="distribución-de-poisson-y-procesos-de-poisson" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="distribución-de-poisson-y-procesos-de-poisson"><span class="header-section-number">4.4</span> Distribución de Poisson y procesos de Poisson</h2>
+<section id="distribución-geométrica" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="distribución-geométrica"><span class="header-section-number">4.4</span> Distribución geométrica</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<p>Sea <span class="math inline">\(T=\min\{n\ge1: X_n=1\}\)</span> la prueba en la que aparece el primer éxito. El suceso <span class="math inline">\(\{T&gt;n\}\)</span> es «las <span class="math inline">\(n\)</span> primeras pruebas son fracasos», así que <span class="math inline">\(P(T&gt;n)=(1-p)^n\)</span>, y <span class="math display">\[
+P(T=n)=P(T&gt;n-1)-P(T&gt;n)=(1-p)^{n-1}p,\qquad n=1,2,\ldots
+\]</span> Como <span class="math inline">\(P(T&gt;n)\to0\)</span>, el primer éxito llega con probabilidad <span class="math inline">\(1\)</span> (compárese con el lema de Borel–Cantelli del capítulo 2).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Dos convenios
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hay dos geométricas: la que cuenta <strong>intentos</strong> hasta el primer éxito, <span class="math inline">\(T\in\{1,2,\ldots\}\)</span>, con media <span class="math inline">\(1/p\)</span>, y la que cuenta <strong>fracasos</strong> antes del primer éxito, <span class="math inline">\(T-1\in\{0,1,\ldots\}\)</span>, con media <span class="math inline">\((1-p)/p\)</span>. En R, <code>dgeom</code> usa la segunda; en Python, <code>scipy.stats.geom</code> y <code>numpy.random.Generator.geometric</code> usan la primera. En los apuntes de MAT3 se estudian las dos <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span>. Antes de usar una fórmula, o de revisar código ajeno, hay que comprobar cuál es.</p>
+</div>
+</div>
+<div id="prp-geometrica-memoria" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.2 (Falta de memoria)</strong></span> Para todo <span class="math inline">\(m,n\ge0\)</span>, <span class="math inline">\(P(T&gt;m+n\mid T&gt;m)=P(T&gt;n)\)</span>. Recíprocamente, la geométrica es la única distribución con valores en <span class="math inline">\(\{1,2,\ldots\}\)</span> con esta propiedad.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(P(T&gt;m+n\mid T&gt;m)=(1-p)^{m+n}/(1-p)^m=(1-p)^n\)</span>. Para el recíproco, si <span class="math inline">\(G(n)=P(T&gt;n)\)</span> cumple <span class="math inline">\(G(m+n)=G(m)G(n)\)</span> y <span class="math inline">\(G(0)=1\)</span>, entonces <span class="math inline">\(G(n)=G(1)^n\)</span>, y basta tomar <span class="math inline">\(p=1-G(1)\)</span>. Ver también <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, Problema 8.11, p.&nbsp;96)</span>.</p>
+</div>
+</div>
+</div>
+<p><strong>Ejemplo (El Clásico).</strong> En los apuntes de MAT3 <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span> se modeliza el número de partidos Madrid–Barça sin victoria del Barça antes de la primera victoria. Con los datos históricos hasta marzo de 2019 (178 partidos, 72 victorias del Barça), <span class="math inline">\(\hat p=72/178\approx0{,}40\)</span>, y el número de fracasos antes de la primera victoria es geométrico (convenio de fracasos) con media <span class="math inline">\((1-\hat p)/\hat p\approx1{,}47\)</span> partidos.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">72</span> <span class="sc">/</span> <span class="dv">178</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> p, <span class="at">P_mas_de_3 =</span> <span class="fu">pgeom</span>(<span class="dv">3</span>, p, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     media P_mas_de_3 
+ 1.4722222  0.1257603 </code></pre>
+</div>
+</div>
 </section>
-<section id="distribución-uniforme-discreta-y-continua" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="distribución-uniforme-discreta-y-continua"><span class="header-section-number">4.5</span> Distribución uniforme discreta y continua</h2>
+<section id="distribución-binomial-negativa" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="distribución-binomial-negativa"><span class="header-section-number">4.5</span> Distribución binomial negativa</h2>
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<p>El número de fracasos <span class="math inline">\(Y\)</span> antes del <span class="math inline">\(r\)</span>-ésimo éxito sigue una <strong>binomial negativa</strong> <span class="math inline">\(\mathrm{BN}(r,p)\)</span>: <span class="math display">\[
+P(Y=k)=\binom{k+r-1}{k}p^r(1-p)^k,\qquad k=0,1,\ldots,
+\]</span> porque hay que elegir qué <span class="math inline">\(k\)</span> de las <span class="math inline">\(k+r-1\)</span> primeras pruebas son fracasos, y la prueba <span class="math inline">\(k+r\)</span> es un éxito. Es la suma de <span class="math inline">\(r\)</span> geométricas independientes (cada una cuenta los fracasos entre dos éxitos consecutivos), así que <span class="math inline">\(\mathrm{E}(Y)=r(1-p)/p\)</span> y <span class="math inline">\(\operatorname{Var}(Y)=r(1-p)/p^2\)</span>.</p>
+<p><strong>Ejemplo (la puerta con dos cerraduras).</strong> Tenemos 10 llaves y una puerta con dos cerraduras; probamos llaves al azar, olvidando cuáles hemos probado <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span>. El número de fracasos hasta abrir la puerta es <span class="math inline">\(\mathrm{BN}(2;0{,}1)\)</span>, con media <span class="math inline">\(2\cdot0{,}9/0{,}1=18\)</span> intentos fallidos.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.9</span> <span class="sc">/</span> <span class="fl">0.1</span>, <span class="at">P_menos_de_5 =</span> <span class="fu">pnbinom</span>(<span class="dv">4</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">prob =</span> <span class="fl">0.1</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       media P_menos_de_5 
+   18.000000     0.114265 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(<span class="fu">rgeom</span>(<span class="fl">1e5</span>, <span class="fl">0.1</span>) <span class="sc">+</span> <span class="fu">rgeom</span>(<span class="fl">1e5</span>, <span class="fl">0.1</span>))   <span class="co"># suma de dos geométricas</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 17.92109</code></pre>
+</div>
+</div>
+</section>
+<section id="distribución-hipergeométrica" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="distribución-hipergeométrica"><span class="header-section-number">4.6</span> Distribución hipergeométrica</h2>
+<p>Si en lugar de repetir pruebas independientes extraemos <strong>sin reposición</strong> <span class="math inline">\(k\)</span> objetos de una urna con <span class="math inline">\(m\)</span> blancos y <span class="math inline">\(n\)</span> negros, el número <span class="math inline">\(X\)</span> de blancos extraídos es hipergeométrico: <span class="math display">\[
+P(X=x)=\frac{\binom{m}{x}\binom{n}{k-x}}{\binom{m+n}{k}},\qquad \mathrm{E}(X)=k\frac{m}{m+n},\qquad \operatorname{Var}(X)=k\frac{m}{m+n}\frac{n}{m+n}\frac{m+n-k}{m+n-1}.
+\]</span> La media es la de la binomial con <span class="math inline">\(p=m/(m+n)\)</span>; la varianza es menor, por el factor <span class="math inline">\(\frac{m+n-k}{m+n-1}\)</span> (<strong>corrección por población finita</strong>). Si <span class="math inline">\(m+n\)</span> es mucho mayor que <span class="math inline">\(k\)</span>, el factor es casi <span class="math inline">\(1\)</span> y la hipergeométrica se aproxima por la binomial: extraer con o sin reposición da casi lo mismo. Es la base del muestreo de poblaciones finitas del capítulo 6.</p>
+</section>
+<section id="distribución-de-poisson-y-procesos-de-poisson" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="distribución-de-poisson-y-procesos-de-poisson"><span class="header-section-number">4.7</span> Distribución de Poisson y procesos de Poisson</h2>
+<!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<p>La distribución de Poisson aparece al contar sucesos <strong>raros</strong> en un número <strong>grande</strong> de oportunidades. El resultado general es un límite de binomiales.</p>
+<div id="thm-poisson-limite" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 4.2 (Ley de los sucesos raros)</strong></span> Si <span class="math inline">\(p_n\in(0,1)\)</span> y <span class="math inline">\(np_n\to\lambda&gt;0\)</span>, entonces, para cada <span class="math inline">\(k=0,1,2,\ldots\)</span>, <span class="math display">\[
+\binom{n}{k}p_n^k(1-p_n)^{n-k}\xrightarrow[n\to\infty]{}e^{-\lambda}\frac{\lambda^k}{k!}.
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Escribimos <span class="math display">\[
+\binom{n}{k}p_n^k(1-p_n)^{n-k}=\frac{(np_n)^k}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}\cdot(1-p_n)^{n}\cdot(1-p_n)^{-k}.
+\]</span> El primer factor tiende a <span class="math inline">\(\lambda^k/k!\)</span>, el segundo y el cuarto a <span class="math inline">\(1\)</span>, y <span class="math inline">\((1-p_n)^n=\exp\big(n\log(1-p_n)\big)\to e^{-\lambda}\)</span> porque <span class="math inline">\(n\log(1-p_n)=-np_n(1+o(1))\to-\lambda\)</span>.</p>
+</div>
+</div>
+</div>
+<div id="def-poisson" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 4.2 (Poisson)</strong></span> <span class="math inline">\(X\sim\mathrm{Po}(\lambda)\)</span>, <span class="math inline">\(\lambda&gt;0\)</span>, si <span class="math inline">\(P(X=k)=e^{-\lambda}\lambda^k/k!\)</span> para <span class="math inline">\(k=0,1,2,\ldots\)</span> Su media y su varianza valen <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<p>Que la media y la varianza coincidan es una forma rápida de sospechar de un modelo de Poisson: si en unos datos de recuento la varianza es mucho mayor (o mucho menor) que la media, el modelo no es adecuado.</p>
+<p><strong>Procesos de Poisson.</strong> Si contamos sucesos que ocurren al azar en el tiempo (llamadas, impactos, averías) con una <strong>tasa</strong> constante de <span class="math inline">\(\lambda\)</span> sucesos por unidad de tiempo, de forma que los recuentos en intervalos disjuntos son independientes y en un intervalo muy corto hay como mucho un suceso, entonces el número <span class="math inline">\(N_t\)</span> de sucesos en <span class="math inline">\([0,t]\)</span> es <span class="math inline">\(\mathrm{Po}(\lambda t)\)</span>. Es el <a href="#thm-poisson-limite" class="quarto-xref">Teorema&nbsp;<span>4.2</span></a> aplicado a dividir <span class="math inline">\([0,t]\)</span> en <span class="math inline">\(n\)</span> trozos con probabilidad <span class="math inline">\(\lambda t/n\)</span> de un suceso en cada uno.</p>
+<p><strong>Ejemplo (trampa de insectos y visera).</strong> En los apuntes de MAT3 <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span> se cuentan los insectos que caen en una trampa eléctrica en una hora, con media 20, y los impactos de insectos en la visera de un piloto. Con el modelo <span class="math inline">\(X\sim\mathrm{Po}(20)\)</span>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">P_21 =</span> <span class="fu">dpois</span>(<span class="dv">21</span>, <span class="dv">20</span>), <span class="at">P_menos_de_15 =</span> <span class="fu">ppois</span>(<span class="dv">14</span>, <span class="dv">20</span>), <span class="at">P_entre_15_y_25 =</span> <span class="fu">diff</span>(<span class="fu">ppois</span>(<span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">25</span>), <span class="dv">20</span>)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>           P_21   P_menos_de_15 P_entre_15_y_25 
+     0.08460506      0.10486428      0.78295075 </code></pre>
+</div>
+</div>
+</section>
+<section id="distribución-uniforme-discreta-y-continua" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="distribución-uniforme-discreta-y-continua"><span class="header-section-number">4.8</span> Distribución uniforme discreta y continua</h2>
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd; Tema_3_2_Notables_continuas_2026.Rmd -->
+<p>La <strong>uniforme discreta</strong> en <span class="math inline">\(\{1,\ldots,n\}\)</span> es la regla de Laplace del capítulo 2: <span class="math inline">\(P(X=k)=1/n\)</span>, con media <span class="math inline">\(\frac{n+1}2\)</span> y varianza <span class="math inline">\(\frac{n^2-1}{12}\)</span>.</p>
+<p>La <strong>uniforme continua</strong> <span class="math inline">\(U(a,b)\)</span> tiene densidad <span class="math inline">\(\frac{1}{b-a}\)</span> en <span class="math inline">\((a,b)\)</span>, función de distribución <span class="math inline">\(F(x)=\frac{x-a}{b-a}\)</span> en <span class="math inline">\([a,b]\)</span>, media <span class="math inline">\(\frac{a+b}2\)</span> y varianza <span class="math inline">\(\frac{(b-a)^2}{12}\)</span>. Es la distribución de la medida de Lebesgue normalizada del capítulo 2 y, por el método de la transformada inversa (capítulo 3), <strong>toda</strong> distribución se obtiene transformando una <span class="math inline">\(U(0,1)\)</span>.</p>
+<p><strong>Ejemplo (llegada de un técnico).</strong> Un técnico llega entre las 8:00 y las 8:30, uniformemente <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span>. La probabilidad de que llegue entre las 8:10 y las 8:20 es <code>punif(20, 0, 30) - punif(10, 0, 30)</code> <span class="math inline">\(=1/3\)</span>, y la espera media es de 15 minutos.</p>
 </section>
-<section id="distribución-exponencial" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="distribución-exponencial"><span class="header-section-number">4.6</span> Distribución exponencial</h2>
+<section id="distribución-exponencial" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="distribución-exponencial"><span class="header-section-number">4.9</span> Distribución exponencial</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+<p>En un proceso de Poisson de tasa <span class="math inline">\(\lambda\)</span>, sea <span class="math inline">\(T\)</span> el instante del primer suceso. Entonces <span class="math inline">\(\{T&gt;t\}=\{N_t=0\}\)</span> y <span class="math display">\[
+P(T&gt;t)=e^{-\lambda t},\qquad F_T(t)=1-e^{-\lambda t},\qquad f_T(t)=\lambda e^{-\lambda t}\quad(t&gt;0).
+\]</span> Es la <strong>distribución exponencial</strong> <span class="math inline">\(\mathrm{Exp}(\lambda)\)</span>, con media <span class="math inline">\(1/\lambda\)</span> y varianza <span class="math inline">\(1/\lambda^2\)</span>. Es la versión continua de la geométrica: si dividimos el tiempo en trozos de longitud <span class="math inline">\(1/n\)</span>, el primer trozo con un suceso es geométrico de parámetro <span class="math inline">\(\lambda/n\)</span>, y <span class="math inline">\(P(T_n&gt;t)\approx(1-\lambda/n)^{nt}\to e^{-\lambda t}\)</span>.</p>
+<div id="prp-exponencial-memoria" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.3 (Falta de memoria de la exponencial)</strong></span> Si <span class="math inline">\(T\sim\mathrm{Exp}(\lambda)\)</span>, <span class="math inline">\(P(T&gt;s+t\mid T&gt;s)=P(T&gt;t)\)</span> para todo <span class="math inline">\(s,t\ge0\)</span>. Recíprocamente, toda variable con <span class="math inline">\(P(T&gt;t)&gt;0\)</span> para todo <span class="math inline">\(t\)</span> y con esta propiedad es exponencial.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La primera parte es <span class="math inline">\(e^{-\lambda(s+t)}/e^{-\lambda s}=e^{-\lambda t}\)</span>. Para el recíproco, <span class="math inline">\(G(t)=P(T&gt;t)\)</span> es decreciente, continua por la derecha y cumple <span class="math inline">\(G(s+t)=G(s)G(t)\)</span>; de ahí <span class="math inline">\(G(q)=G(1)^q\)</span> para todo racional <span class="math inline">\(q&gt;0\)</span> y, por monotonía, <span class="math inline">\(G(t)=G(1)^t=e^{-\lambda t}\)</span> con <span class="math inline">\(\lambda=-\log G(1)&gt;0\)</span>. Es el Problema 8.12 de <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008, 96</a>)</span>, donde la exponencial se parametriza por la <strong>media</strong> y no por la tasa.</p>
+</div>
+</div>
+</div>
+<p><strong>Ejemplo (bombillas que no envejecen).</strong> Si la vida de una bombilla es exponencial de media <span class="math inline">\(10\,000\)</span> horas <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 3)</span>, la probabilidad de que dure más de dos años es</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pexp</span>(<span class="dv">2</span> <span class="sc">*</span> <span class="dv">365</span> <span class="sc">*</span> <span class="dv">24</span>, <span class="at">rate =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10000</span>, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1734267</code></pre>
+</div>
+</div>
+<p>y, por la falta de memoria, es la misma para una bombilla que ya lleva un año encendida. Esto es razonable para componentes electrónicos que fallan por causas externas, pero no para piezas que se desgastan: la falta de memoria es una <strong>hipótesis de modelización</strong> que hay que justificar.</p>
 </section>
-<section id="distribución-normal" class="level2" data-number="4.7">
-<h2 data-number="4.7" class="anchored" data-anchor-id="distribución-normal"><span class="header-section-number">4.7</span> Distribución normal</h2>
+<section id="distribución-normal" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="distribución-normal"><span class="header-section-number">4.10</span> Distribución normal</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_2_Notables_continuas_2026.Rmd -->
+<div id="def-normal" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 4.3 (Normal)</strong></span> <span class="math inline">\(X\sim N(\mu,\sigma)\)</span>, con <span class="math inline">\(\mu\in\mathbb{R}\)</span> y <span class="math inline">\(\sigma&gt;0\)</span>, si tiene densidad <span class="math display">\[
+f(x)=\frac{1}{\sigma\sqrt{2\pi}}\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),\qquad x\in\mathbb{R}.
+\]</span> La <strong>normal estándar</strong> es <span class="math inline">\(Z\sim N(0,1)\)</span>; su función de distribución se denota <span class="math inline">\(\Phi\)</span>.</p>
+</div>
+<p>En este libro, como en R, el segundo parámetro de la normal es la <strong>desviación típica</strong> <span class="math inline">\(\sigma\)</span>, no la varianza. Otros textos escriben <span class="math inline">\(N(\mu,\sigma^2)\)</span>.</p>
+<div id="prp-normal" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 4.4 (Propiedades de la normal)</strong></span> &nbsp;</p>
+<ol type="a">
+<li><span class="math inline">\(f\)</span> es una densidad: <span class="math inline">\(\int_{\mathbb{R}}e^{-x^2/2}\,dx=\sqrt{2\pi}\)</span>.</li>
+<li>Si <span class="math inline">\(X\sim N(\mu,\sigma)\)</span>, entonces <span class="math inline">\(\mathrm{E}(X)=\mu\)</span> y <span class="math inline">\(\operatorname{Var}(X)=\sigma^2\)</span>.</li>
+<li>Si <span class="math inline">\(X\sim N(\mu,\sigma)\)</span> y <span class="math inline">\(a\ne0\)</span>, entonces <span class="math inline">\(aX+b\sim N(a\mu+b,|a|\sigma)\)</span>. En particular, <span class="math inline">\(Z=\frac{X-\mu}{\sigma}\sim N(0,1)\)</span> (<strong>tipificación</strong>), y <span class="math inline">\(P(X\le x)=\Phi\big(\frac{x-\mu}{\sigma}\big)\)</span>.</li>
+</ol>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="a">
+<li>Si <span class="math inline">\(I=\int e^{-x^2/2}dx\)</span>, por el teorema de Fubini y coordenadas polares, <span class="math inline">\(I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta=2\pi\)</span> <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008</a>, Teorema 7.2, p.&nbsp;78, y el problema de la p.&nbsp;84)</span>. (b) Basta verlo para <span class="math inline">\(Z\)</span>: <span class="math inline">\(\mathrm{E}(Z)=0\)</span> por simetría, y <span class="math inline">\(\mathrm{E}(Z^2)=1\)</span> integrando por partes. (c) Es el teorema de cambio de variable del capítulo 3 con <span class="math inline">\(g(x)=ax+b\)</span>.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>Los valores que hay que recordar no son los de una tabla sino su significado: el <span class="math inline">\(68\,\%\)</span>, el <span class="math inline">\(95\,\%\)</span> y el <span class="math inline">\(99{,}7\,\%\)</span> de la probabilidad están a menos de <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span> y <span class="math inline">\(3\)</span> desviaciones típicas de la media. En R:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">diff</span>(<span class="fu">pnorm</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>))); <span class="fu">diff</span>(<span class="fu">pnorm</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>))); <span class="fu">diff</span>(<span class="fu">pnorm</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6826895</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9544997</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9973002</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">qnorm</span>(<span class="fl">0.975</span>)                         <span class="co"># el 1,96 de los intervalos del 95 %</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.959964</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pnorm</span>(<span class="dv">5</span>, <span class="at">mean =</span> <span class="dv">2</span>, <span class="at">sd =</span> <span class="dv">2</span>) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">1</span>, <span class="at">mean =</span> <span class="dv">2</span>, <span class="at">sd =</span> <span class="dv">2</span>)   <span class="co"># P(1 &lt; X &lt; 5), X ~ N(2, 2)</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6246553</code></pre>
+</div>
+</div>
+<p>La normal es el modelo de la suma de muchos efectos pequeños e independientes: lo justifica el teorema central del límite (capítulo 6). Por eso aparece al medir alturas, errores de medida o, como veremos, la proporción de éxitos en muchas pruebas.</p>
 </section>
-<section id="aproximaciones-entre-distribuciones" class="level2" data-number="4.8">
-<h2 data-number="4.8" class="anchored" data-anchor-id="aproximaciones-entre-distribuciones"><span class="header-section-number">4.8</span> Aproximaciones entre distribuciones</h2>
+<section id="aproximaciones-entre-distribuciones" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="aproximaciones-entre-distribuciones"><span class="header-section-number">4.11</span> Aproximaciones entre distribuciones</h2>
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd; TCL: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
+<p>Las relaciones entre los modelos de este capítulo son resultados de paso al límite:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aproximación</th>
+<th>Cuándo</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hipergeométrica <span class="math inline">\(\approx\)</span> binomial</td>
+<td>población grande frente a la muestra</td>
+<td><a href="#sec-ensayos-bernoulli" class="quarto-xref"><span>Sección 4.1</span></a>, factor de población finita <span class="math inline">\(\approx1\)</span></td>
+</tr>
+<tr class="even">
+<td>binomial <span class="math inline">\(\approx\)</span> Poisson(<span class="math inline">\(np\)</span>)</td>
+<td><span class="math inline">\(n\)</span> grande, <span class="math inline">\(p\)</span> pequeño</td>
+<td><a href="#thm-poisson-limite" class="quarto-xref">Teorema&nbsp;<span>4.2</span></a></td>
+</tr>
+<tr class="odd">
+<td>binomial <span class="math inline">\(\approx N\big(np,\sqrt{np(1-p)}\big)\)</span></td>
+<td><span class="math inline">\(np\)</span> y <span class="math inline">\(n(1-p)\)</span> grandes</td>
+<td>teorema de De Moivre–Laplace (caso particular del teorema central del límite, capítulo 6)</td>
+</tr>
+<tr class="even">
+<td>geométrica <span class="math inline">\(\approx\)</span> exponencial</td>
+<td>pruebas muy frecuentes con <span class="math inline">\(p\)</span> pequeño</td>
+<td>límite de <span class="math inline">\((1-\lambda/n)^{nt}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Hoy no hace falta aproximar para <strong>calcular</strong>: R da las probabilidades exactas de la binomial con cualquier <span class="math inline">\(n\)</span>. Las aproximaciones siguen siendo importantes para <strong>entender</strong> (por qué aparece la normal en todas partes) y para <strong>revisar</strong> resultados: si un cálculo con una binomial de <span class="math inline">\(n=10^4\)</span> y <span class="math inline">\(p=0{,}5\)</span> da una probabilidad muy distinta de la que da la normal, algo está mal. La comparación siguiente mide el error máximo de cada aproximación sobre la función de distribución.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>err_poisson <span class="ot">&lt;-</span> <span class="cf">function</span>(n, p) <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">pbinom</span>(<span class="dv">0</span><span class="sc">:</span>n, n, p) <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">0</span><span class="sc">:</span>n, n <span class="sc">*</span> p)))</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>err_normal <span class="ot">&lt;-</span> <span class="cf">function</span>(n, p) <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">pbinom</span>(<span class="dv">0</span><span class="sc">:</span>n, n, p) <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">0</span><span class="sc">:</span>n <span class="sc">+</span> <span class="fl">0.5</span>, n <span class="sc">*</span> p, <span class="fu">sqrt</span>(n <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p)))))</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">n =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">100</span>, <span class="dv">1000</span>), <span class="at">p =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.05</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transform</span>(<span class="at">error_Poisson =</span> <span class="fu">mapply</span>(err_poisson, n, p), <span class="at">error_normal =</span> <span class="fu">mapply</span>(err_normal, n, p))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>     n    p error_Poisson error_normal
+1   20 0.05   0.009393519  0.054506476
+2  100 0.05   0.007187256  0.026708396
+3 1000 0.05   0.006505527  0.008658004</code></pre>
+</div>
+</div>
+<p>Con <span class="math inline">\(p\)</span> fijo y <span class="math inline">\(n\)</span> creciente la aproximación de Poisson apenas mejora (su error es del orden de <span class="math inline">\(p\)</span> y solo tiende a <span class="math inline">\(0\)</span> si <span class="math inline">\(p\to0\)</span>, como en el <a href="#thm-poisson-limite" class="quarto-xref">Teorema&nbsp;<span>4.2</span></a>), mientras que el error de la normal sí tiende a <span class="math inline">\(0\)</span>: cada aproximación tiene su régimen. El <span class="math inline">\(0{,}5\)</span> que se suma en <code>pnorm(0:n + 0.5, ...)</code> es la <strong>corrección de continuidad</strong>: la probabilidad de un entero <span class="math inline">\(k\)</span> se reparte en el intervalo <span class="math inline">\((k-\frac12,k+\frac12]\)</span>.</p>
 </section>
-<section id="modelización-de-situaciones-reales-sencillas" class="level2" data-number="4.9">
-<h2 data-number="4.9" class="anchored" data-anchor-id="modelización-de-situaciones-reales-sencillas"><span class="header-section-number">4.9</span> Modelización de situaciones reales sencillas</h2>
+<section id="modelización-de-situaciones-reales-sencillas" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="modelización-de-situaciones-reales-sencillas"><span class="header-section-number">4.12</span> Modelización de situaciones reales sencillas</h2>
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
+<p>Para elegir un modelo hay que identificar el mecanismo y comprobar sus hipótesis:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pregunta</th>
+<th>Modelo</th>
+<th>Hipótesis que hay que comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>¿Cuántos éxitos en <span class="math inline">\(n\)</span> pruebas?</td>
+<td>binomial</td>
+<td>pruebas independientes, <span class="math inline">\(p\)</span> constante</td>
+</tr>
+<tr class="even">
+<td>¿Cuántas pruebas hasta el primer éxito?</td>
+<td>geométrica</td>
+<td>ídem, y sin límite de pruebas</td>
+</tr>
+<tr class="odd">
+<td>¿Cuántos de una muestra sin reposición?</td>
+<td>hipergeométrica</td>
+<td>población finita conocida</td>
+</tr>
+<tr class="even">
+<td>¿Cuántos sucesos en un intervalo?</td>
+<td>Poisson</td>
+<td>sucesos independientes, tasa constante</td>
+</tr>
+<tr class="odd">
+<td>¿Cuánto hasta el primer suceso?</td>
+<td>exponencial</td>
+<td>ídem; falta de memoria</td>
+</tr>
+<tr class="even">
+<td>¿Suma o media de muchos efectos?</td>
+<td>normal</td>
+<td>efectos independientes, ninguno domina</td>
+</tr>
+</tbody>
+</table>
+<p>En casi todos los problemas reales las hipótesis se cumplen solo aproximadamente. La tarea del estadístico (y de quien revisa lo que propone una IA) no es aceptar o rechazar el modelo por principio, sino comprobar con los datos si la aproximación es suficiente para la pregunta que se quiere contestar.</p>
 </section>
-<section id="comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas"><span class="header-section-number">4.10</span> Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas</h2>
+<section id="comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas" class="level2" data-number="4.13">
+<h2 data-number="4.13" class="anchored" data-anchor-id="comparación-entre-frecuencias-simuladas-frecuencias-observadas-y-probabilidades-teóricas"><span class="header-section-number">4.13</span> Comparación entre frecuencias simuladas, frecuencias observadas y probabilidades teóricas</h2>
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd (simulaciones); nuevo en parte -->
+<p>Volvemos a los primos para hacer una comprobación honesta de un modelo. El modelo de Cramér del capítulo 2 dice que cada entero <span class="math inline">\(n\)</span> grande es primo con probabilidad <span class="math inline">\(1/\log n\)</span>, de forma independiente. Si fuera cierto, el número de primos en un intervalo de longitud <span class="math inline">\(L=100\)</span> cerca de <span class="math inline">\(x\)</span> sería binomial de parámetros <span class="math inline">\(100\)</span> y <span class="math inline">\(1/\log x\)</span>, es decir, aproximadamente Poisson de media <span class="math inline">\(\lambda=100/\log x\)</span> (<a href="#thm-poisson-limite" class="quarto-xref">Teorema&nbsp;<span>4.2</span></a>). Lo comparamos con los primos reales entre <span class="math inline">\(5\cdot10^5\)</span> y <span class="math inline">\(10^6\)</span>, y con una simulación del modelo.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>primos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/primos_hasta_1e6.csv"</span>)<span class="sc">$</span>primo</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> primos[primos <span class="sc">&gt;</span> <span class="fl">5e5</span>]</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(p <span class="sc">%/%</span> <span class="dv">100</span> <span class="sc">-</span> <span class="dv">4999</span>, <span class="at">nbins =</span> <span class="dv">5000</span>)           <span class="co"># primos en cada bloque</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">500001</span><span class="sc">:</span><span class="dv">1000000</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>cramer <span class="ot">&lt;-</span> x[<span class="fu">runif</span>(<span class="fu">length</span>(x)) <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">log</span>(x)]              <span class="co"># «primos» del modelo</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>sim <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(cramer <span class="sc">%/%</span> <span class="dv">100</span> <span class="sc">-</span> <span class="dv">4999</span>, <span class="at">nbins =</span> <span class="dv">5000</span>)</span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="dv">100</span> <span class="sc">/</span> <span class="fu">log</span>(<span class="fu">seq</span>(<span class="dv">500050</span>, <span class="dv">999950</span>, <span class="at">by =</span> <span class="dv">100</span>)))</span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">observada =</span> <span class="fu">c</span>(<span class="at">media =</span> <span class="fu">mean</span>(obs), <span class="at">varianza =</span> <span class="fu">var</span>(obs)),</span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">Cramer =</span> <span class="fu">c</span>(<span class="fu">mean</span>(sim), <span class="fu">var</span>(sim)),</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">binomial =</span> <span class="fu">c</span>(lambda, lambda <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> lambda <span class="sc">/</span> <span class="dv">100</span>)),</span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">Poisson =</span> <span class="fu">c</span>(lambda, lambda))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>             media varianza
+observada 7.392000 4.149166
+Cramer    7.387800 6.727557
+binomial  7.404252 6.856023
+Poisson   7.404252 7.404252</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">18</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(k <span class="sc">-</span> <span class="fl">0.2</span>, <span class="fu">tabulate</span>(obs <span class="sc">+</span> <span class="dv">1</span>, <span class="dv">19</span>) <span class="sc">/</span> <span class="dv">5000</span>, <span class="at">type =</span> <span class="st">"h"</span>, <span class="at">lwd =</span> <span class="dv">4</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"primos en el bloque"</span>, <span class="at">ylab =</span> <span class="st">"frecuencia relativa"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.22</span>))</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(k <span class="sc">+</span> <span class="fl">0.2</span>, <span class="fu">tabulate</span>(sim <span class="sc">+</span> <span class="dv">1</span>, <span class="dv">19</span>) <span class="sc">/</span> <span class="dv">5000</span>, <span class="at">type =</span> <span class="st">"h"</span>, <span class="at">lwd =</span> <span class="dv">4</span>, <span class="at">col =</span> <span class="st">"grey60"</span>)</span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(k, <span class="fu">dpois</span>(k, lambda), <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="fu">c</span>(<span class="st">"primos reales"</span>, <span class="st">"modelo de Cramér"</span>, <span class="st">"Poisson"</span>),</span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"grey60"</span>, <span class="st">"red"</span>), <span class="at">lwd =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="cn">NA</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="cn">NA</span>, <span class="cn">NA</span>, <span class="dv">19</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="04_modelos_probabilisticos_basicos_files/figure-html/cap4-primos-poisson-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Número de primos en bloques de longitud 100 entre 500 000 y 1 000 000: frecuencias observadas, simuladas con el modelo de Cramér y probabilidades de Poisson.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La simulación del modelo de Cramér reproduce la binomial, como debe ser, y la Poisson es una buena aproximación de las dos. Los primos reales tienen <strong>la misma media pero bastante menos varianza</strong> (alrededor de <span class="math inline">\(4{,}1\)</span> frente a <span class="math inline">\(6{,}8\)</span>): el modelo falla. La razón es que los primos no son «independientes»: salvo el 2, ningún primo es par, y salvo el 3 ninguno es múltiplo de 3, etc. En un bloque de 100 enteros solo unos 27 no son múltiplos de 2, 3 ni 5, y esa regularidad hace los recuentos menos variables que los de un modelo que elige al azar entre los 100. Los modelos mejorados (Hardy–Littlewood, Gallagher) tienen en cuenta estas congruencias <span class="citation" data-cites="tao2015">(<a href="references.html#ref-tao2015" role="doc-biblioref">Tao 2015</a>)</span>.</p>
+<p>La lección es general: <strong>un modelo que acierta en la media puede fallar en la variabilidad</strong>. Comparar solo la media con la teoría no basta; hay que comparar la distribución entera, o al menos la varianza.</p>
+<p>El mismo cálculo en Python, de forma independiente:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">10</span><span class="op">**</span><span class="dv">6</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>es <span class="op">=</span> np.ones(N <span class="op">+</span> <span class="dv">1</span>, dtype<span class="op">=</span><span class="bu">bool</span>)<span class="op">;</span> es[:<span class="dv">2</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="bu">int</span>(N<span class="op">**</span><span class="fl">0.5</span>) <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> es[k]:</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>        es[k<span class="op">*</span>k::k] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.nonzero(es)[<span class="dv">0</span>]</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> p[p <span class="op">&gt;</span> <span class="dv">5</span> <span class="op">*</span> <span class="dv">10</span><span class="op">**</span><span class="dv">5</span>]</span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> np.bincount(p <span class="op">//</span> <span class="dv">100</span> <span class="op">-</span> <span class="dv">5000</span>, minlength<span class="op">=</span><span class="dv">5000</span>)</span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>centros <span class="op">=</span> np.arange(<span class="dv">500050</span>, <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>, <span class="dv">100</span>)</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(obs.mean(), obs.var(ddof<span class="op">=</span><span class="dv">1</span>), np.mean(<span class="dv">100</span> <span class="op">/</span> np.log(centros)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>7.392 4.1491658331666335 7.404252074074627</code></pre>
+</div>
+</div>
 </section>
-<section id="práctica-de-r-asociada" class="level2" data-number="4.11">
-<h2 data-number="4.11" class="anchored" data-anchor-id="práctica-de-r-asociada"><span class="header-section-number">4.11</span> Práctica de R asociada</h2>
+<section id="práctica-de-r-asociada" class="level2" data-number="4.14">
+<h2 data-number="4.14" class="anchored" data-anchor-id="práctica-de-r-asociada"><span class="header-section-number">4.14</span> Práctica de R asociada</h2>
 <!-- P4 distribuciones en R y Python -->
+<p>Las funciones <code>d</code>, <code>p</code>, <code>q</code> y <code>r</code> de cada modelo, en R y en Python, están en el capítulo 4 de los manuales de <a href="https://ricuib.github.io/FPE/manual-r/04_modelos.html">R</a> y de <a href="https://ricuib.github.io/FPE/manual-python/04_modelos.html">Python</a>. La práctica P4 trabaja estos modelos con datos.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Modelo</th>
+<th>R</th>
+<th>Python (<code>scipy.stats</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{B}(n,p)\)</span></td>
+<td><code>dbinom(k, n, p)</code></td>
+<td><code>binom.pmf(k, n, p)</code></td>
+</tr>
+<tr class="even">
+<td>geométrica (fracasos)</td>
+<td><code>dgeom(k, p)</code></td>
+<td><code>geom.pmf(k + 1, p)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{BN}(r,p)\)</span> (fracasos)</td>
+<td><code>dnbinom(k, r, p)</code></td>
+<td><code>nbinom.pmf(k, r, p)</code></td>
+</tr>
+<tr class="even">
+<td>hipergeométrica</td>
+<td><code>dhyper(x, m, n, k)</code></td>
+<td><code>hypergeom.pmf(x, m + n, m, k)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{Po}(\lambda)\)</span></td>
+<td><code>dpois(k, lambda)</code></td>
+<td><code>poisson.pmf(k, lambda)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(U(a,b)\)</span></td>
+<td><code>dunif(x, a, b)</code></td>
+<td><code>uniform.pdf(x, a, b - a)</code></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{Exp}(\lambda)\)</span></td>
+<td><code>dexp(x, lambda)</code></td>
+<td><code>expon.pdf(x, scale = 1/lambda)</code></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(N(\mu,\sigma)\)</span></td>
+<td><code>dnorm(x, mu, sigma)</code></td>
+<td><code>norm.pdf(x, mu, sigma)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ejercicios-del-capítulo" class="level2" data-number="4.15">
+<h2 data-number="4.15" class="anchored" data-anchor-id="ejercicios-del-capítulo"><span class="header-section-number">4.15</span> Ejercicios del capítulo</h2>
+<ol type="1">
+<li>Con el <a href="#thm-bernoulli-existencia" class="quarto-xref">Teorema&nbsp;<span>4.1</span></a>, calcula <span class="math inline">\(P(\text{el primer éxito ocurre antes que el segundo fracaso})\)</span>. Compruébalo con una simulación.</li>
+<li>Demuestra que si <span class="math inline">\(X\sim\mathrm{Po}(\lambda)\)</span> e <span class="math inline">\(Y\sim\mathrm{Po}(\mu)\)</span> son independientes, <span class="math inline">\(X+Y\sim\mathrm{Po}(\lambda+\mu)\)</span>. Interprétalo con procesos de Poisson.</li>
+<li>(★) En un proceso de Poisson de tasa <span class="math inline">\(\lambda\)</span>, sea <span class="math inline">\(T_k\)</span> el instante del <span class="math inline">\(k\)</span>-ésimo suceso. Calcula <span class="math inline">\(P(T_k&gt;t)\)</span> con <span class="math inline">\(N_t\)</span> y deduce la densidad de <span class="math inline">\(T_k\)</span> (distribución gamma).</li>
+<li>(★) Sea <span class="math inline">\(N\sim\mathrm{Po}(\lambda)\)</span> y, dado <span class="math inline">\(N=n\)</span>, <span class="math inline">\(X\sim\mathrm{B}(n,p)\)</span>. Demuestra que <span class="math inline">\(X\sim\mathrm{Po}(\lambda p)\)</span> y que <span class="math inline">\(X\)</span> y <span class="math inline">\(N-X\)</span> son independientes <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008</a>, Problema 8.13, p.&nbsp;97)</span>.</li>
+<li>Un examen tipo test tiene 20 preguntas con 4 opciones. ¿Cuál es la probabilidad de aprobar (10 o más aciertos) contestando al azar? Calcúlala con <code>pbinom</code> y con la aproximación normal con y sin corrección de continuidad.</li>
+<li>Simula el tiempo hasta la primera llamada en una centralita con 3 llamadas por hora, dividiendo la hora en 3600 segundos con probabilidad <span class="math inline">\(3/3600\)</span> de llamada en cada uno. Compara con la exponencial.</li>
+<li>Repite la comparación de los primos con bloques de longitud <span class="math inline">\(30\)</span> y de longitud <span class="math inline">\(1000\)</span>. ¿Mejora o empeora el ajuste de la varianza?</li>
+<li><strong>Revisa a la IA.</strong> Un asistente dice: «La probabilidad de sacar al menos un seis en 6 lanzamientos es <span class="math inline">\(6\cdot\frac16=1\)</span>». Encuentra el error y calcula la probabilidad correcta con la binomial.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente traduce <code>dgeom(3, 0.2)</code> de R a Python como <code>scipy.stats.geom.pmf(3, 0.2)</code>. ¿Da lo mismo? Corrige la traducción.</li>
+</ol>
+</section>
+<section id="bibliografía-del-capítulo" class="level2" data-number="4.16">
+<h2 data-number="4.16" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">4.16</span> Bibliografía del capítulo</h2>
+<p>Los ejemplos de El Clásico, la puerta con dos cerraduras, la trampa de insectos, la visera, el técnico y las bombillas proceden de <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026</a>)</span> (tema 3). La existencia de sucesiones de pruebas independientes y la falta de memoria, de <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 7 y 8)</span>. El modelo de Cramér y sus correcciones, de <span class="citation" data-cites="cramer1936">Cramér (<a href="references.html#ref-cramer1936" role="doc-biblioref">1936</a>)</span> y <span class="citation" data-cites="tao2015">Tao (<a href="references.html#ref-tao2015" role="doc-biblioref">2015</a>)</span>. Para muchos más ejemplos de modelización, <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019</a>, caps. 3–5)</span> y <span class="citation" data-cites="diez2019">Diez, Çetinkaya-Rundel, y Barr (<a href="references.html#ref-diez2019" role="doc-biblioref">2019</a>)</span>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-alberich_mat3" class="csl-entry" role="listitem">
+Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica (<span>MAT3</span>)»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
+</div>
+<div id="ref-blitzstein2019" class="csl-entry" role="listitem">
+Blitzstein, Joseph K., y Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2.ª ed. CRC Press.
+</div>
+<div id="ref-cramer1936" class="csl-entry" role="listitem">
+Cramér, Harald. 1936. <span>«On the order of magnitude of the difference between consecutive prime numbers»</span>. <em>Acta Arithmetica</em> 2 (1): 23-46. <a href="https://doi.org/10.4064/aa-2-1-23-46">https://doi.org/10.4064/aa-2-1-23-46</a>.
+</div>
+<div id="ref-diez2019" class="csl-entry" role="listitem">
+Diez, David M., Mine Çetinkaya-Rundel, y Christopher D. Barr. 2019. <em><span>OpenIntro</span> Statistics</em>. 4.ª ed. OpenIntro. <a href="https://www.openintro.org/book/os/">https://www.openintro.org/book/os/</a>.
+</div>
+<div id="ref-garcianogales2008" class="csl-entry" role="listitem">
+García Nogales, Agustín. 2008. <em>Teor<span>í</span>as de la medida y de la probabilidad</em>. Manuales UEX 57. Universidad de Extremadura, Servicio de Publicaciones.
+</div>
+<div id="ref-tao2015" class="csl-entry" role="listitem">
+Tao, Terence. 2015. <span>«254<span>A</span>, Supplement 4: Probabilistic models and heuristics for the primes (optional)»</span>. Blog What’s new. <a href="https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/">https://terrytao.wordpress.com/2015/01/04/254a-supplement-4-probabilistic-models-and-heuristics-for-the-primes-optional/</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->

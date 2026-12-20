@@ -20,7 +20,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -30,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./references.html" rel="next">
+<link href="./07_inferencia_basica.html" rel="next">
 <link href="./05_variables_conjuntas_correlacion.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -69,6 +123,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -156,6 +239,18 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./07_inferencia_basica.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./material.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Material del curso</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referencias</span></a>
   </div>
@@ -183,6 +278,8 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#introducción-a-la-variabilidad-muestral" id="toc-introducción-a-la-variabilidad-muestral" class="nav-link" data-scroll-target="#introducción-a-la-variabilidad-muestral"><span class="header-section-number">6.11</span> Introducción a la variabilidad muestral</a></li>
   <li><a href="#introducción-intuitiva-a-la-inferencia-estadística" id="toc-introducción-intuitiva-a-la-inferencia-estadística" class="nav-link" data-scroll-target="#introducción-intuitiva-a-la-inferencia-estadística"><span class="header-section-number">6.12</span> Introducción intuitiva a la inferencia estadística</a></li>
   <li><a href="#práctica-de-r-asociada" id="toc-práctica-de-r-asociada" class="nav-link" data-scroll-target="#práctica-de-r-asociada"><span class="header-section-number">6.13</span> Práctica de R asociada</a></li>
+  <li><a href="#ejercicios-del-capítulo" id="toc-ejercicios-del-capítulo" class="nav-link" data-scroll-target="#ejercicios-del-capítulo"><span class="header-section-number">6.14</span> Ejercicios del capítulo</a></li>
+  <li><a href="#bibliografía-del-capítulo" id="toc-bibliografía-del-capítulo" class="nav-link" data-scroll-target="#bibliografía-del-capítulo"><span class="header-section-number">6.15</span> Bibliografía del capítulo</a></li>
   </ul>
 </nav>
     </div>
@@ -209,59 +306,403 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd; media muestral: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd; app interactiva: PARTE2/teoria/interactivo/TLC_shiny_app -->
+<p>Desde el capítulo 1 hemos comprobado casi todos los cálculos con una simulación: repetimos un experimento muchas veces y comparamos la frecuencia con la probabilidad. En este capítulo justificamos ese método. Las dos herramientas son la <strong>ley de los grandes números</strong>, que dice que la frecuencia converge a la probabilidad (y la media a la esperanza), y el <strong>teorema central del límite</strong>, que dice cuánto se equivoca la media y con qué distribución. Con ellas, una simulación deja de ser una ilustración y pasa a ser un <strong>método de cálculo con un error controlado</strong>.</p>
+<p>Los mismos dos resultados son la base de la estadística: una muestra de una población es, matemáticamente, lo mismo que una simulación, y la media de la muestra se comporta igual que la media de una simulación. Por eso el capítulo termina con una introducción a la inferencia, que se desarrolla en el capítulo siguiente. Seguimos <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026, pt. 2</a>, muestreo)</span> y, para las demostraciones, <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008, cap. 10</a>)</span> y <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019, cap. 10</a>)</span>.</p>
 <section id="simulación-de-experimentos-aleatorios" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="simulación-de-experimentos-aleatorios"><span class="header-section-number">6.1</span> Simulación de experimentos aleatorios</h2>
 <!-- Fuente: nuevo; ejemplos en PARTE1/Teoria_2026/*.Rmd -->
+<p>Un ordenador no produce números aleatorios, sino <strong>pseudoaleatorios</strong>: una sucesión determinista <span class="math inline">\(u_1,u_2,\ldots\in(0,1)\)</span>, generada a partir de una <strong>semilla</strong>, que pasa las pruebas estadísticas de independencia y uniformidad. R usa por defecto el generador Mersenne-Twister y NumPy el PCG64. Fijar la semilla hace que la simulación sea <strong>reproducible</strong>: quien repita el código obtendrá los mismos números. En esta asignatura la semilla es siempre <span class="math inline">\(23206\)</span>.</p>
+<p>Matemáticamente, una simulación con <span class="math inline">\(n\)</span> repeticiones es la observación de <span class="math inline">\(n\)</span> variables <strong>independientes e idénticamente distribuidas</strong> (i.i.d.). Su existencia, para cualquier distribución y cualquier <span class="math inline">\(n\)</span> (incluso infinitas), está garantizada por el teorema de la probabilidad producto <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008</a>, Teorema 7.3, p.&nbsp;82, y Teorema 8.2, p.&nbsp;89)</span>, que ya usamos para construir la sucesión de ensayos de Bernoulli en el capítulo 4.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>); <span class="fu">runif</span>(<span class="dv">3</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.05735512 0.57190498 0.65211670</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>); <span class="fu">runif</span>(<span class="dv">3</span>)      <span class="co"># los mismos tres números</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.05735512 0.57190498 0.65211670</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">runif</span>(<span class="dv">3</span>)                       <span class="co"># otros, porque el generador ha avanzado</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.6233438 0.8633081 0.6661331</code></pre>
+</div>
+</div>
 </section>
 <section id="generación-de-variables-aleatorias-con-r" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="generación-de-variables-aleatorias-con-r"><span class="header-section-number">6.2</span> Generación de variables aleatorias con R</h2>
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
+<p>Todo se reduce a transformar uniformes:</p>
+<ul>
+<li><strong>transformada inversa</strong> (capítulo 3): si <span class="math inline">\(U\sim U(0,1)\)</span>, <span class="math inline">\(Q(U)\)</span> tiene función de distribución <span class="math inline">\(F\)</span>; vale para cualquier <span class="math inline">\(F\)</span>, discreta, continua o mixta;</li>
+<li><strong>construcción del modelo</strong>: una binomial es una suma de Bernoulli; una geométrica, el primer éxito de una sucesión; una mezcla, una variable que primero elige el componente;</li>
+<li><strong>funciones <code>r</code></strong>: <code>rbinom</code>, <code>rpois</code>, <code>rexp</code>, <code>rnorm</code>, etc., que usan métodos más eficientes con el mismo resultado en distribución.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fl">1e5</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="fu">qpois</span>(<span class="fu">runif</span>(n), <span class="dv">4</span>)                   <span class="co"># transformada inversa</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>x2 <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="dv">400</span> <span class="sc">*</span> n) <span class="sc">&lt;</span> <span class="fl">0.01</span>, <span class="at">nrow =</span> <span class="dv">400</span>))   <span class="co"># binomial(400; 0,01), casi Poisson(4)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>x3 <span class="ot">&lt;-</span> <span class="fu">rpois</span>(n, <span class="dv">4</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">inversa =</span> <span class="fu">c</span>(<span class="fu">mean</span>(x1), <span class="fu">var</span>(x1)), <span class="at">construccion =</span> <span class="fu">c</span>(<span class="fu">mean</span>(x2), <span class="fu">var</span>(x2)), <span class="at">rpois =</span> <span class="fu">c</span>(<span class="fu">mean</span>(x3), <span class="fu">var</span>(x3)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                [,1]     [,2]
+inversa      4.00055 4.003130
+construccion 3.99921 3.972129
+rpois        3.99355 3.995088</code></pre>
+</div>
+</div>
+<p>Las tres columnas dan, salvo el error de simulación, media y varianza <span class="math inline">\(4\)</span> (la segunda, <span class="math inline">\(400\cdot0{,}01\cdot0{,}99=3{,}96\)</span> de varianza). Cuánto vale ese «error de simulación» es lo que estudiamos a continuación.</p>
 </section>
 <section id="método-de-monte-carlo" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="método-de-monte-carlo"><span class="header-section-number">6.3</span> Método de Monte Carlo</h2>
 <!-- Fuente: nuevo -->
+<div id="def-montecarlo" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 6.1 (Estimador de Monte Carlo)</strong></span> Sea <span class="math inline">\(X\)</span> una variable (o vector) aleatoria y <span class="math inline">\(g\)</span> una función tal que <span class="math inline">\(\theta=\mathrm{E}\big(g(X)\big)\)</span> es finito. Si <span class="math inline">\(X_1,\ldots,X_n\)</span> son i.i.d. con la distribución de <span class="math inline">\(X\)</span>, el <strong>estimador de Monte Carlo</strong> de <span class="math inline">\(\theta\)</span> es <span class="math display">\[
+\hat\theta_n=\frac1n\sum_{i=1}^ng(X_i).
+\]</span></p>
+</div>
+<p>El método sirve para cualquier cantidad que se pueda escribir como una esperanza. Por ejemplo, una integral: si <span class="math inline">\(U\sim U(0,1)\)</span>, <span class="math inline">\(\int_0^1h(x)\,dx=\mathrm{E}\big(h(U)\big)\)</span>. Así se calculan integrales en dimensión alta, donde los métodos numéricos clásicos fallan.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">exp</span>(<span class="sc">-</span>x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>u <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="fl">1e5</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">MonteCarlo =</span> <span class="fu">mean</span>(<span class="fu">h</span>(u)), <span class="at">integrate =</span> <span class="fu">integrate</span>(h, <span class="dv">0</span>, <span class="dv">1</span>)<span class="sc">$</span>value)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>MonteCarlo  integrate 
+ 0.7467380  0.7468241 </code></pre>
+</div>
+</div>
 </section>
 <section id="estimación-de-probabilidades-mediante-simulación" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="estimación-de-probabilidades-mediante-simulación"><span class="header-section-number">6.4</span> Estimación de probabilidades mediante simulación</h2>
 <!-- Fuente: nuevo -->
+<p>Una probabilidad es una esperanza: <span class="math inline">\(P(A)=\mathrm{E}(\mathbf{1}_A)\)</span>. Por tanto, la <strong>frecuencia relativa</strong> de <span class="math inline">\(A\)</span> en <span class="math inline">\(n\)</span> repeticiones es un estimador de Monte Carlo de <span class="math inline">\(P(A)\)</span>. Es lo que hemos hecho desde el capítulo 2 con <code>mean(condición)</code>.</p>
+<p><strong>Ejemplo (el volumen de la bola).</strong> La probabilidad de que un punto uniforme en el cubo <span class="math inline">\([-1,1]^d\)</span> caiga en la bola unidad es <span class="math inline">\(V_d/2^d\)</span>, donde <span class="math inline">\(V_d=\pi^{d/2}/\Gamma(d/2+1)\)</span> es el volumen de la bola. La estimamos para varias dimensiones:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>bola <span class="ot">&lt;-</span> <span class="cf">function</span>(d, <span class="at">n =</span> <span class="fl">1e5</span>) {</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(n <span class="sc">*</span> d, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">ncol =</span> d)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean</span>(<span class="fu">rowSums</span>(x<span class="sc">^</span><span class="dv">2</span>) <span class="sc">&lt;=</span> <span class="dv">1</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">d =</span> d, <span class="at">simulada =</span> <span class="fu">sapply</span>(d, bola), <span class="at">exacta =</span> pi<span class="sc">^</span>(d <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> <span class="fu">gamma</span>(d <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">2</span><span class="sc">^</span>d)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   d simulada      exacta
+1  2  0.78751 0.785398163
+2  3  0.52524 0.523598776
+3  5  0.16505 0.164493407
+4 10  0.00248 0.002490395</code></pre>
+</div>
+</div>
+<p>En dimensión <span class="math inline">\(10\)</span> casi ningún punto cae en la bola (la probabilidad es <span class="math inline">\(0{,}0025\)</span>): un hecho de la geometría de alta dimensión, y también un aviso de que estimar probabilidades <strong>pequeñas</strong> por simulación necesita muchas repeticiones. ¿Cuántas? Es la pregunta del apartado siguiente.</p>
 </section>
 <section id="error-de-simulación" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="error-de-simulación"><span class="header-section-number">6.5</span> Error de simulación</h2>
 <!-- Fuente: nuevo; apoyo PARTE2/Teoria_2026/Tema_2_Estimacion_Puntual_2026.qmd (error estándar, solo idea) -->
+<p>Sea <span class="math inline">\(Y_i=g(X_i)\)</span>, con media <span class="math inline">\(\theta\)</span> y varianza <span class="math inline">\(\sigma^2&lt;\infty\)</span>. Por la linealidad de la esperanza y la varianza de la suma de independientes (<a href="05_variables_conjuntas_correlacion.html#prp-varianza-suma" class="quarto-xref">Proposición&nbsp;<span>5.2</span></a>), <span class="math display">\[
+\mathrm{E}(\hat\theta_n)=\theta,\qquad \operatorname{Var}(\hat\theta_n)=\frac{\sigma^2}{n},\qquad \mathrm{SE}(\hat\theta_n)=\frac{\sigma}{\sqrt n}.
+\]</span> El <strong>error estándar</strong> (SE, por <em>standard error</em>) mide el tamaño típico del error de la simulación. En la práctica <span class="math inline">\(\sigma\)</span> es desconocida y se estima con la desviación típica de las <span class="math inline">\(Y_i\)</span> simuladas, <span class="math inline">\(s\)</span>: <span class="math inline">\(\widehat{\mathrm{SE}}=s/\sqrt n\)</span>. Para una probabilidad, <span class="math inline">\(\sigma^2=p(1-p)\)</span> y <span class="math inline">\(\widehat{\mathrm{SE}}=\sqrt{\hat p(1-\hat p)/n}\)</span>.</p>
+<p>Dos consecuencias prácticas:</p>
+<ol type="1">
+<li><strong>El error decrece como <span class="math inline">\(1/\sqrt n\)</span>.</strong> Para ganar una cifra decimal hay que multiplicar las repeticiones por <span class="math inline">\(100\)</span>.</li>
+<li><strong>El error se puede controlar.</strong> Por la desigualdad de Chebyshev (capítulo 3), <span class="math inline">\(P\big(|\hat\theta_n-\theta|\ge k\,\mathrm{SE}\big)\le1/k^2\)</span>; con el teorema central del límite (más abajo) la cota mejora: el error supera <span class="math inline">\(2\,\mathrm{SE}\)</span> con probabilidad de solo un <span class="math inline">\(5\,\%\)</span>, aproximadamente.</li>
+</ol>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">runif</span>(<span class="fl">1e5</span> <span class="sc">*</span> <span class="dv">10</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>), <span class="at">ncol =</span> <span class="dv">10</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>dentro <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(x<span class="sc">^</span><span class="dv">2</span>) <span class="sc">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>p_hat <span class="ot">&lt;-</span> <span class="fu">mean</span>(dentro); SE <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p_hat <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p_hat) <span class="sc">/</span> <span class="fu">length</span>(dentro))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">p_hat =</span> p_hat, <span class="at">SE =</span> SE, <span class="at">error_relativo =</span> SE <span class="sc">/</span> p_hat,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">exacta =</span> pi<span class="sc">^</span><span class="dv">5</span> <span class="sc">/</span> <span class="fu">gamma</span>(<span class="dv">6</span>) <span class="sc">/</span> <span class="dv">2</span><span class="sc">^</span><span class="dv">10</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>         p_hat             SE error_relativo         exacta 
+  0.0024400000   0.0001560143   0.0639402898   0.0024903946 </code></pre>
+</div>
+</div>
+<p>Con <span class="math inline">\(10^5\)</span> puntos, el error relativo en dimensión <span class="math inline">\(10\)</span> es de alrededor del <span class="math inline">\(6\,\%\)</span>. Para que fuera del <span class="math inline">\(1\,\%\)</span> harían falta unas <span class="math inline">\(40\)</span> veces más puntos (<span class="math inline">\(6{,}4^2\approx41\)</span>). <strong>Toda estimación por simulación se acompaña de su SE</strong>; un número simulado sin su error no se puede evaluar, y es una de las primeras cosas que hay que pedir (o comprobar) cuando un asistente de IA da un resultado simulado.</p>
 </section>
 <section id="media-muestral" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="media-muestral"><span class="header-section-number">6.6</span> Media muestral</h2>
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+<div id="def-muestra-aleatoria" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 6.2 (Muestra aleatoria simple y media muestral)</strong></span> Una <strong>muestra aleatoria simple</strong> de tamaño <span class="math inline">\(n\)</span> de una variable <span class="math inline">\(X\)</span> es una familia <span class="math inline">\(X_1,\ldots,X_n\)</span> de variables independientes con la misma distribución que <span class="math inline">\(X\)</span>. La <strong>media muestral</strong> es <span class="math inline">\(\bar X_n=\frac1n\sum_{i=1}^nX_i\)</span> y la <strong>cuasivarianza muestral</strong> es <span class="math inline">\(S_n^2=\frac{1}{n-1}\sum_{i=1}^n(X_i-\bar X_n)^2\)</span>.</p>
+</div>
+<p>Una simulación es una muestra aleatoria simple de la variable simulada, y una muestra al azar <strong>con reposición</strong> de una población finita es una muestra aleatoria simple de la variable «valor de un individuo elegido al azar» <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 1)</span>. Si <span class="math inline">\(\mathrm{E}(X)=\mu\)</span> y <span class="math inline">\(\operatorname{Var}(X)=\sigma^2\)</span>:</p>
+<div id="prp-media-muestral" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 6.1 (Media y varianza de los estadísticos muestrales)</strong></span> <span class="math inline">\(\mathrm{E}(\bar X_n)=\mu\)</span>, <span class="math inline">\(\operatorname{Var}(\bar X_n)=\sigma^2/n\)</span> y <span class="math inline">\(\mathrm{E}(S_n^2)=\sigma^2\)</span>.</p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Las dos primeras son las del apartado anterior. Para la tercera, <span class="math inline">\(\sum_i(X_i-\bar X_n)^2=\sum_i(X_i-\mu)^2-n(\bar X_n-\mu)^2\)</span> (desarrollando el cuadrado, como en el capítulo 1). Tomando esperanzas, <span class="math inline">\(n\sigma^2-n\cdot\sigma^2/n=(n-1)\sigma^2\)</span>. Por eso se divide por <span class="math inline">\(n-1\)</span>: es lo que hace que <span class="math inline">\(S_n^2\)</span> acierte en media (diremos que es <strong>insesgada</strong>, en el capítulo siguiente).</p>
+</div>
+</div>
+</div>
+<p>Este es el motivo de que <code>var()</code> y <code>sd()</code> de R dividan por <span class="math inline">\(n-1\)</span>, y la respuesta a la pregunta que quedó pendiente en el capítulo 1.</p>
 </section>
 <section id="distribución-empírica" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="distribución-empírica"><span class="header-section-number">6.7</span> Distribución empírica</h2>
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+<p>La <strong>función de distribución empírica</strong> de la muestra es <span class="math inline">\(F_n(x)=\frac1n\sum_{i=1}^n\mathbf{1}_{\{X_i\le x\}}\)</span>, la proporción de observaciones menores o iguales que <span class="math inline">\(x\)</span> (la <code>ecdf()</code> del capítulo 1). Para cada <span class="math inline">\(x\)</span> fijo, <span class="math inline">\(nF_n(x)\)</span> es una binomial de parámetros <span class="math inline">\(n\)</span> y <span class="math inline">\(F(x)\)</span>, así que <span class="math display">\[
+\mathrm{E}\big(F_n(x)\big)=F(x),\qquad\operatorname{Var}\big(F_n(x)\big)=\frac{F(x)\big(1-F(x)\big)}{n}.
+\]</span> El resultado siguiente, que <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, Teorema 10.1, p.&nbsp;118)</span> llama «teorema fundamental de la Estadística Matemática», dice mucho más: la convergencia es <strong>uniforme</strong> en <span class="math inline">\(x\)</span>.</p>
+<div id="thm-glivenko-cantelli" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 6.1 (Teorema de Glivenko–Cantelli)</strong></span> Si <span class="math inline">\(X_1,X_2,\ldots\)</span> son i.i.d. con función de distribución <span class="math inline">\(F\)</span>, entonces, con probabilidad <span class="math inline">\(1\)</span>, <span class="math display">\[
+\sup_{x\in\mathbb{R}}|F_n(x)-F(x)|\xrightarrow[n\to\infty]{}0.
+\]</span></p>
+</div>
+<p>La demostración usa la ley fuerte de los grandes números en un número finito de puntos y la monotonía de <span class="math inline">\(F\)</span> y <span class="math inline">\(F_n\)</span> para controlar lo que pasa entre ellos <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, 118-20</a>)</span>. Es lo que justifica la comparación gráfica de la <code>ecdf()</code> con una <span class="math inline">\(F\)</span> teórica que hemos hecho en todos los capítulos: con muchos datos, si el modelo es correcto, las dos curvas tienen que estar cerca <strong>en todas partes</strong>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>ks <span class="ot">&lt;-</span> <span class="cf">function</span>(n) { x <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">rexp</span>(n)); <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">c</span>(<span class="fu">seq_len</span>(n) <span class="sc">/</span> n, (<span class="fu">seq_len</span>(n) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> n) <span class="sc">-</span> <span class="fu">pexp</span>(<span class="fu">c</span>(x, x)))) }</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="at">by =</span> <span class="fl">0.25</span>))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> <span class="fu">sapply</span>(n, ks)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(n, D, <span class="at">log =</span> <span class="st">"xy"</span>, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">xlab =</span> <span class="st">"n"</span>, <span class="at">ylab =</span> <span class="fu">expression</span>(sup <span class="sc">~</span> <span class="st">"|"</span> <span class="sc">*</span> F[n] <span class="sc">-</span> F <span class="sc">*</span> <span class="st">"|"</span>))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(n, <span class="fl">0.9</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n), <span class="at">col =</span> <span class="st">"red"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="06_simulacion_montecarlo_resultados_limite_files/figure-html/cap6-glivenko-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Distancia máxima entre la función de distribución empírica de n exponenciales y la teórica, en escala logarítmica, con la recta de pendiente −1/2.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La distancia máxima decrece como <span class="math inline">\(1/\sqrt n\)</span>, el mismo ritmo que el error de la media.</p>
 </section>
 <section id="ley-de-los-grandes-números-interpretación-y-simulación" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="ley-de-los-grandes-números-interpretación-y-simulación"><span class="header-section-number">6.8</span> Ley de los grandes números: interpretación y simulación</h2>
 <!-- Fuente: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
+<div id="thm-lgn-debil" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 6.2 (Ley débil de los grandes números)</strong></span> Sea <span class="math inline">\(X_1,X_2,\ldots\)</span> una sucesión de variables i.i.d. con media <span class="math inline">\(\mu\)</span> y varianza <span class="math inline">\(\sigma^2&lt;\infty\)</span>. Para todo <span class="math inline">\(\varepsilon&gt;0\)</span>, <span class="math display">\[
+P\big(|\bar X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.
+\]</span></p>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Demostración
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Es la desigualdad de Chebyshev (capítulo 3) aplicada a <span class="math inline">\(\bar X_n\)</span>, que tiene media <span class="math inline">\(\mu\)</span> y varianza <span class="math inline">\(\sigma^2/n\)</span> (<a href="#prp-media-muestral" class="quarto-xref">Proposición&nbsp;<span>6.1</span></a>).</p>
+</div>
+</div>
+</div>
+<p>La versión fuerte afirma más: <span class="math inline">\(\bar X_n\to\mu\)</span> <strong>con probabilidad 1</strong> (casi seguramente), y basta que <span class="math inline">\(\mathrm{E}|X|&lt;\infty\)</span>, sin necesidad de varianza. Su demostración es más larga y se ve en la asignatura Probabilidad (ampliación; ver <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008, 118</a>)</span> y <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019, cap. 10</a>)</span>).</p>
+<p><strong>Interpretación.</strong> Aplicada a indicadoras, <span class="math inline">\(X_i=\mathbf{1}_{A_i}\)</span>, la ley dice que la <strong>frecuencia relativa de un suceso converge a su probabilidad</strong>. Es la interpretación frecuentista de la probabilidad del capítulo 2, que ahora es un teorema y no una definición: los axiomas de Kolmogorov, que no hablan de frecuencias, implican que las frecuencias se estabilizan.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5000</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>), <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">xlab =</span> <span class="st">"n"</span>, <span class="at">ylab =</span> <span class="st">"media acumulada"</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) <span class="fu">lines</span>(n, <span class="fu">cumsum</span>(<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">5000</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)) <span class="sc">/</span> n, <span class="at">col =</span> k)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">3.5</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="06_simulacion_montecarlo_resultados_limite_files/figure-html/cap6-lgn-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Media acumulada de lanzamientos de un dado (cinco simulaciones) y la esperanza 3,5.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Cuando falla.</strong> Si <span class="math inline">\(X\)</span> no tiene esperanza, no hay ley de los grandes números. Ya lo vimos en el capítulo 3 con una variable de <span class="math inline">\(P(X=n)\propto1/n^2\)</span>; el ejemplo clásico es la Cauchy, cuya media muestral tiene <strong>la misma distribución</strong> que una sola observación, sea cual sea <span class="math inline">\(n\)</span>: promediar no sirve de nada.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">2000</span>, <span class="fu">mean</span>(<span class="fu">rcauchy</span>(<span class="dv">1000</span>)))</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(medias, <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>))     <span class="co"># los cuartiles de una Cauchy estándar son -1, 0, 1</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>        25%         50%         75% 
+-1.10340301 -0.04694027  1.02251829 </code></pre>
+</div>
+</div>
 </section>
 <section id="teorema-central-del-límite-interpretación-y-simulación" class="level2" data-number="6.9">
 <h2 data-number="6.9" class="anchored" data-anchor-id="teorema-central-del-límite-interpretación-y-simulación"><span class="header-section-number">6.9</span> Teorema central del límite: interpretación y simulación</h2>
 <!-- Fuente: PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd -->
+<p>La ley de los grandes números dice que <span class="math inline">\(\bar X_n-\mu\to0\)</span>. El teorema central del límite dice <strong>a qué velocidad y con qué forma</strong>: el error es del orden de <span class="math inline">\(\sigma/\sqrt n\)</span> y, una vez dividido por esa escala, es aproximadamente normal.</p>
+<div id="thm-tcl" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 6.3 (Teorema central del límite)</strong></span> Sea <span class="math inline">\(X_1,X_2,\ldots\)</span> una sucesión de variables i.i.d. con media <span class="math inline">\(\mu\)</span> y varianza <span class="math inline">\(0&lt;\sigma^2&lt;\infty\)</span>. Para todo <span class="math inline">\(x\in\mathbb{R}\)</span>, <span class="math display">\[
+P\left(\frac{\bar X_n-\mu}{\sigma/\sqrt n}\le x\right)\xrightarrow[n\to\infty]{}\Phi(x).
+\]</span></p>
+</div>
+<p>La demostración habitual usa la función característica <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 9</a>)</span>, o la función generatriz de momentos cuando existe <span class="citation" data-cites="blitzstein2019">(<a href="references.html#ref-blitzstein2019" role="doc-biblioref">Blitzstein y Hwang 2019, cap. 10</a>)</span>; la idea es que la función característica de la suma tipificada es <span class="math inline">\(\big(1-\frac{t^2}{2n}+o(1/n)\big)^n\to e^{-t^2/2}\)</span>, la de la normal. Se ve con detalle en la asignatura Probabilidad.</p>
+<p>Lo notable es que <strong>el resultado no depende de la distribución de las <span class="math inline">\(X_i\)</span></strong>: solo intervienen <span class="math inline">\(\mu\)</span> y <span class="math inline">\(\sigma\)</span>. Por eso la normal aparece en todas partes: cualquier magnitud que sea la suma de muchos efectos independientes pequeños es aproximadamente normal.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">30</span>)) {</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(<span class="fu">matrix</span>(<span class="fu">rexp</span>(n <span class="sc">*</span> <span class="dv">10000</span>), <span class="at">nrow =</span> n))</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(m, <span class="at">breaks =</span> <span class="dv">60</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, n), <span class="at">xlab =</span> <span class="st">"media"</span>, <span class="at">col =</span> <span class="st">"grey85"</span>, <span class="at">border =</span> <span class="st">"white"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="dv">1</span>, <span class="dv">1</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n)), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="06_simulacion_montecarlo_resultados_limite_files/figure-html/cap6-tcl-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Media de n variables exponenciales de media 1 (10 000 simulaciones) con la densidad normal de media 1 y desviación 1/√n.</figcaption>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(op)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Con <span class="math inline">\(n=1\)</span> la distribución es la exponencial, muy asimétrica; con <span class="math inline">\(n=5\)</span> ya se parece a una campana algo asimétrica; con <span class="math inline">\(n=30\)</span> la normal es una buena aproximación. ¿Cuánto es «<span class="math inline">\(n\)</span> grande»? Depende de la asimetría de la distribución de partida: no hay un número mágico, y la única forma segura de saberlo en un problema concreto es simularlo.</p>
 </section>
 <section id="aproximación-normal" class="level2" data-number="6.10">
 <h2 data-number="6.10" class="anchored" data-anchor-id="aproximación-normal"><span class="header-section-number">6.10</span> Aproximación normal</h2>
 <!-- Fuente: Old_Rmd/Tema_7_TCL.Rmd; PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd -->
+<p>Como <span class="math inline">\(S_n=n\bar X_n\)</span>, el teorema dice también que <span class="math inline">\(S_n\)</span> es aproximadamente <span class="math inline">\(N(n\mu,\sigma\sqrt n)\)</span>. Casos particulares:</p>
+<ul>
+<li><strong>Binomial</strong> (De Moivre–Laplace): si <span class="math inline">\(S_n\sim\mathrm{B}(n,p)\)</span>, <span class="math inline">\(S_n\approx N\big(np,\sqrt{np(1-p)}\big)\)</span>, la aproximación del capítulo 4;</li>
+<li><strong>Poisson</strong>: si <span class="math inline">\(\lambda\)</span> es grande, <span class="math inline">\(\mathrm{Po}(\lambda)\approx N(\lambda,\sqrt\lambda)\)</span>, porque una <span class="math inline">\(\mathrm{Po}(\lambda)\)</span> es suma de <span class="math inline">\(\lambda\)</span> variables <span class="math inline">\(\mathrm{Po}(1)\)</span> independientes cuando <span class="math inline">\(\lambda\)</span> es entero;</li>
+<li><strong>Suma de dados</strong>: la suma de <span class="math inline">\(100\)</span> dados es aproximadamente <span class="math inline">\(N(350,\sqrt{100\cdot35/12})\)</span>.</li>
+</ul>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">colSums</span>(<span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">100</span> <span class="sc">*</span> <span class="fl">1e5</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>), <span class="at">nrow =</span> <span class="dv">100</span>))</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">simulada =</span> <span class="fu">mean</span>(s <span class="sc">&gt;=</span> <span class="dv">370</span>), <span class="at">normal =</span> <span class="fu">pnorm</span>(<span class="fl">369.5</span>, <span class="dv">350</span>, <span class="fu">sqrt</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="dv">35</span> <span class="sc">/</span> <span class="dv">12</span>), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> simulada    normal 
+0.1288600 0.1267679 </code></pre>
+</div>
+</div>
+<p><strong>Con dependencia, cuidado.</strong> El teorema exige independencia. Con los huecos normalizados entre primos, <span class="math inline">\(d_n/\log p_n\)</span> (media <span class="math inline">\(\approx1\)</span>, desviación <span class="math inline">\(\approx0{,}80\)</span>), la media de bloques de <span class="math inline">\(30\)</span> huecos consecutivos debería tener desviación <span class="math inline">\(0{,}80/\sqrt{30}\approx0{,}146\)</span> si fueran independientes. Los datos dicen otra cosa:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>primos <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/primos_hasta_1e6.csv"</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> primos[<span class="sc">!</span><span class="fu">is.na</span>(primos<span class="sc">$</span>hueco) <span class="sc">&amp;</span> primos<span class="sc">$</span>primo <span class="sc">&gt;</span> <span class="dv">1000</span>, ]</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> h<span class="sc">$</span>hueco <span class="sc">/</span> <span class="fu">log</span>(h<span class="sc">$</span>primo)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">length</span>(z) <span class="sc">%/%</span> <span class="dv">30</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>bloques <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(<span class="fu">matrix</span>(z[<span class="dv">1</span><span class="sc">:</span>(<span class="dv">30</span> <span class="sc">*</span> m)], <span class="at">nrow =</span> <span class="dv">30</span>))</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">media =</span> <span class="fu">mean</span>(z), <span class="at">sd =</span> <span class="fu">sd</span>(z), <span class="at">sd_bloques =</span> <span class="fu">sd</span>(bloques), <span class="at">sd_si_independientes =</span> <span class="fu">sd</span>(z) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">30</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               media                   sd           sd_bloques 
+           1.0015186            0.7984221            0.1183009 
+sd_si_independientes 
+           0.1457713 </code></pre>
+</div>
+</div>
+<p>La desviación de las medias de bloque es menor que la predicha. Por la <a href="05_variables_conjuntas_correlacion.html#prp-varianza-suma" class="quarto-xref">Proposición&nbsp;<span>5.2</span></a> (c), <span class="math inline">\(\operatorname{Var}(\sum_iZ_i)=\sum_i\operatorname{Var}(Z_i)+2\sum_{i&lt;j}\operatorname{Cov}(Z_i,Z_j)\)</span>: la suma de las covarianzas entre huecos cercanos es negativa (un hueco grande tiende a ir seguido de huecos algo menores), como ya sugería la correlación de <span class="math inline">\(-0{,}043\)</span> del capítulo 5. Aplicar la fórmula <span class="math inline">\(\sigma/\sqrt n\)</span> sin comprobar la independencia es un error frecuente, también en análisis generados por IA.</p>
 </section>
 <section id="introducción-a-la-variabilidad-muestral" class="level2" data-number="6.11">
 <h2 data-number="6.11" class="anchored" data-anchor-id="introducción-a-la-variabilidad-muestral"><span class="header-section-number">6.11</span> Introducción a la variabilidad muestral</h2>
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
+<p>Pensemos ahora en los <span class="math inline">\(342\)</span> pingüinos de Palmer con masa conocida como si fueran <strong>toda la población</strong> <span class="citation" data-cites="horst2020">(<a href="references.html#ref-horst2020" role="doc-biblioref">Horst, Hill, y Gorman 2020</a>)</span>, con media <span class="math inline">\(\mu\approx4202\)</span> g y desviación <span class="math inline">\(\sigma\approx802\)</span> g. Un investigador que solo pudiera pesar <span class="math inline">\(n=20\)</span> pingüinos elegidos al azar obtendría una media muestral distinta en cada muestra. La <strong>distribución muestral</strong> de <span class="math inline">\(\bar X\)</span> describe esa variabilidad.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>ping <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"datos/pinguinos_palmer.csv"</span>, <span class="at">na.strings =</span> <span class="st">""</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>masa <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(ping<span class="sc">$</span>body_mass_g)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fu">length</span>(masa); mu <span class="ot">&lt;-</span> <span class="fu">mean</span>(masa); sigma <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>((masa <span class="sc">-</span> mu)<span class="sc">^</span><span class="dv">2</span>))   <span class="co"># parámetros de la población</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(masa, <span class="dv">20</span>)))</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">N =</span> N, <span class="at">mu =</span> mu, <span class="at">sigma =</span> sigma, <span class="at">media_de_medias =</span> <span class="fu">mean</span>(medias), <span class="at">sd_de_medias =</span> <span class="fu">sd</span>(medias),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">SE_con_reposicion =</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">20</span>), <span class="at">SE_sin_reposicion =</span> sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">20</span>) <span class="sc">*</span> <span class="fu">sqrt</span>((N <span class="sc">-</span> <span class="dv">20</span>) <span class="sc">/</span> (N <span class="sc">-</span> <span class="dv">1</span>)))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                N                mu             sigma   media_de_medias 
+         342.0000         4201.7544          800.7812         4206.8290 
+     sd_de_medias SE_con_reposicion SE_sin_reposicion 
+         174.2405          179.0601          174.0002 </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(medias, <span class="at">breaks =</span> <span class="dv">50</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">col =</span> <span class="st">"grey85"</span>, <span class="at">border =</span> <span class="st">"white"</span>, <span class="at">main =</span> <span class="cn">NULL</span>, <span class="at">xlab =</span> <span class="st">"media muestral (g)"</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x, mu, sigma <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">20</span>) <span class="sc">*</span> <span class="fu">sqrt</span>((N <span class="sc">-</span> <span class="dv">20</span>) <span class="sc">/</span> (N <span class="sc">-</span> <span class="dv">1</span>))), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="06_simulacion_montecarlo_resultados_limite_files/figure-html/cap6-pinguinos-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Medias de 5000 muestras de 20 pingüinos elegidos al azar sin reposición, con la aproximación normal.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Tres observaciones que serán la base del capítulo siguiente:</p>
+<ol type="1">
+<li>La media de las medias muestrales coincide con <span class="math inline">\(\mu\)</span>: la media muestral <strong>acierta en promedio</strong>.</li>
+<li>Su desviación típica, el <strong>error estándar</strong>, es <span class="math inline">\(\sigma/\sqrt n\)</span>, corregido por el factor de población finita <span class="math inline">\(\sqrt{(N-n)/(N-1)}\)</span> porque muestreamos sin reposición (el mismo factor de la hipergeométrica del capítulo 4).</li>
+<li>Su distribución es aproximadamente normal, por el teorema central del límite, aunque la masa de los pingüinos no lo es (hay tres especies).</li>
+</ol>
 </section>
 <section id="introducción-intuitiva-a-la-inferencia-estadística" class="level2" data-number="6.12">
 <h2 data-number="6.12" class="anchored" data-anchor-id="introducción-intuitiva-a-la-inferencia-estadística"><span class="header-section-number">6.12</span> Introducción intuitiva a la inferencia estadística</h2>
 <!-- Fuente: PARTE2/Teoria_2026/Tema_2_Estimacion_Puntual_2026.qmd y Tema_3_Intervalos_Confianza_2026.qmd (solo ideas intuitivas; desarrollo en "Estadística") -->
+<p>Hasta ahora hemos ido de la población a la muestra: conocida la distribución, ¿cómo se comporta la muestra? La <strong>inferencia estadística</strong> hace el camino contrario: observada <strong>una</strong> muestra, ¿qué podemos decir de la población?</p>
+<p>Por el teorema central del límite, con probabilidad aproximada <span class="math inline">\(0{,}95\)</span>, <span class="math display">\[
+|\bar X_n-\mu|\le1{,}96\,\frac{\sigma}{\sqrt n},\qquad\text{es decir,}\qquad \mu\in\left[\bar X_n-1{,}96\frac{\sigma}{\sqrt n},\ \bar X_n+1{,}96\frac{\sigma}{\sqrt n}\right].
+\]</span> Antes de tomar la muestra, el intervalo es aleatorio y contiene a <span class="math inline">\(\mu\)</span> con probabilidad <span class="math inline">\(0{,}95\)</span>. Después de tomarla, es un intervalo concreto que contiene o no a <span class="math inline">\(\mu\)</span>; lo llamamos <strong>intervalo de confianza del 95 %</strong>. Es exactamente la regla de «estimación más o menos dos SE» que hemos usado para las simulaciones: una simulación y una muestra son el mismo objeto matemático.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>cubre <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5000</span>, {</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">sample</span>(masa, <span class="dv">20</span>)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abs</span>(<span class="fu">mean</span>(x) <span class="sc">-</span> mu) <span class="sc">&lt;=</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="dv">19</span>) <span class="sc">*</span> <span class="fu">sd</span>(x) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">20</span>)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(cubre)       <span class="co"># proporción de intervalos que contienen la media de la población</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.952</code></pre>
+</div>
+</div>
+<p>El capítulo siguiente formaliza estas ideas: estimadores y sus propiedades, intervalos de confianza para medias y proporciones, y contrastes de hipótesis con la regla del p-valor de la asignatura.</p>
 </section>
 <section id="práctica-de-r-asociada" class="level2" data-number="6.13">
 <h2 data-number="6.13" class="anchored" data-anchor-id="práctica-de-r-asociada"><span class="header-section-number">6.13</span> Práctica de R asociada</h2>
 <!-- P6 Monte Carlo; P7 LGN y TCL (con Python) -->
+<p>La práctica P6 trabaja el método de Monte Carlo, la ley de los grandes números y el teorema central del límite. Las herramientas están en el capítulo 6 de los manuales de <a href="https://ricuib.github.io/FPE/manual-r/06_montecarlo.html">R</a> y de <a href="https://ricuib.github.io/FPE/manual-python/06_montecarlo.html">Python</a>. El mismo cálculo de la bola en dimensión <span class="math inline">\(10\)</span>, en Python y de forma independiente:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> pi, gamma</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">23206</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, size<span class="op">=</span>(<span class="dv">100_000</span>, <span class="dv">10</span>))</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>dentro <span class="op">=</span> (x<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>) <span class="op">&lt;=</span> <span class="dv">1</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> dentro.mean()<span class="op">;</span> SE <span class="op">=</span> np.sqrt(p <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> p) <span class="op">/</span> <span class="bu">len</span>(dentro))</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(p, SE, pi<span class="op">**</span><span class="dv">5</span> <span class="op">/</span> gamma(<span class="dv">6</span>) <span class="op">/</span> <span class="dv">2</span><span class="op">**</span><span class="dv">10</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0.00249 0.00015760075824690692 0.00249039457019272</code></pre>
+</div>
+</div>
+</section>
+<section id="ejercicios-del-capítulo" class="level2" data-number="6.14">
+<h2 data-number="6.14" class="anchored" data-anchor-id="ejercicios-del-capítulo"><span class="header-section-number">6.14</span> Ejercicios del capítulo</h2>
+<ol type="1">
+<li>Estima <span class="math inline">\(\pi\)</span> con <span class="math inline">\(n\)</span> puntos uniformes en el cuadrado <span class="math inline">\([0,1]^2\)</span> y da el SE. ¿Cuántos puntos hacen falta para que el SE sea menor que <span class="math inline">\(10^{-3}\)</span>? Compruébalo.</li>
+<li>Estima <span class="math inline">\(\int_0^\infty e^{-x}\sin^2x\,dx\)</span> por Monte Carlo (escribe la integral como una esperanza de una exponencial) y compárala con <code>integrate</code>.</li>
+<li>(★) Usa la desigualdad de Chebyshev para hallar un <span class="math inline">\(n\)</span> que garantice <span class="math inline">\(P(|\hat p_n-p|\ge0{,}01)\le0{,}05\)</span> para cualquier <span class="math inline">\(p\)</span>. Compáralo con el <span class="math inline">\(n\)</span> que da la aproximación normal. ¿Cuál es «seguro» y cuál «aproximado»?</li>
+<li>(★) Demuestra que si <span class="math inline">\(X_1,X_2,\ldots\)</span> son i.i.d. con <span class="math inline">\(\mathrm{E}(X^4)&lt;\infty\)</span>, entonces <span class="math inline">\(\sum_nP(|\bar X_n-\mu|\ge\varepsilon)&lt;\infty\)</span>, y deduce con el lema de Borel–Cantelli (capítulo 2) la ley fuerte de los grandes números en ese caso. (Indicación: acota <span class="math inline">\(\mathrm{E}\big[(\bar X_n-\mu)^4\big]\)</span> por <span class="math inline">\(C/n^2\)</span>.)</li>
+<li>Simula medias de <span class="math inline">\(n\)</span> variables <span class="math inline">\(U(0,1)\)</span> para <span class="math inline">\(n=1,2,3,12\)</span> y dibuja sus histogramas. ¿Desde qué <span class="math inline">\(n\)</span> te parece buena la aproximación normal? Explica el método antiguo de generar normales como <span class="math inline">\(\sum_{i=1}^{12}U_i-6\)</span>.</li>
+<li>Repite la simulación de la distribución muestral de la masa de los pingüinos con <span class="math inline">\(n=5\)</span>, <span class="math inline">\(n=50\)</span> y <span class="math inline">\(n=200\)</span>. Comprueba en cada caso la fórmula del SE con el factor de población finita.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente estima una probabilidad por simulación con <span class="math inline">\(1000\)</span> repeticiones, obtiene <span class="math inline">\(\hat p=0{,}003\)</span> y concluye que «la probabilidad es <span class="math inline">\(0{,}003\)</span> con tres cifras exactas». Calcula el SE y corrige la conclusión.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente afirma: «Por la ley de los grandes números, después de diez caras seguidas es más probable que salga cruz, porque la frecuencia tiene que compensarse hasta llegar a <span class="math inline">\(1/2\)</span>». Explica el error (y relaciónalo con la falta de memoria del capítulo 4).</li>
+<li><strong>Revisa a la IA.</strong> Un asistente aplica el teorema central del límite a la media de <span class="math inline">\(1000\)</span> variables de Cauchy y da un intervalo de confianza. Comprueba con una simulación que el intervalo no tiene la cobertura que dice.</li>
+</ol>
+</section>
+<section id="bibliografía-del-capítulo" class="level2" data-number="6.15">
+<h2 data-number="6.15" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">6.15</span> Bibliografía del capítulo</h2>
+<p>La introducción al muestreo y la distribución de la media muestral siguen <span class="citation" data-cites="alberich_mat3">Alberich (<a href="references.html#ref-alberich_mat3" role="doc-biblioref">2026</a>)</span> (parte 2, temas 1 y 2). El teorema de Glivenko–Cantelli y la construcción de sucesiones independientes, <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 7, 8 y 10)</span>. Las demostraciones de la ley de los grandes números y del teorema central del límite con funciones generatrices, <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019, cap. 10</a>)</span>. Los datos de pingüinos son de <span class="citation" data-cites="horst2020">Horst, Hill, y Gorman (<a href="references.html#ref-horst2020" role="doc-biblioref">2020</a>)</span>.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-alberich_mat3" class="csl-entry" role="listitem">
+Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica (<span>MAT3</span>)»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
+</div>
+<div id="ref-blitzstein2019" class="csl-entry" role="listitem">
+Blitzstein, Joseph K., y Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2.ª ed. CRC Press.
+</div>
+<div id="ref-garcianogales2008" class="csl-entry" role="listitem">
+García Nogales, Agustín. 2008. <em>Teor<span>í</span>as de la medida y de la probabilidad</em>. Manuales UEX 57. Universidad de Extremadura, Servicio de Publicaciones.
+</div>
+<div id="ref-horst2020" class="csl-entry" role="listitem">
+Horst, Allison Marie, Alison Presmanes Hill, y Kristen B. Gorman. 2020. <span>«<span>palmerpenguins</span>: Palmer Archipelago (Antarctica) penguin data»</span>. <a href="https://doi.org/10.5281/zenodo.3960218">https://doi.org/10.5281/zenodo.3960218</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -689,8 +1130,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./references.html" class="pagination-link" aria-label="Referencias">
-        <span class="nav-page-text">Referencias</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./07_inferencia_basica.html" class="pagination-link" aria-label="Cierre: introducción a la inferencia estadística">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Cierre: introducción a la inferencia estadística</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
