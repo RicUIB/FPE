@@ -32,6 +32,7 @@ book:
     - 02_experimentos_aleatorios_probabilidad.qmd
     - 03_variables_aleatorias_distribuciones.qmd
     - 04_modelos_probabilisticos_basicos.qmd
+    - 04b_familia_beta.qmd
     - 05_variables_conjuntas_correlacion.qmd
     - 06_simulacion_montecarlo_resultados_limite.qmd
     - 07_inferencia_basica.qmd
