@@ -1,6 +1,11 @@
 # Datos, estadística descriptiva y visualización
 
-<!-- Fuente: crear de nuevo. Apoyo en código de talleres: apuntes_base_MAT3/Notas_clase_probabilidad/Talleres/Taller_FIFA, Talleres/loterias; PARTE2/datasets (p. ej. mtcars.csv, Mall_Customers.csv); PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd (descriptiva de muestras, gráficos). -->
+::: {.callout-tip}
+## Cómo leer este capítulo
+El capítulo tiene dos partes. La primera es un caso completo con datos reales, los números primos, en el que se ven en acción las herramientas de la estadística descriptiva. La segunda, desde la sección «Tipos de datos», da las definiciones y los resultados generales y los vuelve a aplicar a los primos y a otros datos. Si es tu primera semana, puedes empezar por la segunda parte y volver después al caso de los primos.
+
+Las secciones marcadas **(ampliación)** son para quien quiera profundizar: no hacen falta para seguir el curso y **no entran en los exámenes**. En este capítulo son el ajuste de $\pi(x)$ por mínimos cuadrados, la hipótesis de Riemann, el análisis en Python y los ejercicios propuestos 3 a 6 de los primos. De la sección sobre $\pi(x)$ basta con entender la idea del teorema de los números primos; $\operatorname{Li}(x)$ se usa solo como curva de comparación. Todo lo demás entra.
+:::
 
 ## Un primer análisis exploratorio: los números primos
 
@@ -173,7 +178,7 @@ legend("topleft", legend = c(expression(pi(x) / pi(N)), expression(Li(x) / Li(N)
 
 El histograma desciende muy despacio: entre $10^6$ y $10^7$ la densidad solo baja de $1/\log 10^6 \approx 0{,}072$ a $1/\log 10^7\approx 0{,}062$. Por eso, a esta escala, los primos parecen casi uniformes, y la función de distribución empírica está muy cerca de la diagonal $x/N$, aunque siempre por encima: hay algo más de primos al principio que al final. La curva $\operatorname{Li}(x)/\operatorname{Li}(N)$ se superpone a la empírica a simple vista. En la sección sobre estadística descriptiva volveremos a la función de distribución empírica con más detalle.
 
-### Ajustar $\pi(x)$ por mínimos cuadrados
+### Ajustar $\pi(x)$ por mínimos cuadrados (ampliación)
 
 En la subsección anterior hemos comparado $\pi(x)$ con dos fórmulas conocidas, $x/\log x$ y $\operatorname{Li}(x)$. Ahora cambiaremos el punto de vista: en lugar de comparar $\pi(x)$ con una fórmula dada, **buscaremos la fórmula que mejor se ajusta a los datos**. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el **método de mínimos cuadrados**.
 
@@ -376,13 +381,13 @@ Los residuos son pequeños, pero **no se reparten al azar** alrededor de cero: s
 
 #### Varios términos de la expansión
 
-El logaritmo integral admite un desarrollo en potencias de $1/\log x$:
+El logaritmo integral admite un desarrollo **asintótico** en potencias de $1/\log x$:
 
 $$
 \operatorname{Li}(x) \approx \frac{x}{\log x} + \frac{x}{\log^2 x} + \frac{2x}{\log^3 x} + \cdots
 $$
 
-Esto sugiere ajustar $\pi(x)$ mediante una combinación lineal de los regresores $x/\log x$, $x/\log^2 x$ y $x/\log^3 x$:
+El término general es $k!\,x/\log^{k+1} x$, y como $k!$ crece más deprisa que cualquier potencia de $\log x$, la serie completa **diverge** para todo $x$. Lo que se cumple es que, truncada en un número fijo de términos, el error es de orden menor que el último término conservado cuando $x \to \infty$. Esto sugiere ajustar $\pi(x)$ mediante una combinación lineal de los regresores $x/\log x$, $x/\log^2 x$ y $x/\log^3 x$:
 
 $$
 \pi(x) \approx c_1 \frac{x}{\log x} + c_2 \frac{x}{\log^2 x} + c_3 \frac{x}{\log^3 x} .
@@ -648,7 +653,7 @@ box()
 
 Este fenómeno fue descrito en 2016 por Robert Lemke Oliver y Kannan Soundararajan [@lemkeoliver2016], que propusieron una explicación basada en las conjeturas de Hardy–Littlewood. Según su análisis, el sesgo disminuye muy despacio al considerar primos cada vez mayores. Es un buen ejemplo de cómo una tabla de contingencia puede revelar una relación entre dos variables que no se ve estudiándolas por separado.
 
-### Los primos y la hipótesis de Riemann
+### Los primos y la hipótesis de Riemann (ampliación)
 
 El error de la aproximación $\operatorname{Li}(x) \approx \pi(x)$ esconde una de las ideas más profundas de las matemáticas. En 1859, Bernhard Riemann publicó una memoria sobre cuántos primos hay hasta una cantidad dada [@riemann1859]. Su punto de partida fue una identidad descubierta por Euler, el **producto de Euler**, que relaciona una suma sobre todos los enteros con un producto sobre todos los primos:
 
@@ -693,12 +698,11 @@ legend("topleft", legend = c(expression(pi(x) - li(x)),
 
 En el rango que podemos calcular, el error se mantiene dentro de las cotas y, además, es negativo: $\operatorname{li}(x)$ sobreestima a $\pi(x)$. El gráfico *ilustra* la desigualdad, pero no la demuestra: que se cumpla hasta $10^7$ no dice nada sobre lo que ocurre para valores de $x$ mucho mayores.
 
-<!-- Estado de la HR -->
 En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre, Levent Alpöge (Anthropic) publicó una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y escrita como una biblioteca de Lean, un asistente de demostraciones que comprueba cada paso de forma automática. Al día siguiente, la Lean FRO y la iniciativa Mathlib publicaron un comunicado conjunto en el que certifican que el enunciado formalizado es el de la hipótesis de Riemann y que la prueba es correcta para Lean [@leanfro2026]; matemáticos como Andrew Sutherland (MIT) participaron en esa comprobación [@moskowitz2026]. El mismo día, Ravi Vakil (Stanford) dio a conocer una propuesta de demostración distinta, escrita solo por humanos, de Alessandro Masullo [@castelvecchi2026], que todavía está en proceso de revisión.
 
 Conviene distinguir dos cosas. Una **verificación formal** garantiza que cada paso se deduce de los anteriores según las reglas de Lean, siempre que el enunciado esté bien formalizado. La **revisión humana** busca, además, entender la demostración y comprobar que el enunciado formal dice lo que se pretende. En diciembre de 2026 la primera está hecha para la prueba de Alpöge y la segunda sigue en curso para las dos propuestas, así que conviene seguir su evolución con prudencia. Es, además, un ejemplo muy actual del objetivo de esta asignatura: saber dirigir y evaluar el trabajo de una IA.
 
-### El mismo análisis en Python (opcional)
+### El mismo análisis en Python (ampliación)
 
 Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de $\pi(x)$ y la tabla de distancias. Se ejecuta de forma independiente: no usa ninguna variable calculada en R.
 
@@ -735,10 +739,10 @@ print("Último dígito:", sorted(ultimos.items()))
 
 1. **Primos en progresiones.** Clasifica los primos entre $7$ y $10^7$ según su resto al dividir entre $4$ (solo pueden dar resto $1$ o $3$). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?
 2. **Distancias por tramos.** Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos $[10^k, 10^{k+1}]$ (en R, `boxplot(d ~ floor(log10(primos[-length(primos)])))`). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de $\log p$.
-3. **El error relativo de $\operatorname{Li}(x)$.** Calcula el error relativo de $\operatorname{Li}(x)$ para $x = 10^2, 10^3, \ldots, 10^7$ y represéntalo junto con la cota de Schoenfeld dividida por $\pi(x)$. ¿Qué observas?
-4. **La constante de Legendre a mano.** Considera el ajuste $\frac{x}{\pi(x)} \approx \log x - A$. Escribe la suma de cuadrados $S(A) = \sum_{i=1}^{n} (z_i - A)^2$, con $z_i = \log x_i - x_i/\pi(x_i)$, deriva respecto de $A$ e iguala a cero. Comprueba que se obtiene $\hat A = \bar z$, la media de los $z_i$. Después calcula $\hat A$ con R usando los valores de la rejilla $x_i$ entre $10^2$ y $10^5$, y entre $10^2$ y $10^6$, y compáralos con el valor obtenido hasta $10^7$. ¿Cómo cambia $\hat A$ al ampliar el rango de $x$?
-5. **Ortogonalidad de los residuos.** Sea $\hat\beta = (\hat a, \hat b)^{\mathsf T}$ la solución de las ecuaciones normales $X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}$, y sea $\mathbf{e} = \mathbf{y} - X\hat\beta$ el vector de residuos. Demuestra que $X^{\mathsf T}\mathbf{e} = \mathbf{0}$, es decir, que el residuo es ortogonal a las dos columnas de $X$. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a $x/\pi(x)$.
-6. **Errores relativos.** Repite el ajuste no lineal $\pi(x) \approx x/(\log x - A)$ minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con $x \le 10^5$ y con $x \le 10^6$. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos $\hat A$ del rango de $x$?
+3. **El error relativo de $\operatorname{Li}(x)$ (ampliación).** Calcula el error relativo de $\operatorname{Li}(x)$ para $x = 10^2, 10^3, \ldots, 10^7$ y represéntalo junto con la cota de Schoenfeld dividida por $\pi(x)$. ¿Qué observas?
+4. **La constante de Legendre a mano (ampliación).** Considera el ajuste $\frac{x}{\pi(x)} \approx \log x - A$. Escribe la suma de cuadrados $S(A) = \sum_{i=1}^{n} (z_i - A)^2$, con $z_i = \log x_i - x_i/\pi(x_i)$, deriva respecto de $A$ e iguala a cero. Comprueba que se obtiene $\hat A = \bar z$, la media de los $z_i$. Después calcula $\hat A$ con R usando los valores de la rejilla $x_i$ entre $10^2$ y $10^5$, y entre $10^2$ y $10^6$, y compáralos con el valor obtenido hasta $10^7$. ¿Cómo cambia $\hat A$ al ampliar el rango de $x$?
+5. **Ortogonalidad de los residuos (ampliación).** Sea $\hat\beta = (\hat a, \hat b)^{\mathsf T}$ la solución de las ecuaciones normales $X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}$, y sea $\mathbf{e} = \mathbf{y} - X\hat\beta$ el vector de residuos. Demuestra que $X^{\mathsf T}\mathbf{e} = \mathbf{0}$, es decir, que el residuo es ortogonal a las dos columnas de $X$. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a $x/\pi(x)$.
+6. **Errores relativos (ampliación).** Repite el ajuste no lineal $\pi(x) \approx x/(\log x - A)$ minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con $x \le 10^5$ y con $x \le 10^6$. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos $\hat A$ del rango de $x$?
 
 ### Para saber más
 
@@ -933,7 +937,7 @@ c(media = mean(d),
   minimo_S1 = optimize(S1, c(0, 50))$minimum)
 ```
 
-El mínimo numérico de $S_1$ no tiene por qué ser exactamente la mediana: como $n$ es par, cualquier punto entre los dos valores centrales es un mínimo, y aquí los dos valores centrales coinciden.
+Aquí $n$ es par, así que $S_1$ es mínima en todo el intervalo entre los dos valores centrales. Pero los dos valores centrales coinciden (las dos distancias centrales valen $12$), de modo que el intervalo se reduce a un punto y el mínimo es único. La pequeña diferencia entre la mediana y el resultado de `optimize()` se debe a la tolerancia numérica de este último, no a que haya varios mínimos.
 
 **Cuantiles.** La mediana deja la mitad de los datos a cada lado. Un **cuantil de orden $q$**, con $0<q<1$, deja aproximadamente una proporción $q$ de los datos a su izquierda. Para definirlo con precisión usamos la función de distribución empírica.
 
@@ -952,7 +956,7 @@ $F_n$ es una función escalonada, creciente, continua por la derecha, con $\lim_
 El **cuantil de orden $q$** de la muestra es $Q(q) = \min\{x : F_n(x) \ge q\} = x_{(\lceil nq \rceil)}$. Los cuantiles de orden $0{,}25$, $0{,}5$ y $0{,}75$ son los **cuartiles** $Q_1$, $Q_2$ y $Q_3$.
 :::
 
-Esta definición tiene la ventaja de ser exacta y de que $Q(q)$ es siempre uno de los datos. En la práctica hay varias definiciones que difieren en cómo interpolan entre datos consecutivos: R tiene nueve, y la que usa por defecto `quantile()` (`type = 7`) interpola linealmente. La definición anterior corresponde a `type = 1`. Con pocos datos, como en el ejemplo siguiente, los resultados cambian; para muestras grandes las diferencias son despreciables.
+Esta definición tiene la ventaja de ser exacta y de que $Q(q)$ es siempre uno de los datos. Por eso, si $n$ es par, $Q(1/2) = x_{(n/2)}$ es el menor de los dos valores centrales, y no siempre coincide con la mediana definida antes, que es su media. Las dos son **medianas** en el sentido de la @prp-media-mediana-optimas (minimizan $S_1$); cuando hablemos de «la mediana» nos referiremos a la media de los dos valores centrales, que es la que calcula `median()`. En la práctica hay varias definiciones que difieren en cómo interpolan entre datos consecutivos: R tiene nueve, y la que usa por defecto `quantile()` (`type = 7`) interpola linealmente. La definición anterior corresponde a `type = 1`. Con pocos datos, como en el ejemplo siguiente, los resultados cambian; para muestras grandes las diferencias son despreciables.
 
 ```{r}
 #| label: cuantiles-tipos
@@ -969,7 +973,7 @@ Para una muestra $x_1,\ldots,x_n$ de una variable cuantitativa:
 
 - el **rango** es $x_{(n)} - x_{(1)}$;
 - la **varianza** es $s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2$, y la **desviación típica** es $s = \sqrt{s^2}$;
-- la **varianza muestral** es $\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2$, y la **desviación típica muestral** es $\tilde s = \sqrt{\tilde s^{\,2}}$;
+- la **cuasivarianza** es $\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2$, y la **cuasidesviación típica** es $\tilde s = \sqrt{\tilde s^{\,2}}$ (muchos textos y programas las llaman «varianza muestral» y «desviación típica muestral»);
 - el **rango intercuartílico** es $\mathrm{IQR} = Q_3 - Q_1$.
 :::
 
@@ -1135,11 +1139,15 @@ plot(Fn, do.points = FALSE, verticals = TRUE, col = "steelblue", lwd = 2,
 curve(1 - exp(-x), from = 0, to = 6, add = TRUE, col = "firebrick", lwd = 2, lty = 2)
 legend("bottomright", legend = c(expression(F[n](x)), expression(1 - e^{-x})),
        col = c("steelblue", "firebrick"), lwd = 2, lty = 1:2, bty = "n")
-max_dif <- max(abs(Fn(sort(dn)) - (1 - exp(-sort(dn)))))
+xs <- sort(dn)
+F0 <- 1 - exp(-xs)
+# F_n salta en cada dato: hay que comparar F0 con F_n(x) y con el límite
+# por la izquierda F_n(x-), que en el dato i-ésimo ordenado vale (i - 1)/n
+max_dif <- max(abs(Fn(xs) - F0), abs((seq_along(xs) - 1) / length(xs) - F0))
 max_dif
 ```
 
-La distancia vertical máxima entre las dos funciones, unas `r formatC(100 * max_dif, format = "f", digits = 0)` centésimas, resume en un solo número cuánto se aparta el modelo de los datos. Esta cantidad es la base del contraste de Kolmogorov–Smirnov, y su estudio requiere la teoría de la probabilidad que empezamos en el capítulo 2.
+La distancia vertical máxima entre las dos funciones (como $F_n$ es escalonada, hay que mirar a los dos lados de cada salto), unas `r formatC(100 * max_dif, format = "f", digits = 0)` centésimas, resume en un solo número cuánto se aparta el modelo de los datos. Esta cantidad es la base del contraste de Kolmogorov–Smirnov, y su estudio requiere la teoría de la probabilidad que empezamos en el capítulo 2.
 
 El mismo cálculo en Python, de forma independiente (sin usar ninguna variable de R):
 
@@ -1159,9 +1167,14 @@ primos = criba(10**7)
 p = primos[(primos >= 10**6)]
 dn = np.diff(p) / np.log(p[:-1])
 dn_ord = np.sort(dn)
-Fn = np.arange(1, dn.size + 1) / dn.size      # F_n en cada dato ordenado
+n = dn.size
+F0 = 1 - np.exp(-dn_ord)
+# F_n(x) y su límite por la izquierda F_n(x-) en cada dato ordenado
+Fn_dcha = np.searchsorted(dn_ord, dn_ord, side="right") / n
+Fn_izq = np.arange(n) / n
 print("media de las distancias normalizadas:", round(dn.mean(), 4))
-print("máxima diferencia con 1 - exp(-x):", round(np.max(np.abs(Fn - (1 - np.exp(-dn_ord)))), 4))
+print("máxima diferencia con 1 - exp(-x):",
+      round(max(np.max(np.abs(Fn_dcha - F0)), np.max(np.abs(Fn_izq - F0))), 4))
 ```
 
 ## Visualización con R
