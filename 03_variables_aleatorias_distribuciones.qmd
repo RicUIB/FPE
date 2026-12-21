@@ -55,7 +55,7 @@ Si $\Omega$ es finito o numerable y $\mathcal{F}=2^\Omega$, cualquier función $
 ## Interpretación de la condición de medibilidad
 <!-- Fuente: nuevo / Tema_2_VA_2026.qmd -->
 
-En el capítulo 2 interpretamos una $\sigma$-álgebra como el **catálogo de preguntas que podemos responder**. La medibilidad dice que toda pregunta sobre el valor de $X$ («¿está $X$ en $B$?») es una pregunta del catálogo. Si solo observamos la información de $\mathcal{F}$, podemos saber cuánto vale $X$.
+En el capítulo 2 interpretamos una $\sigma$-álgebra como la **familia de sucesos** del experimento: las preguntas que podemos responder. La medibilidad dice que toda pregunta sobre el valor de $X$ («¿está $X$ en $B$?») corresponde a un suceso de esa familia. Si solo observamos la información de $\mathcal{F}$, podemos saber cuánto vale $X$.
 
 **Ejemplo.** Lanzamos un dado y solo observamos si sale par o impar: $\mathcal{F}=\{\emptyset,\{2,4,6\},\{1,3,5\},\Omega\}$. La función $Y=$ «$1$ si par, $0$ si impar» es medible respecto de $\mathcal{F}$, pero $X=$ «resultado del dado» no: $\{X=2\}=\{2\}\notin\mathcal{F}$. Con esa información no podemos saber el resultado.
 
