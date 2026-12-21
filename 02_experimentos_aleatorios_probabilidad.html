@@ -327,11 +327,11 @@ window.Quarto = {
 
 
 <p>¿Qué significa que algo tenga probabilidad <span class="math inline">\(1/2\)</span> o <span class="math inline">\(0{,}05\)</span>? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.</p>
-<p>Como en los apuntes de MAT3, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es <strong>entender las ideas</strong>. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en <em>Probabilidad</em>.</p>
+<p>Como en los cursos básicos de probabilidad <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>)</span>, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es <strong>entender las ideas</strong>. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en <em>Probabilidad</em>.</p>
 <p>El orden del capítulo va <strong>de lo general a lo particular</strong>: primero el marco general (σ-álgebras, medidas y la definición de probabilidad de Kolmogorov) y después los modelos básicos (finitos, numerables y continuos), que aparecen como casos particulares. Los enunciados son exactos; cuando la demostración completa es técnica, se da una idea o un esquema y se remite a <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>)</span>, que es el texto de referencia para la asignatura de Probabilidad.</p>
 <section id="bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="bloque-introductorio-álgebras-sigma-álgebras-medida-e-integrales"><span class="header-section-number">2.1</span> Bloque introductorio: álgebras, <span class="math inline">\(\sigma\)</span>-álgebras, medida e integrales</h2>
-<p>En MAT3, un suceso era «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y <span class="math inline">\(2^6=64\)</span> subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en <span class="math inline">\([0,1]\)</span>? ¿Podemos seguir diciendo que <em>cualquier</em> subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir <strong>de qué sucesos podemos hablar</strong>.</p>
+<p>En los cursos básicos de probabilidad se suele definir un suceso como «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y <span class="math inline">\(2^6=64\)</span> subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en <span class="math inline">\([0,1]\)</span>? ¿Podemos seguir diciendo que <em>cualquier</em> subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir <strong>de qué sucesos podemos hablar</strong>.</p>
 <section id="álgebras-de-boole-de-sucesos" class="level3" data-number="2.1.1">
 <h3 data-number="2.1.1" class="anchored" data-anchor-id="álgebras-de-boole-de-sucesos"><span class="header-section-number">2.1.1</span> Álgebras de Boole de sucesos</h3>
 <p><strong>Motivación.</strong> Con los sucesos hacemos operaciones: «ocurre <span class="math inline">\(A\)</span> o <span class="math inline">\(B\)</span>», «ocurren <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span>», «no ocurre <span class="math inline">\(A\)</span>». Si <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> son sucesos de los que sabemos hablar, queremos poder hablar también de esos sucesos combinados. Una <em>álgebra de sucesos</em> es precisamente una colección de sucesos que no se sale de sí misma al hacer estas operaciones.</p>
@@ -347,7 +347,7 @@ window.Quarto = {
 </ol>
 </div>
 <p><strong>Por qué importa.</strong> Un álgebra es la lista de sucesos a los que tiene sentido asignar probabilidades cuando la información es finita. Si conocemos <span class="math inline">\(P(A)\)</span>, conocemos <span class="math inline">\(P(A^c)=1-P(A)\)</span>, y si conocemos <span class="math inline">\(P(A)\)</span> y <span class="math inline">\(P(B)\)</span> podemos combinarlas.</p>
-<p>Las operaciones son las de MAT3: si <span class="math inline">\(A,B\subseteq\Omega\)</span>,</p>
+<p>Las operaciones son las habituales de los cursos básicos de probabilidad: si <span class="math inline">\(A,B\subseteq\Omega\)</span>,</p>
 <ul>
 <li><span class="math inline">\(A\cup B\)</span>: suceso <em>unión</em>; ocurre <span class="math inline">\(A\)</span> <strong>o</strong> <span class="math inline">\(B\)</span>;</li>
 <li><span class="math inline">\(A\cap B\)</span>: suceso <em>intersección</em>; ocurre <span class="math inline">\(A\)</span> <strong>y</strong> <span class="math inline">\(B\)</span>;</li>
@@ -355,7 +355,7 @@ window.Quarto = {
 <li><span class="math inline">\(A-B=A\cap B^c\)</span>: suceso <em>diferencia</em>; ocurre <span class="math inline">\(A\)</span> y <strong>no</strong> <span class="math inline">\(B\)</span>.</li>
 </ul>
 <p>De la definición se deduce que un álgebra contiene <span class="math inline">\(\emptyset=\Omega^c\)</span> y es cerrada por intersecciones y diferencias, porque <span class="math inline">\(A\cap B=(A^c\cup B^c)^c\)</span>.</p>
-<p>Propiedades de las operaciones (MAT3, Tema 0):</p>
+<p>Propiedades de las operaciones <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 0)</span>:</p>
 <ul>
 <li><strong>Conmutativas:</strong> <span class="math inline">\(A\cup B=B\cup A\)</span>, <span class="math inline">\(A\cap B=B\cap A\)</span>.</li>
 <li><strong>Asociativas:</strong> <span class="math inline">\(A\cup(B\cup C)=(A\cup B)\cup C\)</span>, <span class="math inline">\(A\cap(B\cap C)=(A\cap B)\cap C\)</span>.</li>
@@ -811,7 +811,7 @@ N = 1e+05   proporción en (a,b) = 0.49956 </code></pre>
 </section>
 <section id="sucesos-y-operaciones-con-sucesos" class="level2" data-number="2.4">
 <h2 data-number="2.4" class="anchored" data-anchor-id="sucesos-y-operaciones-con-sucesos"><span class="header-section-number">2.4</span> Sucesos y operaciones con sucesos</h2>
-<p><strong>Suceso</strong>: un subconjunto del espacio muestral que pertenece al catálogo <span class="math inline">\(\mathcal{F}\)</span>. Si <span class="math inline">\(\Omega\)</span> es finito o numerable, el catálogo es <span class="math inline">\(2^\Omega\)</span>, todos los subconjuntos, como en MAT3.</p>
+<p><strong>Suceso</strong>: un subconjunto del espacio muestral que pertenece al catálogo <span class="math inline">\(\mathcal{F}\)</span>. Si <span class="math inline">\(\Omega\)</span> es finito o numerable, el catálogo es <span class="math inline">\(2^\Omega\)</span>, todos los subconjuntos, como se suele hacer en los cursos básicos de probabilidad.</p>
 <ul>
 <li><strong>Suceso seguro o cierto</strong>: <span class="math inline">\(\Omega\)</span>. <strong>Suceso imposible o vacío</strong>: <span class="math inline">\(\emptyset\)</span>.</li>
 <li><strong>Conjunto de partes</strong> <span class="math inline">\(2^\Omega\)</span>: todos los subconjuntos de <span class="math inline">\(\Omega\)</span>. Si <span class="math inline">\(|\Omega|=n\)</span>, tiene <span class="math inline">\(2^n\)</span> elementos.</li>
@@ -893,7 +893,7 @@ P\Bigl(\bigcup_{n=1}^{\infty}A_n\Bigr)=\sum_{n=1}^{\infty}P(A_n).
 \]</span> La terna <span class="math inline">\((\Omega,\mathcal{F},P)\)</span> es un <strong>espacio de probabilidad</strong>.</li>
 </ol>
 </div>
-<p>En MAT3, con <span class="math inline">\(\Omega\)</span> finito, bastaba sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.</p>
+<p>En los cursos básicos de probabilidad, con <span class="math inline">\(\Omega\)</span> finito, se suele pedir solo sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.</p>
 <p>Si <span class="math inline">\(a\in\Omega\)</span>, escribiremos <span class="math inline">\(P(a)\)</span> en lugar de <span class="math inline">\(P(\{a\})\)</span>.</p>
 <p><em>Ejemplo (grupos sanguíneos).</em> Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): <span class="math inline">\(A: 46\%\)</span>; <span class="math inline">\(B: 7{,}5\%\)</span>; <span class="math inline">\(AB: 3{,}5\%\)</span>; <span class="math inline">\(O: 43\%\)</span>. La probabilidad de que un donante no sea del grupo <span class="math inline">\(O\)</span> es <span class="math display">\[
 P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0{,}57 .
@@ -963,7 +963,7 @@ Demostración
 <li><p><span class="math inline">\(A\)</span> y <span class="math inline">\(A^c\)</span> son disjuntos y su unión es <span class="math inline">\(\Omega\)</span>, luego <span class="math inline">\(P(A)+P(A^c)=1\)</span>.</p></li>
 <li><p><span class="math inline">\(A=(A-B)\cup(A\cap B)\)</span> es unión disjunta.</p></li>
 <li><p><span class="math inline">\(A\cup B=(A-B)\cup(B-A)\cup(A\cap B)\)</span> es unión disjunta; con (4), <span class="math inline">\(P(A\cup B)=P(A)-P(A\cap B)+P(B)-P(A\cap B)+P(A\cap B)\)</span>.</p></li>
-<li><p>se obtiene de (3) con <span class="math inline">\(A=\Omega\)</span>; (5) de (4); (6) de (5) con <span class="math inline">\(A\subseteq\Omega\)</span>. (2) y (8) siguen el mismo tipo de razonamiento que en MAT3 (Tema 1).</p></li>
+<li><p>se obtiene de (3) con <span class="math inline">\(A=\Omega\)</span>; (5) de (4); (6) de (5) con <span class="math inline">\(A\subseteq\Omega\)</span>. (2) y (8) siguen el mismo tipo de razonamiento que en los cursos básicos de probabilidad <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 1)</span>.</p></li>
 </ol>
 </div>
 </div>
@@ -1637,12 +1637,12 @@ P(E\mid +)=\frac{P(E)\,P(+\mid E)}{P(E)\,P(+\mid E)+P(E^c)\,(1-P(-\mid E^c))}.
 </section>
 <section id="bibliografía-del-capítulo" class="level2" data-number="2.18">
 <h2 data-number="2.18" class="anchored" data-anchor-id="bibliografía-del-capítulo"><span class="header-section-number">2.18</span> Bibliografía del capítulo</h2>
-<p>Para la probabilidad elemental, <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019</a>)</span> y las notas de MAT3 <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>)</span>. Para la teoría de la medida (σ-álgebras, medida de Lebesgue, sucesiones de sucesos y lema de Borel–Cantelli) con todas las demostraciones, <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 1 y 3)</span>, que es la base de la asignatura de Probabilidad.</p>
+<p>Para la probabilidad elemental, <span class="citation" data-cites="blitzstein2019">Blitzstein y Hwang (<a href="references.html#ref-blitzstein2019" role="doc-biblioref">2019</a>)</span> y las notas de clase de Probabilidad y Estadística del profesor <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>)</span>. Para la teoría de la medida (σ-álgebras, medida de Lebesgue, sucesiones de sucesos y lema de Borel–Cantelli) con todas las demostraciones, <span class="citation" data-cites="garcianogales2008">García Nogales (<a href="references.html#ref-garcianogales2008" role="doc-biblioref">2008</a>, caps. 1 y 3)</span>, que es la base de la asignatura de Probabilidad.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-alberich_mat3" class="csl-entry" role="listitem">
-Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica (<span>MAT3</span>)»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
+Alberich, Ricardo. 2026. <span>«Notas de clase de Probabilidad y Estad<span>í</span>stica»</span>. Universitat de les Illes Balears. <a href="https://ricuib.github.io/notas_clase_probabilidad/">https://ricuib.github.io/notas_clase_probabilidad/</a>.
 </div>
 <div id="ref-blitzstein2019" class="csl-entry" role="listitem">
 Blitzstein, Joseph K., y Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2.ª ed. CRC Press.

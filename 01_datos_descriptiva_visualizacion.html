@@ -270,12 +270,12 @@ window.Quarto = {
   <li><a href="#generar-los-primos-con-la-criba-de-eratóstenes" id="toc-generar-los-primos-con-la-criba-de-eratóstenes" class="nav-link" data-scroll-target="#generar-los-primos-con-la-criba-de-eratóstenes"><span class="header-section-number">1.1.1</span> Generar los primos con la criba de Eratóstenes</a></li>
   <li><a href="#cuántos-primos-hay-hasta-x-la-función-pix" id="toc-cuántos-primos-hay-hasta-x-la-función-pix" class="nav-link" data-scroll-target="#cuántos-primos-hay-hasta-x-la-función-pix"><span class="header-section-number">1.1.2</span> ¿Cuántos primos hay hasta <span class="math inline">\(x\)</span>? La función <span class="math inline">\(\pi(x)\)</span></a></li>
   <li><a href="#la-distribución-empírica-de-los-primos" id="toc-la-distribución-empírica-de-los-primos" class="nav-link" data-scroll-target="#la-distribución-empírica-de-los-primos"><span class="header-section-number">1.1.3</span> La distribución empírica de los primos</a></li>
-  <li><a href="#ajustar-pix-por-mínimos-cuadrados" id="toc-ajustar-pix-por-mínimos-cuadrados" class="nav-link" data-scroll-target="#ajustar-pix-por-mínimos-cuadrados"><span class="header-section-number">1.1.4</span> Ajustar <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados</a></li>
+  <li><a href="#ajustar-pix-por-mínimos-cuadrados-ampliación" id="toc-ajustar-pix-por-mínimos-cuadrados-ampliación" class="nav-link" data-scroll-target="#ajustar-pix-por-mínimos-cuadrados-ampliación"><span class="header-section-number">1.1.4</span> Ajustar <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados (ampliación)</a></li>
   <li><a href="#las-distancias-entre-primos-consecutivos" id="toc-las-distancias-entre-primos-consecutivos" class="nav-link" data-scroll-target="#las-distancias-entre-primos-consecutivos"><span class="header-section-number">1.1.5</span> Las distancias entre primos consecutivos</a></li>
   <li><a href="#el-último-dígito-de-los-primos" id="toc-el-último-dígito-de-los-primos" class="nav-link" data-scroll-target="#el-último-dígito-de-los-primos"><span class="header-section-number">1.1.6</span> El último dígito de los primos</a></li>
   <li><a href="#descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente" id="toc-descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente" class="nav-link" data-scroll-target="#descripción-conjunta-el-último-dígito-de-un-primo-y-el-del-siguiente"><span class="header-section-number">1.1.7</span> Descripción conjunta: el último dígito de un primo y el del siguiente</a></li>
-  <li><a href="#los-primos-y-la-hipótesis-de-riemann" id="toc-los-primos-y-la-hipótesis-de-riemann" class="nav-link" data-scroll-target="#los-primos-y-la-hipótesis-de-riemann"><span class="header-section-number">1.1.8</span> Los primos y la hipótesis de Riemann</a></li>
-  <li><a href="#el-mismo-análisis-en-python-opcional" id="toc-el-mismo-análisis-en-python-opcional" class="nav-link" data-scroll-target="#el-mismo-análisis-en-python-opcional"><span class="header-section-number">1.1.9</span> El mismo análisis en Python (opcional)</a></li>
+  <li><a href="#los-primos-y-la-hipótesis-de-riemann-ampliación" id="toc-los-primos-y-la-hipótesis-de-riemann-ampliación" class="nav-link" data-scroll-target="#los-primos-y-la-hipótesis-de-riemann-ampliación"><span class="header-section-number">1.1.8</span> Los primos y la hipótesis de Riemann (ampliación)</a></li>
+  <li><a href="#el-mismo-análisis-en-python-ampliación" id="toc-el-mismo-análisis-en-python-ampliación" class="nav-link" data-scroll-target="#el-mismo-análisis-en-python-ampliación"><span class="header-section-number">1.1.9</span> El mismo análisis en Python (ampliación)</a></li>
   <li><a href="#ejercicios-propuestos" id="toc-ejercicios-propuestos" class="nav-link" data-scroll-target="#ejercicios-propuestos"><span class="header-section-number">1.1.10</span> Ejercicios propuestos</a></li>
   <li><a href="#para-saber-más" id="toc-para-saber-más" class="nav-link" data-scroll-target="#para-saber-más"><span class="header-section-number">1.1.11</span> Para saber más</a></li>
   </ul></li>
@@ -316,7 +316,20 @@ window.Quarto = {
 </header>
 
 
-<!-- Fuente: crear de nuevo. Apoyo en código de talleres: apuntes_base_MAT3/Notas_clase_probabilidad/Talleres/Taller_FIFA, Talleres/loterias; PARTE2/datasets (p. ej. mtcars.csv, Mall_Customers.csv); PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd (descriptiva de muestras, gráficos). -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cómo leer este capítulo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El capítulo tiene dos partes. La primera es un caso completo con datos reales, los números primos, en el que se ven en acción las herramientas de la estadística descriptiva. La segunda, desde la sección «Tipos de datos», da las definiciones y los resultados generales y los vuelve a aplicar a los primos y a otros datos. Si es tu primera semana, puedes empezar por la segunda parte y volver después al caso de los primos.</p>
+<p>Las secciones marcadas <strong>(ampliación)</strong> son para quien quiera profundizar: no hacen falta para seguir el curso y <strong>no entran en los exámenes</strong>. En este capítulo son el ajuste de <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados, la hipótesis de Riemann, el análisis en Python y los ejercicios propuestos 3 a 6 de los primos. De la sección sobre <span class="math inline">\(\pi(x)\)</span> basta con entender la idea del teorema de los números primos; <span class="math inline">\(\operatorname{Li}(x)\)</span> se usa solo como curva de comparación. Todo lo demás entra.</p>
+</div>
+</div>
 <section id="un-primer-análisis-exploratorio-los-números-primos" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="un-primer-análisis-exploratorio-los-números-primos"><span class="header-section-number">1.1</span> Un primer análisis exploratorio: los números primos</h2>
 <p>Los números primos (<span class="math inline">\(2, 3, 5, 7, 11, 13, \ldots\)</span>) son los ladrillos con los que se construyen todos los demás números enteros, y a primera vista parecen repartidos sin ningún orden: a veces aparecen dos muy juntos, a veces hay tramos largos sin ninguno. Sin embargo, cuando se miran <em>muchos</em> primos a la vez, aparecen regularidades muy claras. En esta sección usaremos los primos como primer ejemplo de <strong>análisis exploratorio de datos</strong>: generaremos los primos hasta <span class="math inline">\(10^7\)</span> con R, los resumiremos con tablas, gráficos y medidas numéricas, y veremos qué preguntas matemáticas sugieren los datos. Todas las herramientas que aparecen aquí (tablas de frecuencias, diagramas de barras, histogramas, diagramas de caja, medias, medianas, cuantiles y tablas de doble entrada) se explican con detalle en el resto del capítulo; aquí solo queremos verlas en acción.</p>
@@ -342,7 +355,7 @@ window.Quarto = {
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(primos <span class="ot">&lt;-</span> <span class="fu">criba</span>(N))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   user  system elapsed 
-  0.196   0.044   0.244 </code></pre>
+  0.130   0.048   0.179 </code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(primos)      <span class="co"># cuántos primos hay hasta 10^7</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -625,8 +638,8 @@ Figura&nbsp;1.3: A la izquierda, histograma en escala de densidad de los primos 
 </div>
 <p>El histograma desciende muy despacio: entre <span class="math inline">\(10^6\)</span> y <span class="math inline">\(10^7\)</span> la densidad solo baja de <span class="math inline">\(1/\log 10^6 \approx 0{,}072\)</span> a <span class="math inline">\(1/\log 10^7\approx 0{,}062\)</span>. Por eso, a esta escala, los primos parecen casi uniformes, y la función de distribución empírica está muy cerca de la diagonal <span class="math inline">\(x/N\)</span>, aunque siempre por encima: hay algo más de primos al principio que al final. La curva <span class="math inline">\(\operatorname{Li}(x)/\operatorname{Li}(N)\)</span> se superpone a la empírica a simple vista. En la sección sobre estadística descriptiva volveremos a la función de distribución empírica con más detalle.</p>
 </section>
-<section id="ajustar-pix-por-mínimos-cuadrados" class="level3" data-number="1.1.4">
-<h3 data-number="1.1.4" class="anchored" data-anchor-id="ajustar-pix-por-mínimos-cuadrados"><span class="header-section-number">1.1.4</span> Ajustar <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados</h3>
+<section id="ajustar-pix-por-mínimos-cuadrados-ampliación" class="level3" data-number="1.1.4">
+<h3 data-number="1.1.4" class="anchored" data-anchor-id="ajustar-pix-por-mínimos-cuadrados-ampliación"><span class="header-section-number">1.1.4</span> Ajustar <span class="math inline">\(\pi(x)\)</span> por mínimos cuadrados (ampliación)</h3>
 <p>En la subsección anterior hemos comparado <span class="math inline">\(\pi(x)\)</span> con dos fórmulas conocidas, <span class="math inline">\(x/\log x\)</span> y <span class="math inline">\(\operatorname{Li}(x)\)</span>. Ahora cambiaremos el punto de vista: en lugar de comparar <span class="math inline">\(\pi(x)\)</span> con una fórmula dada, <strong>buscaremos la fórmula que mejor se ajusta a los datos</strong>. Es una buena excusa para presentar una de las ideas más útiles de la estadística y de la aproximación numérica: el <strong>método de mínimos cuadrados</strong>.</p>
 <p>La idea no es nueva. En 1798, y de nuevo en 1808, Adrien-Marie Legendre propuso la aproximación</p>
 <p><span class="math display">\[
@@ -651,7 +664,7 @@ S(A) = \sum_{i=1}^{n} \left( \log x_i - \frac{x_i}{\pi(x_i)} - A \right)^2 .
 \]</span></p>
 <p>¿Por qué los cuadrados? Porque así los errores positivos y negativos no se compensan, y porque <span class="math inline">\(S\)</span> es una función suave, fácil de minimizar con derivadas.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -660,7 +673,7 @@ Cálculo de <span class="math inline">\(\hat A\)</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Llamemos <span class="math inline">\(z_i = \log x_i - x_i/\pi(x_i)\)</span>, de modo que <span class="math inline">\(S(A) = \sum_{i=1}^n (z_i - A)^2\)</span>. Derivando respecto de <span class="math inline">\(A\)</span>:</p>
 <p><span class="math display">\[
@@ -723,7 +736,7 @@ X^{\mathsf T} X
 = X^{\mathsf T} \mathbf{y} .
 \]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -732,7 +745,7 @@ Comprobación de la forma matricial
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>La matriz <span class="math inline">\(X\)</span> es de tamaño <span class="math inline">\(n \times 2\)</span>, con filas <span class="math inline">\((1, l_i)\)</span>. Entonces</p>
 <p><span class="math display">\[
@@ -838,11 +851,11 @@ Figura&nbsp;1.5: Residuos de la recta ajustada a x/π(x) frente a log x. Aunque 
 </section>
 <section id="varios-términos-de-la-expansión" class="level4" data-number="1.1.4.3">
 <h4 data-number="1.1.4.3" class="anchored" data-anchor-id="varios-términos-de-la-expansión"><span class="header-section-number">1.1.4.3</span> Varios términos de la expansión</h4>
-<p>El logaritmo integral admite un desarrollo en potencias de <span class="math inline">\(1/\log x\)</span>:</p>
+<p>El logaritmo integral admite un desarrollo <strong>asintótico</strong> en potencias de <span class="math inline">\(1/\log x\)</span>:</p>
 <p><span class="math display">\[
 \operatorname{Li}(x) \approx \frac{x}{\log x} + \frac{x}{\log^2 x} + \frac{2x}{\log^3 x} + \cdots
 \]</span></p>
-<p>Esto sugiere ajustar <span class="math inline">\(\pi(x)\)</span> mediante una combinación lineal de los regresores <span class="math inline">\(x/\log x\)</span>, <span class="math inline">\(x/\log^2 x\)</span> y <span class="math inline">\(x/\log^3 x\)</span>:</p>
+<p>El término general es <span class="math inline">\(k!\,x/\log^{k+1} x\)</span>, y como <span class="math inline">\(k!\)</span> crece más deprisa que cualquier potencia de <span class="math inline">\(\log x\)</span>, la serie completa <strong>diverge</strong> para todo <span class="math inline">\(x\)</span>. Lo que se cumple es que, truncada en un número fijo de términos, el error es de orden menor que el último término conservado cuando <span class="math inline">\(x \to \infty\)</span>. Esto sugiere ajustar <span class="math inline">\(\pi(x)\)</span> mediante una combinación lineal de los regresores <span class="math inline">\(x/\log x\)</span>, <span class="math inline">\(x/\log^2 x\)</span> y <span class="math inline">\(x/\log^3 x\)</span>:</p>
 <p><span class="math display">\[
 \pi(x) \approx c_1 \frac{x}{\log x} + c_2 \frac{x}{\log^2 x} + c_3 \frac{x}{\log^3 x} .
 \]</span></p>
@@ -1550,8 +1563,8 @@ Figura&nbsp;1.8: Mapa de calor de las frecuencias relativas por filas de la tabl
 </div>
 <p>Este fenómeno fue descrito en 2016 por Robert Lemke Oliver y Kannan Soundararajan <span class="citation" data-cites="lemkeoliver2016">(<a href="references.html#ref-lemkeoliver2016" role="doc-biblioref">Lemke Oliver y Soundararajan 2016</a>)</span>, que propusieron una explicación basada en las conjeturas de Hardy–Littlewood. Según su análisis, el sesgo disminuye muy despacio al considerar primos cada vez mayores. Es un buen ejemplo de cómo una tabla de contingencia puede revelar una relación entre dos variables que no se ve estudiándolas por separado.</p>
 </section>
-<section id="los-primos-y-la-hipótesis-de-riemann" class="level3" data-number="1.1.8">
-<h3 data-number="1.1.8" class="anchored" data-anchor-id="los-primos-y-la-hipótesis-de-riemann"><span class="header-section-number">1.1.8</span> Los primos y la hipótesis de Riemann</h3>
+<section id="los-primos-y-la-hipótesis-de-riemann-ampliación" class="level3" data-number="1.1.8">
+<h3 data-number="1.1.8" class="anchored" data-anchor-id="los-primos-y-la-hipótesis-de-riemann-ampliación"><span class="header-section-number">1.1.8</span> Los primos y la hipótesis de Riemann (ampliación)</h3>
 <p>El error de la aproximación <span class="math inline">\(\operatorname{Li}(x) \approx \pi(x)\)</span> esconde una de las ideas más profundas de las matemáticas. En 1859, Bernhard Riemann publicó una memoria sobre cuántos primos hay hasta una cantidad dada <span class="citation" data-cites="riemann1859">(<a href="references.html#ref-riemann1859" role="doc-biblioref">Riemann 1859</a>)</span>. Su punto de partida fue una identidad descubierta por Euler, el <strong>producto de Euler</strong>, que relaciona una suma sobre todos los enteros con un producto sobre todos los primos:</p>
 <p><span class="math display">\[
 \zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ primo}} \frac{1}{1 - p^{-s}}, \qquad s &gt; 1 .
@@ -1593,12 +1606,11 @@ Figura&nbsp;1.9: Error π(x) − li(x) para 2657 ≤ x ≤ 10^7, junto con las c
 </div>
 </div>
 <p>En el rango que podemos calcular, el error se mantiene dentro de las cotas y, además, es negativo: <span class="math inline">\(\operatorname{li}(x)\)</span> sobreestima a <span class="math inline">\(\pi(x)\)</span>. El gráfico <em>ilustra</em> la desigualdad, pero no la demuestra: que se cumpla hasta <span class="math inline">\(10^7\)</span> no dice nada sobre lo que ocurre para valores de <span class="math inline">\(x\)</span> mucho mayores.</p>
-<!-- Estado de la HR -->
 <p>En noviembre de 2026 estos resultados han cobrado una actualidad especial. El 20 de noviembre, Levent Alpöge (Anthropic) publicó una demostración de la hipótesis de Riemann obtenida con ayuda del modelo de IA Claude y escrita como una biblioteca de Lean, un asistente de demostraciones que comprueba cada paso de forma automática. Al día siguiente, la Lean FRO y la iniciativa Mathlib publicaron un comunicado conjunto en el que certifican que el enunciado formalizado es el de la hipótesis de Riemann y que la prueba es correcta para Lean <span class="citation" data-cites="leanfro2026">(<a href="references.html#ref-leanfro2026" role="doc-biblioref">Lean FRO y Mathlib Initiative 2026</a>)</span>; matemáticos como Andrew Sutherland (MIT) participaron en esa comprobación <span class="citation" data-cites="moskowitz2026">(<a href="references.html#ref-moskowitz2026" role="doc-biblioref">Moskowitz 2026</a>)</span>. El mismo día, Ravi Vakil (Stanford) dio a conocer una propuesta de demostración distinta, escrita solo por humanos, de Alessandro Masullo <span class="citation" data-cites="castelvecchi2026">(<a href="references.html#ref-castelvecchi2026" role="doc-biblioref">Castelvecchi 2026</a>)</span>, que todavía está en proceso de revisión.</p>
 <p>Conviene distinguir dos cosas. Una <strong>verificación formal</strong> garantiza que cada paso se deduce de los anteriores según las reglas de Lean, siempre que el enunciado esté bien formalizado. La <strong>revisión humana</strong> busca, además, entender la demostración y comprobar que el enunciado formal dice lo que se pretende. En diciembre de 2026 la primera está hecha para la prueba de Alpöge y la segunda sigue en curso para las dos propuestas, así que conviene seguir su evolución con prudencia. Es, además, un ejemplo muy actual del objetivo de esta asignatura: saber dirigir y evaluar el trabajo de una IA.</p>
 </section>
-<section id="el-mismo-análisis-en-python-opcional" class="level3" data-number="1.1.9">
-<h3 data-number="1.1.9" class="anchored" data-anchor-id="el-mismo-análisis-en-python-opcional"><span class="header-section-number">1.1.9</span> El mismo análisis en Python (opcional)</h3>
+<section id="el-mismo-análisis-en-python-ampliación" class="level3" data-number="1.1.9">
+<h3 data-number="1.1.9" class="anchored" data-anchor-id="el-mismo-análisis-en-python-ampliación"><span class="header-section-number">1.1.9</span> El mismo análisis en Python (ampliación)</h3>
 <p>Quarto permite combinar bloques de R y de Python en un mismo documento. El siguiente bloque repite, solo con la biblioteca estándar de Python, la criba, el cálculo de <span class="math inline">\(\pi(x)\)</span> y la tabla de distancias. Se ejecuta de forma independiente: no usa ninguna variable calculada en R.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> isqrt, log</span>
@@ -1656,10 +1668,10 @@ distancia 18 : 43851</code></pre>
 <ol type="1">
 <li><strong>Primos en progresiones.</strong> Clasifica los primos entre <span class="math inline">\(7\)</span> y <span class="math inline">\(10^7\)</span> según su resto al dividir entre <span class="math inline">\(4\)</span> (solo pueden dar resto <span class="math inline">\(1\)</span> o <span class="math inline">\(3\)</span>). Construye la tabla de frecuencias y el diagrama de barras, y repite el estudio con la tabla de transiciones entre restos consecutivos. ¿Observas un reparto equilibrado? ¿Y un sesgo parecido al de los últimos dígitos?</li>
 <li><strong>Distancias por tramos.</strong> Repite el diagrama de caja de las distancias entre primos consecutivos separando por tramos <span class="math inline">\([10^k, 10^{k+1}]\)</span> (en R, <code>boxplot(d ~ floor(log10(primos[-length(primos)])))</code>). Describe cómo cambian la mediana, el rango intercuartílico y el número de valores atípicos al pasar de un tramo al siguiente, y relaciónalo con el crecimiento de <span class="math inline">\(\log p\)</span>.</li>
-<li><strong>El error relativo de <span class="math inline">\(\operatorname{Li}(x)\)</span>.</strong> Calcula el error relativo de <span class="math inline">\(\operatorname{Li}(x)\)</span> para <span class="math inline">\(x = 10^2, 10^3, \ldots, 10^7\)</span> y represéntalo junto con la cota de Schoenfeld dividida por <span class="math inline">\(\pi(x)\)</span>. ¿Qué observas?</li>
-<li><strong>La constante de Legendre a mano.</strong> Considera el ajuste <span class="math inline">\(\frac{x}{\pi(x)} \approx \log x - A\)</span>. Escribe la suma de cuadrados <span class="math inline">\(S(A) = \sum_{i=1}^{n} (z_i - A)^2\)</span>, con <span class="math inline">\(z_i = \log x_i - x_i/\pi(x_i)\)</span>, deriva respecto de <span class="math inline">\(A\)</span> e iguala a cero. Comprueba que se obtiene <span class="math inline">\(\hat A = \bar z\)</span>, la media de los <span class="math inline">\(z_i\)</span>. Después calcula <span class="math inline">\(\hat A\)</span> con R usando los valores de la rejilla <span class="math inline">\(x_i\)</span> entre <span class="math inline">\(10^2\)</span> y <span class="math inline">\(10^5\)</span>, y entre <span class="math inline">\(10^2\)</span> y <span class="math inline">\(10^6\)</span>, y compáralos con el valor obtenido hasta <span class="math inline">\(10^7\)</span>. ¿Cómo cambia <span class="math inline">\(\hat A\)</span> al ampliar el rango de <span class="math inline">\(x\)</span>?</li>
-<li><strong>Ortogonalidad de los residuos.</strong> Sea <span class="math inline">\(\hat\beta = (\hat a, \hat b)^{\mathsf T}\)</span> la solución de las ecuaciones normales <span class="math inline">\(X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}\)</span>, y sea <span class="math inline">\(\mathbf{e} = \mathbf{y} - X\hat\beta\)</span> el vector de residuos. Demuestra que <span class="math inline">\(X^{\mathsf T}\mathbf{e} = \mathbf{0}\)</span>, es decir, que el residuo es ortogonal a las dos columnas de <span class="math inline">\(X\)</span>. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a <span class="math inline">\(x/\pi(x)\)</span>.</li>
-<li><strong>Errores relativos.</strong> Repite el ajuste no lineal <span class="math inline">\(\pi(x) \approx x/(\log x - A)\)</span> minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con <span class="math inline">\(x \le 10^5\)</span> y con <span class="math inline">\(x \le 10^6\)</span>. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos <span class="math inline">\(\hat A\)</span> del rango de <span class="math inline">\(x\)</span>?</li>
+<li><strong>El error relativo de <span class="math inline">\(\operatorname{Li}(x)\)</span> (ampliación).</strong> Calcula el error relativo de <span class="math inline">\(\operatorname{Li}(x)\)</span> para <span class="math inline">\(x = 10^2, 10^3, \ldots, 10^7\)</span> y represéntalo junto con la cota de Schoenfeld dividida por <span class="math inline">\(\pi(x)\)</span>. ¿Qué observas?</li>
+<li><strong>La constante de Legendre a mano (ampliación).</strong> Considera el ajuste <span class="math inline">\(\frac{x}{\pi(x)} \approx \log x - A\)</span>. Escribe la suma de cuadrados <span class="math inline">\(S(A) = \sum_{i=1}^{n} (z_i - A)^2\)</span>, con <span class="math inline">\(z_i = \log x_i - x_i/\pi(x_i)\)</span>, deriva respecto de <span class="math inline">\(A\)</span> e iguala a cero. Comprueba que se obtiene <span class="math inline">\(\hat A = \bar z\)</span>, la media de los <span class="math inline">\(z_i\)</span>. Después calcula <span class="math inline">\(\hat A\)</span> con R usando los valores de la rejilla <span class="math inline">\(x_i\)</span> entre <span class="math inline">\(10^2\)</span> y <span class="math inline">\(10^5\)</span>, y entre <span class="math inline">\(10^2\)</span> y <span class="math inline">\(10^6\)</span>, y compáralos con el valor obtenido hasta <span class="math inline">\(10^7\)</span>. ¿Cómo cambia <span class="math inline">\(\hat A\)</span> al ampliar el rango de <span class="math inline">\(x\)</span>?</li>
+<li><strong>Ortogonalidad de los residuos (ampliación).</strong> Sea <span class="math inline">\(\hat\beta = (\hat a, \hat b)^{\mathsf T}\)</span> la solución de las ecuaciones normales <span class="math inline">\(X^{\mathsf T} X \hat\beta = X^{\mathsf T} \mathbf{y}\)</span>, y sea <span class="math inline">\(\mathbf{e} = \mathbf{y} - X\hat\beta\)</span> el vector de residuos. Demuestra que <span class="math inline">\(X^{\mathsf T}\mathbf{e} = \mathbf{0}\)</span>, es decir, que el residuo es ortogonal a las dos columnas de <span class="math inline">\(X\)</span>. Deduce que la suma de los residuos es cero. Compruébalo con R en el ajuste de la recta a <span class="math inline">\(x/\pi(x)\)</span>.</li>
+<li><strong>Errores relativos (ampliación).</strong> Repite el ajuste no lineal <span class="math inline">\(\pi(x) \approx x/(\log x - A)\)</span> minimizando la suma de los errores relativos al cuadrado, pero usando solo los valores de la rejilla con <span class="math inline">\(x \le 10^5\)</span> y con <span class="math inline">\(x \le 10^6\)</span>. Compara los resultados con los obtenidos en la escala original. ¿En cuál de las dos escalas depende menos <span class="math inline">\(\hat A\)</span> del rango de <span class="math inline">\(x\)</span>?</li>
 </ol>
 </section>
 <section id="para-saber-más" class="level3" data-number="1.1.11">
@@ -1985,7 +1997,7 @@ Figura&nbsp;1.11: Duración de cada erupción del géiser Old Faithful frente al
 </ol>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1994,7 +2006,7 @@ Demostración
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Sumando y restando <span class="math inline">\(\bar x\)</span>, <span class="math inline">\(S_2(a) = \sum_i (x_i - \bar x)^2 + 2(\bar x - a)\sum_i (x_i - \bar x) + n(\bar x - a)^2\)</span>. El término central es cero, porque <span class="math inline">\(\sum_i (x_i - \bar x) = n\bar x - n\bar x = 0\)</span>. Así, <span class="math inline">\(S_2(a) = S_2(\bar x) + n(\bar x - a)^2 \ge S_2(\bar x)\)</span>, con igualdad solo si <span class="math inline">\(a = \bar x\)</span>.</li>
@@ -2016,7 +2028,7 @@ Demostración
  15.04713  15.04713  12.00000  11.99998 </code></pre>
 </div>
 </div>
-<p>El mínimo numérico de <span class="math inline">\(S_1\)</span> no tiene por qué ser exactamente la mediana: como <span class="math inline">\(n\)</span> es par, cualquier punto entre los dos valores centrales es un mínimo, y aquí los dos valores centrales coinciden.</p>
+<p>Aquí <span class="math inline">\(n\)</span> es par, así que <span class="math inline">\(S_1\)</span> es mínima en todo el intervalo entre los dos valores centrales. Pero los dos valores centrales coinciden (las dos distancias centrales valen <span class="math inline">\(12\)</span>), de modo que el intervalo se reduce a un punto y el mínimo es único. La pequeña diferencia entre la mediana y el resultado de <code>optimize()</code> se debe a la tolerancia numérica de este último, no a que haya varios mínimos.</p>
 <p><strong>Cuantiles.</strong> La mediana deja la mitad de los datos a cada lado. Un <strong>cuantil de orden <span class="math inline">\(q\)</span></strong>, con <span class="math inline">\(0&lt;q&lt;1\)</span>, deja aproximadamente una proporción <span class="math inline">\(q\)</span> de los datos a su izquierda. Para definirlo con precisión usamos la función de distribución empírica.</p>
 <div id="def-ecdf" class="theorem definition">
 <p><span class="theorem-title"><strong>Definición 1.5 (Función de distribución empírica)</strong></span> La <strong>función de distribución empírica</strong> de la muestra <span class="math inline">\(x_1,\ldots,x_n\)</span> es <span class="math display">\[
@@ -2027,7 +2039,7 @@ F_n(x) = \frac{1}{n}\,\#\{i : x_i \le x\} = \frac1n \sum_{i=1}^n \mathbf{1}_{(-\
 <div id="def-cuantil" class="theorem definition">
 <p><span class="theorem-title"><strong>Definición 1.6 (Cuantil empírico)</strong></span> El <strong>cuantil de orden <span class="math inline">\(q\)</span></strong> de la muestra es <span class="math inline">\(Q(q) = \min\{x : F_n(x) \ge q\} = x_{(\lceil nq \rceil)}\)</span>. Los cuantiles de orden <span class="math inline">\(0{,}25\)</span>, <span class="math inline">\(0{,}5\)</span> y <span class="math inline">\(0{,}75\)</span> son los <strong>cuartiles</strong> <span class="math inline">\(Q_1\)</span>, <span class="math inline">\(Q_2\)</span> y <span class="math inline">\(Q_3\)</span>.</p>
 </div>
-<p>Esta definición tiene la ventaja de ser exacta y de que <span class="math inline">\(Q(q)\)</span> es siempre uno de los datos. En la práctica hay varias definiciones que difieren en cómo interpolan entre datos consecutivos: R tiene nueve, y la que usa por defecto <code>quantile()</code> (<code>type = 7</code>) interpola linealmente. La definición anterior corresponde a <code>type = 1</code>. Con pocos datos, como en el ejemplo siguiente, los resultados cambian; para muestras grandes las diferencias son despreciables.</p>
+<p>Esta definición tiene la ventaja de ser exacta y de que <span class="math inline">\(Q(q)\)</span> es siempre uno de los datos. Por eso, si <span class="math inline">\(n\)</span> es par, <span class="math inline">\(Q(1/2) = x_{(n/2)}\)</span> es el menor de los dos valores centrales, y no siempre coincide con la mediana definida antes, que es su media. Las dos son <strong>medianas</strong> en el sentido de la <a href="#prp-media-mediana-optimas" class="quarto-xref">Proposición&nbsp;<span>1.1</span></a> (minimizan <span class="math inline">\(S_1\)</span>); cuando hablemos de «la mediana» nos referiremos a la media de los dos valores centrales, que es la que calcula <code>median()</code>. En la práctica hay varias definiciones que difieren en cómo interpolan entre datos consecutivos: R tiene nueve, y la que usa por defecto <code>quantile()</code> (<code>type = 7</code>) interpola linealmente. La definición anterior corresponde a <code>type = 1</code>. Con pocos datos, como en el ejemplo siguiente, los resultados cambian; para muestras grandes las diferencias son despreciables.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> faithful<span class="sc">$</span>waiting[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]        <span class="co"># una muestra pequeña: aquí las definiciones sí difieren</span></span>
 <span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">tipo_1 =</span> <span class="fu">quantile</span>(x, <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>), <span class="at">type =</span> <span class="dv">1</span>),</span>
@@ -2046,7 +2058,7 @@ tipo_7 53.7 56.75 76.5  85 85.3</code></pre>
 <ul>
 <li>el <strong>rango</strong> es <span class="math inline">\(x_{(n)} - x_{(1)}\)</span>;</li>
 <li>la <strong>varianza</strong> es <span class="math inline">\(s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2\)</span>, y la <strong>desviación típica</strong> es <span class="math inline">\(s = \sqrt{s^2}\)</span>;</li>
-<li>la <strong>varianza muestral</strong> es <span class="math inline">\(\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2\)</span>, y la <strong>desviación típica muestral</strong> es <span class="math inline">\(\tilde s = \sqrt{\tilde s^{\,2}}\)</span>;</li>
+<li>la <strong>cuasivarianza</strong> es <span class="math inline">\(\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2\)</span>, y la <strong>cuasidesviación típica</strong> es <span class="math inline">\(\tilde s = \sqrt{\tilde s^{\,2}}\)</span> (en los cursos básicos de probabilidad y estadística se suelen definir así, y muchos textos y programas las llaman «varianza muestral» y «desviación típica muestral»);</li>
 <li>el <strong>rango intercuartílico</strong> es <span class="math inline">\(\mathrm{IQR} = Q_3 - Q_1\)</span>.</li>
 </ul>
 </div>
@@ -2067,7 +2079,7 @@ tipo_7 53.7 56.75 76.5  85 85.3</code></pre>
 <p><span class="theorem-title"><strong>Proposición 1.2 (Fórmula de König)</strong></span> <span class="math inline">\(s^2 = \overline{x^2} - \bar x^{\,2}\)</span>, donde <span class="math inline">\(\overline{x^2} = \frac1n\sum_i x_i^2\)</span>.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2076,7 +2088,7 @@ Demostración
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Desarrollando el cuadrado, <span class="math inline">\(\frac1n\sum_i (x_i-\bar x)^2 = \frac1n\sum_i x_i^2 - 2\bar x\,\frac1n\sum_i x_i + \bar x^{\,2} = \overline{x^2} - 2\bar x^{\,2} + \bar x^{\,2}\)</span>.</p>
 </div>
@@ -2113,7 +2125,7 @@ Revisa a la IA
 \]</span></p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2122,7 +2134,7 @@ Demostración
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Sea <span class="math inline">\(A = \{i : |x_i - \bar x| \ge ks\}\)</span>. Entonces <span class="math inline">\(n s^2 = \sum_{i=1}^n (x_i - \bar x)^2 \ge \sum_{i\in A} (x_i - \bar x)^2 \ge \#A \cdot k^2 s^2\)</span>. Dividiendo por <span class="math inline">\(n k^2 s^2\)</span> (si <span class="math inline">\(s=0\)</span> no hay nada que probar) se obtiene <span class="math inline">\(\#A/n \le 1/k^2\)</span>.</p>
 </div>
@@ -2268,7 +2280,7 @@ s_{xy} = \frac1n\sum_{i=1}^n (x_i - \bar x)(y_i - \bar y),
 <p><span class="theorem-title"><strong>Proposición 1.4 (La correlación está entre <span class="math inline">\(-1\)</span> y <span class="math inline">\(1\)</span>)</strong></span> <span class="math inline">\(|r_{xy}| \le 1\)</span>, y <span class="math inline">\(|r_{xy}| = 1\)</span> si y solo si todos los puntos están sobre una recta no horizontal ni vertical.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2277,7 +2289,7 @@ Demostración
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Sean <span class="math inline">\(\mathbf u = (x_i - \bar x)_{i}\)</span> y <span class="math inline">\(\mathbf v = (y_i - \bar y)_{i}\)</span>, vectores de <span class="math inline">\(\mathbb{R}^n\)</span>. Entonces <span class="math inline">\(s_{xy} = \frac1n \langle \mathbf u, \mathbf v\rangle\)</span>, <span class="math inline">\(s_x = \frac{1}{\sqrt n}\|\mathbf u\|\)</span> y <span class="math inline">\(s_y = \frac{1}{\sqrt n}\|\mathbf v\|\)</span>, de modo que <span class="math display">\[
 r_{xy} = \frac{\langle \mathbf u, \mathbf v\rangle}{\|\mathbf u\|\,\|\mathbf v\|} = \cos\theta,
@@ -2337,10 +2349,14 @@ Correlación no es causalidad
 <span id="cb77-4"><a href="#cb77-4" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>x), <span class="at">from =</span> <span class="dv">0</span>, <span class="at">to =</span> <span class="dv">6</span>, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"firebrick"</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
 <span id="cb77-5"><a href="#cb77-5" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="fu">expression</span>(F[n](x)), <span class="fu">expression</span>(<span class="dv">1</span> <span class="sc">-</span> e<span class="sc">^</span>{<span class="sc">-</span>x})),</span>
 <span id="cb77-6"><a href="#cb77-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"steelblue"</span>, <span class="st">"firebrick"</span>), <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">lty =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span>
-<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>max_dif <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">Fn</span>(<span class="fu">sort</span>(dn)) <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">sort</span>(dn)))))</span>
-<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>max_dif</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb77-7"><a href="#cb77-7" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">sort</span>(dn)</span>
+<span id="cb77-8"><a href="#cb77-8" aria-hidden="true" tabindex="-1"></a>F0 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>xs)</span>
+<span id="cb77-9"><a href="#cb77-9" aria-hidden="true" tabindex="-1"></a><span class="co"># F_n salta en cada dato: hay que comparar F0 con F_n(x) y con el límite</span></span>
+<span id="cb77-10"><a href="#cb77-10" aria-hidden="true" tabindex="-1"></a><span class="co"># por la izquierda F_n(x-), que en el dato i-ésimo ordenado vale (i - 1)/n</span></span>
+<span id="cb77-11"><a href="#cb77-11" aria-hidden="true" tabindex="-1"></a>max_dif <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">Fn</span>(xs) <span class="sc">-</span> F0), <span class="fu">abs</span>((<span class="fu">seq_along</span>(xs) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="fu">length</span>(xs) <span class="sc">-</span> F0))</span>
+<span id="cb77-12"><a href="#cb77-12" aria-hidden="true" tabindex="-1"></a>max_dif</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.1379936</code></pre>
+<pre><code>[1] 0.1379953</code></pre>
 </div>
 <div class="cell-output-display">
 <div id="fig-ecdf-normalizadas" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2355,7 +2371,7 @@ Figura&nbsp;1.12: Función de distribución empírica de las distancias normaliz
 </div>
 </div>
 </div>
-<p>La distancia vertical máxima entre las dos funciones, unas 14 centésimas, resume en un solo número cuánto se aparta el modelo de los datos. Esta cantidad es la base del contraste de Kolmogorov–Smirnov, y su estudio requiere la teoría de la probabilidad que empezamos en el capítulo 2.</p>
+<p>La distancia vertical máxima entre las dos funciones (como <span class="math inline">\(F_n\)</span> es escalonada, hay que mirar a los dos lados de cada salto), unas 14 centésimas, resume en un solo número cuánto se aparta el modelo de los datos. Esta cantidad es la base del contraste de Kolmogorov–Smirnov, y su estudio requiere la teoría de la probabilidad que empezamos en el capítulo 2.</p>
 <p>El mismo cálculo en Python, de forma independiente (sin usar ninguna variable de R):</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -2372,12 +2388,17 @@ Figura&nbsp;1.12: Función de distribución empírica de las distancias normaliz
 <span id="cb79-12"><a href="#cb79-12" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> primos[(primos <span class="op">&gt;=</span> <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>)]</span>
 <span id="cb79-13"><a href="#cb79-13" aria-hidden="true" tabindex="-1"></a>dn <span class="op">=</span> np.diff(p) <span class="op">/</span> np.log(p[:<span class="op">-</span><span class="dv">1</span>])</span>
 <span id="cb79-14"><a href="#cb79-14" aria-hidden="true" tabindex="-1"></a>dn_ord <span class="op">=</span> np.sort(dn)</span>
-<span id="cb79-15"><a href="#cb79-15" aria-hidden="true" tabindex="-1"></a>Fn <span class="op">=</span> np.arange(<span class="dv">1</span>, dn.size <span class="op">+</span> <span class="dv">1</span>) <span class="op">/</span> dn.size      <span class="co"># F_n en cada dato ordenado</span></span>
-<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"media de las distancias normalizadas:"</span>, <span class="bu">round</span>(dn.mean(), <span class="dv">4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb79-15"><a href="#cb79-15" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> dn.size</span>
+<span id="cb79-16"><a href="#cb79-16" aria-hidden="true" tabindex="-1"></a>F0 <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>dn_ord)</span>
+<span id="cb79-17"><a href="#cb79-17" aria-hidden="true" tabindex="-1"></a><span class="co"># F_n(x) y su límite por la izquierda F_n(x-) en cada dato ordenado</span></span>
+<span id="cb79-18"><a href="#cb79-18" aria-hidden="true" tabindex="-1"></a>Fn_dcha <span class="op">=</span> np.searchsorted(dn_ord, dn_ord, side<span class="op">=</span><span class="st">"right"</span>) <span class="op">/</span> n</span>
+<span id="cb79-19"><a href="#cb79-19" aria-hidden="true" tabindex="-1"></a>Fn_izq <span class="op">=</span> np.arange(n) <span class="op">/</span> n</span>
+<span id="cb79-20"><a href="#cb79-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"media de las distancias normalizadas:"</span>, <span class="bu">round</span>(dn.mean(), <span class="dv">4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>media de las distancias normalizadas: 1.0004</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"máxima diferencia con 1 - exp(-x):"</span>, <span class="bu">round</span>(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(Fn <span class="op">-</span> (<span class="dv">1</span> <span class="op">-</span> np.exp(<span class="op">-</span>dn_ord)))), <span class="dv">4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb81"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"máxima diferencia con 1 - exp(-x):"</span>,</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>      <span class="bu">round</span>(<span class="bu">max</span>(np.<span class="bu">max</span>(np.<span class="bu">abs</span>(Fn_dcha <span class="op">-</span> F0)), np.<span class="bu">max</span>(np.<span class="bu">abs</span>(Fn_izq <span class="op">-</span> F0))), <span class="dv">4</span>))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>máxima diferencia con 1 - exp(-x): 0.138</code></pre>
 </div>

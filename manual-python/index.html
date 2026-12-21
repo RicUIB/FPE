@@ -240,7 +240,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">20 de diciembre de 2026</p>
+      <p class="date">21 de diciembre de 2026</p>
     </div>
   </div>
   
@@ -269,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Lo más sencillo es instalar Python desde <a href="https://www.python.org" class="uri">https://www.python.org</a> y después, en una terminal:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install numpy pandas matplotlib scipy jupyter</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>En RStudio se pueden ejecutar bloques de Python dentro de un documento Quarto (con el paquete <code>reticulate</code>); también se puede trabajar en VS Code o en Jupyter.</p>
-<div id="13c54808" class="cell" data-execution_count="1">
+<div id="261ce48e" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -283,7 +283,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="los-datos">Los datos</h2>
 <p>Los conjuntos de datos están en la carpeta <a href="https://github.com/RicUIB/FPE/tree/main/datos"><code>datos/</code></a> del repositorio y se pueden leer desde la web:</p>
-<div id="035af085" class="cell" data-execution_count="2">
+<div id="c2454ffb" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>base <span class="op">=</span> <span class="st">"https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ping <span class="op">=</span> pd.read_csv(base <span class="op">+</span> <span class="st">"pinguinos_palmer.csv"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>

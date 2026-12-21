@@ -268,7 +268,7 @@ window.Quarto = {
 
 
 <p>Lo mismo que el <a href="https://ricuib.github.io/FPE/manual-r/03_variables_aleatorias.html">capítulo 3 del manual de R</a>.</p>
-<div id="16c85a09" class="cell" data-execution_count="1">
+<div id="7abfe719" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
@@ -328,7 +328,7 @@ Parámetros distintos de R
 <p>La exponencial de SciPy se da con <code>scale</code> <span class="math inline">\(=1/\lambda\)</span> (la media), no con la tasa. <code>stats.geom</code> cuenta los <strong>intentos</strong> hasta el primer éxito (empieza en <span class="math inline">\(1\)</span>), mientras que <code>dgeom</code> de R cuenta los <strong>fracasos</strong> (empieza en <span class="math inline">\(0\)</span>). Al traducir código entre lenguajes, o al revisar el de un asistente, hay que comprobarlo.</p>
 </div>
 </div>
-<div id="aa59b63a" class="cell" data-execution_count="2">
+<div id="fc85e8fb" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.expon.pdf(<span class="dv">1</span>), stats.expon.cdf(<span class="dv">1</span>), stats.expon.ppf(<span class="fl">0.5</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.geom.pmf(<span class="dv">1</span>, <span class="fl">0.5</span>), <span class="st">"frente a dgeom(1, 0.5) de R = 0.25"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> stats.binom(<span class="dv">10</span>, <span class="fl">0.3</span>)            <span class="co"># distribución «congelada»</span></span>
@@ -342,7 +342,7 @@ Parámetros distintos de R
 </section>
 <section id="dibujar" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="dibujar"><span class="header-section-number">3.2</span> Dibujar</h2>
-<div id="7a4fe51e" class="cell" data-execution_count="3">
+<div id="2847914e" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.arange(<span class="dv">11</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>fig, (a1, a2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">3</span>))</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>a1.vlines(x, <span class="dv">0</span>, X.pmf(x))<span class="op">;</span> a1.set_ylabel(<span class="st">"P(X = x)"</span>)</span>
@@ -360,7 +360,7 @@ Parámetros distintos de R
 </section>
 <section id="simulación-frente-a-teoría" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="simulación-frente-a-teoría"><span class="header-section-number">3.3</span> Simulación frente a teoría</h2>
-<div id="6a675127" class="cell" data-execution_count="4">
+<div id="0748f354" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.exponential(scale<span class="op">=</span><span class="dv">1</span> <span class="op">/</span> <span class="dv">2</span>, size<span class="op">=</span><span class="dv">10_000</span>)   <span class="co"># tasa 2</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.mean(), x.var(ddof<span class="op">=</span><span class="dv">1</span>), <span class="st">"teoría:"</span>, <span class="fl">0.5</span>, <span class="fl">0.25</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> rng.random(<span class="dv">10_000</span>)</span>
@@ -377,7 +377,7 @@ Parámetros distintos de R
 </section>
 <section id="esperanza-por-integración-numérica" class="level2" data-number="3.4">
 <h2 data-number="3.4" class="anchored" data-anchor-id="esperanza-por-integración-numérica"><span class="header-section-number">3.4</span> Esperanza por integración numérica</h2>
-<div id="231c5c6d" class="cell" data-execution_count="5">
+<div id="298e1cee" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.integrate <span class="im">import</span> quad</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(quad(<span class="kw">lambda</span> t: t <span class="op">*</span> stats.expon.pdf(t, scale<span class="op">=</span><span class="fl">0.5</span>), <span class="dv">0</span>, np.inf)[<span class="dv">0</span>])</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.expon(scale<span class="op">=</span><span class="fl">0.5</span>).expect(<span class="kw">lambda</span> t: t))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
