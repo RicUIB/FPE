@@ -55,7 +55,7 @@ Si $\Omega$ es finito o numerable y $\mathcal{F}=2^\Omega$, cualquier función $
 ## Interpretación de la condición de medibilidad
 <!-- Fuente: nuevo / Tema_2_VA_2026.qmd -->
 
-En el capítulo 2 interpretamos una $\sigma$-álgebra como el **catálogo de preguntas que podemos responder**. La medibilidad dice que toda pregunta sobre el valor de $X$ («¿está $X$ en $B$?») es una pregunta del catálogo. Si solo observamos la información de $\mathcal{F}$, podemos saber cuánto vale $X$.
+En el capítulo 2 interpretamos una $\sigma$-álgebra como la **familia de sucesos** del experimento: las preguntas que podemos responder. La medibilidad dice que toda pregunta sobre el valor de $X$ («¿está $X$ en $B$?») corresponde a un suceso de esa familia. Si solo observamos la información de $\mathcal{F}$, podemos saber cuánto vale $X$.
 
 **Ejemplo.** Lanzamos un dado y solo observamos si sale par o impar: $\mathcal{F}=\{\emptyset,\{2,4,6\},\{1,3,5\},\Omega\}$. La función $Y=$ «$1$ si par, $0$ si impar» es medible respecto de $\mathcal{F}$, pero $X=$ «resultado del dado» no: $\{X=2\}=\{2\}\notin\mathcal{F}$. Con esa información no podemos saber el resultado.
 
@@ -138,7 +138,7 @@ $X$ es **discreta** si existe un conjunto finito o numerable $D\subseteq\mathbb{
 
 Por la @prp-probabilidad-discreta del capítulo 2, la distribución de una variable discreta queda determinada por su función de probabilidad: $P(X\in B)=\sum_{x\in B\cap D_X}p_X(x)$. Una función $p:D\to[0,1]$ es la función de probabilidad de alguna variable si y solo si $\sum_{x\in D}p(x)=1$. La función de distribución es escalonada: $F_X(x)=\sum_{y\le x}p_X(y)$, con saltos de altura $p_X(y)$ en cada punto del soporte.
 
-**Ejemplo (erratas).** Sea $X$ el número de erratas de una página elegida al azar, con $p_X(0)=0{,}42$, $p_X(1)=0{,}40$, $p_X(2)=0{,}18$ [@alberich_mat3, tema 2].
+**Ejemplo (erratas).** Sea $X$ el número de erratas de una página elegida al azar, con $p_X(0)=0.42$, $p_X(1)=0.40$, $p_X(2)=0.18$ [@alberich_mat3, tema 2].
 
 ```{r cap3-erratas, fig.width=8, fig.height=3.2, fig.cap="Función de probabilidad (izquierda) y función de distribución (derecha) del número de erratas por página."}
 x <- 0:2; p <- c(0.42, 0.40, 0.18)
@@ -210,7 +210,7 @@ En ambos casos se exige que la serie o la integral converjan **absolutamente**, 
 
 Las dos fórmulas son casos particulares de una única definición, la integral de Lebesgue de $X$ respecto de $P$, $\mathrm{E}(X)=\int_\Omega X\,dP$, que se construye con las franjas horizontales del capítulo 2 [@garcianogales2008, cap. 4].
 
-**Ejemplos.** En las erratas, $\mathrm{E}(X)=0\cdot0{,}42+1\cdot0{,}40+2\cdot0{,}18=0{,}76$. En la uniforme en $[0,2]$, $\mathrm{E}(X)=\int_0^2x/2\,dx=1$. En la paleta, $\mathrm{E}(X)=\sum_{x\ge0}x(1/2)^{x+1}=1$. Y si $X$ es la distancia de un primo $p\le10^7$ elegido al azar al siguiente primo, $\mathrm{E}(X)$ es la media de las distancias del capítulo 1, unos $15{,}05$.
+**Ejemplos.** En las erratas, $\mathrm{E}(X)=0\cdot0.42+1\cdot0.40+2\cdot0.18=0.76$. En la uniforme en $[0,2]$, $\mathrm{E}(X)=\int_0^2x/2\,dx=1$. En la paleta, $\mathrm{E}(X)=\sum_{x\ge0}x(1/2)^{x+1}=1$. Y si $X$ es la distancia de un primo $p\le10^7$ elegido al azar al siguiente primo, $\mathrm{E}(X)$ es la media de las distancias del capítulo 1, unos $15.05$.
 
 **Una variable sin esperanza.** Si $p_X(n)=\frac{6}{\pi^2n^2}$, $n\ge1$ (la constante del capítulo 2), entonces $\sum_nn\,p_X(n)=\frac{6}{\pi^2}\sum_n\frac1n=\infty$. La variable está bien definida, pero su media no existe: en una simulación, la media de los valores observados no se estabiliza.
 
@@ -248,7 +248,7 @@ siempre que la serie o la integral converjan absolutamente.
 (4) Agrupando por valores de $g$: $\mathrm{E}[g(X)]=\sum_yy\,P(g(X)=y)=\sum_yy\sum_{x:g(x)=y}p_X(x)=\sum_xg(x)p_X(x)$; la reordenación es lícita por la convergencia absoluta. (3) $\mathbf{1}_A$ vale $1$ con probabilidad $P(A)$ y $0$ en otro caso. (1) Con (4) aplicado al vector $(X,Y)$, que veremos en el capítulo 5: $\mathrm{E}(aX+bY)=\sum_{x,y}(ax+by)P(X=x,Y=y)=a\sum_xxP(X=x)+b\sum_yyP(Y=y)$. (2) Si $X\le Y$, $Y-X\ge0$ tiene esperanza no negativa y se aplica (1). El caso general se demuestra con la integral de Lebesgue [@garcianogales2008, cap. 4].
 :::
 
-**Ejemplo (pago por erratas).** Si el editor paga $2$ euros por cada página con una errata y $3$ euros por cada página con dos, el pago medio es $\mathrm{E}[g(X)]=0\cdot0{,}42+2\cdot0{,}40+3\cdot0{,}18=1{,}34$ euros [@alberich_mat3, tema 2].
+**Ejemplo (pago por erratas).** Si el editor paga $2$ euros por cada página con una errata y $3$ euros por cada página con dos, el pago medio es $\mathrm{E}[g(X)]=0\cdot0.42+2\cdot0.40+3\cdot0.18=1.34$ euros [@alberich_mat3, tema 2].
 
 **Ejemplo (contar con indicadoras).** En el problema de los sombreros del capítulo 2, sea $X$ el número de personas que recuperan su sombrero. Entonces $X=\sum_{i=1}^n\mathbf{1}_{A_i}$ y, por linealidad, $\mathrm{E}(X)=\sum_iP(A_i)=n\cdot\frac1n=1$, sea cual sea $n$. No hace falta conocer la distribución de $X$, que es complicada. Esta técnica, escribir una variable como suma de indicadoras, es una de las más útiles del curso.
 
@@ -275,7 +275,7 @@ Si $\mathrm{E}(X^2)<\infty$, la **varianza** de $X$ es $\mathrm{Var}(X)=\mathrm{
 
 La propiedad 4 es la versión teórica de la @prp-media-mediana-optimas del capítulo 1: la esperanza es la constante que mejor aproxima a $X$ en media cuadrática, y la varianza es el error que se comete. Todas las fórmulas del capítulo 1 para datos son las de este capítulo aplicadas a la distribución empírica.
 
-**Ejemplos.** En las erratas, $\mathrm{E}(X^2)=0{,}40+4\cdot0{,}18=1{,}12$ y $\mathrm{Var}(X)=1{,}12-0{,}76^2=0{,}5424$. En la uniforme en $[0,2]$, $\mathrm{E}(X^2)=\int_0^2x^2/2\,dx=4/3$ y $\mathrm{Var}(X)=4/3-1=1/3$. Si los litros de vino vendidos al año, $X$, tienen $\mathrm{E}(X)=10\,000$ y $\mathrm{Var}(X)=100$, el beneficio $T=10X-50\,000$ tiene $\mathrm{E}(T)=50\,000$ euros y $\mathrm{Var}(T)=10^2\cdot100=10\,000$ euros$^2$ [@alberich_mat3, tema 2].
+**Ejemplos.** En las erratas, $\mathrm{E}(X^2)=0.40+4\cdot0.18=1.12$ y $\mathrm{Var}(X)=1.12-0.76^2=0.5424$. En la uniforme en $[0,2]$, $\mathrm{E}(X^2)=\int_0^2x^2/2\,dx=4/3$ y $\mathrm{Var}(X)=4/3-1=1/3$. Si los litros de vino vendidos al año, $X$, tienen $\mathrm{E}(X)=10\,000$ y $\mathrm{Var}(X)=100$, el beneficio $T=10X-50\,000$ tiene $\mathrm{E}(T)=50\,000$ euros y $\mathrm{Var}(T)=10^2\cdot100=10\,000$ euros$^2$ [@alberich_mat3, tema 2].
 
 **Desigualdades de Markov y Chebyshev.** La varianza controla la probabilidad de alejarse de la media, sea cual sea la distribución.
 
@@ -391,9 +391,9 @@ R tiene, para cada distribución con nombre, cuatro funciones con un prefijo com
 
 | Prefijo | Calcula | Ejemplo con la uniforme en $[0,2]$ |
 |---|---|---|
-| `d` | función de probabilidad o densidad | `dunif(0.5, 0, 2)` $=0{,}5$ |
-| `p` | función de distribución $F$ | `punif(0.5, 0, 2)` $=0{,}25$ |
-| `q` | función cuantil $Q$ | `qunif(0.25, 0, 2)` $=0{,}5$ |
+| `d` | función de probabilidad o densidad | `dunif(0.5, 0, 2)` $=0.5$ |
+| `p` | función de distribución $F$ | `punif(0.5, 0, 2)` $=0.25$ |
+| `q` | función cuantil $Q$ | `qunif(0.25, 0, 2)` $=0.5$ |
 | `r` | simulación | `runif(10, 0, 2)` |
 
 En Python, el módulo `scipy.stats` tiene los mismos objetos con métodos `pmf` o `pdf`, `cdf`, `ppf` (cuantil) y `rvs` (simulación). Las distribuciones con nombre (binomial, Poisson, normal, exponencial...) son el tema del capítulo 4. Para una distribución discreta definida por nosotros, basta con un vector de valores y otro de probabilidades:
@@ -429,7 +429,7 @@ print(round(EX, 4), round(VX, 4), round(muestra.mean(), 4), round(muestra.var(),
 7. (★) Demuestra que si $X\ge0$ es continua, $\mathrm{E}(X)=\int_0^\infty P(X>x)\,dx$. (Indicación: escribe $x=\int_0^x dt$ e intercambia las integrales.)
 8. Si $X$ es uniforme en $(0,1)$, calcula la densidad de $-\log X$, de $X^2$ y de $1/X$. ¿Tiene esperanza $1/X$?
 9. Simula $10\,000$ valores de la variable con $P(X=n)=6/(\pi^2n^2)$ con el método de la transformada inversa y estima $P(X\ge10)$. Compáralo con el valor exacto.
-10. **Revisa a la IA.** Un asistente afirma: «Como la densidad de $X$ en el punto $0{,}1$ vale $5$, la probabilidad de que $X=0{,}1$ es $5$, lo cual es imposible, así que la densidad está mal». Explica los dos errores.
+10. **Revisa a la IA.** Un asistente afirma: «Como la densidad de $X$ en el punto $0.1$ vale $5$, la probabilidad de que $X=0.1$ es $5$, lo cual es imposible, así que la densidad está mal». Explica los dos errores.
 11. **Revisa a la IA.** Un asistente calcula la densidad de $Y=X^2$, con $X$ uniforme en $[-1,1]$, aplicando la fórmula del cambio de variable con $h^{-1}(y)=\sqrt y$, y obtiene $f_Y(y)=\frac{1}{4\sqrt y}$. Comprueba con una simulación que es incorrecto y explica qué hipótesis del teorema falla.
 
 ## Bibliografía del capítulo

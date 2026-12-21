@@ -1,6 +1,6 @@
 # Experimentos aleatorios y probabilidad elemental
 
-¿Qué significa que algo tenga probabilidad $1/2$ o $0{,}05$? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.
+¿Qué significa que algo tenga probabilidad $1/2$ o $0.05$? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.
 
 Como en los cursos básicos de probabilidad [@alberich_mat3], el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es **entender las ideas**. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en *Probabilidad*.
 
@@ -85,33 +85,46 @@ $$
 
 ::: {.callout-tip}
 ## Idea clave: ¿para qué sirve una $\sigma$-álgebra?
-Una $\sigma$-álgebra es el **catálogo de sucesos** del experimento: la lista de preguntas del tipo «¿ha ocurrido esto?» a las que podremos responder con una probabilidad. Si $\Omega$ es finito o numerable, el catálogo puede ser todo $2^\Omega$ (todos los subconjuntos). Si $\Omega$ es continuo, como $[0,1]$, hay subconjuntos tan raros que no se les puede asignar una probabilidad coherente, y el catálogo tiene que ser más pequeño.
+Una $\sigma$-álgebra es la **familia de sucesos** del experimento: la lista de preguntas del tipo «¿ha ocurrido esto?» a las que podremos responder con una probabilidad. Si $\Omega$ es finito o numerable, la familia puede ser todo $2^\Omega$ (todos los subconjuntos). Si $\Omega$ es continuo, como $[0,1]$, hay subconjuntos tan raros que no se les puede asignar una probabilidad coherente, y la familia tiene que ser más pequeña.
 :::
 
 **Ejemplos pequeños.** Sea $\Omega=\{1,2,3,4\}$.
 
 - **Trivial:** $\mathcal{F}_0=\{\emptyset,\Omega\}$. No observamos nada; solo sabemos que el experimento se ha hecho.
-- **Generada por un suceso:** si solo observamos si ocurre $A=\{1,2\}$, el catálogo es
+- **Generada por un suceso:** si solo observamos si ocurre $A=\{1,2\}$, la familia de sucesos es
 $$
 \sigma(A)=\{\emptyset,\ \{1,2\},\ \{3,4\},\ \Omega\}.
 $$
-- **Generada por una partición:** si distinguimos tres bloques $\{1\}$, $\{2,3\}$ y $\{4\}$, el catálogo son todas las uniones de algunos bloques: $2^3=8$ sucesos.
-- **Conjunto de partes:** $2^\Omega$, con $2^4=16$ sucesos, el catálogo completo.
+- **Generada por una partición:** si distinguimos tres bloques $\{1\}$, $\{2,3\}$ y $\{4\}$, la familia de sucesos está formada por todas las uniones de algunos bloques: $2^3=8$ sucesos.
+- **Conjunto de partes:** $2^\Omega$, con $2^4=16$ sucesos, la familia completa.
 
-```{r cap2-sigma-finita, fig.width=8, fig.height=2.4}
-# Catálogos de sucesos en Ω = {1,2,3,4}: cada fila es un suceso; un cuadro oscuro indica que el resultado pertenece al suceso
-dibujar_catalogo <- function(sucesos, titulo) {
-  m <- sapply(sucesos, function(S) as.integer(1:4 %in% S))
-  image(1:4, seq_along(sucesos), m, col = c("grey92", "steelblue"), axes = FALSE,
-        xlab = "", ylab = "", main = titulo)
-  axis(1, at = 1:4, labels = 1:4, tick = FALSE)
-  box()
+Una forma sencilla de verlo es pensar en **qué resultados sabe distinguir** quien observa el experimento. Los resultados que no distingue forman un mismo bloque, y los sucesos de la familia son exactamente las uniones de bloques. La @fig-familias-bloques muestra los bloques de cada ejemplo.
+
+```{r}
+#| label: fig-familias-bloques
+#| fig-cap: "Lo que distingue el observador en cada ejemplo. El rectángulo es Ω = {1, 2, 3, 4} y cada óvalo de color es un bloque de resultados que no se pueden distinguir entre sí. Los sucesos de la familia son las uniones de bloques: con k bloques hay 2^k sucesos."
+#| fig-width: 9
+#| fig-height: 4
+ovalo <- function(x1, x2, col) {                # óvalo que rodea los puntos x1..x2
+  t <- seq(0, 2 * pi, length.out = 200)
+  polygon((x1 + x2) / 2 + ((x2 - x1) / 2 + 0.38) * cos(t), 0.42 * sin(t),
+          col = adjustcolor(col, 0.35), border = col, lwd = 2)
 }
-op <- par(mfrow = c(1, 3), mar = c(2, 1, 3, 1))
-dibujar_catalogo(list(integer(0), 1:4), "Trivial (2 sucesos)")
-dibujar_catalogo(list(integer(0), c(1, 2), c(3, 4), 1:4), "Generada por {1,2} (4)")
-dibujar_catalogo(as.list(0:15) |> lapply(function(k) which(as.logical(intToBits(k)[1:4]))),
-                 "Conjunto de partes (16)")
+dibujar_bloques <- function(bloques, titulo) {
+  plot(NULL, xlim = c(0.3, 4.7), ylim = c(-0.8, 0.8), asp = 1, axes = FALSE,
+       xlab = "", ylab = "", main = titulo)
+  rect(0.35, -0.65, 4.65, 0.65, lwd = 1.5)      # Ω
+  text(0.45, 0.55, "Ω", adj = c(0, 1), font = 3)
+  cols <- c("steelblue", "darkorange", "forestgreen", "firebrick")
+  for (b in seq_along(bloques)) ovalo(min(bloques[[b]]), max(bloques[[b]]), cols[b])
+  points(1:4, rep(0.08, 4), pch = 19)
+  text(1:4, rep(-0.17, 4), 1:4, cex = 1.2)
+}
+op <- par(mfrow = c(2, 2), mar = c(0.3, 0.3, 2.6, 0.3))
+dibujar_bloques(list(1:4), "Trivial: 1 bloque, 2 sucesos")
+dibujar_bloques(list(1:2, 3:4), "Generada por {1,2}: 2 bloques, 4 sucesos")
+dibujar_bloques(list(1, 2:3, 4), "Partición {1}, {2,3}, {4}: 3 bloques, 8 sucesos")
+dibujar_bloques(list(1, 2, 3, 4), "Conjunto de partes: 4 bloques, 16 sucesos")
 par(op)
 ```
 
@@ -119,7 +132,7 @@ Si $\Omega$ es finito, álgebra y $\sigma$-álgebra son lo mismo: solo hay un n�
 
 ::: {#def-sigma-generada}
 ## $\sigma$-álgebra generada
-Dada una familia $\mathcal{C}$ de subconjuntos de $\Omega$, la **$\sigma$-álgebra generada por $\mathcal{C}$**, $\sigma(\mathcal{C})$, es el catálogo más pequeño que contiene a $\mathcal{C}$ y es una $\sigma$-álgebra: lo que se obtiene partiendo de $\mathcal{C}$ y añadiendo complementarios y uniones numerables tantas veces como haga falta.
+Dada una familia $\mathcal{C}$ de subconjuntos de $\Omega$, la **$\sigma$-álgebra generada por $\mathcal{C}$**, $\sigma(\mathcal{C})$, es la familia más pequeña que contiene a $\mathcal{C}$ y es una $\sigma$-álgebra: lo que se obtiene partiendo de $\mathcal{C}$ y añadiendo complementarios y uniones numerables tantas veces como haga falta.
 :::
 
 ::: {#prp-propiedades-sigma}
@@ -161,11 +174,11 @@ En $\Omega=\{1,2,3\}$, $\mathcal{F}_1=\{\emptyset,\{1\},\{2,3\},\Omega\}$ y $\ma
 $$
 \mathcal{F}_{\mathrm{nc}}=\{A\subseteq\mathbb{R} : A \text{ es numerable o } A^c \text{ es numerable}\}
 $$
-es una $\sigma$-álgebra (la de los conjuntos **numerables o conumerables**): contiene a $\mathbb{R}$, es cerrada por complementarios por definición, y si todos los $A_n$ son numerables su unión es numerable, mientras que si algún $A_m^c$ es numerable, $\bigl(\bigcup_n A_n\bigr)^c\subseteq A_m^c$ también lo es. Es la $\sigma$-álgebra generada por los puntos, $\sigma(\{\{x\}:x\in\mathbb{R}\})$. Es un catálogo demasiado pobre para la probabilidad en $\mathbb{R}$: el intervalo $[0,1]$ no es numerable ni tiene complementario numerable, así que no pertenece a ella. Necesitamos un catálogo que contenga los intervalos.
+es una $\sigma$-álgebra (la de los conjuntos **numerables o conumerables**; un conjunto $A\subseteq\mathbb{R}$ es *conumerable* si su complementario $A^c$ es numerable, como $\mathbb{R}\setminus\{0\}$): contiene a $\mathbb{R}$, es cerrada por complementarios por definición, y si todos los $A_n$ son numerables su unión es numerable, mientras que si algún $A_m^c$ es numerable, $\bigl(\bigcup_n A_n\bigr)^c\subseteq A_m^c$ también lo es. Es la $\sigma$-álgebra generada por los puntos, $\sigma(\{\{x\}:x\in\mathbb{R}\})$. Es una familia demasiado pobre para la probabilidad en $\mathbb{R}$: el intervalo $[0,1]$ no es numerable ni tiene complementario numerable, así que no pertenece a ella. Necesitamos una familia que contenga los intervalos.
 
 ### La $\sigma$-álgebra de Borel
 
-**Motivación.** Elegimos un punto al azar en $[0,1]$. Las preguntas naturales son del tipo «¿cae entre $a$ y $b$?», es decir, sucesos que son intervalos. Queremos un catálogo que contenga todos los intervalos y que sea una $\sigma$-álgebra.
+**Motivación.** Elegimos un punto al azar en $[0,1]$. Las preguntas naturales son del tipo «¿cae entre $a$ y $b$?», es decir, sucesos que son intervalos. Queremos una familia de conjuntos que contenga todos los intervalos y que sea una $\sigma$-álgebra.
 
 ::: {#def-borel}
 ## $\sigma$-álgebra de Borel en $\mathbb{R}$
@@ -227,7 +240,7 @@ par(op)
 
 ### Medida de Lebesgue y conjuntos Lebesgue-medibles
 
-**Motivación.** Si elegimos un punto al azar en $[0,1]$, la probabilidad de caer en un intervalo debería ser su **longitud**: caer en $(0{,}2;\,0{,}7)$ tiene probabilidad $0{,}5$. La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.
+**Motivación.** Si elegimos un punto al azar en $[0,1]$, la probabilidad de caer en un intervalo debería ser su **longitud**: caer en $(0.2,\,0.7)$ tiene probabilidad $0.5$. La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.
 
 ::: {#def-lebesgue}
 ## Medida de Lebesgue (idea)
@@ -245,7 +258,7 @@ Ideas básicas:
 
 **Conjuntos no medibles.** ¿Se puede asignar una longitud a *todos* los subconjuntos de $\mathbb{R}$ respetando estas ideas? No. Existen subconjuntos tan extraños que no tienen una longitud coherente; el ejemplo clásico es el **conjunto de Vitali**, que solo mencionamos.
 
-**Por qué no tomamos $2^\Omega$ en $[0,1]$.** Si $\Omega=[0,1]$, no podemos considerar sucesos todos los subconjuntos, porque a algunos no se les puede asignar una probabilidad que se comporte como la longitud. Por eso nos quedamos con los borelianos, $\mathcal{F}=\mathcal{B}([0,1])$: un catálogo suficientemente grande para todo lo que necesitamos y en el que la longitud funciona bien.
+**Por qué no tomamos $2^\Omega$ en $[0,1]$.** Si $\Omega=[0,1]$, no podemos considerar sucesos todos los subconjuntos, porque a algunos no se les puede asignar una probabilidad que se comporte como la longitud. Por eso nos quedamos con los borelianos, $\mathcal{F}=\mathcal{B}([0,1])$: una familia suficientemente grande para todo lo que necesitamos y en el que la longitud funciona bien.
 
 ::: {#def-medida}
 ## Medida
@@ -303,7 +316,7 @@ $$
 que vale $0$ si $c=0$ e $\infty$ si $c>0$. Contradicción.
 :::
 
-**Conclusión del bloque.** Si $\Omega=[0,1]$ y queremos que la probabilidad de cada intervalo sea su longitud, el catálogo de sucesos **no puede** ser $2^\Omega$: el conjunto de Vitali no tendría probabilidad. Tomamos $\mathcal{F}=\mathcal{B}([0,1])$ y $P=\lambda$, y el @thm-lebesgue garantiza que esa probabilidad existe y es única.
+**Conclusión del bloque.** Si $\Omega=[0,1]$ y queremos que la probabilidad de cada intervalo sea su longitud, la familia de sucesos **no puede** ser $2^\Omega$: el conjunto de Vitali no tendría probabilidad. Tomamos $\mathcal{F}=\mathcal{B}([0,1])$ y $P=\lambda$, y el @thm-lebesgue garantiza que esa probabilidad existe y es única.
 
 
 ### Relación con la teoría de la medida
@@ -373,11 +386,11 @@ for (N in c(100, 1000, 10000, 100000)) {
 b - a   # longitud exacta
 ```
 
-La proporción simulada se acerca a la longitud $0{,}5$ al aumentar $N$: es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.
+La proporción simulada se acerca a la longitud $0.5$ al aumentar $N$: es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.
 
 ### Ejercicios del bloque introductorio
 
-1. En el dado, describid con palabras el catálogo de sucesos si solo observamos si el resultado es mayor que 4 o no. ¿Cuántos sucesos tiene?
+1. En el dado, describid con palabras la familia de sucesos si solo observamos si el resultado es mayor que 4 o no. ¿Cuántos sucesos tiene?
 2. Sea $\Omega=\{a,b,c\}$. ¿Es $\mathcal{A}=\{\emptyset,\{a\},\{b,c\},\Omega\}$ un álgebra? ¿Y $\{\emptyset,\{a\},\{b\},\Omega\}$? Explicadlo con las operaciones.
 3. Explicad con vuestras palabras la diferencia entre un álgebra y una $\sigma$-álgebra, y por qué en un $\Omega$ finito no hay diferencia.
 4. Comprobad con el dado y $A=\{2,4,6\}$, $B=\{4,5,6\}$ la segunda ley de De Morgan.
@@ -414,7 +427,7 @@ Los 3-gramas que contienen una $l$ forman el suceso $\{Bal, ale, lea\}$.
 
 ## Sucesos y operaciones con sucesos
 
-**Suceso**: un subconjunto del espacio muestral que pertenece al catálogo $\mathcal{F}$. Si $\Omega$ es finito o numerable, el catálogo es $2^\Omega$, todos los subconjuntos, como se suele hacer en los cursos básicos de probabilidad.
+**Suceso**: un subconjunto del espacio muestral que pertenece a la familia de sucesos $\mathcal{F}$. Si $\Omega$ es finito o numerable, la familia es $2^\Omega$, todos los subconjuntos, como se suele hacer en los cursos básicos de probabilidad.
 
 - **Suceso seguro o cierto**: $\Omega$. **Suceso imposible o vacío**: $\emptyset$.
 - **Conjunto de partes** $2^\Omega$: todos los subconjuntos de $\Omega$. Si $|\Omega|=n$, tiene $2^n$ elementos.
@@ -432,14 +445,14 @@ Por ejemplo, $\mathbf{1}_{(A\cup B)^c}=1-\mathbf{1}_{A\cup B}=(1-\mathbf{1}_A)(1
 
 Resumen del bloque introductorio:
 
-| Espacio $\Omega$ | Catálogo de sucesos habitual | Comentario |
+| Espacio $\Omega$ | Familia de sucesos habitual | Comentario |
 |---|---|---|
 | Finito o numerable | $2^\Omega$ | Todos los subconjuntos son sucesos |
 | Cualquiera | $\{\emptyset,\Omega\}$ | $\sigma$-álgebra trivial: no observamos nada |
 | $\mathbb{R}$ | $\mathcal{B}(\mathbb{R})$ | Generada por los intervalos |
 | $\mathbb{R}^n$ | $\mathcal{B}(\mathbb{R}^n)$ | Generada por los rectángulos |
 
-Como la longitud solo se asigna a los conjuntos medibles, la probabilidad solo se asigna a los sucesos del catálogo $\mathcal{F}$.
+Como la longitud solo se asigna a los conjuntos medibles, la probabilidad solo se asigna a los sucesos de la familia $\mathcal{F}$.
 
 ## Axiomas de probabilidad
 
@@ -473,9 +486,9 @@ En los cursos básicos de probabilidad, con $\Omega$ finito, se suele pedir solo
 
 Si $a\in\Omega$, escribiremos $P(a)$ en lugar de $P(\{a\})$.
 
-*Ejemplo (grupos sanguíneos).* Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): $A: 46\%$; $B: 7{,}5\%$; $AB: 3{,}5\%$; $O: 43\%$. La probabilidad de que un donante no sea del grupo $O$ es
+*Ejemplo (grupos sanguíneos).* Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): $A: 46\%$; $B: 7.5\%$; $AB: 3.5\%$; $O: 43\%$. La probabilidad de que un donante no sea del grupo $O$ es
 $$
-P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0{,}57 .
+P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0.57 .
 $$
 
 ### De lo general a lo particular: los modelos básicos
@@ -533,7 +546,7 @@ Para sucesos $A,B\in\mathcal{F}$:
 (1) se obtiene de (3) con $A=\Omega$; (5) de (4); (6) de (5) con $A\subseteq\Omega$. (2) y (8) siguen el mismo tipo de razonamiento que en los cursos básicos de probabilidad [@alberich_mat3, tema 1].
 :::
 
-*Ejemplo (dos controles).* El $0{,}1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1{,}05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0{,}0105=0{,}9895$ y $P(A\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005$.
+*Ejemplo (dos controles).* El $0.1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1.05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0.0105=0.9895$ y $P(A\cap B)=0.001+0.01-0.0105=0.0005$.
 
 ## Teoremas básicos de la probabilidad
 
@@ -587,7 +600,7 @@ Por inducción sobre $n$. Para $n=2$ es la propiedad 7 de @prp-consecuencias. Si
 
 **Ejemplo: el problema de los sombreros (desarreglos).** $n$ personas dejan su sombrero y se les devuelve al azar. Sea $A_i$ el suceso «la persona $i$ recupera su sombrero». Para $k$ personas fijadas, $P(A_{i_1}\cap\cdots\cap A_{i_k})=(n-k)!/n!$, y hay $\binom nk$ formas de elegirlas, así que
 $$
-P(\text{alguien recupera su sombrero})=\sum_{k=1}^n(-1)^{k+1}\binom nk\frac{(n-k)!}{n!}=\sum_{k=1}^n\frac{(-1)^{k+1}}{k!}\xrightarrow[n\to\infty]{}1-e^{-1}\approx0{,}632 .
+P(\text{alguien recupera su sombrero})=\sum_{k=1}^n(-1)^{k+1}\binom nk\frac{(n-k)!}{n!}=\sum_{k=1}^n\frac{(-1)^{k+1}}{k!}\xrightarrow[n\to\infty]{}1-e^{-1}\approx0.632 .
 $$
 
 ```{r cap2-sombreros}
@@ -635,7 +648,7 @@ Si hay $N=|\Omega|$ resultados equiprobables, cada uno tiene probabilidad $1/N$,
 
 ::: {.callout-warning}
 ## Cuidado
-Los resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma ($A: 18{,}7\%$; $E: 26{,}1\%$; $I: 25{,}7\%$; $O: 24{,}4\%$; $U: 5{,}1\%$), se suman sus probabilidades: $P(\{E,O\})=0{,}261+0{,}244=0{,}505$.
+Los resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma ($A: 18.7\%$; $E: 26.1\%$; $I: 25.7\%$; $O: 24.4\%$; $U: 5.1\%$), se suman sus probabilidades: $P(\{E,O\})=0.261+0.244=0.505$.
 :::
 
 **Versión continua.** Si elegimos un punto al azar en una región $\Omega\subset\mathbb{R}^n$, la probabilidad es «tamaño favorable partido por tamaño total»: $P(A)=\lambda(A)/\lambda(\Omega)$, con longitudes, áreas o volúmenes.
@@ -749,7 +762,7 @@ $P(B\mid A)\ge0$ y $P(\Omega\mid A)=P(A)/P(A)=1$. Si los $B_n$ son disjuntos, ta
 
 En consecuencia, **todas** las propiedades de las probabilidades (complementario, unión, Boole, continuidad...) valen también para $P(\cdot\mid A)$.
 
-*Ejemplo (regla de la cadena).* Se extraen tres cartas sin reemplazamiento de una baraja española de $40$. La probabilidad de que las tres sean oros es $\frac{10}{40}\cdot\frac{9}{39}\cdot\frac{8}{38}\approx0{,}0121$, que coincide con $\binom{10}{3}/\binom{40}{3}$ por la regla de Laplace.
+*Ejemplo (regla de la cadena).* Se extraen tres cartas sin reemplazamiento de una baraja española de $40$. La probabilidad de que las tres sean oros es $\frac{10}{40}\cdot\frac{9}{39}\cdot\frac{8}{38}\approx0.0121$, que coincide con $\binom{10}{3}/\binom{40}{3}$ por la regla de Laplace.
 
 ## Independencia de sucesos
 
@@ -785,7 +798,7 @@ Elegimos un entero al azar en $\{1,\ldots,N\}$ con la regla de Laplace. Para un 
 
 Elijamos ahora **dos** enteros $a$ y $b$ al azar e independientemente. Para cada primo $p$, la probabilidad de que $p$ divida a ambos es $1/p^2$, y que no divida a ambos tiene probabilidad $1-1/p^2$. Si estos sucesos fueran independientes para todos los primos (lo son de forma aproximada, y el razonamiento se puede hacer riguroso tomando $N\to\infty$), la probabilidad de que $a$ y $b$ no tengan ningún factor primo común sería
 $$
-\prod_{p\text{ primo}}\Bigl(1-\frac{1}{p^2}\Bigr)=\frac{1}{\zeta(2)}=\frac{6}{\pi^2}\approx0{,}6079,
+\prod_{p\text{ primo}}\Bigl(1-\frac{1}{p^2}\Bigr)=\frac{1}{\zeta(2)}=\frac{6}{\pi^2}\approx0.6079,
 $$
 usando el producto de Euler del capítulo 1 con $s=2$ y el valor $\zeta(2)=\sum_n1/n^2=\pi^2/6$.
 
@@ -837,10 +850,10 @@ P(A_j\mid B)=\frac{P(A_j)\,P(B\mid A_j)}{\sum_{i=1}^{n}P(A_i)\,P(B\mid A_i)} .
 $$
 :::
 
-*Ejemplo (alarma de error).* La probabilidad de error es $0{,}005$; la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces
+*Ejemplo (alarma de error).* La probabilidad de error es $0.005$; la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces
 $$
-P(A)=0{,}005\cdot0{,}99+0{,}995\cdot0{,}05=0{,}0547,\qquad
-P(E\mid A)=\frac{0{,}005\cdot0{,}99}{0{,}0547}\approx0{,}0905 .
+P(A)=0.005\cdot0.99+0.995\cdot0.05=0.0547,\qquad
+P(E\mid A)=\frac{0.005\cdot0.99}{0.0547}\approx0.0905 .
 $$
 Aunque la alarma detecta casi todos los errores, solo un 9 % de las alarmas corresponden a errores, porque los mensajes correctos son muchísimos más.
 
@@ -934,16 +947,16 @@ $$
 P(E\mid +)=\frac{P(E)\,P(+\mid E)}{P(E)\,P(+\mid E)+P(E^c)\,(1-P(-\mid E^c))}.
 $$
 
-```{r cap2-vpp, fig.width=6.5, fig.height=3.6, fig.cap="Valor predictivo positivo de una prueba con sensibilidad 0,99 y especificidad 0,95 en función de la prevalencia."}
+```{r cap2-vpp, fig.width=6.5, fig.height=3.6, fig.cap="Valor predictivo positivo de una prueba con sensibilidad 0.99 y especificidad 0.95 en función de la prevalencia."}
 vpp <- function(prev, sens = 0.99, espec = 0.95)
   prev * sens / (prev * sens + (1 - prev) * (1 - espec))
 curve(vpp(x), from = 0.001, to = 0.5, log = "x", lwd = 2, col = "steelblue",
       xlab = "prevalencia (escala logarítmica)", ylab = "P(E | +)")
 ```
 
-Con una prevalencia del $0{,}5\,\%$ (el ejemplo de la alarma), menos del 10 % de los positivos están enfermos; con una prevalencia del 30 %, casi el 90 %. Ignorar la prevalencia es la **falacia de la tasa base**, uno de los errores de razonamiento más frecuentes, también en las respuestas de los asistentes de IA.
+Con una prevalencia del $0.5\,\%$ (el ejemplo de la alarma), menos del 10 % de los positivos están enfermos; con una prevalencia del 30 %, casi el 90 %. Ignorar la prevalencia es la **falacia de la tasa base**, uno de los errores de razonamiento más frecuentes, también en las respuestas de los asistentes de IA.
 
-**Fiabilidad de sistemas.** Un sistema tiene $n$ componentes que fallan de forma independiente, cada uno con probabilidad $q$. Si están **en serie** (el sistema funciona si funcionan todos), $P(\text{funciona})=(1-q)^n$. Si están **en paralelo** (basta uno), $P(\text{funciona})=1-q^n$. Con $q=0{,}1$ y $n=10$: $0{,}349$ en serie y $0{,}9999999999$ en paralelo.
+**Fiabilidad de sistemas.** Un sistema tiene $n$ componentes que fallan de forma independiente, cada uno con probabilidad $q$. Si están **en serie** (el sistema funciona si funcionan todos), $P(\text{funciona})=(1-q)^n$. Si están **en paralelo** (basta uno), $P(\text{funciona})=1-q^n$. Con $q=0.1$ y $n=10$: $0.349$ en serie y $0.9999999999$ en paralelo.
 
 **El problema del cumpleaños.** En un grupo de $k$ personas, con $365$ fechas equiprobables e independientes, la probabilidad de que al menos dos compartan cumpleaños es
 $$
@@ -980,9 +993,9 @@ rowMeans(replicate(20000, monty()))
 1. Se lanzan dos dados. Calcula la probabilidad de que la suma sea $7$, de que salga al menos un $6$, y de que la suma sea $7$ sabiendo que ha salido al menos un $6$. ¿Son independientes «la suma es $7$» y «el primer dado es un $6$»?
 2. En una baraja española de $40$ cartas se extraen $4$ sin reemplazamiento. Probabilidad de obtener exactamente $2$ oros; de obtener los cuatro ases; de que las cuatro sean de palos distintos.
 3. Una urna tiene $3$ bolas blancas y $2$ negras. Se extrae una bola, se devuelve junto con otra del mismo color y se extrae una segunda bola. Probabilidad de que la segunda sea blanca. Si la segunda es blanca, ¿probabilidad de que la primera también lo fuera?
-4. Una prueba de cribado tiene sensibilidad $0{,}95$ y especificidad $0{,}98$, y la prevalencia es del $2\,\%$. Calcula $P(E\mid +)$ y $P(E^c\mid -)$. ¿Cuál debería ser la especificidad para que $P(E\mid +)\ge 0{,}5$?
+4. Una prueba de cribado tiene sensibilidad $0.95$ y especificidad $0.98$, y la prevalencia es del $2\,\%$. Calcula $P(E\mid +)$ y $P(E^c\mid -)$. ¿Cuál debería ser la especificidad para que $P(E\mid +)\ge 0.5$?
 5. ¿Cuántas personas tiene que haber en un grupo para que la probabilidad de que alguna comparta cumpleaños contigo supere $1/2$? Compáralo con el problema del cumpleaños.
-6. Un sistema tiene dos componentes en serie, y cada uno está duplicado en paralelo. Si cada componente falla con probabilidad $0{,}1$ de forma independiente, ¿cuál es la probabilidad de que el sistema funcione?
+6. Un sistema tiene dos componentes en serie, y cada uno está duplicado en paralelo. Si cada componente falla con probabilidad $0.1$ de forma independiente, ¿cuál es la probabilidad de que el sistema funcione?
 
 **Ejercicios de $\sigma$-álgebras y teoría**
 

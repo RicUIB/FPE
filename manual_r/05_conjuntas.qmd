@@ -36,7 +36,7 @@ sim |> summarise(cov = cov(X, Y), r = cor(X, Y))
 Si $Z_1, Z_2$ son normales estándar independientes, $X=Z_1$ e $Y=\rho Z_1+\sqrt{1-\rho^2}\,Z_2$ forman una normal bivariante con correlación $\rho$.
 
 ```{r}
-#| fig-cap: "Normales bivariantes con correlaciones −0,8, 0 y 0,8."
+#| fig-cap: "Normales bivariantes con correlaciones −0,8, 0 y 0.8."
 normbiv <- function(n, rho) {
   z1 <- rnorm(n); z2 <- rnorm(n)
   tibble(x = z1, y = rho * z1 + sqrt(1 - rho^2) * z2, rho = rho)
@@ -65,5 +65,5 @@ cor(x, y)   # casi 0, pero Y es función de X
 ## Ejercicios
 
 1. Calcula la covarianza de $X=$ máximo e $Y=$ mínimo de dos dados con la tabla conjunta y compárala con la simulación.
-2. Simula una normal bivariante con $\rho=0{,}5$ y comprueba que $\operatorname{Var}(X+Y)=2+2\rho$.
-3. **Revisa a la IA.** Un asistente concluye que, como `cor(x, y)` es $0{,}01$ en unos datos, $X$ e $Y$ son independientes. Da un contraejemplo con código.
+2. Simula una normal bivariante con $\rho=0.5$ y comprueba que $\operatorname{Var}(X+Y)=2+2\rho$.
+3. **Revisa a la IA.** Un asistente concluye que, como `cor(x, y)` es $0.01$ en unos datos, $X$ e $Y$ son independientes. Da un contraejemplo con código.

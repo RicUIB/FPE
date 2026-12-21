@@ -25,7 +25,7 @@ Para cada situación: (i) nombrad el modelo y sus parámetros, (ii) calculad la 
 
 1. Un examen tiene 20 preguntas de 4 opciones. Probabilidad de aprobar (10 o más) contestando al azar.
 2. Se prueban al azar llaves de un llavero de 10 (con reposición) hasta abrir una puerta con dos cerraduras. Probabilidad de necesitar más de 30 intentos.
-3. En una página de $2000$ caracteres cada carácter es una errata con probabilidad $0{,}001$, de forma independiente. Probabilidad de que la página tenga al menos 4 erratas. Calculadla con la binomial y con la Poisson.
+3. En una página de $2000$ caracteres cada carácter es una errata con probabilidad $0.001$, de forma independiente. Probabilidad de que la página tenga al menos 4 erratas. Calculadla con la binomial y con la Poisson.
 
 ## Parte 2. Del modelo continuo al discreto (15 minutos)
 
@@ -33,7 +33,7 @@ Para cada situación: (i) nombrad el modelo y sus parámetros, (ii) calculad la 
 
 ## Parte 3. Revisa a la IA (15 minutos)
 
-5. Un asistente resuelve el apartado 3 así: «el número de erratas es normal de media 2 y desviación $\sqrt2$, así que $P(X\ge4)=$ `1 - pnorm(4, 2, sqrt(2))` $=0{,}079$». Calculad el valor exacto, explicad los dos errores (modelo y corrección de continuidad) y decid cuál pesa más.
+5. Un asistente resuelve el apartado 3 así: «el número de erratas es normal de media 2 y desviación $\sqrt2$, así que $P(X\ge4)=$ `1 - pnorm(4, 2, sqrt(2))` $=0.079$». Calculad el valor exacto, explicad los dos errores (modelo y corrección de continuidad) y decid cuál pesa más.
 
 ## Declaración de uso de IA
 

@@ -110,15 +110,15 @@ rbind(Laplace = p_hat + c(-1, 1) * qnorm(0.975) * sqrt(p_hat * (1 - p_hat) / n),
       Clopper_Pearson = binom.test(x, n)$conf.int)
 ```
 
-Con $n=333$ y $\hat p\approx0{,}5$ los tres coinciden casi exactamente. La diferencia aparece con muestras pequeñas o proporciones extremas, y se puede medir con una simulación de la cobertura real (ejercicio 4).
+Con $n=333$ y $\hat p\approx0.5$ los tres coinciden casi exactamente. La diferencia aparece con muestras pequeñas o proporciones extremas, y se puede medir con una simulación de la cobertura real (ejercicio 4).
 
 ### Tamaño de la muestra
 
-Para estimar una proporción con un error máximo $E$ al $95\,\%$ hace falta $1{,}96\sqrt{p(1-p)/n}\le E$. Como $p(1-p)\le1/4$ (capítulo 4), basta
+Para estimar una proporción con un error máximo $E$ al $95\,\%$ hace falta $1.96\sqrt{p(1-p)/n}\le E$. Como $p(1-p)\le1/4$ (capítulo 4), basta
 $$
-n\ge\left(\frac{1{,}96}{2E}\right)^2,
+n\ge\left(\frac{1.96}{2E}\right)^2,
 $$
-que para $E=0{,}03$ da $n\ge1068$: el tamaño habitual de las encuestas electorales.
+que para $E=0.03$ da $n\ge1068$: el tamaño habitual de las encuestas electorales.
 
 ```{r cap7-tamano}
 ceiling((qnorm(0.975) / (2 * 0.03))^2)
@@ -155,9 +155,9 @@ Un p-valor pequeño quiere decir que, si $H_0$ fuera cierta, lo que hemos observ
 
 ::: {.callout-important}
 ## Regla del p-valor
-- $p<0{,}05$: se **rechaza** $H_0$ en favor de $H_1$.
-- $0{,}05\le p<0{,}1$: **zona de penumbra**; no hay una conclusión clara y conviene ampliar el estudio (más datos).
-- $p\ge0{,}1$: **no se rechaza** $H_0$.
+- $p<0.05$: se **rechaza** $H_0$ en favor de $H_1$.
+- $0.05\le p<0.1$: **zona de penumbra**; no hay una conclusión clara y conviene ampliar el estudio (más datos).
+- $p\ge0.1$: **no se rechaza** $H_0$.
 :::
 
 ::: {.callout-warning}
@@ -169,19 +169,19 @@ El p-valor **no** es la probabilidad de que $H_0$ sea cierta, ni la probabilidad
 
 Para $H_0:\mu=\mu_0$, el estadístico es $T=\frac{\bar X-\mu_0}{S/\sqrt n}$, que bajo $H_0$ es una $t$ de Student con $n-1$ grados de libertad si la población es normal, y aproximadamente $N(0,1)$ si $n$ es grande (con $\sigma$ conocida se usa $Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}$, exactamente normal).
 
-**Ejemplo (los routers).** La vida de un router es aproximadamente normal con $\sigma=0{,}89$ años; una muestra de $100$ aparatos da una vida media de $7{,}18$ años. ¿Es la vida media superior a $7$ años? [@alberich_mat3, parte 2, tema 4.1]
+**Ejemplo (los routers).** La vida de un router es aproximadamente normal con $\sigma=0.89$ años; una muestra de $100$ aparatos da una vida media de $7.18$ años. ¿Es la vida media superior a $7$ años? [@alberich_mat3, parte 2, tema 4.1]
 
 1. $H_0:\mu=7$, $H_1:\mu>7$.
-2. $Z=\frac{\bar X-7}{0{,}89/\sqrt{100}}$, normal estándar bajo $H_0$.
-3. $z=\frac{7{,}18-7}{0{,}089}\approx2{,}02$.
-4. $p=P(Z\ge2{,}02)$:
+2. $Z=\frac{\bar X-7}{0.89/\sqrt{100}}$, normal estándar bajo $H_0$.
+3. $z=\frac{7.18-7}{0.089}\approx2.02$.
+4. $p=P(Z\ge2.02)$:
 
 ```{r cap7-routers}
 z <- (7.18 - 7) / (0.89 / sqrt(100))
 c(z = z, p_valor = pnorm(z, lower.tail = FALSE))
 ```
 
-5. $p\approx0{,}022<0{,}05$: rechazamos $H_0$; hay evidencia de que la vida media supera los $7$ años.
+5. $p\approx0.022<0.05$: rechazamos $H_0$; hay evidencia de que la vida media supera los $7$ años.
 
 **Ejemplo (pingüinos).** ¿Es la masa media de los Gentoo de $5000$ g?
 
@@ -189,7 +189,7 @@ c(z = z, p_valor = pnorm(z, lower.tail = FALSE))
 t.test(gentoo, mu = 5000)
 ```
 
-El p-valor es $0{,}097$: **zona de penumbra**. Con estos $123$ pingüinos no hay una conclusión clara, y la regla recomienda ampliar el estudio. Fíjate en que el intervalo del $95\,\%$ contiene a $5000$, pero por poco.
+El p-valor es $0.097$: **zona de penumbra**. Con estos $123$ pingüinos no hay una conclusión clara, y la regla recomienda ampliar el estudio. Fíjate en que el intervalo del $95\,\%$ contiene a $5000$, pero por poco.
 
 **Intervalos y contrastes.** Un contraste bilateral de nivel $\alpha$ rechaza $H_0:\mu=\mu_0$ exactamente cuando $\mu_0$ queda fuera del intervalo de confianza de nivel $1-\alpha$. El intervalo da más información: todos los valores de $\mu$ compatibles con los datos.
 
@@ -207,7 +207,7 @@ c(forma_4k1 = x, forma_4k3 = n - x)
 binom.test(x, n, p = 0.5)$p.value
 ```
 
-Hay más primos de la forma $4k+3$, pero el p-valor es $0{,}60$: **no se rechaza** $p=1/2$. El sesgo existe, pero es demasiado pequeño para que un contraste lo detecte con estos datos. «No rechazar» no es «demostrar que no hay efecto». El ejemplo tiene además una trampa: los primos no son una muestra aleatoria de nada, así que el contraste solo mide si la diferencia observada es mayor que la que produciría el azar en $78\,497$ monedas equilibradas (ejercicio 9).
+Hay más primos de la forma $4k+3$, pero el p-valor es $0.60$: **no se rechaza** $p=1/2$. El sesgo existe, pero es demasiado pequeño para que un contraste lo detecte con estos datos. «No rechazar» no es «demostrar que no hay efecto». El ejemplo tiene además una trampa: los primos no son una muestra aleatoria de nada, así que el contraste solo mide si la diferencia observada es mayor que la que produciría el azar en $78\,497$ monedas equilibradas (ejercicio 9).
 
 ### Dos muestras independientes
 
@@ -235,7 +235,7 @@ set.seed(23206)
 op <- par(mfrow = c(1, 2))
 for (n in c(10, 100)) {
   pv <- replicate(1e4, t.test(rexp(n), mu = 1)$p.value)
-  hist(pv, breaks = 20, freq = FALSE, main = paste0("n = ", n, ": P(p < 0,05) = ", mean(pv < 0.05)),
+  hist(pv, breaks = 20, freq = FALSE, main = paste0("n = ", n, ": P(p < 0.05) = ", mean(pv < 0.05)),
        xlab = "p-valor", col = "grey85", border = "white")
   abline(h = 1, col = "red")
 }
@@ -261,12 +261,12 @@ La práctica P7 trabaja estimadores, intervalos y contrastes con datos reales. L
 
 1. Demuestra que $\mathrm{ECM}(\hat\theta)=\operatorname{Var}(\hat\theta)+\text{sesgo}^2$. Calcula el sesgo y el ECM de $\tilde S^2$ y de $S^2$ para una población normal, sabiendo que $\operatorname{Var}(S^2)=2\sigma^4/(n-1)$.
 2. Calcula el intervalo del $95\,\%$ para la masa media de cada especie de pingüino. ¿Se solapan? ¿Qué puedes concluir?
-3. Con $\sigma=0{,}89$ (routers), ¿qué tamaño de muestra hace falta para estimar la vida media con un error máximo de $0{,}1$ años al $95\,\%$?
-4. (★) Simula la cobertura real de los intervalos de Laplace, Wilson y Clopper–Pearson para $p=0{,}05$ y $n=20,50,200$. ¿Cuál recomendarías?
+3. Con $\sigma=0.89$ (routers), ¿qué tamaño de muestra hace falta para estimar la vida media con un error máximo de $0.1$ años al $95\,\%$?
+4. (★) Simula la cobertura real de los intervalos de Laplace, Wilson y Clopper–Pearson para $p=0.05$ y $n=20,50,200$. ¿Cuál recomendarías?
 5. Una moneda da $60$ caras en $100$ lanzamientos. Contrasta si es equilibrada con `binom.test` y con `prop.test`, y aplica la regla de la asignatura. ¿Y si hubiera dado $58$?
 6. Contrasta si la longitud media de la aleta de los Chinstrap y de los Adelie es la misma.
 7. (★) Demuestra que, si el estadístico $T$ tiene función de distribución continua $F$ bajo $H_0$, el p-valor unilateral $1-F(T)$ es uniforme en $(0,1)$ bajo $H_0$ (usa la transformada inversa del capítulo 3).
-8. **Revisa a la IA.** Un asistente concluye: «El p-valor es $0{,}07$, así que $H_0$ es cierta con probabilidad $0{,}93$ y la aceptamos». Encuentra los dos errores y di qué recomienda la regla de la asignatura.
+8. **Revisa a la IA.** Un asistente concluye: «El p-valor es $0.07$, así que $H_0$ es cierta con probabilidad $0.93$ y la aceptamos». Encuentra los dos errores y di qué recomienda la regla de la asignatura.
 9. **Revisa a la IA.** Un asistente usa el contraste del sesgo de Chebyshev para afirmar que «está demostrado que los primos de la forma $4k+1$ y $4k+3$ aparecen con la misma frecuencia». Explica por qué la conclusión es incorrecta por dos motivos distintos.
 10. **Revisa a la IA.** Pide a un asistente un intervalo de confianza del $95\,\%$ para la masa media de los Gentoo. Compara su resultado con `t.test()` y comprueba si ha usado `qnorm` o `qt`, y si ha dividido la varianza por $n$ o por $n-1$. Declara el uso de la IA.
 

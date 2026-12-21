@@ -20,7 +20,7 @@ Es la primera asignatura del grado dedicada al análisis de datos. El objetivo e
 - Los cambios se proponen en una rama con una solicitud de cambios (pull request) y el profesor los aprueba. Solo las erratas claras se corrigen directamente.
 - No se quita contenido de los originales. Lo que excede el nivel de la guía se marca como «ampliación».
 - Python puro, sin pasar variables de R. Semilla fija en toda simulación. «SE» para el error estándar.
-- Probabilidades, cuantiles y p-valores se calculan con R (o Python), sin tablas. Regla del p-valor: si p < 0,05 se rechaza; si 0,05 ≤ p < 0,1, zona de penumbra y conviene ampliar el estudio; si p ≥ 0,1 no se rechaza.
+- Probabilidades, cuantiles y p-valores se calculan con R (o Python), sin tablas. Regla del p-valor: si p < 0.05 se rechaza; si 0.05 ≤ p < 0,1, zona de penumbra y conviene ampliar el estudio; si p ≥ 0.1 no se rechaza.
 - **Citar siempre lo que no es del profesor.** Todo lo que se tome de un libro, apuntes, web o código de otros autores (una idea, un ejemplo, un ejercicio, una figura, un fragmento de código) se cita en el lugar donde se usa, con su entrada en `references.bib`. Los textos con licencia que prohíbe alterarlos (por ejemplo Corberán y Montes) no se copian: se citan y se enlazan.
 - Toda práctica, taller y proyecto acaba con el apartado «Declaración de uso de IA» (herramienta y versión, finalidad y parte del trabajo), según la opción 2 de la guía docente.
 

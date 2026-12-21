@@ -67,7 +67,7 @@ ggplot(ping, aes(x = flipper_length_mm, fill = species)) +
   labs(x = "Longitud de la aleta (mm)", y = "Frecuencia", fill = "Especie")
 ```
 
-5. Haced un diagrama de caja de la masa por especie (`geom_boxplot`). ¿Hay valores atípicos? Identificadlos con `filter()` usando la regla $Q_1-1{,}5\,\mathrm{IQR}$, $Q_3+1{,}5\,\mathrm{IQR}$.
+5. Haced un diagrama de caja de la masa por especie (`geom_boxplot`). ¿Hay valores atípicos? Identificadlos con `filter()` usando la regla $Q_1-1.5\,\mathrm{IQR}$, $Q_3+1.5\,\mathrm{IQR}$.
 6. Haced un diagrama de dispersión de la longitud frente a la profundidad del pico (`geom_point`), primero sin color y después coloreando por especie. Calculad la correlación global y la correlación dentro de cada especie:
 
 ```{r}

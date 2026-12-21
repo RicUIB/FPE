@@ -26,9 +26,9 @@ execute:
 
 ## Parte 2. Bayes (15 minutos)
 
-4. Una prueba tiene sensibilidad $0{,}95$ y especificidad $0{,}90$. Escribid una función `vpp(prev)` que calcule $P(E\mid+)$ en función de la prevalencia y dibujadla para prevalencias entre $0{,}001$ y $0{,}5$.
-5. Simulad una población de $100\,000$ personas con prevalencia $0{,}02$: primero decidid quién está enfermo y después el resultado de la prueba según su estado. Calculad la proporción de enfermos entre los positivos y comparadla con `vpp(0.02)`.
-6. ¿Qué prevalencia hace falta para que $P(E\mid+)\ge0{,}5$? Resolvedlo con `uniroot()`.
+4. Una prueba tiene sensibilidad $0.95$ y especificidad $0.90$. Escribid una función `vpp(prev)` que calcule $P(E\mid+)$ en función de la prevalencia y dibujadla para prevalencias entre $0.001$ y $0.5$.
+5. Simulad una población de $100\,000$ personas con prevalencia $0.02$: primero decidid quién está enfermo y después el resultado de la prueba según su estado. Calculad la proporción de enfermos entre los positivos y comparadla con `vpp(0.02)`.
+6. ¿Qué prevalencia hace falta para que $P(E\mid+)\ge0.5$? Resolvedlo con `uniroot()`.
 
 ## Parte 3. Independencia y primos (15 minutos)
 

@@ -50,7 +50,7 @@ Los problemas están ordenados en bloques: **medibilidad y distribución**, **va
 
 **3.14.** (★) Construye una densidad $f$ que no esté acotada (por ejemplo, que tienda a infinito en $0$) y calcula su función de distribución. Explica por qué eso no contradice que $P(X\in A)\le1$.
 
-**3.15.** El tiempo de espera $T$ (en minutos) en una parada es $0$ con probabilidad $0{,}3$ (el autobús está en la parada) y, si no, se distribuye uniformemente en $(0,10]$. Escribe $F_T$, dibújala y calcula $E(T)$ y $P(T\le 5)$. ¿Es $T$ discreta, continua o mixta?
+**3.15.** El tiempo de espera $T$ (en minutos) en una parada es $0$ con probabilidad $0.3$ (el autobús está en la parada) y, si no, se distribuye uniformemente en $(0,10]$. Escribe $F_T$, dibújala y calcula $E(T)$ y $P(T\le 5)$. ¿Es $T$ discreta, continua o mixta?
 
 **3.16.** (★) Sea $C$ la función de Cantor. Justifica que es una función de distribución continua, que $C'(x)=0$ en casi todo punto y que, por tanto, la variable asociada no tiene densidad. ¿Cuánto vale $\int_0^1 C'(x)\,dx$?
 
@@ -72,7 +72,7 @@ Los problemas están ordenados en bloques: **medibilidad y distribución**, **va
 
 **3.23.** Calcula la función cuantil de la exponencial de parámetro $\lambda$, de la uniforme en $[a,b]$ y de la variable del problema 3.13. Calcula sus medianas y sus cuartiles.
 
-**3.24.** Calcula la función cuantil de la variable discreta $X$ con $P(X=0)=0{,}2$, $P(X=1)=0{,}5$, $P(X=3)=0{,}3$. Calcula $Q(0{,}2)$, $Q(0{,}5)$ y $Q(0{,}7)$ y compruébalo con `quantile(x, type = 1)` sobre una muestra grande. Si en algún caso la muestra no da el valor teórico, explica por qué (fíjate en si $p$ coincide con un salto de $F$).
+**3.24.** Calcula la función cuantil de la variable discreta $X$ con $P(X=0)=0.2$, $P(X=1)=0.5$, $P(X=3)=0.3$. Calcula $Q(0.2)$, $Q(0.5)$ y $Q(0.7)$ y compruébalo con `quantile(x, type = 1)` sobre una muestra grande. Si en algún caso la muestra no da el valor teórico, explica por qué (fíjate en si $p$ coincide con un salto de $F$).
 
 **3.25.** Sea $X$ uniforme en $(0,1)$. Calcula la distribución de $Y=-\log X$, de $Y=X^2$, de $Y=1/X$ y de $Y=\tan\big(\pi(X-\tfrac12)\big)$. ¿Cuáles de ellas no tienen esperanza?
 

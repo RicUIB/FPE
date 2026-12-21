@@ -36,8 +36,8 @@ set.seed(23206)
 
 # Teorema central del límite (35 minutos)
 
-5. Para la exponencial, la uniforme y una Bernoulli($0{,}05$), simula $10^4$ medias de $n=2,5,30,200$ valores y dibuja los histogramas tipificados con la densidad $N(0,1)$. ¿Para qué distribución hace falta un $n$ mayor? Relaciónalo con la asimetría.
-6. Para cada caso del apartado anterior, calcula la proporción de medias tipificadas mayores que $1{,}96$ y compárala con $0{,}025$.
+5. Para la exponencial, la uniforme y una Bernoulli($0.05$), simula $10^4$ medias de $n=2,5,30,200$ valores y dibuja los histogramas tipificados con la densidad $N(0,1)$. ¿Para qué distribución hace falta un $n$ mayor? Relaciónalo con la asimetría.
+6. Para cada caso del apartado anterior, calcula la proporción de medias tipificadas mayores que $1.96$ y compárala con $0.025$.
 7. Repite el apartado 5 en Python, con NumPy, **sin pasar variables desde R**, solo para la exponencial.
 
 ```{python}
@@ -54,7 +54,7 @@ for n in (2, 5, 30, 200):
 
 # Revisa a la IA (15 minutos)
 
-9. Un asistente estima por Monte Carlo una probabilidad con $10^3$ repeticiones, obtiene $0{,}012$ y escribe «la probabilidad es del $1{,}2\,\%$ con un error menor del $0{,}1\,\%$». Calcula el SE y corrige la frase. ¿Cuántas repeticiones harían falta para que la frase fuera cierta?
+9. Un asistente estima por Monte Carlo una probabilidad con $10^3$ repeticiones, obtiene $0.012$ y escribe «la probabilidad es del $1.2\,\%$ con un error menor del $0.1\,\%$». Calcula el SE y corrige la frase. ¿Cuántas repeticiones harían falta para que la frase fuera cierta?
 
 # Declaración de uso de IA
 

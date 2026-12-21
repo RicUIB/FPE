@@ -19,11 +19,11 @@ Bloques: **tablas conjuntas e independencia**, **densidades conjuntas**, **covar
 
 ## Tablas conjuntas e independencia
 
-**5.1.** Sean $X$ e $Y$ los errores detectados en dos módulos de un programa, con la tabla conjunta de @alberich_mat3 [tema 4]: filas $x=0$: $(0{,}20;\,0{,}20;\,0{,}05;\,0{,}05)$ y $x=1$: $(0{,}20;\,0{,}10;\,0{,}10;\,0{,}10)$, para $y=0,1,2,3$. Calcula las marginales, $P(X+Y\ge2)$, la distribución de $X+Y$, $\operatorname{Cov}(X,Y)$ y $\rho(X,Y)$. ¿Son independientes?
+**5.1.** Sean $X$ e $Y$ los errores detectados en dos módulos de un programa, con la tabla conjunta de @alberich_mat3 [tema 4]: filas $x=0$: $(0.20,\,0.20,\,0.05,\,0.05)$ y $x=1$: $(0.20,\,0.10,\,0.10,\,0.10)$, para $y=0,1,2,3$. Calcula las marginales, $P(X+Y\ge2)$, la distribución de $X+Y$, $\operatorname{Cov}(X,Y)$ y $\rho(X,Y)$. ¿Son independientes?
 
 **5.2.** Lanzamos dos dados. Sean $X$ el resultado del primero, $S$ la suma y $M$ el máximo. ¿Son independientes $X$ y $S$? ¿Lo son los sucesos $\{X=1\}$ y $\{S=7\}$? Calcula $\operatorname{Cov}(X,S)$ y $\operatorname{Cov}(S,M)$.
 
-**5.3.** Construye una tabla conjunta $2\times2$ con marginales $P(X=1)=0{,}3$ y $P(Y=1)=0{,}6$ en la que $X$ e $Y$ sean independientes, otra con correlación positiva máxima y otra con correlación negativa máxima. ¿Cuánto valen esas correlaciones?
+**5.3.** Construye una tabla conjunta $2\times2$ con marginales $P(X=1)=0.3$ y $P(Y=1)=0.6$ en la que $X$ e $Y$ sean independientes, otra con correlación positiva máxima y otra con correlación negativa máxima. ¿Cuánto valen esas correlaciones?
 
 **5.4.** (★) Sean $A$, $B$ bits independientes y equiprobables, y $C=A\oplus B$ (suma módulo 2) [@alberich_mat3, tema 4]. Demuestra que $A,B,C$ son independientes dos a dos pero no mutuamente. Calcula la matriz de correlaciones.
 
@@ -41,9 +41,9 @@ Bloques: **tablas conjuntas e independencia**, **densidades conjuntas**, **covar
 
 ## Covarianza y correlación
 
-**5.10.** Demuestra que $\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)-2\operatorname{Cov}(X,Y)$. Si dos medidas del mismo objeto tienen varianza $1$ y correlación $0{,}8$, ¿cuál es la varianza de su diferencia? ¿Y de su media?
+**5.10.** Demuestra que $\operatorname{Var}(X-Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)-2\operatorname{Cov}(X,Y)$. Si dos medidas del mismo objeto tienen varianza $1$ y correlación $0.8$, ¿cuál es la varianza de su diferencia? ¿Y de su media?
 
-**5.11.** Una cartera invierte una fracción $w$ en un activo de rentabilidad $X$ y $1-w$ en otro de rentabilidad $Y$, con $\operatorname{Var}(X)=0{,}04$, $\operatorname{Var}(Y)=0{,}09$ y $\rho=-0{,}5$. ¿Qué $w$ minimiza la varianza de la cartera? ¿Cuánto vale?
+**5.11.** Una cartera invierte una fracción $w$ en un activo de rentabilidad $X$ y $1-w$ en otro de rentabilidad $Y$, con $\operatorname{Var}(X)=0.04$, $\operatorname{Var}(Y)=0.09$ y $\rho=-0.5$. ¿Qué $w$ minimiza la varianza de la cartera? ¿Cuánto vale?
 
 **5.12.** (★) Demuestra que si $|\rho(X,Y)|=1$, entonces $Y=aX+b$ con probabilidad 1, siguiendo la demostración del capítulo.
 
@@ -55,13 +55,13 @@ Bloques: **tablas conjuntas e independencia**, **densidades conjuntas**, **covar
 
 **5.15.** Con `datos/pinguinos_palmer.csv`, calcula la matriz de correlaciones de las cuatro variables numéricas en el conjunto y por especie. Busca un par cuyo signo cambie.
 
-**5.16.** Simula $(X,Y)$ con $X\sim N(0,1)$, $Y=\rho X+\sqrt{1-\rho^2}Z$ para $\rho=-0{,}9;\,0;\,0{,}5$, dibuja los diagramas de dispersión y comprueba la correlación simulada. Hazlo en R y en Python de forma independiente.
+**5.16.** Simula $(X,Y)$ con $X\sim N(0,1)$, $Y=\rho X+\sqrt{1-\rho^2}Z$ para $\rho=-0.9,\,0;\,0.5$, dibuja los diagramas de dispersión y comprueba la correlación simulada. Hazlo en R y en Python de forma independiente.
 
 **5.17.** Con los primos hasta $10^6$, calcula la tabla de contingencia de los restos módulo 10 (último dígito) de primos consecutivos. Compárala con la tabla que darían restos independientes y uniformes en $\{1,3,7,9\}$. ¿Qué observas en la diagonal? [@lemkeoliver2016]
 
 ## Revisa a la IA
 
-**5.18.** Un asistente afirma: «Como $\rho(X,Y)=0{,}9$, el $90\,\%$ de la variación de $Y$ se explica por $X$». Corrige la frase.
+**5.18.** Un asistente afirma: «Como $\rho(X,Y)=0.9$, el $90\,\%$ de la variación de $Y$ se explica por $X$». Corrige la frase.
 
 **5.19.** Un asistente calcula la covarianza de dos variables con `mean(x * y) - mean(x) * mean(y)` y la compara con `cov(x, y)` de R, y dice que R está mal porque no coinciden. ¿Qué ocurre?
 

@@ -21,7 +21,7 @@ execute:
 
 ::: {.callout-important}
 ## Regla del p-valor
-$p<0{,}05$: se rechaza $H_0$. $0{,}05\le p<0{,}1$: zona de penumbra, conviene ampliar el estudio. $p\ge0{,}1$: no se rechaza $H_0$.
+$p<0.05$: se rechaza $H_0$. $0.05\le p<0.1$: zona de penumbra, conviene ampliar el estudio. $p\ge0.1$: no se rechaza $H_0$.
 :::
 
 ```{r}
@@ -48,13 +48,13 @@ ping <- read_csv(paste0(base, "pinguinos_palmer.csv"), show_col_types = FALSE)
    a. si la masa media de los Gentoo es $5000$ g;
    b. si la longitud media de la aleta es la misma en Adelie y Chinstrap;
    c. si la proporción de hembras es $1/2$ en la isla Biscoe.
-7. **p-valores bajo $H_0$.** Simula $10^4$ contrastes $t$ de una muestra con datos $N(0,1)$, $n=20$ y $H_0:\mu=0$ (que es cierta). Dibuja el histograma de los p-valores y calcula la proporción de $p<0{,}05$ y de $0{,}05\le p<0{,}1$.
-8. **Potencia.** Repite con datos $N(0{,}5;1)$. ¿Qué proporción de contrastes rechaza $H_0$? Repite con $n=50$.
+7. **p-valores bajo $H_0$.** Simula $10^4$ contrastes $t$ de una muestra con datos $N(0,1)$, $n=20$ y $H_0:\mu=0$ (que es cierta). Dibuja el histograma de los p-valores y calcula la proporción de $p<0.05$ y de $0.05\le p<0.1$.
+8. **Potencia.** Repite con datos $N(0.5, 1)$. ¿Qué proporción de contrastes rechaza $H_0$? Repite con $n=50$.
 
 # Revisa a la IA (30 minutos)
 
 9. Pide a un asistente un intervalo del $95\,\%$ para la masa media de los Chinstrap y un contraste de si es igual a la de los Adelie. Comprueba: ¿usa `qt` o `qnorm`? ¿Divide la varianza por $n$ o por $n-1$? ¿Usa el contraste de Welch? ¿Interpreta bien el p-valor? Escribe una lista de los errores que encuentres.
-10. Un asistente dice: «Con $p=0{,}08$ aceptamos $H_0$: las dos especies pesan lo mismo». Corrige la frase con la regla de la asignatura.
+10. Un asistente dice: «Con $p=0.08$ aceptamos $H_0$: las dos especies pesan lo mismo». Corrige la frase con la regla de la asignatura.
 
 # Declaración de uso de IA
 

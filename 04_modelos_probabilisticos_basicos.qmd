@@ -24,7 +24,7 @@ La demostración es un caso particular del teorema de la probabilidad producto i
 set.seed(23206)
 omega <- rbinom(40, 1, 0.3)   # las 40 primeras coordenadas de una sucesión
 omega
-sum(omega[1:10])              # éxitos en las 10 primeras pruebas: binomial(10; 0,3)
+sum(omega[1:10])              # éxitos en las 10 primeras pruebas: binomial(10; 0.3)
 which(omega == 1)[1]          # prueba del primer éxito: geométrica
 which(omega == 1)[3]          # prueba del tercer éxito: binomial negativa
 ```
@@ -87,7 +87,7 @@ Para todo $m,n\ge0$, $P(T>m+n\mid T>m)=P(T>n)$. Recíprocamente, la geométrica 
 $P(T>m+n\mid T>m)=(1-p)^{m+n}/(1-p)^m=(1-p)^n$. Para el recíproco, si $G(n)=P(T>n)$ cumple $G(m+n)=G(m)G(n)$ y $G(0)=1$, entonces $G(n)=G(1)^n$, y basta tomar $p=1-G(1)$. Ver también @garcianogales2008 [Problema 8.11, p. 96].
 :::
 
-**Ejemplo (El Clásico).** En @alberich_mat3 [tema 3] se modeliza el número de partidos Madrid–Barça sin victoria del Barça antes de la primera victoria. Con los datos históricos hasta marzo de 2019 (178 partidos, 72 victorias del Barça), $\hat p=72/178\approx0{,}40$, y el número de fracasos antes de la primera victoria es geométrico (convenio de fracasos) con media $(1-\hat p)/\hat p\approx1{,}47$ partidos.
+**Ejemplo (El Clásico).** En @alberich_mat3 [tema 3] se modeliza el número de partidos Madrid–Barça sin victoria del Barça antes de la primera victoria. Con los datos históricos hasta marzo de 2019 (178 partidos, 72 victorias del Barça), $\hat p=72/178\approx0.40$, y el número de fracasos antes de la primera victoria es geométrico (convenio de fracasos) con media $(1-\hat p)/\hat p\approx1.47$ partidos.
 
 ```{r cap4-clasico}
 p <- 72 / 178
@@ -103,7 +103,7 @@ P(Y=k)=\binom{k+r-1}{k}p^r(1-p)^k,\qquad k=0,1,\ldots,
 $$
 porque hay que elegir qué $k$ de las $k+r-1$ primeras pruebas son fracasos, y la prueba $k+r$ es un éxito. Es la suma de $r$ geométricas independientes (cada una cuenta los fracasos entre dos éxitos consecutivos), así que $\mathrm{E}(Y)=r(1-p)/p$ y $\operatorname{Var}(Y)=r(1-p)/p^2$.
 
-**Ejemplo (la puerta con dos cerraduras).** Tenemos 10 llaves y una puerta con dos cerraduras; probamos llaves al azar, olvidando cuáles hemos probado [@alberich_mat3, tema 3]. El número de fracasos hasta abrir la puerta es $\mathrm{BN}(2;0{,}1)$, con media $2\cdot0{,}9/0{,}1=18$ intentos fallidos.
+**Ejemplo (la puerta con dos cerraduras).** Tenemos 10 llaves y una puerta con dos cerraduras; probamos llaves al azar, olvidando cuáles hemos probado [@alberich_mat3, tema 3]. El número de fracasos hasta abrir la puerta es $\mathrm{BN}(2;0.1)$, con media $2\cdot0.9/0.1=18$ intentos fallidos.
 
 ```{r cap4-cerraduras}
 c(media = 2 * 0.9 / 0.1, P_menos_de_5 = pnbinom(4, size = 2, prob = 0.1))
@@ -218,11 +218,11 @@ En este libro, como en R, el segundo parámetro de la normal es la **desviación
 (a) Si $I=\int e^{-x^2/2}dx$, por el teorema de Fubini y coordenadas polares, $I^2=\iint e^{-(x^2+y^2)/2}\,dx\,dy=\int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta=2\pi$ [@garcianogales2008, Teorema 7.2, p. 78, y el problema de la p. 84]. (b) Basta verlo para $Z$: $\mathrm{E}(Z)=0$ por simetría, y $\mathrm{E}(Z^2)=1$ integrando por partes. (c) Es el teorema de cambio de variable del capítulo 3 con $g(x)=ax+b$.
 :::
 
-Los valores que hay que recordar no son los de una tabla sino su significado: el $68\,\%$, el $95\,\%$ y el $99{,}7\,\%$ de la probabilidad están a menos de $1$, $2$ y $3$ desviaciones típicas de la media. En R:
+Los valores que hay que recordar no son los de una tabla sino su significado: el $68\,\%$, el $95\,\%$ y el $99.7\,\%$ de la probabilidad están a menos de $1$, $2$ y $3$ desviaciones típicas de la media. En R:
 
 ```{r cap4-normal}
 diff(pnorm(c(-1, 1))); diff(pnorm(c(-2, 2))); diff(pnorm(c(-3, 3)))
-qnorm(0.975)                         # el 1,96 de los intervalos del 95 %
+qnorm(0.975)                         # el 1.96 de los intervalos del 95 %
 pnorm(5, mean = 2, sd = 2) - pnorm(1, mean = 2, sd = 2)   # P(1 < X < 5), X ~ N(2, 2)
 ```
 
@@ -240,7 +240,7 @@ Las relaciones entre los modelos de este capítulo son resultados de paso al lí
 | binomial $\approx N\big(np,\sqrt{np(1-p)}\big)$ | $np$ y $n(1-p)$ grandes | teorema de De Moivre–Laplace (caso particular del teorema central del límite, capítulo 6) |
 | geométrica $\approx$ exponencial | pruebas muy frecuentes con $p$ pequeño | límite de $(1-\lambda/n)^{nt}$ |
 
-Hoy no hace falta aproximar para **calcular**: R da las probabilidades exactas de la binomial con cualquier $n$. Las aproximaciones siguen siendo importantes para **entender** (por qué aparece la normal en todas partes) y para **revisar** resultados: si un cálculo con una binomial de $n=10^4$ y $p=0{,}5$ da una probabilidad muy distinta de la que da la normal, algo está mal. La comparación siguiente mide el error máximo de cada aproximación sobre la función de distribución.
+Hoy no hace falta aproximar para **calcular**: R da las probabilidades exactas de la binomial con cualquier $n$. Las aproximaciones siguen siendo importantes para **entender** (por qué aparece la normal en todas partes) y para **revisar** resultados: si un cálculo con una binomial de $n=10^4$ y $p=0.5$ da una probabilidad muy distinta de la que da la normal, algo está mal. La comparación siguiente mide el error máximo de cada aproximación sobre la función de distribución.
 
 ```{r cap4-aproximaciones}
 err_poisson <- function(n, p) max(abs(pbinom(0:n, n, p) - ppois(0:n, n * p)))
@@ -249,7 +249,7 @@ data.frame(n = c(20, 100, 1000), p = c(0.05, 0.05, 0.05)) |>
   transform(error_Poisson = mapply(err_poisson, n, p), error_normal = mapply(err_normal, n, p))
 ```
 
-Con $p$ fijo y $n$ creciente la aproximación de Poisson apenas mejora (su error es del orden de $p$ y solo tiende a $0$ si $p\to0$, como en el @thm-poisson-limite), mientras que el error de la normal sí tiende a $0$: cada aproximación tiene su régimen. El $0{,}5$ que se suma en `pnorm(0:n + 0.5, ...)` es la **corrección de continuidad**: la probabilidad de un entero $k$ se reparte en el intervalo $(k-\frac12,k+\frac12]$.
+Con $p$ fijo y $n$ creciente la aproximación de Poisson apenas mejora (su error es del orden de $p$ y solo tiende a $0$ si $p\to0$, como en el @thm-poisson-limite), mientras que el error de la normal sí tiende a $0$: cada aproximación tiene su régimen. El $0.5$ que se suma en `pnorm(0:n + 0.5, ...)` es la **corrección de continuidad**: la probabilidad de un entero $k$ se reparte en el intervalo $(k-\frac12,k+\frac12]$.
 
 ## Modelización de situaciones reales sencillas
 <!-- Fuente: Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
@@ -295,7 +295,7 @@ legend("topright", c("primos reales", "modelo de Cramér", "Poisson"),
        col = c("steelblue", "grey60", "red"), lwd = c(4, 4, NA), pch = c(NA, NA, 19))
 ```
 
-La simulación del modelo de Cramér reproduce la binomial, como debe ser, y la Poisson es una buena aproximación de las dos. Los primos reales tienen **la misma media pero bastante menos varianza** (alrededor de $4{,}1$ frente a $6{,}8$): el modelo falla. La razón es que los primos no son «independientes»: salvo el 2, ningún primo es par, y salvo el 3 ninguno es múltiplo de 3, etc. En un bloque de 100 enteros solo unos 27 no son múltiplos de 2, 3 ni 5, y esa regularidad hace los recuentos menos variables que los de un modelo que elige al azar entre los 100. Los modelos mejorados (Hardy–Littlewood, Gallagher) tienen en cuenta estas congruencias [@tao2015].
+La simulación del modelo de Cramér reproduce la binomial, como debe ser, y la Poisson es una buena aproximación de las dos. Los primos reales tienen **la misma media pero bastante menos varianza** (alrededor de $4.1$ frente a $6.8$): el modelo falla. La razón es que los primos no son «independientes»: salvo el 2, ningún primo es par, y salvo el 3 ninguno es múltiplo de 3, etc. En un bloque de 100 enteros solo unos 27 no son múltiplos de 2, 3 ni 5, y esa regularidad hace los recuentos menos variables que los de un modelo que elige al azar entre los 100. Los modelos mejorados (Hardy–Littlewood, Gallagher) tienen en cuenta estas congruencias [@tao2015].
 
 La lección es general: **un modelo que acierta en la media puede fallar en la variabilidad**. Comparar solo la media con la teoría no basta; hay que comparar la distribución entera, o al menos la varianza.
 

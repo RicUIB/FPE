@@ -25,7 +25,7 @@ print(EX, EY, cov, cov / np.sqrt(d.X.var(ddof=0) * d.Y.var(ddof=0)))
 ## Simulación y normal bivariante
 
 ```{python}
-#| fig-cap: "Normales bivariantes con correlaciones −0,8, 0 y 0,8."
+#| fig-cap: "Normales bivariantes con correlaciones −0,8, 0 y 0.8."
 fig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True)
 for ax, rho in zip(axs, [-0.8, 0, 0.8]):
     xy = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=500)

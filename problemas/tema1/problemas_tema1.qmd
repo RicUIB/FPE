@@ -26,7 +26,7 @@ Se usan conjuntos de datos incluidos en R (`faithful`, `mtcars`, `iris`) y los n
 
 **1.3.** De una muestra de tamaño $n=20$ se sabe que $\sum x_i=140$ y $\sum x_i^2=1100$. Calcula la media, la varianza y la desviación típica. Si se añade un dato $x_{21}=7$, ¿cambia la media? ¿Y la varianza? Razona sin recalcular todo.
 
-**1.4.** Las temperaturas máximas de una semana, en grados Celsius, tienen media $22$ y desviación típica $3$. Calcula la media y la desviación típica en grados Fahrenheit ($F=1{,}8\,C+32$). ¿Cambia el coeficiente de correlación entre la temperatura y otra variable si se pasa de Celsius a Fahrenheit?
+**1.4.** Las temperaturas máximas de una semana, en grados Celsius, tienen media $22$ y desviación típica $3$. Calcula la media y la desviación típica en grados Fahrenheit ($F=1.8\,C+32$). ¿Cambia el coeficiente de correlación entre la temperatura y otra variable si se pasa de Celsius a Fahrenheit?
 
 **1.5.** Los tiempos de espera del géiser (`faithful$waiting`) se agrupan en las clases $[40,50)$, $[50,60)$, …, $[90,100)$. Construye la tabla de frecuencias agrupadas y el histograma en escala de densidad. Con los datos agrupados, ¿qué valor tomarías como estimación de la media? Compáralo con la media de los datos sin agrupar.
 
@@ -70,7 +70,7 @@ es decir, «varianza dentro de los grupos más varianza entre los grupos».
 
 ## Revisa a la IA
 
-**1.21.** Un asistente de IA dice: «La media de las distancias entre primos hasta $10^7$ es $15{,}05$ y la mediana es $12$, así que la distribución es simétrica». Encuentra el error y justifica la respuesta correcta con un gráfico.
+**1.21.** Un asistente de IA dice: «La media de las distancias entre primos hasta $10^7$ es $15.05$ y la mediana es $12$, así que la distribución es simétrica». Encuentra el error y justifica la respuesta correcta con un gráfico.
 
 **1.22.** Un asistente propone este código para la desviación típica: `sqrt(mean(x^2) - mean(x)^2)`. Compruébalo con `x <- 1e9 + c(1, 2, 3)`. ¿Qué ocurre? ¿Por qué? Propón un código mejor.
 

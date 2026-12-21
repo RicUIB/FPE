@@ -27,7 +27,7 @@ Los problemas están ordenados en bloques: **ensayos de Bernoulli**, **Poisson y
 
 **4.4.** De una urna con 15 bolas blancas y 10 rojas se extraen 3 sin reposición [@alberich_mat3, tema 3]. Calcula la distribución del número de blancas y compárala con la binomial que se obtendría con reposición.
 
-**4.5.** (★) Demuestra que si $X\sim\mathrm{B}(n,p)$, la función de probabilidad crece hasta $k^*=\lfloor(n+1)p\rfloor$ y después decrece. ¿Cuál es la moda de una $\mathrm{B}(20;0{,}3)$?
+**4.5.** (★) Demuestra que si $X\sim\mathrm{B}(n,p)$, la función de probabilidad crece hasta $k^*=\lfloor(n+1)p\rfloor$ y después decrece. ¿Cuál es la moda de una $\mathrm{B}(20;0.3)$?
 
 **4.6.** (★) Sea $T$ la prueba del primer éxito en una sucesión de ensayos de Bernoulli. Calcula $\mathrm{E}(T)$ de dos formas: con la serie $\sum_n n(1-p)^{n-1}p$ y condicionando al resultado de la primera prueba ($\mathrm{E}(T)=1+(1-p)\mathrm{E}(T)$).
 
@@ -39,7 +39,7 @@ Los problemas están ordenados en bloques: **ensayos de Bernoulli**, **Poisson y
 
 **4.9.** A una centralita llegan llamadas según un proceso de Poisson de tasa 3 por hora. Calcula la probabilidad de que no llegue ninguna en 30 minutos, el tiempo medio hasta la primera llamada y la probabilidad de que la tercera llamada llegue antes de una hora.
 
-**4.10.** Compara $\mathrm{B}(1000;0{,}002)$ con $\mathrm{Po}(2)$: calcula la distancia máxima entre sus funciones de distribución. Repite con $\mathrm{B}(10;0{,}2)$. ¿Qué condición de la ley de los sucesos raros (capítulo 4) explica la diferencia?
+**4.10.** Compara $\mathrm{B}(1000;0.002)$ con $\mathrm{Po}(2)$: calcula la distancia máxima entre sus funciones de distribución. Repite con $\mathrm{B}(10;0.2)$. ¿Qué condición de la ley de los sucesos raros (capítulo 4) explica la diferencia?
 
 **4.11.** (★) Sea $N\sim\mathrm{Po}(\lambda)$ y, dado $N=n$, cada uno de los $n$ sucesos se clasifica como «tipo A» con probabilidad $p$, de forma independiente. Demuestra que el número de sucesos de tipo A es $\mathrm{Po}(\lambda p)$.
 
@@ -51,7 +51,7 @@ Los problemas están ordenados en bloques: **ensayos de Bernoulli**, **Poisson y
 
 **4.14.** Las alturas de una población son $N(170,8)$ (cm). Calcula la proporción de personas que miden más de 185 cm, la altura que supera el $90\,\%$ de la población y el intervalo centrado en la media que contiene al $95\,\%$.
 
-**4.15.** Sea $X\sim N(2,2)$ [@alberich_mat3, tema 3]. Calcula $P(1<X<5)$, $P(|X-2|>3)$ y el cuantil $0{,}25$.
+**4.15.** Sea $X\sim N(2,2)$ [@alberich_mat3, tema 3]. Calcula $P(1<X<5)$, $P(|X-2|>3)$ y el cuantil $0.25$.
 
 **4.16.** Se lanza una moneda equilibrada 400 veces. Calcula la probabilidad exacta de obtener entre 190 y 210 caras (ambos incluidos) y la aproximación normal con y sin corrección de continuidad.
 

@@ -34,9 +34,9 @@ Los problemas están ordenados en bloques: **σ-álgebras y medida**, **axiomas 
 
 ## Axiomas y teoremas básicos
 
-**2.8.** Si $P(A)=0{,}5$, $P(B)=0{,}4$ y $P(A\cup B)=0{,}7$, calcula $P(A\cap B)$, $P(A^c\cap B)$, $P(A\cap B^c)$ y $P(A^c\cap B^c)$.
+**2.8.** Si $P(A)=0.5$, $P(B)=0.4$ y $P(A\cup B)=0.7$, calcula $P(A\cap B)$, $P(A^c\cap B)$, $P(A\cap B^c)$ y $P(A^c\cap B^c)$.
 
-**2.9.** Demuestra que $P(A\cap B)\ge P(A)+P(B)-1$ (desigualdad de Bonferroni). Si $P(A)=0{,}9$ y $P(B)=0{,}8$, ¿qué puedes asegurar sobre $P(A\cap B)$?
+**2.9.** Demuestra que $P(A\cap B)\ge P(A)+P(B)-1$ (desigualdad de Bonferroni). Si $P(A)=0.9$ y $P(B)=0.8$, ¿qué puedes asegurar sobre $P(A\cap B)$?
 
 **2.10.** (★) Demuestra la desigualdad de Boole para una sucesión de sucesos y la continuidad de la probabilidad para sucesiones crecientes y decrecientes.
 
@@ -60,7 +60,7 @@ Los problemas están ordenados en bloques: **σ-álgebras y medida**, **axiomas 
 
 ## Condicionada, Bayes e independencia
 
-**2.19.** Una prueba de detección de una enfermedad con prevalencia del $1\,\%$ tiene sensibilidad $0{,}98$ y especificidad $0{,}96$. Calcula $P(\text{enfermo}\mid+)$. Si la persona repite la prueba (de forma independiente, condicionada a su estado) y vuelve a dar positivo, ¿cuánto vale ahora la probabilidad de estar enfermo?
+**2.19.** Una prueba de detección de una enfermedad con prevalencia del $1\,\%$ tiene sensibilidad $0.98$ y especificidad $0.96$. Calcula $P(\text{enfermo}\mid+)$. Si la persona repite la prueba (de forma independiente, condicionada a su estado) y vuelve a dar positivo, ¿cuánto vale ahora la probabilidad de estar enfermo?
 
 **2.20.** Tres máquinas fabrican el $50\,\%$, el $30\,\%$ y el $20\,\%$ de las piezas, con tasas de defectos del $1\,\%$, $2\,\%$ y $3\,\%$. Se elige una pieza al azar y es defectuosa. ¿Qué máquina es la más probable?
 

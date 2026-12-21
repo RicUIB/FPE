@@ -29,7 +29,7 @@ base <- "https://raw.githubusercontent.com/RicUIB/FPE/main/datos/"
 
 ## Las cuatro funciones (30 minutos)
 
-1. Para $X\sim\mathrm{B}(30;0{,}2)$, $Y\sim\mathrm{Po}(6)$ y $T\sim\mathrm{Exp}(\text{media }5)$, calcula con R: $P(X=6)$, $P(X\le6)$, la mediana de $X$, $P(4\le Y\le8)$, $P(T>10)$ y el percentil 90 de $T$.
+1. Para $X\sim\mathrm{B}(30;0.2)$, $Y\sim\mathrm{Po}(6)$ y $T\sim\mathrm{Exp}(\text{media }5)$, calcula con R: $P(X=6)$, $P(X\le6)$, la mediana de $X$, $P(4\le Y\le8)$, $P(T>10)$ y el percentil 90 de $T$.
 2. Repite los seis cálculos en Python con `scipy.stats`, **sin pasar variables desde R**. Cuidado con los parámetros: la exponencial de SciPy usa `scale` (la media).
 3. Dibuja en un mismo gráfico las funciones de probabilidad de $X$ y de $Y$. ¿Por qué se parecen?
 

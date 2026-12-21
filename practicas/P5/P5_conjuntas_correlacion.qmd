@@ -34,12 +34,12 @@ ping <- read_csv(paste0(base, "pinguinos_palmer.csv"), show_col_types = FALSE)
 
 # Normal bivariante (25 minutos)
 
-4. Escribe una función `normbiv(n, rho)` que simule una normal bivariante estándar con correlación `rho` a partir de dos normales independientes. Dibuja nubes de 500 puntos para $\rho=-0{,}9;\ -0{,}5;\ 0;\ 0{,}5;\ 0{,}9$ con `facet_wrap`.
-5. Para $\rho=0{,}6$, calcula la recta de regresión de $Y$ sobre $X$ con `lm(y ~ x)` y comprueba que la pendiente está cerca de $\rho$ y que $R^2$ está cerca de $\rho^2$.
+4. Escribe una función `normbiv(n, rho)` que simule una normal bivariante estándar con correlación `rho` a partir de dos normales independientes. Dibuja nubes de 500 puntos para $\rho=-0.9;\ -0.5;\ 0;\ 0.5;\ 0.9$ con `facet_wrap`.
+5. Para $\rho=0.6$, calcula la recta de regresión de $Y$ sobre $X$ con `lm(y ~ x)` y comprueba que la pendiente está cerca de $\rho$ y que $R^2$ está cerca de $\rho^2$.
 
 # Cuatro relaciones con la misma correlación (25 minutos)
 
-6. Construye cuatro conjuntos de datos simulados con correlación cercana a $0{,}7$: lineal con ruido, curva, dos grupos y unos pocos atípicos (ver el capítulo 5). Dibújalos con `facet_wrap`. Escribe una frase para cada uno sobre lo que el coeficiente no cuenta.
+6. Construye cuatro conjuntos de datos simulados con correlación cercana a $0.7$: lineal con ruido, curva, dos grupos y unos pocos atípicos (ver el capítulo 5). Dibújalos con `facet_wrap`. Escribe una frase para cada uno sobre lo que el coeficiente no cuenta.
 7. Busca en internet el «cuarteto de Anscombe» (está en R como `anscombe`) y comprueba que las cuatro parejas tienen la misma media, varianza, correlación y recta de regresión. Cita la fuente [@anscombe1973].
 
 # Correlación y confusión con datos reales (30 minutos)

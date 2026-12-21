@@ -27,7 +27,7 @@ Una forma rápida de verificar fórmulas (o de detectar un error de parámetros)
 ```{r}
 n <- 1e5
 tibble(
-  modelo = c("binom(20; 0,3)", "geom(0,25)", "pois(4)", "unif(2, 5)", "exp(0,5)", "norm(10, 3)"),
+  modelo = c("binom(20; 0.3)", "geom(0,25)", "pois(4)", "unif(2, 5)", "exp(0,5)", "norm(10, 3)"),
   simulada = list(rbinom(n, 20, 0.3), rgeom(n, 0.25), rpois(n, 4),
                   runif(n, 2, 5), rexp(n, 0.5), rnorm(n, 10, 3)),
   media_teor = c(6, 3, 4, 3.5, 2, 10),
@@ -40,7 +40,7 @@ tibble(
 ## La binomial se parece a la Poisson y a la normal
 
 ```{r}
-#| fig-cap: "Binomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza."
+#| fig-cap: "Binomial(100; 0.03) frente a Poisson(3), y binomial(100; 0.4) frente a la normal con la misma media y varianza."
 tibble(x = 0:12, binomial = dbinom(x, 100, 0.03), Poisson = dpois(x, 3)) |>
   pivot_longer(-x) |>
   ggplot(aes(x, value, fill = name)) + geom_col(position = "dodge") +
@@ -82,5 +82,5 @@ El ajuste **no es bueno**: la media coincide, pero la varianza observada es bast
 ## Ejercicios
 
 1. Comprueba la fórmula de la varianza de la hipergeométrica por simulación con `rhyper`.
-2. Dibuja la densidad de la normal estándar y marca el área $P(-1{,}96\le Z\le1{,}96)$ con `geom_area`. Calcula el área con `pnorm`.
+2. Dibuja la densidad de la normal estándar y marca el área $P(-1.96\le Z\le1.96)$ con `geom_area`. Calcula el área con `pnorm`.
 3. **Revisa a la IA.** Un asistente dice que, para una normal de media 10 y varianza 9, $P(X>16)$ es `1 - pnorm(16, 10, 9)`. Corrige el código y explica cuánto cambia el resultado.
