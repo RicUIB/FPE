@@ -1,6 +1,5 @@
 # Cierre: introducción a la inferencia estadística
 
-<!-- Fuente principal: libro de MAT3 del profesor, parte 2: temas 2 (estimación puntual), 3 (intervalos de confianza), 4.1 y 4.2 (contrastes de una y dos muestras). https://ricuib.github.io/notas_clase_probabilidad/ -->
 
 ::: {.callout-note}
 ## Por qué este capítulo
@@ -19,7 +18,7 @@ Tenemos una variable $X$ cuya distribución depende de un **parámetro** $\theta
 2. **Estimación por intervalos**: ¿entre qué valores está $\theta$, con una confianza dada?
 3. **Contraste de hipótesis**: ¿son los datos compatibles con un valor concreto de $\theta$, o con una afirmación sobre él?
 
-Un **estadístico** es cualquier función de la muestra, $T=T(X_1,\ldots,X_n)$, que no depende de $\theta$: la media muestral, la cuasivarianza, la proporción muestral, el máximo… Es una variable aleatoria, y su distribución (la **distribución muestral**) es lo que permite responder a las tres preguntas. Siguiendo el convenio de MAT3, los estadísticos se escriben en mayúsculas ($\bar X$) y sus valores en una muestra concreta, en minúsculas ($\bar x$).
+Un **estadístico** es cualquier función de la muestra, $T=T(X_1,\ldots,X_n)$, que no depende de $\theta$: la media muestral, la cuasivarianza, la proporción muestral, el máximo… Es una variable aleatoria, y su distribución (la **distribución muestral**) es lo que permite responder a las tres preguntas. Como se suele hacer en los cursos básicos de estadística, los estadísticos se escriben en mayúsculas ($\bar X$) y sus valores en una muestra concreta, en minúsculas ($\bar x$).
 
 ## Estimadores puntuales
 

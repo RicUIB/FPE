@@ -2,13 +2,13 @@
 
 ¿Qué significa que algo tenga probabilidad $1/2$ o $0{,}05$? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.
 
-Como en los apuntes de MAT3, el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es **entender las ideas**. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en *Probabilidad*.
+Como en los cursos básicos de probabilidad [@alberich_mat3], el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es **entender las ideas**. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en *Probabilidad*.
 
 El orden del capítulo va **de lo general a lo particular**: primero el marco general (σ-álgebras, medidas y la definición de probabilidad de Kolmogorov) y después los modelos básicos (finitos, numerables y continuos), que aparecen como casos particulares. Los enunciados son exactos; cuando la demostración completa es técnica, se da una idea o un esquema y se remite a @garcianogales2008, que es el texto de referencia para la asignatura de Probabilidad.
 
 ## Bloque introductorio: álgebras, $\sigma$-álgebras, medida e integrales
 
-En MAT3, un suceso era «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y $2^6=64$ subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en $[0,1]$? ¿Podemos seguir diciendo que *cualquier* subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir **de qué sucesos podemos hablar**.
+En los cursos básicos de probabilidad se suele definir un suceso como «cualquier subconjunto del espacio muestral». Con un dado eso funciona: hay 6 resultados y $2^6=64$ subconjuntos, y a cada uno le podemos asignar su probabilidad. Pero, ¿y si el experimento consiste en elegir un punto al azar en $[0,1]$? ¿Podemos seguir diciendo que *cualquier* subconjunto es un suceso y asignarle una probabilidad? Veremos que no, y que por eso necesitamos decidir **de qué sucesos podemos hablar**.
 
 ### Álgebras de Boole de sucesos
 
@@ -31,7 +31,7 @@ Sea $\Omega$ un espacio muestral. Un **álgebra de sucesos** (o álgebra de Bool
 
 **Por qué importa.** Un álgebra es la lista de sucesos a los que tiene sentido asignar probabilidades cuando la información es finita. Si conocemos $P(A)$, conocemos $P(A^c)=1-P(A)$, y si conocemos $P(A)$ y $P(B)$ podemos combinarlas.
 
-Las operaciones son las de MAT3: si $A,B\subseteq\Omega$,
+Las operaciones son las habituales de los cursos básicos de probabilidad: si $A,B\subseteq\Omega$,
 
 - $A\cup B$: suceso *unión*; ocurre $A$ **o** $B$;
 - $A\cap B$: suceso *intersección*; ocurre $A$ **y** $B$;
@@ -40,7 +40,7 @@ Las operaciones son las de MAT3: si $A,B\subseteq\Omega$,
 
 De la definición se deduce que un álgebra contiene $\emptyset=\Omega^c$ y es cerrada por intersecciones y diferencias, porque $A\cap B=(A^c\cup B^c)^c$.
 
-Propiedades de las operaciones (MAT3, Tema 0):
+Propiedades de las operaciones [@alberich_mat3, tema 0]:
 
 - **Conmutativas:** $A\cup B=B\cup A$, $A\cap B=B\cap A$.
 - **Asociativas:** $A\cup(B\cup C)=(A\cup B)\cup C$, $A\cap(B\cap C)=(A\cap B)\cap C$.
@@ -414,7 +414,7 @@ Los 3-gramas que contienen una $l$ forman el suceso $\{Bal, ale, lea\}$.
 
 ## Sucesos y operaciones con sucesos
 
-**Suceso**: un subconjunto del espacio muestral que pertenece al catálogo $\mathcal{F}$. Si $\Omega$ es finito o numerable, el catálogo es $2^\Omega$, todos los subconjuntos, como en MAT3.
+**Suceso**: un subconjunto del espacio muestral que pertenece al catálogo $\mathcal{F}$. Si $\Omega$ es finito o numerable, el catálogo es $2^\Omega$, todos los subconjuntos, como se suele hacer en los cursos básicos de probabilidad.
 
 - **Suceso seguro o cierto**: $\Omega$. **Suceso imposible o vacío**: $\emptyset$.
 - **Conjunto de partes** $2^\Omega$: todos los subconjuntos de $\Omega$. Si $|\Omega|=n$, tiene $2^n$ elementos.
@@ -469,7 +469,7 @@ $$
 La terna $(\Omega,\mathcal{F},P)$ es un **espacio de probabilidad**.
 :::
 
-En MAT3, con $\Omega$ finito, bastaba sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.
+En los cursos básicos de probabilidad, con $\Omega$ finito, se suele pedir solo sumar un número finito de sucesos disjuntos. La versión numerable permite tratar experimentos con infinitos resultados, como la moneda lanzada hasta la primera cara.
 
 Si $a\in\Omega$, escribiremos $P(a)$ en lugar de $P(\{a\})$.
 
@@ -530,7 +530,7 @@ Para sucesos $A,B\in\mathcal{F}$:
 
 (7) $A\cup B=(A-B)\cup(B-A)\cup(A\cap B)$ es unión disjunta; con (4), $P(A\cup B)=P(A)-P(A\cap B)+P(B)-P(A\cap B)+P(A\cap B)$.
 
-(1) se obtiene de (3) con $A=\Omega$; (5) de (4); (6) de (5) con $A\subseteq\Omega$. (2) y (8) siguen el mismo tipo de razonamiento que en MAT3 (Tema 1).
+(1) se obtiene de (3) con $A=\Omega$; (5) de (4); (6) de (5) con $A\subseteq\Omega$. (2) y (8) siguen el mismo tipo de razonamiento que en los cursos básicos de probabilidad [@alberich_mat3, tema 1].
 :::
 
 *Ejemplo (dos controles).* El $0{,}1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1{,}05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0{,}0105=0{,}9895$ y $P(A\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005$.
@@ -1013,4 +1013,4 @@ rowMeans(replicate(20000, monty()))
 
 ## Bibliografía del capítulo
 
-Para la probabilidad elemental, @blitzstein2019 y las notas de MAT3 [@alberich_mat3]. Para la teoría de la medida (σ-álgebras, medida de Lebesgue, sucesiones de sucesos y lema de Borel–Cantelli) con todas las demostraciones, @garcianogales2008 [caps. 1 y 3], que es la base de la asignatura de Probabilidad.
+Para la probabilidad elemental, @blitzstein2019 y las notas de clase de Probabilidad y Estadística del profesor [@alberich_mat3]. Para la teoría de la medida (σ-álgebras, medida de Lebesgue, sucesiones de sucesos y lema de Borel–Cantelli) con todas las demostraciones, @garcianogales2008 [caps. 1 y 3], que es la base de la asignatura de Probabilidad.

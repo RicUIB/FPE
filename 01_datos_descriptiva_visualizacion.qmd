@@ -973,7 +973,7 @@ Para una muestra $x_1,\ldots,x_n$ de una variable cuantitativa:
 
 - el **rango** es $x_{(n)} - x_{(1)}$;
 - la **varianza** es $s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2$, y la **desviación típica** es $s = \sqrt{s^2}$;
-- la **cuasivarianza** es $\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2$, y la **cuasidesviación típica** es $\tilde s = \sqrt{\tilde s^{\,2}}$ (muchos textos y programas las llaman «varianza muestral» y «desviación típica muestral»);
+- la **cuasivarianza** es $\tilde s^{\,2} = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2 = \frac{n}{n-1}\, s^2$, y la **cuasidesviación típica** es $\tilde s = \sqrt{\tilde s^{\,2}}$ (en los cursos básicos de probabilidad y estadística se suelen definir así, y muchos textos y programas las llaman «varianza muestral» y «desviación típica muestral»);
 - el **rango intercuartílico** es $\mathrm{IQR} = Q_3 - Q_1$.
 :::
 

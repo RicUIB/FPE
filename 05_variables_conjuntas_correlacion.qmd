@@ -1,10 +1,9 @@
 # Variables aleatorias conjuntas, dependencia y correlación
 
-<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd y Tema_4_Vectores_Aleatorios_COMPLEMENTO_2026.Rmd; versiones amplias: PARTE1/teoria/Old_Rmd/Tema_5_Varias_Variables.Rmd, Tema_6_Varias_Variables.Rmd, Tema_3_VA_Discretas_multidimensionales.Rmd, Tema_4_VA_Continuas_multidimensionales.Rmd -->
 
 En el capítulo 1 estudiamos la relación entre dos variables de unos datos con tablas de doble entrada, diagramas de dispersión, covarianza y correlación. Aquí hacemos lo mismo con variables aleatorias: dos (o más) funciones definidas sobre el **mismo** espacio de probabilidad. Las definiciones son las de los datos cambiando frecuencias por probabilidades, y la pregunta central es la misma: ¿qué nos dice una variable sobre la otra?
 
-Los ejemplos de tablas conjuntas proceden de los apuntes de MAT3 [@alberich_mat3, tema 4]. Las demostraciones técnicas (medida producto, teorema de Fubini, caracterización de la independencia) se remiten a @garcianogales2008 [caps. 7 y 8].
+Los ejemplos de tablas conjuntas proceden de las notas de clase de Probabilidad y Estadística del profesor [@alberich_mat3, tema 4]. Las demostraciones técnicas (medida producto, teorema de Fubini, caracterización de la independencia) se remiten a @garcianogales2008 [caps. 7 y 8].
 
 ## Pares de variables aleatorias
 <!-- Fuente: PARTE1/Teoria_2026/Tema_4_Vectores_Aleatorios_2026.Rmd -->

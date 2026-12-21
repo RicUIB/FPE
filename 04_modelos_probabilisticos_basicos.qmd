@@ -1,10 +1,9 @@
 # Modelos probabilísticos básicos
 
-<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd y Tema_3_2_Notables_continuas_2026.Rmd; resumen PARTE1/teoria/Tema3_Resúmen_distribuciones_notables.Rmd; formulario Formularios/formulario_Tema_3_distribuciones_notables_2026_beta2.tex -->
 
 En el capítulo 3 vimos qué es una variable aleatoria y cómo se describe su distribución. En la práctica casi nunca se construye una distribución desde cero: se reconoce en el problema un **mecanismo** (repetir un experimento con dos resultados, contar sucesos raros, esperar a que algo ocurra, sumar muchos efectos pequeños) y se usa el modelo que ese mecanismo produce.
 
-Seguimos el criterio de la asignatura, de lo general a lo particular: primero un único modelo general, la **sucesión de ensayos de Bernoulli independientes**, y de él salen la binomial, la geométrica, la binomial negativa y, como límite, la Poisson y la exponencial. Después vienen la normal y las aproximaciones entre modelos, y terminamos con la pregunta práctica: ¿se ajusta un modelo a unos datos? Los ejemplos proceden de los apuntes de MAT3 [@alberich_mat3, tema 3]; las demostraciones técnicas se remiten a @garcianogales2008.
+Seguimos el criterio de la asignatura, de lo general a lo particular: primero un único modelo general, la **sucesión de ensayos de Bernoulli independientes**, y de él salen la binomial, la geométrica, la binomial negativa y, como límite, la Poisson y la exponencial. Después vienen la normal y las aproximaciones entre modelos, y terminamos con la pregunta práctica: ¿se ajusta un modelo a unos datos? Los ejemplos proceden de las notas de clase de Probabilidad y Estadística del profesor [@alberich_mat3, tema 3]; las demostraciones técnicas se remiten a @garcianogales2008.
 
 ## Un modelo general: ensayos de Bernoulli independientes {#sec-ensayos-bernoulli}
 
@@ -75,7 +74,7 @@ Como $P(T>n)\to0$, el primer éxito llega con probabilidad $1$ (compárese con e
 
 ::: {.callout-warning}
 ## Dos convenios
-Hay dos geométricas: la que cuenta **intentos** hasta el primer éxito, $T\in\{1,2,\ldots\}$, con media $1/p$, y la que cuenta **fracasos** antes del primer éxito, $T-1\in\{0,1,\ldots\}$, con media $(1-p)/p$. En R, `dgeom` usa la segunda; en Python, `scipy.stats.geom` y `numpy.random.Generator.geometric` usan la primera. En los apuntes de MAT3 se estudian las dos [@alberich_mat3, tema 3]. Antes de usar una fórmula, o de revisar código ajeno, hay que comprobar cuál es.
+Hay dos geométricas: la que cuenta **intentos** hasta el primer éxito, $T\in\{1,2,\ldots\}$, con media $1/p$, y la que cuenta **fracasos** antes del primer éxito, $T-1\in\{0,1,\ldots\}$, con media $(1-p)/p$. En R, `dgeom` usa la segunda; en Python, `scipy.stats.geom` y `numpy.random.Generator.geometric` usan la primera. En los cursos básicos de probabilidad se suelen estudiar las dos [@alberich_mat3, tema 3]. Antes de usar una fórmula, o de revisar código ajeno, hay que comprobar cuál es.
 :::
 
 ::: {#prp-geometrica-memoria}
@@ -88,7 +87,7 @@ Para todo $m,n\ge0$, $P(T>m+n\mid T>m)=P(T>n)$. Recíprocamente, la geométrica 
 $P(T>m+n\mid T>m)=(1-p)^{m+n}/(1-p)^m=(1-p)^n$. Para el recíproco, si $G(n)=P(T>n)$ cumple $G(m+n)=G(m)G(n)$ y $G(0)=1$, entonces $G(n)=G(1)^n$, y basta tomar $p=1-G(1)$. Ver también @garcianogales2008 [Problema 8.11, p. 96].
 :::
 
-**Ejemplo (El Clásico).** En los apuntes de MAT3 [@alberich_mat3, tema 3] se modeliza el número de partidos Madrid–Barça sin victoria del Barça antes de la primera victoria. Con los datos históricos hasta marzo de 2019 (178 partidos, 72 victorias del Barça), $\hat p=72/178\approx0{,}40$, y el número de fracasos antes de la primera victoria es geométrico (convenio de fracasos) con media $(1-\hat p)/\hat p\approx1{,}47$ partidos.
+**Ejemplo (El Clásico).** En @alberich_mat3 [tema 3] se modeliza el número de partidos Madrid–Barça sin victoria del Barça antes de la primera victoria. Con los datos históricos hasta marzo de 2019 (178 partidos, 72 victorias del Barça), $\hat p=72/178\approx0{,}40$, y el número de fracasos antes de la primera victoria es geométrico (convenio de fracasos) con media $(1-\hat p)/\hat p\approx1{,}47$ partidos.
 
 ```{r cap4-clasico}
 p <- 72 / 178
@@ -151,7 +150,7 @@ Que la media y la varianza coincidan es una forma rápida de sospechar de un mod
 
 **Procesos de Poisson.** Si contamos sucesos que ocurren al azar en el tiempo (llamadas, impactos, averías) con una **tasa** constante de $\lambda$ sucesos por unidad de tiempo, de forma que los recuentos en intervalos disjuntos son independientes y en un intervalo muy corto hay como mucho un suceso, entonces el número $N_t$ de sucesos en $[0,t]$ es $\mathrm{Po}(\lambda t)$. Es el @thm-poisson-limite aplicado a dividir $[0,t]$ en $n$ trozos con probabilidad $\lambda t/n$ de un suceso en cada uno.
 
-**Ejemplo (trampa de insectos y visera).** En los apuntes de MAT3 [@alberich_mat3, tema 3] se cuentan los insectos que caen en una trampa eléctrica en una hora, con media 20, y los impactos de insectos en la visera de un piloto. Con el modelo $X\sim\mathrm{Po}(20)$:
+**Ejemplo (trampa de insectos y visera).** En @alberich_mat3 [tema 3] se cuentan los insectos que caen en una trampa eléctrica en una hora, con media 20, y los impactos de insectos en la visera de un piloto. Con el modelo $X\sim\mathrm{Po}(20)$:
 
 ```{r cap4-trampa}
 c(P_21 = dpois(21, 20), P_menos_de_15 = ppois(14, 20), P_entre_15_y_25 = diff(ppois(c(14, 25), 20)))
