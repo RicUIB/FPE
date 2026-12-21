@@ -20,7 +20,7 @@ execute:
 
 ## Parte 1. Una variable mixta (15 minutos)
 
-Un servidor responde al instante con probabilidad $0{,}4$; si no, el tiempo de respuesta $T$ (en segundos) es exponencial de media $2$.
+Un servidor responde al instante con probabilidad $0.4$; si no, el tiempo de respuesta $T$ (en segundos) es exponencial de media $2$.
 
 1. Escribid la función de distribución $F_T$ y dibujadla con `curve()` o con `ggplot2`. ¿Dónde salta y cuánto?
 2. Calculad a mano $E(T)$, $\operatorname{Var}(T)$ y la mediana de $T$.

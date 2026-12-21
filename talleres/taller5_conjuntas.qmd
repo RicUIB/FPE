@@ -19,13 +19,13 @@ execute:
 
 ## Parte 1. Tablas conjuntas (15 minutos)
 
-1. Un equipo tiene $X$ fallos de hardware e $Y$ de software al día con la tabla del capítulo 5 [@alberich_mat3, tema 4]: filas $x=0$: $(0{,}35;0{,}15;0{,}05)$, $x=1$: $(0{,}15;0{,}20;0{,}10)$ para $y=0,1,2$. Calculad las marginales, $P(Y\ge1\mid X=1)$, $P(Y\ge1\mid X=0)$, la covarianza y la correlación. Interpretad.
+1. Un equipo tiene $X$ fallos de hardware e $Y$ de software al día con la tabla del capítulo 5 [@alberich_mat3, tema 4]: filas $x=0$: $(0.35, 0.15;0.05)$, $x=1$: $(0.15, 0.20;0.10)$ para $y=0,1,2$. Calculad las marginales, $P(Y\ge1\mid X=1)$, $P(Y\ge1\mid X=0)$, la covarianza y la correlación. Interpretad.
 2. Modificad la tabla (manteniendo las marginales) para que $X$ e $Y$ sean independientes.
 
 ## Parte 2. Incorrelación sin independencia (15 minutos)
 
 3. Construid una tabla conjunta $3\times3$ con $\operatorname{Cov}(X,Y)=0$ en la que $X$ e $Y$ no sean independientes. Comprobadlo con R.
-4. Simulad $X$ uniforme en $[-1,1]$ e $Y=X^2+\varepsilon$ con $\varepsilon\sim N(0;0{,}1)$. Calculad la correlación, y la correlación entre $|X|$ e $Y$. ¿Qué os dice?
+4. Simulad $X$ uniforme en $[-1,1]$ e $Y=X^2+\varepsilon$ con $\varepsilon\sim N(0;0.1)$. Calculad la correlación, y la correlación entre $|X|$ e $Y$. ¿Qué os dice?
 
 ## Parte 3. Confusión (20 minutos)
 

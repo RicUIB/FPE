@@ -1,6 +1,6 @@
 # Experimentos aleatorios y probabilidad elemental
 
-¿Qué significa que algo tenga probabilidad $1/2$ o $0{,}05$? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.
+¿Qué significa que algo tenga probabilidad $1/2$ o $0.05$? Para responder con rigor necesitamos un lenguaje preciso: experimentos, resultados y sucesos. En este capítulo construimos ese lenguaje paso a paso, con ejemplos, dibujos y simulaciones, y terminamos con la probabilidad condicionada, el teorema de Bayes y la independencia.
 
 Como en los cursos básicos de probabilidad [@alberich_mat3], el hilo conductor es siempre el mismo: describir el suceso, elegir una regla y explicar el resultado. Lo importante aquí es **entender las ideas**. Las demostraciones cortas que ayudan a entender están plegadas; los teoremas más técnicos se verán en *Probabilidad*.
 
@@ -240,7 +240,7 @@ par(op)
 
 ### Medida de Lebesgue y conjuntos Lebesgue-medibles
 
-**Motivación.** Si elegimos un punto al azar en $[0,1]$, la probabilidad de caer en un intervalo debería ser su **longitud**: caer en $(0{,}2;\,0{,}7)$ tiene probabilidad $0{,}5$. La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.
+**Motivación.** Si elegimos un punto al azar en $[0,1]$, la probabilidad de caer en un intervalo debería ser su **longitud**: caer en $(0.2,\,0.7)$ tiene probabilidad $0.5$. La medida de Lebesgue es la forma de asignar «longitud» (o área, o volumen) a todos los borelianos, no solo a los intervalos.
 
 ::: {#def-lebesgue}
 ## Medida de Lebesgue (idea)
@@ -386,7 +386,7 @@ for (N in c(100, 1000, 10000, 100000)) {
 b - a   # longitud exacta
 ```
 
-La proporción simulada se acerca a la longitud $0{,}5$ al aumentar $N$: es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.
+La proporción simulada se acerca a la longitud $0.5$ al aumentar $N$: es la idea de probabilidad como frecuencia a largo plazo, que formalizaremos en el capítulo 6.
 
 ### Ejercicios del bloque introductorio
 
@@ -486,9 +486,9 @@ En los cursos básicos de probabilidad, con $\Omega$ finito, se suele pedir solo
 
 Si $a\in\Omega$, escribiremos $P(a)$ en lugar de $P(\{a\})$.
 
-*Ejemplo (grupos sanguíneos).* Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): $A: 46\%$; $B: 7{,}5\%$; $AB: 3{,}5\%$; $O: 43\%$. La probabilidad de que un donante no sea del grupo $O$ es
+*Ejemplo (grupos sanguíneos).* Porcentajes de los donantes de Baleares (Fundación Banco de Sangre y Tejidos, 2023): $A: 46\%$; $B: 7.5\%$; $AB: 3.5\%$; $O: 43\%$. La probabilidad de que un donante no sea del grupo $O$ es
 $$
-P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0{,}57 .
+P(\{\mbox{O}\}^c)=P(\mbox{A})+P(\mbox{B})+P(\mbox{AB})=0.57 .
 $$
 
 ### De lo general a lo particular: los modelos básicos
@@ -546,7 +546,7 @@ Para sucesos $A,B\in\mathcal{F}$:
 (1) se obtiene de (3) con $A=\Omega$; (5) de (4); (6) de (5) con $A\subseteq\Omega$. (2) y (8) siguen el mismo tipo de razonamiento que en los cursos básicos de probabilidad [@alberich_mat3, tema 1].
 :::
 
-*Ejemplo (dos controles).* El $0{,}1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1{,}05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0{,}0105=0{,}9895$ y $P(A\cap B)=0{,}001+0{,}01-0{,}0105=0{,}0005$.
+*Ejemplo (dos controles).* El $0.1\%$ de los conductores da positivo en cocaína ($A$), el $1\%$ en cannabis ($B$) y el $1.05\%$ en alguno de los dos. Entonces $P((A\cup B)^c)=1-0.0105=0.9895$ y $P(A\cap B)=0.001+0.01-0.0105=0.0005$.
 
 ## Teoremas básicos de la probabilidad
 
@@ -600,7 +600,7 @@ Por inducción sobre $n$. Para $n=2$ es la propiedad 7 de @prp-consecuencias. Si
 
 **Ejemplo: el problema de los sombreros (desarreglos).** $n$ personas dejan su sombrero y se les devuelve al azar. Sea $A_i$ el suceso «la persona $i$ recupera su sombrero». Para $k$ personas fijadas, $P(A_{i_1}\cap\cdots\cap A_{i_k})=(n-k)!/n!$, y hay $\binom nk$ formas de elegirlas, así que
 $$
-P(\text{alguien recupera su sombrero})=\sum_{k=1}^n(-1)^{k+1}\binom nk\frac{(n-k)!}{n!}=\sum_{k=1}^n\frac{(-1)^{k+1}}{k!}\xrightarrow[n\to\infty]{}1-e^{-1}\approx0{,}632 .
+P(\text{alguien recupera su sombrero})=\sum_{k=1}^n(-1)^{k+1}\binom nk\frac{(n-k)!}{n!}=\sum_{k=1}^n\frac{(-1)^{k+1}}{k!}\xrightarrow[n\to\infty]{}1-e^{-1}\approx0.632 .
 $$
 
 ```{r cap2-sombreros}
@@ -648,7 +648,7 @@ Si hay $N=|\Omega|$ resultados equiprobables, cada uno tiene probabilidad $1/N$,
 
 ::: {.callout-warning}
 ## Cuidado
-Los resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma ($A: 18{,}7\%$; $E: 26{,}1\%$; $I: 25{,}7\%$; $O: 24{,}4\%$; $U: 5{,}1\%$), se suman sus probabilidades: $P(\{E,O\})=0{,}261+0{,}244=0{,}505$.
+Los resultados deben ser equiprobables. Si no lo son, como con las vocales de un idioma ($A: 18.7\%$; $E: 26.1\%$; $I: 25.7\%$; $O: 24.4\%$; $U: 5.1\%$), se suman sus probabilidades: $P(\{E,O\})=0.261+0.244=0.505$.
 :::
 
 **Versión continua.** Si elegimos un punto al azar en una región $\Omega\subset\mathbb{R}^n$, la probabilidad es «tamaño favorable partido por tamaño total»: $P(A)=\lambda(A)/\lambda(\Omega)$, con longitudes, áreas o volúmenes.
@@ -762,7 +762,7 @@ $P(B\mid A)\ge0$ y $P(\Omega\mid A)=P(A)/P(A)=1$. Si los $B_n$ son disjuntos, ta
 
 En consecuencia, **todas** las propiedades de las probabilidades (complementario, unión, Boole, continuidad...) valen también para $P(\cdot\mid A)$.
 
-*Ejemplo (regla de la cadena).* Se extraen tres cartas sin reemplazamiento de una baraja española de $40$. La probabilidad de que las tres sean oros es $\frac{10}{40}\cdot\frac{9}{39}\cdot\frac{8}{38}\approx0{,}0121$, que coincide con $\binom{10}{3}/\binom{40}{3}$ por la regla de Laplace.
+*Ejemplo (regla de la cadena).* Se extraen tres cartas sin reemplazamiento de una baraja española de $40$. La probabilidad de que las tres sean oros es $\frac{10}{40}\cdot\frac{9}{39}\cdot\frac{8}{38}\approx0.0121$, que coincide con $\binom{10}{3}/\binom{40}{3}$ por la regla de Laplace.
 
 ## Independencia de sucesos
 
@@ -798,7 +798,7 @@ Elegimos un entero al azar en $\{1,\ldots,N\}$ con la regla de Laplace. Para un 
 
 Elijamos ahora **dos** enteros $a$ y $b$ al azar e independientemente. Para cada primo $p$, la probabilidad de que $p$ divida a ambos es $1/p^2$, y que no divida a ambos tiene probabilidad $1-1/p^2$. Si estos sucesos fueran independientes para todos los primos (lo son de forma aproximada, y el razonamiento se puede hacer riguroso tomando $N\to\infty$), la probabilidad de que $a$ y $b$ no tengan ningún factor primo común sería
 $$
-\prod_{p\text{ primo}}\Bigl(1-\frac{1}{p^2}\Bigr)=\frac{1}{\zeta(2)}=\frac{6}{\pi^2}\approx0{,}6079,
+\prod_{p\text{ primo}}\Bigl(1-\frac{1}{p^2}\Bigr)=\frac{1}{\zeta(2)}=\frac{6}{\pi^2}\approx0.6079,
 $$
 usando el producto de Euler del capítulo 1 con $s=2$ y el valor $\zeta(2)=\sum_n1/n^2=\pi^2/6$.
 
@@ -850,10 +850,10 @@ P(A_j\mid B)=\frac{P(A_j)\,P(B\mid A_j)}{\sum_{i=1}^{n}P(A_i)\,P(B\mid A_i)} .
 $$
 :::
 
-*Ejemplo (alarma de error).* La probabilidad de error es $0{,}005$; la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces
+*Ejemplo (alarma de error).* La probabilidad de error es $0.005$; la alarma detecta el 99 % de los errores y salta en el 5 % de los mensajes correctos. Entonces
 $$
-P(A)=0{,}005\cdot0{,}99+0{,}995\cdot0{,}05=0{,}0547,\qquad
-P(E\mid A)=\frac{0{,}005\cdot0{,}99}{0{,}0547}\approx0{,}0905 .
+P(A)=0.005\cdot0.99+0.995\cdot0.05=0.0547,\qquad
+P(E\mid A)=\frac{0.005\cdot0.99}{0.0547}\approx0.0905 .
 $$
 Aunque la alarma detecta casi todos los errores, solo un 9 % de las alarmas corresponden a errores, porque los mensajes correctos son muchísimos más.
 
@@ -947,16 +947,16 @@ $$
 P(E\mid +)=\frac{P(E)\,P(+\mid E)}{P(E)\,P(+\mid E)+P(E^c)\,(1-P(-\mid E^c))}.
 $$
 
-```{r cap2-vpp, fig.width=6.5, fig.height=3.6, fig.cap="Valor predictivo positivo de una prueba con sensibilidad 0,99 y especificidad 0,95 en función de la prevalencia."}
+```{r cap2-vpp, fig.width=6.5, fig.height=3.6, fig.cap="Valor predictivo positivo de una prueba con sensibilidad 0.99 y especificidad 0.95 en función de la prevalencia."}
 vpp <- function(prev, sens = 0.99, espec = 0.95)
   prev * sens / (prev * sens + (1 - prev) * (1 - espec))
 curve(vpp(x), from = 0.001, to = 0.5, log = "x", lwd = 2, col = "steelblue",
       xlab = "prevalencia (escala logarítmica)", ylab = "P(E | +)")
 ```
 
-Con una prevalencia del $0{,}5\,\%$ (el ejemplo de la alarma), menos del 10 % de los positivos están enfermos; con una prevalencia del 30 %, casi el 90 %. Ignorar la prevalencia es la **falacia de la tasa base**, uno de los errores de razonamiento más frecuentes, también en las respuestas de los asistentes de IA.
+Con una prevalencia del $0.5\,\%$ (el ejemplo de la alarma), menos del 10 % de los positivos están enfermos; con una prevalencia del 30 %, casi el 90 %. Ignorar la prevalencia es la **falacia de la tasa base**, uno de los errores de razonamiento más frecuentes, también en las respuestas de los asistentes de IA.
 
-**Fiabilidad de sistemas.** Un sistema tiene $n$ componentes que fallan de forma independiente, cada uno con probabilidad $q$. Si están **en serie** (el sistema funciona si funcionan todos), $P(\text{funciona})=(1-q)^n$. Si están **en paralelo** (basta uno), $P(\text{funciona})=1-q^n$. Con $q=0{,}1$ y $n=10$: $0{,}349$ en serie y $0{,}9999999999$ en paralelo.
+**Fiabilidad de sistemas.** Un sistema tiene $n$ componentes que fallan de forma independiente, cada uno con probabilidad $q$. Si están **en serie** (el sistema funciona si funcionan todos), $P(\text{funciona})=(1-q)^n$. Si están **en paralelo** (basta uno), $P(\text{funciona})=1-q^n$. Con $q=0.1$ y $n=10$: $0.349$ en serie y $0.9999999999$ en paralelo.
 
 **El problema del cumpleaños.** En un grupo de $k$ personas, con $365$ fechas equiprobables e independientes, la probabilidad de que al menos dos compartan cumpleaños es
 $$
@@ -993,9 +993,9 @@ rowMeans(replicate(20000, monty()))
 1. Se lanzan dos dados. Calcula la probabilidad de que la suma sea $7$, de que salga al menos un $6$, y de que la suma sea $7$ sabiendo que ha salido al menos un $6$. ¿Son independientes «la suma es $7$» y «el primer dado es un $6$»?
 2. En una baraja española de $40$ cartas se extraen $4$ sin reemplazamiento. Probabilidad de obtener exactamente $2$ oros; de obtener los cuatro ases; de que las cuatro sean de palos distintos.
 3. Una urna tiene $3$ bolas blancas y $2$ negras. Se extrae una bola, se devuelve junto con otra del mismo color y se extrae una segunda bola. Probabilidad de que la segunda sea blanca. Si la segunda es blanca, ¿probabilidad de que la primera también lo fuera?
-4. Una prueba de cribado tiene sensibilidad $0{,}95$ y especificidad $0{,}98$, y la prevalencia es del $2\,\%$. Calcula $P(E\mid +)$ y $P(E^c\mid -)$. ¿Cuál debería ser la especificidad para que $P(E\mid +)\ge 0{,}5$?
+4. Una prueba de cribado tiene sensibilidad $0.95$ y especificidad $0.98$, y la prevalencia es del $2\,\%$. Calcula $P(E\mid +)$ y $P(E^c\mid -)$. ¿Cuál debería ser la especificidad para que $P(E\mid +)\ge 0.5$?
 5. ¿Cuántas personas tiene que haber en un grupo para que la probabilidad de que alguna comparta cumpleaños contigo supere $1/2$? Compáralo con el problema del cumpleaños.
-6. Un sistema tiene dos componentes en serie, y cada uno está duplicado en paralelo. Si cada componente falla con probabilidad $0{,}1$ de forma independiente, ¿cuál es la probabilidad de que el sistema funcione?
+6. Un sistema tiene dos componentes en serie, y cada uno está duplicado en paralelo. Si cada componente falla con probabilidad $0.1$ de forma independiente, ¿cuál es la probabilidad de que el sistema funcione?
 
 **Ejercicios de $\sigma$-álgebras y teoría**
 

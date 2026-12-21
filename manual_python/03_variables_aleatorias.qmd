@@ -37,7 +37,7 @@ print(X.mean(), X.var(), X.ppf(0.5))
 ## Dibujar
 
 ```{python}
-#| fig-cap: "Función de probabilidad y de distribución de una binomial(10; 0,3)."
+#| fig-cap: "Función de probabilidad y de distribución de una binomial(10; 0.3)."
 x = np.arange(11)
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))
 a1.vlines(x, 0, X.pmf(x)); a1.set_ylabel("P(X = x)")

@@ -46,8 +46,8 @@ c(simulada = p_sim, teorica = p_teo, SE = se(p_sim, n))
 
 # Probabilidad condicionada y Bayes (30 minutos)
 
-3. **Prueba diagnóstica.** Escribe una función que simule una población de $10^5$ personas con prevalencia `prev`, sensibilidad $0{,}95$ y especificidad $0{,}90$, y devuelva la proporción de enfermos entre los positivos. Compárala con el teorema de Bayes para `prev` $=0{,}001;\ 0{,}01;\ 0{,}1$. Haz una tabla con las tres columnas: prevalencia, simulada y teórica.
-4. **Dos pruebas.** Si una persona da positivo, se le repite la prueba (independiente de la primera dado su estado). Calcula y simula $P(E\mid ++)$ con prevalencia $0{,}01$.
+3. **Prueba diagnóstica.** Escribe una función que simule una población de $10^5$ personas con prevalencia `prev`, sensibilidad $0.95$ y especificidad $0.90$, y devuelva la proporción de enfermos entre los positivos. Compárala con el teorema de Bayes para `prev` $=0.001;\ 0.01;\ 0.1$. Haz una tabla con las tres columnas: prevalencia, simulada y teórica.
+4. **Dos pruebas.** Si una persona da positivo, se le repite la prueba (independiente de la primera dado su estado). Calcula y simula $P(E\mid ++)$ con prevalencia $0.01$.
 
 # Independencia y primos (30 minutos)
 

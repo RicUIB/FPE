@@ -28,7 +28,7 @@ Nombres: `binom`, `pois`, `geom`, `hyper`, `nbinom`, `unif`, `exp`, `norm`, `gam
 ## Dibujar una distribución
 
 ```{r}
-#| fig-cap: "Función de probabilidad y función de distribución de una binomial(10; 0,3)."
+#| fig-cap: "Función de probabilidad y función de distribución de una binomial(10; 0.3)."
 binom <- tibble(x = 0:10, p = dbinom(x, 10, 0.3), F = pbinom(x, 10, 0.3))
 p1 <- ggplot(binom, aes(x, p)) + geom_col(width = 0.1) + labs(y = "P(X = x)")
 p2 <- ggplot(binom, aes(x, F)) + geom_step() + labs(y = "F(x)")
@@ -38,7 +38,7 @@ p1; p2
 ```{r}
 #| fig-cap: "Densidades de la exponencial con tasas 0,5, 1 y 2."
 ggplot() + xlim(0, 5) +
-  geom_function(fun = dexp, args = list(rate = 0.5), aes(color = "0,5")) +
+  geom_function(fun = dexp, args = list(rate = 0.5), aes(color = "0.5")) +
   geom_function(fun = dexp, args = list(rate = 1), aes(color = "1")) +
   geom_function(fun = dexp, args = list(rate = 2), aes(color = "2")) +
   labs(x = "x", y = "f(x)", color = "λ")
@@ -83,4 +83,4 @@ sum((0:10) * dbinom(0:10, 10, 0.3))
 
 1. Con `dgeom`, calcula $P(X=3)$ para el número de **lanzamientos** hasta la primera cara (no de fracasos). Comprueba con una simulación.
 2. Dibuja juntas la función de distribución de una Poisson(3) y la empírica de 500 simulaciones.
-3. **Revisa a la IA.** Un asistente simula una exponencial de media 5 con `rexp(1000, 5)` y obtiene media $0{,}2$. ¿Qué ha pasado?
+3. **Revisa a la IA.** Un asistente simula una exponencial de media 5 con `rexp(1000, 5)` y obtiene media $0.2$. ¿Qué ha pasado?

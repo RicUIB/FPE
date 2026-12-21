@@ -10,7 +10,7 @@ ping <- read_csv("../datos/pinguinos_palmer.csv", show_col_types = FALSE)
 
 ::: {.callout-note}
 ## Regla del p-valor en esta asignatura
-Si $p<0{,}05$, se rechaza la hipótesis nula. Si $0{,}05\le p<0{,}1$, zona de penumbra: conviene ampliar el estudio. Si $p\ge0{,}1$, no se rechaza. Los p-valores y los cuantiles se calculan siempre con R, nunca con tablas.
+Si $p<0.05$, se rechaza la hipótesis nula. Si $0.05\le p<0.1$, zona de penumbra: conviene ampliar el estudio. Si $p\ge0.1$, no se rechaza. Los p-valores y los cuantiles se calculan siempre con R, nunca con tablas.
 :::
 
 ## Estimadores y error estándar
@@ -81,4 +81,4 @@ Aplicando la regla de la asignatura a cada p-valor se decide: rechazar, penumbra
 
 1. Calcula a mano (con `qt`, `pt`) el estadístico y el p-valor del contraste sobre la masa de los Gentoo y comprueba el resultado de `t.test`.
 2. Repite la simulación de los 100 intervalos con datos exponenciales y $n=5$. ¿Sigue la cobertura cerca del 95 %? ¿Y con $n=50$?
-3. **Revisa a la IA.** Un asistente concluye: «el p-valor es 0,07, así que la hipótesis nula es cierta con probabilidad 0,93». Explica los dos errores y di qué recomienda la regla de la asignatura.
+3. **Revisa a la IA.** Un asistente concluye: «el p-valor es 0,07, así que la hipótesis nula es cierta con probabilidad 0.93». Explica los dos errores y di qué recomienda la regla de la asignatura.

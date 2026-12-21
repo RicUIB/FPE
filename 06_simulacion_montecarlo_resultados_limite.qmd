@@ -31,12 +31,12 @@ Todo se reduce a transformar uniformes:
 set.seed(23206)
 n <- 1e5
 x1 <- qpois(runif(n), 4)                   # transformada inversa
-x2 <- colSums(matrix(runif(400 * n) < 0.01, nrow = 400))   # binomial(400; 0,01), casi Poisson(4)
+x2 <- colSums(matrix(runif(400 * n) < 0.01, nrow = 400))   # binomial(400; 0.01), casi Poisson(4)
 x3 <- rpois(n, 4)
 rbind(inversa = c(mean(x1), var(x1)), construccion = c(mean(x2), var(x2)), rpois = c(mean(x3), var(x3)))
 ```
 
-Las tres columnas dan, salvo el error de simulación, media y varianza $4$ (la segunda, $400\cdot0{,}01\cdot0{,}99=3{,}96$ de varianza). Cuánto vale ese «error de simulación» es lo que estudiamos a continuación.
+Las tres columnas dan, salvo el error de simulación, media y varianza $4$ (la segunda, $400\cdot0.01\cdot0.99=3.96$ de varianza). Cuánto vale ese «error de simulación» es lo que estudiamos a continuación.
 
 ## Método de Monte Carlo
 <!-- Fuente: nuevo -->
@@ -75,7 +75,7 @@ d <- c(2, 3, 5, 10)
 data.frame(d = d, simulada = sapply(d, bola), exacta = pi^(d / 2) / gamma(d / 2 + 1) / 2^d)
 ```
 
-En dimensión $10$ casi ningún punto cae en la bola (la probabilidad es $0{,}0025$): un hecho de la geometría de alta dimensión, y también un aviso de que estimar probabilidades **pequeñas** por simulación necesita muchas repeticiones. ¿Cuántas? Es la pregunta del apartado siguiente.
+En dimensión $10$ casi ningún punto cae en la bola (la probabilidad es $0.0025$): un hecho de la geometría de alta dimensión, y también un aviso de que estimar probabilidades **pequeñas** por simulación necesita muchas repeticiones. ¿Cuántas? Es la pregunta del apartado siguiente.
 
 ## Error de simulación
 <!-- Fuente: nuevo; apoyo PARTE2/Teoria_2026/Tema_2_Estimacion_Puntual_2026.qmd (error estándar, solo idea) -->
@@ -100,7 +100,7 @@ c(p_hat = p_hat, SE = SE, error_relativo = SE / p_hat,
   exacta = pi^5 / gamma(6) / 2^10)
 ```
 
-Con $10^5$ puntos, el error relativo en dimensión $10$ es de alrededor del $6\,\%$. Para que fuera del $1\,\%$ harían falta unas $40$ veces más puntos ($6{,}4^2\approx41$). **Toda estimación por simulación se acompaña de su SE**; un número simulado sin su error no se puede evaluar, y es una de las primeras cosas que hay que pedir (o comprobar) cuando un asistente de IA da un resultado simulado.
+Con $10^5$ puntos, el error relativo en dimensión $10$ es de alrededor del $6\,\%$. Para que fuera del $1\,\%$ harían falta unas $40$ veces más puntos ($6.4^2\approx41$). **Toda estimación por simulación se acompaña de su SE**; un número simulado sin su error no se puede evaluar, y es una de las primeras cosas que hay que pedir (o comprobar) cuando un asistente de IA da un resultado simulado.
 
 ## Media muestral
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
@@ -238,7 +238,7 @@ s <- colSums(matrix(sample(1:6, 100 * 1e5, replace = TRUE), nrow = 100))
 c(simulada = mean(s >= 370), normal = pnorm(369.5, 350, sqrt(100 * 35 / 12), lower.tail = FALSE))
 ```
 
-**Con dependencia, cuidado.** El teorema exige independencia. Con los huecos normalizados entre primos, $d_n/\log p_n$ (media $\approx1$, desviación $\approx0{,}80$), la media de bloques de $30$ huecos consecutivos debería tener desviación $0{,}80/\sqrt{30}\approx0{,}146$ si fueran independientes. Los datos dicen otra cosa:
+**Con dependencia, cuidado.** El teorema exige independencia. Con los huecos normalizados entre primos, $d_n/\log p_n$ (media $\approx1$, desviación $\approx0.80$), la media de bloques de $30$ huecos consecutivos debería tener desviación $0.80/\sqrt{30}\approx0.146$ si fueran independientes. Los datos dicen otra cosa:
 
 ```{r cap6-primos}
 primos <- read.csv("datos/primos_hasta_1e6.csv")
@@ -249,7 +249,7 @@ bloques <- colMeans(matrix(z[1:(30 * m)], nrow = 30))
 c(media = mean(z), sd = sd(z), sd_bloques = sd(bloques), sd_si_independientes = sd(z) / sqrt(30))
 ```
 
-La desviación de las medias de bloque es menor que la predicha. Por la @prp-varianza-suma (c), $\operatorname{Var}(\sum_iZ_i)=\sum_i\operatorname{Var}(Z_i)+2\sum_{i<j}\operatorname{Cov}(Z_i,Z_j)$: la suma de las covarianzas entre huecos cercanos es negativa (un hueco grande tiende a ir seguido de huecos algo menores), como ya sugería la correlación de $-0{,}043$ del capítulo 5. Aplicar la fórmula $\sigma/\sqrt n$ sin comprobar la independencia es un error frecuente, también en análisis generados por IA.
+La desviación de las medias de bloque es menor que la predicha. Por la @prp-varianza-suma (c), $\operatorname{Var}(\sum_iZ_i)=\sum_i\operatorname{Var}(Z_i)+2\sum_{i<j}\operatorname{Cov}(Z_i,Z_j)$: la suma de las covarianzas entre huecos cercanos es negativa (un hueco grande tiende a ir seguido de huecos algo menores), como ya sugería la correlación de $-0.043$ del capítulo 5. Aplicar la fórmula $\sigma/\sqrt n$ sin comprobar la independencia es un error frecuente, también en análisis generados por IA.
 
 ## Introducción a la variabilidad muestral
 <!-- Fuente: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd -->
@@ -280,11 +280,11 @@ Tres observaciones que serán la base del capítulo siguiente:
 
 Hasta ahora hemos ido de la población a la muestra: conocida la distribución, ¿cómo se comporta la muestra? La **inferencia estadística** hace el camino contrario: observada **una** muestra, ¿qué podemos decir de la población?
 
-Por el teorema central del límite, con probabilidad aproximada $0{,}95$,
+Por el teorema central del límite, con probabilidad aproximada $0.95$,
 $$
-|\bar X_n-\mu|\le1{,}96\,\frac{\sigma}{\sqrt n},\qquad\text{es decir,}\qquad \mu\in\left[\bar X_n-1{,}96\frac{\sigma}{\sqrt n},\ \bar X_n+1{,}96\frac{\sigma}{\sqrt n}\right].
+|\bar X_n-\mu|\le1.96\,\frac{\sigma}{\sqrt n},\qquad\text{es decir,}\qquad \mu\in\left[\bar X_n-1.96\frac{\sigma}{\sqrt n},\ \bar X_n+1.96\frac{\sigma}{\sqrt n}\right].
 $$
-Antes de tomar la muestra, el intervalo es aleatorio y contiene a $\mu$ con probabilidad $0{,}95$. Después de tomarla, es un intervalo concreto que contiene o no a $\mu$; lo llamamos **intervalo de confianza del 95 %**. Es exactamente la regla de «estimación más o menos dos SE» que hemos usado para las simulaciones: una simulación y una muestra son el mismo objeto matemático.
+Antes de tomar la muestra, el intervalo es aleatorio y contiene a $\mu$ con probabilidad $0.95$. Después de tomarla, es un intervalo concreto que contiene o no a $\mu$; lo llamamos **intervalo de confianza del 95 %**. Es exactamente la regla de «estimación más o menos dos SE» que hemos usado para las simulaciones: una simulación y una muestra son el mismo objeto matemático.
 
 ```{r cap6-intervalo}
 set.seed(23206)
@@ -316,11 +316,11 @@ print(p, SE, pi**5 / gamma(6) / 2**10)
 
 1. Estima $\pi$ con $n$ puntos uniformes en el cuadrado $[0,1]^2$ y da el SE. ¿Cuántos puntos hacen falta para que el SE sea menor que $10^{-3}$? Compruébalo.
 2. Estima $\int_0^\infty e^{-x}\sin^2x\,dx$ por Monte Carlo (escribe la integral como una esperanza de una exponencial) y compárala con `integrate`.
-3. (★) Usa la desigualdad de Chebyshev para hallar un $n$ que garantice $P(|\hat p_n-p|\ge0{,}01)\le0{,}05$ para cualquier $p$. Compáralo con el $n$ que da la aproximación normal. ¿Cuál es «seguro» y cuál «aproximado»?
+3. (★) Usa la desigualdad de Chebyshev para hallar un $n$ que garantice $P(|\hat p_n-p|\ge0.01)\le0.05$ para cualquier $p$. Compáralo con el $n$ que da la aproximación normal. ¿Cuál es «seguro» y cuál «aproximado»?
 4. (★) Demuestra que si $X_1,X_2,\ldots$ son i.i.d. con $\mathrm{E}(X^4)<\infty$, entonces $\sum_nP(|\bar X_n-\mu|\ge\varepsilon)<\infty$, y deduce con el lema de Borel–Cantelli (capítulo 2) la ley fuerte de los grandes números en ese caso. (Indicación: acota $\mathrm{E}\big[(\bar X_n-\mu)^4\big]$ por $C/n^2$.)
 5. Simula medias de $n$ variables $U(0,1)$ para $n=1,2,3,12$ y dibuja sus histogramas. ¿Desde qué $n$ te parece buena la aproximación normal? Explica el método antiguo de generar normales como $\sum_{i=1}^{12}U_i-6$.
 6. Repite la simulación de la distribución muestral de la masa de los pingüinos con $n=5$, $n=50$ y $n=200$. Comprueba en cada caso la fórmula del SE con el factor de población finita.
-7. **Revisa a la IA.** Un asistente estima una probabilidad por simulación con $1000$ repeticiones, obtiene $\hat p=0{,}003$ y concluye que «la probabilidad es $0{,}003$ con tres cifras exactas». Calcula el SE y corrige la conclusión.
+7. **Revisa a la IA.** Un asistente estima una probabilidad por simulación con $1000$ repeticiones, obtiene $\hat p=0.003$ y concluye que «la probabilidad es $0.003$ con tres cifras exactas». Calcula el SE y corrige la conclusión.
 8. **Revisa a la IA.** Un asistente afirma: «Por la ley de los grandes números, después de diez caras seguidas es más probable que salga cruz, porque la frecuencia tiene que compensarse hasta llegar a $1/2$». Explica el error (y relaciónalo con la falta de memoria del capítulo 4).
 9. **Revisa a la IA.** Un asistente aplica el teorema central del límite a la media de $1000$ variables de Cauchy y da un intervalo de confianza. Comprueba con una simulación que el intervalo no tiene la cobertura que dice.
 

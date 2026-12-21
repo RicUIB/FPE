@@ -15,11 +15,11 @@ rng = np.random.default_rng(23206)
 ```{python}
 n = 100_000
 modelos = {
-    "binom(20; 0,3)": (rng.binomial(20, 0.3, n), 6, 4.2),
+    "binom(20; 0.3)": (rng.binomial(20, 0.3, n), 6, 4.2),
     "geom(0,25), intentos": (rng.geometric(0.25, n), 4, 12),
     "pois(4)": (rng.poisson(4, n), 4, 4),
     "unif(2, 5)": (rng.uniform(2, 5, n), 3.5, 0.75),
-    "exp(tasa 0,5)": (rng.exponential(2, n), 2, 4),
+    "exp(tasa 0.5)": (rng.exponential(2, n), 2, 4),
     "norm(10, 3)": (rng.normal(10, 3, n), 10, 9),
 }
 pd.DataFrame({k: {"media": v[0].mean(), "media_teor": v[1],
@@ -32,7 +32,7 @@ Observa que `rng.geometric` cuenta intentos (media $1/p=4$), no fracasos como `r
 ## Aproximaciones
 
 ```{python}
-#| fig-cap: "Binomial(100; 0,03) frente a Poisson(3)."
+#| fig-cap: "Binomial(100; 0.03) frente a Poisson(3)."
 x = np.arange(13)
 plt.bar(x - 0.2, stats.binom.pmf(x, 100, 0.03), 0.4, label="binomial")
 plt.bar(x + 0.2, stats.poisson.pmf(x, 3), 0.4, label="Poisson")

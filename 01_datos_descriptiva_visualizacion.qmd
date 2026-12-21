@@ -259,7 +259,7 @@ $F_n$ es una función escalonada, creciente, continua por la derecha, con $\lim_
 
 ::: {#def-cuantil}
 ## Cuantil empírico
-El **cuantil de orden $q$** de la muestra es $Q(q) = \min\{x : F_n(x) \ge q\} = x_{(\lceil nq \rceil)}$. Los cuantiles de orden $0{,}25$, $0{,}5$ y $0{,}75$ son los **cuartiles** $Q_1$, $Q_2$ y $Q_3$.
+El **cuantil de orden $q$** de la muestra es $Q(q) = \min\{x : F_n(x) \ge q\} = x_{(\lceil nq \rceil)}$. Los cuantiles de orden $0.25$, $0.5$ y $0.75$ son los **cuartiles** $Q_1$, $Q_2$ y $Q_3$.
 :::
 
 Esta definición tiene la ventaja de ser exacta y de que $Q(q)$ es siempre uno de los datos. Por eso, si $n$ es par, $Q(1/2) = x_{(n/2)}$ es el menor de los dos valores centrales, y no siempre coincide con la mediana definida antes, que es su media. Las dos son **medianas** en el sentido de la @prp-media-mediana-optimas (minimizan $S_1$); cuando hablemos de «la mediana» nos referiremos a la media de los dos valores centrales, que es la que calcula `median()`. En la práctica hay varias definiciones que difieren en cómo interpolan entre datos consecutivos: R tiene nueve, y la que usa por defecto `quantile()` (`type = 7`) interpola linealmente. La definición anterior corresponde a `type = 1`. Con pocos datos, como en el ejemplo siguiente, los resultados cambian; para muestras grandes las diferencias son despreciables.
@@ -342,7 +342,7 @@ knitr::kable(data.frame(k = kk,
 
 La cota se cumple siempre, pero suele ser holgada. En el capítulo 3 veremos la misma desigualdad para variables aleatorias.
 
-**Diagrama de caja.** Con estas medidas se construye el diagrama de caja: una caja de $Q_1$ a $Q_3$ con una línea en la mediana, y unos «bigotes» que llegan hasta el dato más extremo dentro de $[Q_1 - 1{,}5\,\mathrm{IQR},\ Q_3 + 1{,}5\,\mathrm{IQR}]$. Los datos fuera de ese intervalo se dibujan aislados y se llaman **valores atípicos**. El factor $1{,}5$ es una convención, no un teorema.
+**Diagrama de caja.** Con estas medidas se construye el diagrama de caja: una caja de $Q_1$ a $Q_3$ con una línea en la mediana, y unos «bigotes» que llegan hasta el dato más extremo dentro de $[Q_1 - 1.5\,\mathrm{IQR},\ Q_3 + 1.5\,\mathrm{IQR}]$. Los datos fuera de ese intervalo se dibujan aislados y se llaman **valores atípicos**. El factor $1.5$ es una convención, no un teorema.
 
 ## Descripción conjunta de dos variables
 
@@ -456,7 +456,7 @@ $$
 \operatorname{Li}(x) = \int_2^x \frac{dt}{\log t}.
 $$
 
-La idea es sumar (integrar) la proporción esperada de primos, $1/\log t$, desde $2$ hasta $x$: si en torno a $t$ uno de cada $\log t$ números es primo, el total esperado hasta $x$ es esa integral. Como $\log t$ es el «tamaño» del denominador, $\operatorname{Li}(x)$ es del mismo orden que $x/\log x$, pero afina más la estimación. (En teoría de números también se usa $\operatorname{li}(x)$, que integra desde $0$ y difiere de $\operatorname{Li}(x)$ en la constante $\operatorname{li}(2) \approx 1{,}045$; la diferencia es irrelevante para lo que veremos.)
+La idea es sumar (integrar) la proporción esperada de primos, $1/\log t$, desde $2$ hasta $x$: si en torno a $t$ uno de cada $\log t$ números es primo, el total esperado hasta $x$ es esa integral. Como $\log t$ es el «tamaño» del denominador, $\operatorname{Li}(x)$ es del mismo orden que $x/\log x$, pero afina más la estimación. (En teoría de números también se usa $\operatorname{li}(x)$, que integra desde $0$ y difiere de $\operatorname{Li}(x)$ en la constante $\operatorname{li}(2) \approx 1.045$; la diferencia es irrelevante para lo que veremos.)
 
 ```{r}
 #| label: primos-Li
@@ -555,7 +555,7 @@ legend("topleft", legend = c(expression(pi(x) / pi(N)), expression(Li(x) / Li(N)
        col = c("black", "firebrick", "grey50"), lwd = 2, lty = 1:3, bty = "n")
 ```
 
-El histograma desciende muy despacio: entre $10^6$ y $10^7$ la densidad solo baja de $1/\log 10^6 \approx 0{,}072$ a $1/\log 10^7\approx 0{,}062$. Por eso, a esta escala, los primos parecen casi uniformes, y la función de distribución empírica está muy cerca de la diagonal $x/N$, aunque siempre por encima: hay algo más de primos al principio que al final. La curva $\operatorname{Li}(x)/\operatorname{Li}(N)$ se superpone a la empírica a simple vista. En la sección sobre estadística descriptiva volveremos a la función de distribución empírica con más detalle.
+El histograma desciende muy despacio: entre $10^6$ y $10^7$ la densidad solo baja de $1/\log 10^6 \approx 0.072$ a $1/\log 10^7\approx 0.062$. Por eso, a esta escala, los primos parecen casi uniformes, y la función de distribución empírica está muy cerca de la diagonal $x/N$, aunque siempre por encima: hay algo más de primos al principio que al final. La curva $\operatorname{Li}(x)/\operatorname{Li}(N)$ se superpone a la empírica a simple vista. En la sección sobre estadística descriptiva volveremos a la función de distribución empírica con más detalle.
 
 ### Ajustar $\pi(x)$ por mínimos cuadrados (ampliación)
 
@@ -564,10 +564,10 @@ En la subsección anterior hemos comparado $\pi(x)$ con dos fórmulas conocidas,
 La idea no es nueva. En 1798, y de nuevo en 1808, Adrien-Marie Legendre propuso la aproximación
 
 $$
-\pi(x) \approx \frac{x}{\log x - 1{,}08366},
+\pi(x) \approx \frac{x}{\log x - 1.08366},
 $$
 
-y obtuvo la constante $1{,}08366$ comparando la fórmula con las tablas de primos disponibles en su época. Es decir, Legendre **ajustó una fórmula a unos datos**, que es exactamente lo que vamos a hacer nosotros con R.
+y obtuvo la constante $1.08366$ comparando la fórmula con las tablas de primos disponibles en su época. Es decir, Legendre **ajustó una fórmula a unos datos**, que es exactamente lo que vamos a hacer nosotros con R.
 
 ¿Qué constante deberíamos esperar? El teorema de los números primos dice que $\pi(x) \approx x/\log x$. Pero hay una versión más fina: también se cumple que
 
@@ -575,7 +575,7 @@ $$
 \frac{x}{\pi(x)} - \log x \longrightarrow -1 \qquad \text{cuando } x \to \infty ,
 $$
 
-o, dicho de otro modo, $x/\pi(x) \approx \log x - 1$. Esta forma es muy cómoda porque es **lineal en $\log x$**: la cantidad $x/\pi(x)$, que se calcula directamente a partir de los datos, debería parecerse a una recta de pendiente $1$ y ordenada en el origen $-1$ cuando la dibujamos frente a $\log x$. Por tanto, la constante que acompaña a $\log x$ debería acercarse a $1$ para $x$ grande, y no a la $1{,}08366$ de Legendre. Comprobémoslo con los datos.
+o, dicho de otro modo, $x/\pi(x) \approx \log x - 1$. Esta forma es muy cómoda porque es **lineal en $\log x$**: la cantidad $x/\pi(x)$, que se calcula directamente a partir de los datos, debería parecerse a una recta de pendiente $1$ y ordenada en el origen $-1$ cuando la dibujamos frente a $\log x$. Por tanto, la constante que acompaña a $\log x$ debería acercarse a $1$ para $x$ grande, y no a la $1.08366$ de Legendre. Comprobémoslo con los datos.
 
 Para los ajustes usamos la misma rejilla de valores de $x$ que en la figura anterior, quedándonos con los valores $x \ge 100$ (para $x$ pequeño las aproximaciones asintóticas todavía no son buenas). Como la rejilla es logarítmica, los puntos quedan repartidos de manera uniforme en la escala de $\log x$.
 
@@ -628,7 +628,7 @@ A1 <- mean(lx - y_aj)
 round(A1, 4)
 ```
 
-Con nuestros datos obtenemos $\hat A \approx$ `r formatC(A1, format = "f", digits = 3, decimal.mark = ",")`. Es un valor cercano a $1$, como predice la teoría, aunque no igual. No hay que darle demasiada importancia a la cifra exacta: como veremos, $\hat A$ depende del rango de $x$ que se utilice, porque la convergencia de $x/\pi(x) - \log x$ hacia $-1$ es muy lenta.
+Con nuestros datos obtenemos $\hat A \approx$ `r formatC(A1, format = "f", digits = 3, decimal.mark = ".")`. Es un valor cercano a $1$, como predice la teoría, aunque no igual. No hay que darle demasiada importancia a la cifra exacta: como veremos, $\hat A$ depende del rango de $x$ que se utilice, porque la convergencia de $x/\pi(x) - \log x$ hacia $-1$ es muy lenta.
 
 #### Una recta: dos parámetros y las ecuaciones normales
 
@@ -715,10 +715,10 @@ crossprod(X, y - X %*% beta)
 Las ecuaciones normales y `lm()` dan el mismo resultado. La recta ajustada es
 
 $$
-\frac{x}{\pi(x)} \approx `r formatC(beta[1], format = "f", digits = 3, decimal.mark = ",")` + `r formatC(beta[2], format = "f", digits = 3, decimal.mark = ",")`\, \log x .
+\frac{x}{\pi(x)} \approx `r formatC(beta[1], format = "f", digits = 3, decimal.mark = ".")` + `r formatC(beta[2], format = "f", digits = 3, decimal.mark = ".")`\, \log x .
 $$
 
-La pendiente, `r formatC(beta[2], format = "f", digits = 3, decimal.mark = ",")`, está muy cerca de $1$, y la ordenada en el origen, `r formatC(beta[1], format = "f", digits = 3, decimal.mark = ",")`, es negativa y del orden de $-1$, aunque algo menor en valor absoluto. Los datos son, pues, compatibles con la aproximación teórica $x/\pi(x) \approx \log x - 1$, y las pequeñas diferencias se explican porque estamos en un rango finito de $x$ y la convergencia es lenta. Además, el producto $X^{\mathsf T}\mathbf{e}$ es prácticamente cero (las diferencias con cero son errores de redondeo del ordenador), como exige la ortogonalidad.
+La pendiente, `r formatC(beta[2], format = "f", digits = 3, decimal.mark = ".")`, está muy cerca de $1$, y la ordenada en el origen, `r formatC(beta[1], format = "f", digits = 3, decimal.mark = ".")`, es negativa y del orden de $-1$, aunque algo menor en valor absoluto. Los datos son, pues, compatibles con la aproximación teórica $x/\pi(x) \approx \log x - 1$, y las pequeñas diferencias se explican porque estamos en un rango finito de $x$ y la convergencia es lenta. Además, el producto $X^{\mathsf T}\mathbf{e}$ es prácticamente cero (las diferencias con cero son errores de redondeo del ordenador), como exige la ortogonalidad.
 
 ```{r}
 #| label: fig-mc-recta
@@ -740,10 +740,10 @@ En la figura, los puntos parecen estar perfectamente alineados y las dos rectas 
 ```{r}
 #| label: mc-r2
 R2 <- summary(ajuste_recta)$r.squared
-formatC(R2, format = "f", digits = 6, decimal.mark = ",")
+formatC(R2, format = "f", digits = 6, decimal.mark = ".")
 ```
 
-Obtenemos $R^2 \approx$ `r formatC(R2, format = "f", digits = 5, decimal.mark = ",")`, un valor altísimo. ¿Significa que el modelo de la recta es el correcto? Para responder, miremos los **residuos**, es decir, las diferencias entre cada dato y el valor que le asigna la recta, $e_i = y_i - \hat a - \hat b\, l_i$.
+Obtenemos $R^2 \approx$ `r formatC(R2, format = "f", digits = 5, decimal.mark = ".")`, un valor altísimo. ¿Significa que el modelo de la recta es el correcto? Para responder, miremos los **residuos**, es decir, las diferencias entre cada dato y el valor que le asigna la recta, $e_i = y_i - \hat a - \hat b\, l_i$.
 
 ```{r}
 #| label: fig-mc-residuos
@@ -830,9 +830,9 @@ round(c(A_escala_x_pi = A1, A_escala_original = A_nl,
         A_nls = A_nls, A_errores_relativos = A_rel), 4)
 ```
 
-En la escala original obtenemos $\hat A \approx$ `r formatC(A_nl, format = "f", digits = 3, decimal.mark = ",")`, mientras que en la escala $x/\pi(x)$ habíamos obtenido $\hat A \approx$ `r formatC(A1, format = "f", digits = 3, decimal.mark = ",")`. ¿Por qué no coinciden? Porque **no estamos minimizando lo mismo**. En la escala original, los errores $\pi(x_i) - x_i/(\log x_i - A)$ se miden en número de primos, y $\pi(x)$ pasa de unas decenas, para $x = 100$, a más de $600\,000$, para $x = 10^7$. Un error de $100$ primos es enorme cerca de $100$ y casi nada cerca de $10^7$, pero en la suma de cuadrados los dos cuentan igual. Por eso el ajuste en la escala original queda **dominado por los valores grandes de $x$**, mientras que en la escala $x/\pi(x)$ los errores son de tamaño parecido en todo el rango.
+En la escala original obtenemos $\hat A \approx$ `r formatC(A_nl, format = "f", digits = 3, decimal.mark = ".")`, mientras que en la escala $x/\pi(x)$ habíamos obtenido $\hat A \approx$ `r formatC(A1, format = "f", digits = 3, decimal.mark = ".")`. ¿Por qué no coinciden? Porque **no estamos minimizando lo mismo**. En la escala original, los errores $\pi(x_i) - x_i/(\log x_i - A)$ se miden en número de primos, y $\pi(x)$ pasa de unas decenas, para $x = 100$, a más de $600\,000$, para $x = 10^7$. Un error de $100$ primos es enorme cerca de $100$ y casi nada cerca de $10^7$, pero en la suma de cuadrados los dos cuentan igual. Por eso el ajuste en la escala original queda **dominado por los valores grandes de $x$**, mientras que en la escala $x/\pi(x)$ los errores son de tamaño parecido en todo el rango.
 
-Una forma de dar el mismo peso relativo a todos los puntos es minimizar los **errores relativos** al cuadrado, $\sum_i \big((\pi(x_i) - f(x_i))/\pi(x_i)\big)^2$. Con este criterio sale $\hat A \approx$ `r formatC(A_rel, format = "f", digits = 3, decimal.mark = ",")`. La moraleja es que, antes de ajustar, hay que decidir **en qué escala** se miden los errores, porque la respuesta depende de esa decisión. Como curiosidad, el valor en la escala original es el más parecido a la constante $1{,}08366$ de Legendre.
+Una forma de dar el mismo peso relativo a todos los puntos es minimizar los **errores relativos** al cuadrado, $\sum_i \big((\pi(x_i) - f(x_i))/\pi(x_i)\big)^2$. Con este criterio sale $\hat A \approx$ `r formatC(A_rel, format = "f", digits = 3, decimal.mark = ".")`. La moraleja es que, antes de ajustar, hay que decidir **en qué escala** se miden los errores, porque la respuesta depende de esa decisión. Como curiosidad, el valor en la escala original es el más parecido a la constante $1.08366$ de Legendre.
 
 #### Un adelanto: contar primos con un modelo de Poisson
 
@@ -857,7 +857,7 @@ mod_pois <- glm(cuenta[usar] ~ log(log(xmedio[usar])) + offset(rep(log(h), sum(u
 round(coef(mod_pois), 4)
 ```
 
-El coeficiente de $\log(\log x)$ es `r formatC(coef(mod_pois)[2], format = "f", digits = 3, decimal.mark = ",")`, muy próximo a $-1$, y el término independiente es casi cero. Los conteos de primos se ajustan, pues, muy bien a la densidad $1/\log x$. Esta idea de tratar los primos como si aparecieran «al azar» con frecuencia $1/\log n$ es la base del modelo probabilístico de Cramér [@cramer1936]. Aquí solo lo presentamos como un ajuste descriptivo; en el capítulo 6 volveremos a él desde el punto de vista de la simulación y de la inferencia.
+El coeficiente de $\log(\log x)$ es `r formatC(coef(mod_pois)[2], format = "f", digits = 3, decimal.mark = ".")`, muy próximo a $-1$, y el término independiente es casi cero. Los conteos de primos se ajustan, pues, muy bien a la densidad $1/\log x$. Esta idea de tratar los primos como si aparecieran «al azar» con frecuencia $1/\log n$ es la base del modelo probabilístico de Cramér [@cramer1936]. Aquí solo lo presentamos como un ajuste descriptivo; en el capítulo 6 volveremos a él desde el punto de vista de la simulación y de la inferencia.
 
 ### Las distancias entre primos consecutivos
 
@@ -914,7 +914,7 @@ resumen <- data.frame(
 v <- resumen$valor
 resumen$valor <- ifelse(v == round(v),
                         formatC(v, format = "d", big.mark = " "),
-                        formatC(v, format = "f", digits = 2, decimal.mark = ","))
+                        formatC(v, format = "f", digits = 2, decimal.mark = "."))
 knitr::kable(resumen, row.names = FALSE, align = "lr")
 ```
 
@@ -1001,7 +1001,7 @@ Como cada fila tiene un número parecido de casos, es más informativo mirar las
 knitr::kable(round(prop.table(T, margin = 1), 4))
 ```
 
-Si los últimos dígitos de primos consecutivos fueran independientes, esperaríamos proporciones parecidas en todas las casillas, cercanas a $1/4 = 0{,}25$. Sin embargo, la tabla tiene una diagonal claramente más baja: **un primo tiende a no repetir el último dígito del primo anterior**.
+Si los últimos dígitos de primos consecutivos fueran independientes, esperaríamos proporciones parecidas en todas las casillas, cercanas a $1/4 = 0.25$. Sin embargo, la tabla tiene una diagonal claramente más baja: **un primo tiende a no repetir el último dígito del primo anterior**.
 
 ```{r}
 #| label: fig-transiciones

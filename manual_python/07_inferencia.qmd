@@ -1,6 +1,6 @@
 # Inferencia básica {#sec-py-inferencia}
 
-Lo mismo que el [capítulo 7 del manual de R](https://ricuib.github.io/FPE/manual-r/07_inferencia.html). La regla del p-valor es la de la asignatura: $p<0{,}05$ se rechaza; $0{,}05\le p<0{,}1$, penumbra (ampliar el estudio); $p\ge0{,}1$ no se rechaza.
+Lo mismo que el [capítulo 7 del manual de R](https://ricuib.github.io/FPE/manual-r/07_inferencia.html). La regla del p-valor es la de la asignatura: $p<0.05$ se rechaza; $0.05\le p<0.1$, penumbra (ampliar el estudio); $p\ge0.1$ no se rechaza.
 
 ```{python}
 import numpy as np
