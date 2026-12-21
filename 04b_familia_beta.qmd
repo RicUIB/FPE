@@ -1,6 +1,5 @@
 # La familia beta y sus parientes {#sec-familia-beta}
 
-<!-- Capítulo nuevo (diciembre de 2026). Complementa el capítulo de modelos probabilísticos básicos: usa la distribución beta como hilo conductor. Núcleo: funciones Γ y B, distribución beta, casos particulares, estadísticos de orden y relación con la binomial. Parte final opcional («Parientes lejanos»): gamma, beta prima, F, t y Dirichlet, solo como resultados comprobados por simulación (las transformaciones de densidades conjuntas llegan en el capítulo de variables conjuntas). -->
 
 ```{r}
 #| label: beta-setup
@@ -11,7 +10,7 @@ col1 <- "steelblue"; col2 <- "firebrick"; col3 <- "darkgreen"
 
 Muchas cantidades aleatorias son **proporciones**: la fracción de un día que un servidor está ocupado, el porcentaje de votos de un partido, la proporción de piezas defectuosas de un lote, la fracción de tiempo que un jugador va ganando en una partida larga… Todas toman valores en el intervalo $(0,1)$, y la familia de distribuciones más natural para describirlas es la **familia beta**. Con solo dos parámetros, la beta puede tener forma de U, de J, de campana simétrica o de campana torcida. Además tiene un mérito menos evidente: muchas de las distribuciones continuas que aparecerán en el resto de la carrera (la uniforme, la gamma, la $\chi^2$, la F de Snedecor, la t de Student…) están emparentadas con ella.
 
-En este capítulo usaremos la beta como hilo conductor. Primero presentaremos dos funciones especiales, $\Gamma$ y $B$, que hacen falta para escribir las densidades. Después estudiaremos la distribución beta y sus casos particulares más sencillos, veremos que aparece de forma natural al **ordenar números al azar**, y la relacionaremos con la binomial. Cada distribución se presenta con el mismo esquema: dónde aparece, su densidad y su soporte, su función de distribución cuando es sencilla, su esperanza y su varianza, una gráfica, su relación con la beta, un ejemplo con números y una simulación en R que compara un histograma con la densidad. Al final, en una parte de **lectura opcional**, presentamos a los «parientes lejanos» (gamma, beta prima, F, t y Dirichlet) solo como resultados que comprobamos por simulación.
+En este capítulo usaremos la beta como hilo conductor. Primero presentaremos dos funciones especiales, $\Gamma$ y $B$, que hacen falta para escribir las densidades. Después estudiaremos la distribución beta y sus casos particulares más sencillos, veremos que aparece de forma natural al **ordenar números al azar**, y la relacionaremos con la binomial. Cada distribución se presenta con el mismo esquema: dónde aparece, su densidad y su soporte, su función de distribución cuando es sencilla, su esperanza y su varianza, una gráfica, su relación con la beta, un ejemplo con números y una simulación en R que compara un histograma con la densidad. Al final, en una parte de **ampliación** (no entra en los exámenes), presentamos a los «parientes lejanos» (gamma, beta prima, F, t y Dirichlet) solo como resultados que comprobamos por simulación.
 
 No haremos demostraciones difíciles (las veréis en la asignatura de Probabilidad); las cuentas cortas y bonitas aparecen en recuadros plegados, para quien quiera verlas.
 
@@ -441,10 +440,10 @@ knitr::kable(tabla, digits = c(0, 8, 8),
 
 Las dos columnas coinciden (la mayor diferencia en valor absoluto es `r signif(dif_max, 2)`; cualquier diferencia no nula sería solo un error de redondeo del ordenador). Esta identidad es la que se usa para construir intervalos de confianza exactos para una proporción (el método de Clopper-Pearson), que veréis en Estadística. Existe también una distribución que combina las dos, la **beta-binomial**: una binomial cuya probabilidad de éxito es a su vez una variable beta, que aparece cuando $p$ varía de un grupo a otro.
 
-## Parientes lejanos (lectura opcional) {#sec-parientes-lejanos}
+## Parientes lejanos (ampliación) {#sec-parientes-lejanos}
 
 ::: {.callout-important}
-## Lectura opcional
+## Ampliación
 Esta parte presenta otros parientes de la beta: la gamma, la beta prima, la F de Snedecor, la t de Student y la Dirichlet. Varias de estas relaciones combinan **dos o más variables aleatorias** (cocientes, sumas, normalizaciones), y para demostrarlas hacen falta las transformaciones de vectores aleatorios, que todavía no hemos visto. Por eso aquí las presentamos **solo como resultados**, explicados con palabras y **comprobados por simulación**. Las volveremos a ver en el capítulo de variables conjuntas y, sobre todo, en la asignatura de Estadística, donde la $\chi^2$, la F y la t son herramientas de uso diario.
 :::
 
@@ -756,37 +755,13 @@ rbind(simulados = quantile(P[, 1], c(0.1, 0.5, 0.9)), teoricos = qbeta(c(0.1, 0.
 | t de Student\* | $\nu$ | $\frac{T^2}{\nu+T^2}\sim\mathrm{Beta}(\frac12,\frac\nu2)$ | $0$ ($\nu>1$) | $\frac{\nu}{\nu-2}$ ($\nu>2$) | `dt` |
 | Dirichlet\* | $\alpha_1,\dots,\alpha_K$ | $X_i\sim\mathrm{Beta}(\alpha_i,\alpha_0-\alpha_i)$ | $\frac{\alpha_i}{\alpha_0}$ | $\frac{\alpha_i(\alpha_0-\alpha_i)}{\alpha_0^2(\alpha_0+1)}$ | vía `rgamma` |
 
-: Resumen de la familia beta y sus parientes. Las filas con asterisco corresponden a la parte de lectura opcional; en la gamma, $X\sim\mathrm{Gamma}(a,\lambda)$ e $Y\sim\mathrm{Gamma}(b,\lambda)$ son independientes. {#tbl-resumen-beta tbl-colwidths="[16,10,30,12,20,12]"}
+: Resumen de la familia beta y sus parientes. Las filas con asterisco corresponden a la parte de ampliación; en la gamma, $X\sim\mathrm{Gamma}(a,\lambda)$ e $Y\sim\mathrm{Gamma}(b,\lambda)$ son independientes. {#tbl-resumen-beta tbl-colwidths="[16,10,30,12,20,12]"}
 
 El siguiente esquema resume cómo se conectan todas las distribuciones del capítulo. Las flechas indican cómo se obtiene una distribución a partir de otra.
 
-::: {.content-visible when-format="html"}
-```{mermaid}
-%%| label: fig-mapa-beta-html
-%%| fig-cap: "Mapa de relaciones entre la beta y sus parientes."
-flowchart TD
-  U["Uniforme U(0,1) = Beta(1,1)"] -->|"k-ésimo menor de n"| O["Estadístico de orden: Beta(k, n-k+1)"]
-  U -->|"suma de dos"| TR["Triangular (no es beta)"]
-  O -->|"máximo"| POT["Potencia Beta(a,1)"]
-  O -->|"P(Beta ≤ p) = P(Bin ≥ k)"| BIN["Binomial"]
-  O --> BE["Beta(a,b)"]
-  BE -->|"a = b = 1/2"| ARC["Arcoseno"]
-  EXP["Exponencial"] -->|"suma"| GA["Gamma"]
-  CHI["Ji cuadrado"] -->|"caso particular"| GA
-  GA -->|"X/(X+Y)"| BE
-  GA -->|"normalizar"| DIR["Dirichlet"]
-  BE -->|"K = 2"| DIR
-  BE -->|"X/(1-X)"| BP["Beta prima"]
-  BP -->|"cambio de escala"| F["F de Snedecor"]
-  CHI -->|"cociente"| F
-  F -->|"T² ~ F(1,ν)"| T["t de Student"]
-  T -->|"ν → ∞"| N["Normal"]
-```
-:::
 
-::: {.content-visible when-format="pdf"}
 ```{r}
-#| label: fig-mapa-beta-pdf
+#| label: fig-mapa-beta
 #| fig-cap: "Mapa de relaciones entre la beta y sus parientes."
 #| fig-width: 8
 #| fig-height: 7
@@ -821,11 +796,10 @@ for (i in seq_len(nrow(nodos))) {
 }
 par(op)
 ```
-:::
 
 ## Ejercicios {#sec-beta-ejercicios}
 
-Los ejercicios marcados con (\*) corresponden a la parte de lectura opcional.
+Los ejercicios marcados con (\*) corresponden a la parte de ampliación.
 
 1. **Una beta a mano.** Sea $X\sim\mathrm{Beta}(3,2)$. Escribe su densidad (calcula $B(3,2)$ con factoriales), su función de distribución (aquí es un polinomio), su esperanza, su varianza y su moda. Calcula $P(X > 1/2)$ a mano y comprueba todos los resultados con `dbeta`, `pbeta` e `integrate`.
 2. **La función gamma.** Calcula $\Gamma(5/2)$ y $\Gamma(7/2)$ a partir de $\Gamma(1/2) = \sqrt\pi$ y compruébalo con `gamma()`. Usa la función gamma para calcular $\int_0^\infty x^4 e^{-2x}\,dx$ sin integrar por partes (pista: haz el cambio $u = 2x$).
