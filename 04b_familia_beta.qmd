@@ -1,0 +1,845 @@
+# La familia beta y sus parientes {#sec-familia-beta}
+
+<!-- Capítulo nuevo (diciembre de 2026). Complementa el capítulo de modelos probabilísticos básicos: usa la distribución beta como hilo conductor. Núcleo: funciones Γ y B, distribución beta, casos particulares, estadísticos de orden y relación con la binomial. Parte final opcional («Parientes lejanos»): gamma, beta prima, F, t y Dirichlet, solo como resultados comprobados por simulación (las transformaciones de densidades conjuntas llegan en el capítulo de variables conjuntas). -->
+
+```{r}
+#| label: beta-setup
+#| include: false
+f <- function(x, d = 3) formatC(x, format = "f", digits = d)
+col1 <- "steelblue"; col2 <- "firebrick"; col3 <- "darkgreen"
+```
+
+Muchas cantidades aleatorias son **proporciones**: la fracción de un día que un servidor está ocupado, el porcentaje de votos de un partido, la proporción de piezas defectuosas de un lote, la fracción de tiempo que un jugador va ganando en una partida larga… Todas toman valores en el intervalo $(0,1)$, y la familia de distribuciones más natural para describirlas es la **familia beta**. Con solo dos parámetros, la beta puede tener forma de U, de J, de campana simétrica o de campana torcida. Además tiene un mérito menos evidente: muchas de las distribuciones continuas que aparecerán en el resto de la carrera (la uniforme, la gamma, la $\chi^2$, la F de Snedecor, la t de Student…) están emparentadas con ella.
+
+En este capítulo usaremos la beta como hilo conductor. Primero presentaremos dos funciones especiales, $\Gamma$ y $B$, que hacen falta para escribir las densidades. Después estudiaremos la distribución beta y sus casos particulares más sencillos, veremos que aparece de forma natural al **ordenar números al azar**, y la relacionaremos con la binomial. Cada distribución se presenta con el mismo esquema: dónde aparece, su densidad y su soporte, su función de distribución cuando es sencilla, su esperanza y su varianza, una gráfica, su relación con la beta, un ejemplo con números y una simulación en R que compara un histograma con la densidad. Al final, en una parte de **lectura opcional**, presentamos a los «parientes lejanos» (gamma, beta prima, F, t y Dirichlet) solo como resultados que comprobamos por simulación.
+
+No haremos demostraciones difíciles (las veréis en la asignatura de Probabilidad); las cuentas cortas y bonitas aparecen en recuadros plegados, para quien quiera verlas.
+
+## Las funciones Γ y B {#sec-funciones-gamma-beta}
+
+### La función gamma
+
+**La idea.** El factorial $n! = 1\cdot 2\cdots n$ solo tiene sentido para números naturales. La función gamma es una función suave, definida para todo número real positivo, que «pasa por» todos los factoriales. Se define, para $a > 0$, mediante la integral
+$$
+\Gamma(a) = \int_0^{\infty} x^{a-1} e^{-x}\, dx .
+$$
+La integral converge para todo $a>0$: cerca de $0$ el integrando se comporta como $x^{a-1}$, que es integrable si $a>0$, y en el infinito la exponencial gana a cualquier potencia. Sus propiedades básicas son:
+
+1. $\Gamma(1) = \int_0^\infty e^{-x}\,dx = 1$.
+2. $\Gamma(a+1) = a\,\Gamma(a)$ para todo $a>0$.
+3. En consecuencia, para $n$ natural, $\Gamma(n) = (n-1)!$.
+
+::: {.callout-note collapse="true"}
+## La fórmula $\Gamma(a+1) = a\,\Gamma(a)$, por partes
+Integrando por partes con $u = x^{a}$ y $dv = e^{-x}dx$:
+$$
+\Gamma(a+1) = \int_0^\infty x^{a} e^{-x}\,dx = \Big[-x^{a}e^{-x}\Big]_0^{\infty} + a\int_0^\infty x^{a-1}e^{-x}\,dx = 0 + a\,\Gamma(a).
+$$
+Aplicándola repetidamente, $\Gamma(n) = (n-1)\Gamma(n-1) = (n-1)(n-2)\Gamma(n-2) = \cdots = (n-1)!\,\Gamma(1) = (n-1)!$.
+:::
+
+Un valor no entero muy importante es
+$$
+\Gamma\!\left(\tfrac12\right) = \sqrt{\pi},
+$$
+que sale de la integral de Gauss $\int_{-\infty}^{\infty} e^{-u^2}du = \sqrt\pi$, la que se calcula en Cálculo con coordenadas polares.
+
+::: {.callout-note collapse="true"}
+## Cálculo de $\Gamma(1/2)$
+Con el cambio $x = u^2$, $dx = 2u\,du$:
+$$
+\Gamma\!\left(\tfrac12\right) = \int_0^\infty x^{-1/2}e^{-x}\,dx = \int_0^\infty \frac{1}{u}\,e^{-u^2}\,2u\,du = 2\int_0^\infty e^{-u^2}du = \int_{-\infty}^\infty e^{-u^2}du = \sqrt\pi .
+$$
+Combinándolo con $\Gamma(a+1)=a\Gamma(a)$ se obtienen todos los semienteros: por ejemplo, $\Gamma(3/2) = \tfrac12\sqrt\pi$.
+:::
+
+En R la función gamma es `gamma()` (y `lgamma()` su logaritmo, útil cuando los valores son enormes):
+
+```{r}
+#| label: gamma-valores
+gamma(5); factorial(4)          # Gamma(5) = 4!
+gamma(1/2)^2; pi                # Gamma(1/2)^2 = pi
+gamma(3/2); sqrt(pi) / 2
+```
+
+```{r}
+#| label: fig-gamma-funcion
+#| fig-cap: "La función $\\Gamma(a)$ para $0 < a \\le 5$. Los puntos rojos son los factoriales $\\Gamma(n) = (n-1)!$: la gamma es una curva suave que pasa por todos ellos."
+#| fig-width: 7
+#| fig-height: 4
+curve(gamma(x), from = 0.05, to = 5, n = 500, lwd = 2, col = col1,
+      ylim = c(0, 25), xlab = "a", ylab = expression(Gamma(a)))
+points(1:5, factorial(0:4), pch = 19, col = col2)
+abline(h = 0, col = "grey")
+```
+
+### La función beta
+
+**La idea.** Muchas integrales de la forma «potencia de $x$ por potencia de $1-x$ entre $0$ y $1$» aparecen una y otra vez en probabilidad, así que les damos nombre. La **función beta** es, para $a, b > 0$,
+$$
+B(a,b) = \int_0^1 x^{a-1}(1-x)^{b-1}\,dx .
+$$
+Es simétrica, $B(a,b) = B(b,a)$ (basta con el cambio $x \mapsto 1-x$), y se puede calcular con la función gamma:
+$$
+B(a,b) = \frac{\Gamma(a)\,\Gamma(b)}{\Gamma(a+b)} .
+$$
+Por ejemplo, $B(2,3) = \dfrac{1!\,2!}{4!} = \dfrac{2}{24} = \dfrac{1}{12}$, que coincide con $\int_0^1 x(1-x)^2dx = \frac12 - \frac23 + \frac14 = \frac1{12}$.
+
+::: {.callout-note collapse="true"}
+## Para curiosos: por qué $B(a,b) = \Gamma(a)\Gamma(b)/\Gamma(a+b)$
+Es una cuenta de Cálculo en dos variables (no hace falta nada de probabilidad). Escribimos el producto de dos gammas como una integral doble:
+$$
+\Gamma(a)\Gamma(b) = \int_0^\infty\!\!\int_0^\infty x^{a-1}y^{b-1}e^{-(x+y)}\,dx\,dy .
+$$
+Hacemos el cambio de variables $s = x+y \in (0,\infty)$, $t = x/(x+y) \in (0,1)$, es decir, $x = st$, $y = s(1-t)$. El valor absoluto del jacobiano es
+$$
+\left|\det\begin{pmatrix} t & s \\ 1-t & -s\end{pmatrix}\right| = s ,
+$$
+y la integral se separa en un producto:
+$$
+\Gamma(a)\Gamma(b) = \int_0^\infty s^{a+b-1}e^{-s}\,ds \int_0^1 t^{a-1}(1-t)^{b-1}\,dt = \Gamma(a+b)\,B(a,b).
+$$
+Este mismo cambio de variables tiene una interpretación probabilística preciosa, que veremos en la @sec-parientes-lejanos.
+:::
+
+En R la función beta es `beta()`. Comprobemos la fórmula numéricamente:
+
+```{r}
+#| label: beta-funcion
+a <- 2.5; b <- 4
+beta(a, b)
+gamma(a) * gamma(b) / gamma(a + b)
+integrate(function(x) x^(a - 1) * (1 - x)^(b - 1), 0, 1)$value
+```
+
+## La distribución beta {#sec-beta}
+
+### Definición
+
+**La idea.** Queremos una familia de densidades en $(0,1)$ lo bastante flexible como para modelar proporciones de todo tipo. La forma más sencilla es tomar $x^{a-1}(1-x)^{b-1}$ y dividir por su integral, $B(a,b)$, para que el área total sea $1$.
+
+Una variable aleatoria $X$ sigue una **distribución beta** de parámetros $a>0$ y $b>0$, y escribimos $X \sim \mathrm{Beta}(a,b)$, si tiene densidad
+$$
+f(x) = \frac{1}{B(a,b)}\, x^{a-1}(1-x)^{b-1}, \qquad 0 < x < 1,
+$$
+y $f(x) = 0$ fuera de $(0,1)$. La constante $1/B(a,b)$ está ahí solo para normalizar: la forma de la densidad la decide el **núcleo** $x^{a-1}(1-x)^{b-1}$. El parámetro $a$ controla cómo se comporta la densidad cerca de $0$ y $b$ cerca de $1$:
+
+- si $a<1$, la densidad tiende a $\infty$ en $0$; si $a=1$, toma un valor finito no nulo; si $a>1$, se anula en $0$;
+- lo mismo ocurre con $b$ en el extremo $1$.
+
+En general, la función de distribución $F(x) = \int_0^x f(t)\,dt$ no tiene una expresión elemental (se llama *función beta incompleta regularizada*), pero R la calcula sin problema. Cuando $a$ y $b$ son enteros, $F$ es un polinomio. Las cuatro funciones de R son las de siempre: `dbeta(x, a, b)` (densidad), `pbeta(q, a, b)` (distribución), `qbeta(p, a, b)` (cuantiles) y `rbeta(n, a, b)` (simulación).
+
+### El zoo de formas
+
+```{r}
+#| label: fig-beta-zoo
+#| fig-cap: "El zoo de formas de la distribución beta. Con solo dos parámetros se obtienen densidades en forma de U, constantes, de J (creciente o decreciente), de campana simétrica y de campana asimétrica hacia un lado u otro."
+#| fig-width: 9
+#| fig-height: 7.5
+pars <- rbind(c(0.5, 0.5), c(1, 1), c(2, 2),
+              c(5, 5),     c(2, 5), c(5, 2),
+              c(1, 3),     c(3, 1), c(0.5, 3))
+nombres <- c("Forma de U", "Uniforme", "Campana simétrica",
+             "Campana estrecha", "Asimétrica (cola a la derecha)", "Asimétrica (cola a la izquierda)",
+             "J decreciente", "J creciente", "Explota en 0")
+op <- par(mfrow = c(3, 3), mar = c(3, 3, 3, 1), mgp = c(1.8, 0.6, 0))
+for (i in 1:9) {
+  ymax <- min(4, 1.1 * max(dbeta(seq(0.01, 0.99, 0.01), pars[i, 1], pars[i, 2])))
+  curve(dbeta(x, pars[i, 1], pars[i, 2]), from = 0.001, to = 0.999, n = 400,
+        lwd = 2, col = col1, ylim = c(0, ymax), xlab = "x", ylab = "f(x)",
+        main = paste0(nombres[i], "\nBeta(", pars[i, 1], ", ", pars[i, 2], ")"), cex.main = 0.95)
+}
+par(op)
+```
+
+Fijaos en la @fig-beta-zoo: cuando $a = b$ la densidad es simétrica respecto de $1/2$; cuando $a > b$ la masa se desplaza hacia $1$, y cuando $a < b$, hacia $0$.
+
+### Esperanza, varianza y moda
+
+**La idea.** La media es la «proporción de $a$ sobre el total $a+b$», y la varianza es pequeña cuando $a+b$ es grande. Concretamente, si $X\sim\mathrm{Beta}(a,b)$,
+$$
+E(X) = \frac{a}{a+b}, \qquad \operatorname{Var}(X) = \frac{ab}{(a+b)^2(a+b+1)},
+$$
+y, si $a>1$ y $b>1$, la **moda** (el punto donde la densidad es máxima) está en
+$$
+x_{\text{moda}} = \frac{a-1}{a+b-2}.
+$$
+
+::: {.callout-note collapse="true"}
+## Cálculo de los momentos: el truco de la constante
+Para calcular $E(X^k)$ no hace falta integrar nada nuevo. Basta con reconocer otra beta dentro de la integral:
+$$
+E(X^k) = \frac{1}{B(a,b)}\int_0^1 x^{a+k-1}(1-x)^{b-1}dx = \frac{B(a+k,b)}{B(a,b)} = \frac{\Gamma(a+k)\,\Gamma(a+b)}{\Gamma(a)\,\Gamma(a+b+k)} .
+$$
+Con $k = 1$ y $\Gamma(a+1) = a\Gamma(a)$ queda $E(X) = \dfrac{a}{a+b}$. Con $k=2$ queda $E(X^2) = \dfrac{a(a+1)}{(a+b)(a+b+1)}$, y entonces
+$$
+\operatorname{Var}(X) = \frac{a(a+1)}{(a+b)(a+b+1)} - \frac{a^2}{(a+b)^2} = \frac{ab}{(a+b)^2(a+b+1)} .
+$$
+La moda sale de derivar el logaritmo del núcleo e igualar a cero: $\dfrac{a-1}{x} - \dfrac{b-1}{1-x} = 0 \iff x = \dfrac{a-1}{a+b-2}$.
+:::
+
+### Interpretación de los parámetros: éxitos y fracasos previos
+
+Una forma intuitiva de leer los parámetros es pensar que $\mathrm{Beta}(a,b)$ describe lo que sabemos de una proporción desconocida $p$ después de haber visto, más o menos, «$a$ éxitos y $b$ fracasos» (la versión precisa de esta idea pertenece a la estadística bayesiana). Con esta lectura:
+
+- la media $a/(a+b)$ es la **proporción de éxitos** observada;
+- la suma $a+b$ es la **cantidad de información**: cuanto mayor es, menor es la varianza, que es del orden de $1/(a+b)$.
+
+La @fig-beta-concentracion lo muestra: las tres densidades tienen media $0.6$, pero cuanta más «experiencia» acumulada, más concentrada está la distribución.
+
+```{r}
+#| label: fig-beta-concentracion
+#| fig-cap: "Tres distribuciones beta con la misma media, $0.6$, y cada vez más información: Beta(3, 2), Beta(30, 20) y Beta(300, 200)."
+#| fig-width: 7
+#| fig-height: 4
+curve(dbeta(x, 300, 200), 0, 1, n = 1000, lwd = 2, col = col3, xlab = "p", ylab = "densidad")
+curve(dbeta(x, 30, 20), add = TRUE, n = 500, lwd = 2, col = col2)
+curve(dbeta(x, 3, 2), add = TRUE, n = 500, lwd = 2, col = col1)
+abline(v = 0.6, lty = 2, col = "grey40")
+legend("topleft", c("Beta(3, 2)", "Beta(30, 20)", "Beta(300, 200)"),
+       col = c(col1, col2, col3), lwd = 2, bty = "n")
+```
+
+### Simetría
+
+**La idea.** Si $X$ es la proporción de éxitos, $1-X$ es la proporción de fracasos, y los papeles de $a$ y $b$ se intercambian:
+$$
+X\sim\mathrm{Beta}(a,b) \quad\Longrightarrow\quad 1 - X \sim \mathrm{Beta}(b,a).
+$$
+Formalmente, basta con el cambio de variable $y = 1-x$ en la densidad. En R, por ejemplo, $P(X \le 0.3)$ con $X\sim\mathrm{Beta}(2,5)$ coincide con $P(1-X \ge 0.7)$, donde $1-X\sim\mathrm{Beta}(5,2)$:
+
+```{r}
+#| label: beta-simetria
+pbeta(0.3, 2, 5)
+pbeta(0.7, 5, 2, lower.tail = FALSE)
+```
+
+### Un ejemplo con números
+
+```{r}
+#| label: beta-ejemplo
+a <- 2; b <- 5
+media <- a / (a + b); varianza <- a * b / ((a + b)^2 * (a + b + 1))
+moda <- (a - 1) / (a + b - 2)
+p_mitad <- pbeta(0.5, a, b, lower.tail = FALSE)
+q90 <- qbeta(0.9, a, b)
+c(media = media, desv = sqrt(varianza), moda = moda, P_mayor_05 = p_mitad, q90 = q90)
+```
+
+Supongamos que la fracción del día en la que un servidor está ocupado sigue una distribución $\mathrm{Beta}(2,5)$. Entonces, en promedio, el servidor está ocupado una fracción $2/7 \approx$ `r f(media)` del día, con desviación típica `r f(sqrt(varianza))`; el valor más probable (la moda) es $1/5 =$ `r f(moda)`; la probabilidad de que un día esté ocupado más de la mitad del tiempo es `r f(p_mitad, 4)`, y en el 90 % de los días está ocupado menos de una fracción `r f(q90)` del día.
+
+### Simulación
+
+```{r}
+#| label: fig-beta-simulacion
+#| fig-cap: "Histograma de 10 000 valores simulados con `rbeta(10000, 2, 5)` y densidad teórica de la Beta(2, 5)."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(2027)
+x <- rbeta(10000, 2, 5)
+hist(x, breaks = 50, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "x", ylab = "densidad")
+curve(dbeta(x, 2, 5), add = TRUE, lwd = 2, col = col2)
+c(media_simulada = mean(x), media_teorica = 2 / 7)
+```
+
+## Casos particulares de la beta {#sec-beta-casos}
+
+### La distribución uniforme
+
+**La idea.** Si todos los puntos de $(0,1)$ son «igual de probables», la densidad es constante. Es la beta más sencilla: con $a = b = 1$ el núcleo vale $1$ y $B(1,1) = 1$, así que
+$$
+U(0,1) = \mathrm{Beta}(1,1), \qquad f(x) = 1,\quad F(x) = x \quad (0<x<1),
+$$
+y por las fórmulas de la beta
+$$
+E(U) = \frac12, \qquad \operatorname{Var}(U) = \frac{1\cdot 1}{2^2\cdot 3} = \frac{1}{12}.
+$$
+La uniforme en un intervalo cualquiera $(\alpha,\beta)$ se obtiene **cambiando la escala**: si $U\sim U(0,1)$, entonces $Y = \alpha + (\beta-\alpha)U \sim U(\alpha,\beta)$, con densidad $1/(\beta-\alpha)$ en $(\alpha,\beta)$, media $(\alpha+\beta)/2$ y varianza $(\beta-\alpha)^2/12$. Del mismo modo, cualquier beta se puede trasladar a un intervalo $(\alpha,\beta)$ (la llamada beta de cuatro parámetros, que se usa, por ejemplo, para modelar duraciones de tareas con un mínimo y un máximo).
+
+La uniforme es la distribución más importante para simular: `runif()` es la pieza básica a partir de la cual R genera todas las demás.
+
+```{r}
+#| label: uniforme-ab
+set.seed(1)
+y <- 2 + (5 - 2) * runif(10000)       # U(2, 5) a partir de U(0, 1)
+c(media = mean(y), teorica = (2 + 5) / 2, var = var(y), var_teorica = 9 / 12)
+```
+
+### La distribución arcoseno
+
+**La idea.** Es la beta en forma de U más famosa: los valores cerca de los extremos son **mucho** más probables que los del centro. Es la $\mathrm{Beta}(1/2,1/2)$. Como $B(1/2,1/2) = \Gamma(1/2)^2/\Gamma(1) = \pi$, su densidad es
+$$
+f(x) = \frac{1}{\pi\sqrt{x(1-x)}}, \qquad 0<x<1,
+$$
+y su función de distribución sí es elemental (de ahí el nombre):
+$$
+F(x) = \frac{2}{\pi}\arcsin\sqrt{x}, \qquad 0 \le x \le 1 .
+$$
+Por las fórmulas de la beta, $E(X) = 1/2$ y $\operatorname{Var}(X) = \dfrac{1/4}{1\cdot 2} = \dfrac18$.
+
+::: {.callout-note collapse="true"}
+## Comprobación de $F(x) = \frac{2}{\pi}\arcsin\sqrt x$
+Derivando, con la regla de la cadena,
+$$
+\frac{d}{dx}\,\frac{2}{\pi}\arcsin\sqrt x = \frac{2}{\pi}\,\frac{1}{\sqrt{1-x}}\,\frac{1}{2\sqrt x} = \frac{1}{\pi\sqrt{x(1-x)}} ,
+$$
+y además $F(0) = 0$ y $F(1) = \frac{2}{\pi}\cdot\frac{\pi}{2} = 1$.
+:::
+
+**Curiosidad: la ley del arcoseno.** Dos jugadores lanzan una moneda equilibrada $n$ veces; con cada cara el jugador A gana un euro y con cada cruz lo pierde. Llamemos $S_k$ a la ganancia acumulada de A después de $k$ lanzamientos (un *paseo aleatorio*). ¿Qué fracción del tiempo va ganando A? La intuición dice «más o menos la mitad», pero no es así: lo más probable es que uno de los dos jugadores vaya por delante **casi todo el tiempo**. La **ley del arcoseno** (que se demuestra en la asignatura de Probabilidad) afirma que, cuando $n$ es grande, la fracción de tiempo en la que A va por delante sigue aproximadamente una distribución arcoseno. Comprobémoslo simulando $2000$ partidas de $1000$ lanzamientos. Contamos el tramo entre el lanzamiento $k-1$ y el $k$ como «A va ganando» si $S_{k-1} + S_k > 0$ (así los empates en $0$ se reparten con justicia).
+
+```{r}
+#| label: fig-arcoseno-paseo
+#| fig-cap: "Fracción del tiempo en que el jugador A va por delante en 2000 partidas de 1000 lanzamientos, frente a la densidad arcoseno Beta(1/2, 1/2)."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(123)
+n <- 1000; partidas <- 2000
+pasos <- matrix(sample(c(-1, 1), n * partidas, replace = TRUE), nrow = n)
+S <- rbind(0, apply(pasos, 2, cumsum))       # cada columna es un paseo, con S_0 = 0
+fraccion <- colMeans(S[-1, ] + S[-(n + 1), ] > 0)
+hist(fraccion, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "fracción del tiempo con A por delante", ylab = "densidad", ylim = c(0, 4))
+curve(dbeta(x, 0.5, 0.5), add = TRUE, lwd = 2, col = col2, n = 500)
+p_extremos_sim <- mean(fraccion <= 0.1 | fraccion >= 0.9)
+p_extremos_teo <- 2 * (2 / pi) * asin(sqrt(0.1))
+p_centro_sim <- mean(fraccion >= 0.4 & fraccion <= 0.6)
+p_centro_teo <- (2 / pi) * (asin(sqrt(0.6)) - asin(sqrt(0.4)))
+```
+
+La probabilidad de que un jugador vaya por delante más del 90 % del tiempo (o menos del 10 %) es, según la arcoseno, $2\cdot\frac{2}{\pi}\arcsin\sqrt{0.1} \approx$ `r f(p_extremos_teo)`, y en la simulación ha ocurrido en una proporción `r f(p_extremos_sim)` de las partidas. En cambio, la probabilidad de que la fracción esté entre $0.4$ y $0.6$, un «reparto equilibrado», es solo `r f(p_centro_teo)` (simulada: `r f(p_centro_sim)`), aunque ese intervalo es el doble de largo.
+
+### Las distribuciones de potencia
+
+**La idea.** Cuando uno de los dos parámetros vale $1$, la densidad es una simple potencia y todo se calcula a mano:
+
+- $\mathrm{Beta}(a,1)$ tiene densidad $f(x) = a\,x^{a-1}$ y distribución $F(x) = x^{a}$ en $(0,1)$, con $E(X) = \dfrac{a}{a+1}$ y $\operatorname{Var}(X) = \dfrac{a}{(a+1)^2(a+2)}$.
+- $\mathrm{Beta}(1,b)$ tiene densidad $f(x) = b\,(1-x)^{b-1}$ y distribución $F(x) = 1 - (1-x)^{b}$, con $E(X) = \dfrac{1}{b+1}$.
+
+Por la simetría de la beta, si $X\sim\mathrm{Beta}(a,1)$ entonces $1-X\sim\mathrm{Beta}(1,a)$. Como $F$ se invierte a mano, simularlas es inmediato por el **método de la transformada inversa**: si $U\sim U(0,1)$, entonces $U^{1/a}\sim \mathrm{Beta}(a,1)$, porque $P(U^{1/a}\le x) = P(U \le x^a) = x^a$.
+
+```{r}
+#| label: fig-potencia
+#| fig-cap: "Histograma de $U^{1/3}$ con $U \\sim U(0,1)$ (10 000 simulaciones) y densidad $3x^2$ de la Beta(3, 1)."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(7)
+x <- runif(10000)^(1/3)
+hist(x, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "x", ylab = "densidad")
+curve(dbeta(x, 3, 1), add = TRUE, lwd = 2, col = col2)
+c(P_menor_05_sim = mean(x <= 0.5), P_menor_05_teo = 0.5^3)
+```
+
+Por ejemplo, si $X\sim \mathrm{Beta}(3,1)$, $P(X\le 0.5) = 0.5^3 = 0.125$ (en la simulación, `r f(mean(x <= 0.5))`), y la mediana es la solución de $x^3 = 1/2$, es decir, $2^{-1/3}\approx$ `r f(2^(-1/3))`. En la @sec-estadisticos-orden veremos de dónde sale de forma natural: es la distribución del **máximo de tres uniformes**.
+
+### Un pariente que no es beta: la distribución triangular
+
+**La idea.** Si sumamos dos números al azar de $(0,1)$, las sumas cercanas a $1$ son más frecuentes que las cercanas a $0$ o a $2$ (hay más formas de obtenerlas, como con la suma de dos dados). El resultado, $T = U_1 + U_2$ con $U_1, U_2$ uniformes independientes, es la **distribución triangular** en $(0,2)$, con densidad
+$$
+f_T(t) = \begin{cases} t, & 0 < t \le 1,\\ 2 - t, & 1 < t < 2, \end{cases}
+$$
+$E(T) = 1$ y $\operatorname{Var}(T) = 1/6$. La justificación de esta densidad (la *convolución*) la veremos en el capítulo de variables conjuntas; aquí la comprobamos por simulación. Al dividir por $2$, la media $M = (U_1+U_2)/2$ es una triangular en $(0,1)$, simétrica y con pico en $1/2$. Se parece a la $\mathrm{Beta}(2,2)$, que también es simétrica con máximo en $1/2$, pero **no es una beta**: su densidad tiene un pico anguloso y no es de la forma $x^{a-1}(1-x)^{b-1}$. Tampoco tienen la misma varianza: $\operatorname{Var}(M) = 1/24$, mientras que la $\mathrm{Beta}(2,2)$ tiene varianza $1/20$. La triangular es el primer paso del teorema central del límite: si promediamos más uniformes, la densidad se parece cada vez más a una campana normal.
+
+```{r}
+#| label: fig-triangular
+#| fig-cap: "Histograma de la media de dos uniformes (10 000 simulaciones), con su densidad triangular (rojo) y la densidad de la Beta(2, 2) (azul, discontinua): se parecen, pero no son iguales."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(11)
+m <- (runif(10000) + runif(10000)) / 2
+hist(m, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "x", ylab = "densidad", ylim = c(0, 2.1))
+curve(ifelse(x <= 0.5, 4 * x, 4 * (1 - x)), add = TRUE, lwd = 2, col = col2, n = 501)
+curve(dbeta(x, 2, 2), add = TRUE, lwd = 2, lty = 2, col = col1)
+c(var_simulada = var(m), var_triangular = 1 / 24, var_beta22 = 1 / 20)
+```
+
+## Estadísticos de orden de uniformes {#sec-estadisticos-orden}
+
+Tomamos $n$ números al azar en $(0,1)$, es decir, $U_1,\dots,U_n$ uniformes independientes, y los ordenamos de menor a mayor:
+$$
+U_{(1)} \le U_{(2)} \le \cdots \le U_{(n)} .
+$$
+El valor $U_{(k)}$, el $k$-ésimo menor, se llama **estadístico de orden** $k$. En particular, $U_{(1)}$ es el mínimo y $U_{(n)}$ es el máximo.
+
+**La idea.** El $k$-ésimo menor de $n$ números al azar es una cantidad entre $0$ y $1$ que tiende a estar cerca de $k/(n+1)$: si $k$ es pequeño, cerca de $0$, y si $k$ es grande, cerca de $1$. Lo sorprendente es que su distribución es exactamente una beta:
+$$
+U_{(k)} \sim \mathrm{Beta}(k,\, n-k+1).
+$$
+
+**Por qué, contando.** Para que el $k$-ésimo menor caiga justo en un intervalito $[x, x+h]$, con $h$ muy pequeño, tienen que pasar tres cosas a la vez: uno de los $n$ puntos cae en el intervalito (probabilidad $\approx h$), $k-1$ puntos caen a su izquierda (cada uno con probabilidad $x$) y los $n-k$ restantes caen a su derecha (cada uno con probabilidad $1-x$). Contando de cuántas formas se pueden repartir los $n$ puntos en esos tres grupos (un coeficiente multinomial),
+$$
+P\big(x \le U_{(k)}\le x+h\big) \approx \frac{n!}{(k-1)!\,1!\,(n-k)!}\; x^{k-1}(1-x)^{n-k}\,h .
+$$
+Dividiendo por $h$ obtenemos la densidad. El coeficiente es exactamente $1/B(k,n-k+1) = \Gamma(n+1)/\big(\Gamma(k)\Gamma(n-k+1)\big)$, así que la densidad de $U_{(k)}$ es la de la $\mathrm{Beta}(k,n-k+1)$.
+
+Consecuencias inmediatas:
+
+- **Media:** $E\big(U_{(k)}\big) = \dfrac{k}{n+1}$. Los $n$ puntos dividen $(0,1)$ en $n+1$ trozos que, en promedio, miden lo mismo: $1/(n+1)$.
+- **Máximo:** $U_{(n)}\sim\mathrm{Beta}(n,1)$, con $F(x) = x^n$. Esto también se ve directamente: el máximo es $\le x$ si y solo si **todos** los puntos son $\le x$, lo que ocurre con probabilidad $x\cdot x\cdots x = x^n$. Su media es $n/(n+1)$.
+- **Mínimo:** $U_{(1)}\sim\mathrm{Beta}(1,n)$, con $F(x) = 1-(1-x)^n$, porque el mínimo es $> x$ si y solo si todos son $> x$. Su media es $1/(n+1)$.
+- **Mediana:** si $n = 2m+1$ es impar, la mediana muestral es $U_{(m+1)}\sim\mathrm{Beta}(m+1,m+1)$, simétrica respecto de $1/2$.
+
+```{r}
+#| label: fig-orden-densidades
+#| fig-cap: "Densidades de los cinco estadísticos de orden de $n = 5$ uniformes: $U_{(k)}$ sigue una Beta($k$, $6-k$). Las líneas verticales marcan sus medias, $k/6$."
+#| fig-width: 7
+#| fig-height: 4
+n <- 5
+cols <- hcl.colors(n, "Dark 3")
+curve(dbeta(x, 1, n), 0, 1, n = 400, lwd = 2, col = cols[1], ylim = c(0, 5.3),
+      xlab = "x", ylab = "densidad")
+for (k in 2:n) curve(dbeta(x, k, n - k + 1), add = TRUE, n = 400, lwd = 2, col = cols[k])
+abline(v = (1:n) / (n + 1), lty = 3, col = cols)
+legend("top", paste0("k = ", 1:n), col = cols, lwd = 2, horiz = TRUE, bty = "n", cex = 0.85)
+```
+
+Comprobémoslo por simulación con $n = 10$ uniformes y el tercer menor, $U_{(3)}\sim\mathrm{Beta}(3,8)$:
+
+```{r}
+#| label: fig-orden-simulacion
+#| fig-cap: "Tercer menor de 10 uniformes (10 000 simulaciones) frente a la densidad de la Beta(3, 8)."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(31)
+n <- 10; k <- 3
+u3 <- replicate(10000, sort(runif(n))[k])
+hist(u3, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "x", ylab = "densidad")
+curve(dbeta(x, k, n - k + 1), add = TRUE, lwd = 2, col = col2)
+c(media_sim = mean(u3), media_teo = k / (n + 1))
+```
+
+La media simulada, `r f(mean(u3))`, está muy cerca de la teórica, $3/11\approx$ `r f(3/11)`.
+
+**Un ejemplo con números.** Un ordenador genera $n=5$ números aleatorios en $(0,1)$. ¿Cuál es la probabilidad de que el mayor sea menor que $0.8$? Es $P(U_{(5)}\le 0.8) = 0.8^5 =$ `r f(0.8^5, 4)`. ¿Y la de que el segundo menor sea mayor que $0.5$? Como $U_{(2)}\sim\mathrm{Beta}(2,4)$, es `pbeta(0.5, 2, 4, lower.tail = FALSE)` $=$ `r f(pbeta(0.5, 2, 4, lower.tail = FALSE), 4)`. Esto también se razona sin la beta: el segundo menor es mayor que $0.5$ si y solo si como mucho uno de los cinco números es menor que $0.5$, lo que ocurre con probabilidad $0.5^5 + 5\cdot 0.5^5 = 6/32 = 0.1875$. Esta coincidencia no es casualidad, como vemos a continuación.
+
+## La beta y la binomial {#sec-beta-binomial}
+
+**La idea.** «Al menos $k$ de los $n$ números aleatorios son menores que $p$» y «el $k$-ésimo menor es menor que $p$» son **la misma afirmación** dicha de dos maneras. La primera es una pregunta binomial (contar éxitos) y la segunda es una pregunta beta (un estadístico de orden). Por tanto, sus probabilidades coinciden:
+$$
+P\big(\mathrm{Bin}(n,p) \ge k\big) = P\big(\mathrm{Beta}(k,\,n-k+1) \le p\big), \qquad k = 1,\dots,n .
+$$
+
+**Con más detalle.** Tomamos $n$ uniformes $U_1,\dots,U_n$ y decimos que hay «éxito» en el ensayo $i$ si $U_i \le p$. Los ensayos son independientes y cada uno tiene probabilidad $p$ de éxito, así que el número de éxitos es $\mathrm{Bin}(n,p)$. Hay al menos $k$ éxitos si y solo si $U_{(k)} \le p$, y $U_{(k)}\sim\mathrm{Beta}(k,n-k+1)$. Una suma finita de términos binomiales se convierte así en una integral, y al revés.
+
+Comprobémoslo numéricamente con $n = 10$ y $p = 0.3$:
+
+```{r}
+#| label: tbl-beta-binomial
+#| tbl-cap: "Comprobación de que $P(\\mathrm{Bin}(10, 0.3) \\ge k) = P(\\mathrm{Beta}(k, 11-k) \\le 0.3)$."
+n <- 10; p <- 0.3; k <- 1:n
+tabla <- data.frame(k = k,
+                    binomial = pbinom(k - 1, n, p, lower.tail = FALSE),
+                    beta = pbeta(p, k, n - k + 1))
+dif_max <- max(abs(tabla$binomial - tabla$beta))
+knitr::kable(tabla, digits = c(0, 8, 8),
+             col.names = c("k", "P(Bin >= k)", "P(Beta <= p)"))
+```
+
+Las dos columnas coinciden (la mayor diferencia en valor absoluto es `r signif(dif_max, 2)`; cualquier diferencia no nula sería solo un error de redondeo del ordenador). Esta identidad es la que se usa para construir intervalos de confianza exactos para una proporción (el método de Clopper-Pearson), que veréis en Estadística. Existe también una distribución que combina las dos, la **beta-binomial**: una binomial cuya probabilidad de éxito es a su vez una variable beta, que aparece cuando $p$ varía de un grupo a otro.
+
+## Parientes lejanos (lectura opcional) {#sec-parientes-lejanos}
+
+::: {.callout-important}
+## Lectura opcional
+Esta parte presenta otros parientes de la beta: la gamma, la beta prima, la F de Snedecor, la t de Student y la Dirichlet. Varias de estas relaciones combinan **dos o más variables aleatorias** (cocientes, sumas, normalizaciones), y para demostrarlas hacen falta las transformaciones de vectores aleatorios, que todavía no hemos visto. Por eso aquí las presentamos **solo como resultados**, explicados con palabras y **comprobados por simulación**. Las volveremos a ver en el capítulo de variables conjuntas y, sobre todo, en la asignatura de Estadística, donde la $\chi^2$, la F y la t son herramientas de uso diario.
+:::
+
+### La distribución gamma
+
+**La idea.** La gamma es la distribución de **tiempos de espera**: si los sucesos de un proceso de Poisson llegan a ritmo $\lambda$ por unidad de tiempo, el tiempo hasta el $\alpha$-ésimo suceso es una gamma. Es a $(0,\infty)$ lo que la beta es a $(0,1)$: una familia flexible para cantidades positivas. Una variable $X$ sigue una **distribución gamma** de forma $\alpha>0$ y razón $\lambda>0$, $X\sim\mathrm{Gamma}(\alpha,\lambda)$, si tiene densidad
+$$
+f(x) = \frac{\lambda^{\alpha}}{\Gamma(\alpha)}\,x^{\alpha-1}e^{-\lambda x}, \qquad x>0 .
+$$
+La función $\Gamma$ aparece, otra vez, solo para normalizar. Sus momentos son
+$$
+E(X) = \frac{\alpha}{\lambda}, \qquad \operatorname{Var}(X) = \frac{\alpha}{\lambda^2},
+$$
+y en R se usan `dgamma(x, shape = alpha, rate = lambda)`, `pgamma`, `qgamma` y `rgamma`. Dos casos particulares muy importantes:
+
+- **Exponencial:** $\mathrm{Gamma}(1,\lambda) = \mathrm{Exp}(\lambda)$, con densidad $\lambda e^{-\lambda x}$. La suma de $n$ exponenciales independientes de razón $\lambda$ es $\mathrm{Gamma}(n,\lambda)$: es el tiempo de espera hasta el $n$-ésimo suceso.
+- **Ji cuadrado:** $\chi^2_k = \mathrm{Gamma}(k/2,\, 1/2)$, la distribución de la suma de los cuadrados de $k$ normales estándar independientes. Tiene media $k$ y varianza $2k$, y en R es `dchisq(x, df = k)`.
+
+::: {.callout-note collapse="true"}
+## Los momentos de la gamma, con el truco de la constante
+$$
+E(X^k) = \frac{\lambda^\alpha}{\Gamma(\alpha)}\int_0^\infty x^{\alpha+k-1}e^{-\lambda x}dx = \frac{\lambda^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+k)}{\lambda^{\alpha+k}} = \frac{\Gamma(\alpha+k)}{\Gamma(\alpha)\,\lambda^k},
+$$
+donde hemos usado que $\int_0^\infty x^{c-1}e^{-\lambda x}dx = \Gamma(c)/\lambda^c$ (cambio $u=\lambda x$). Con $k=1$ sale $\alpha/\lambda$, y con $k=2$, $E(X^2) = \alpha(\alpha+1)/\lambda^2$, de donde $\operatorname{Var}(X) = \alpha/\lambda^2$.
+:::
+
+```{r}
+#| label: fig-gamma-densidades
+#| fig-cap: "Densidades Gamma($\\alpha$, 1) para varios valores de la forma $\\alpha$. Con $\\alpha = 1$ es la exponencial; al crecer $\\alpha$, la densidad se desplaza a la derecha y se parece cada vez más a una campana."
+#| fig-width: 7
+#| fig-height: 4
+alfas <- c(0.5, 1, 2, 5, 10)
+cols <- hcl.colors(length(alfas), "Dark 3")
+curve(dgamma(x, shape = alfas[1], rate = 1), 0.01, 20, n = 500, lwd = 2, col = cols[1],
+      ylim = c(0, 1), xlab = "x", ylab = "densidad")
+for (i in 2:length(alfas))
+  curve(dgamma(x, shape = alfas[i], rate = 1), add = TRUE, n = 500, lwd = 2, col = cols[i])
+legend("topright", legend = paste("alfa =", alfas), col = cols, lwd = 2, bty = "n")
+```
+
+### El banco y la oficina de correos
+
+**La idea.** Tenéis que hacer dos gestiones: en el banco hay $a$ personas delante y en la oficina de correos, $b$. Cada atención dura un tiempo exponencial con el mismo ritmo $\lambda$, independiente de todo lo demás, así que la espera en el banco es $X\sim\mathrm{Gamma}(a,\lambda)$ y en correos, $Y\sim\mathrm{Gamma}(b,\lambda)$. ¿Qué **fracción** del tiempo total habréis pasado en el banco? La respuesta es una beta:
+$$
+\frac{X}{X+Y} \sim \mathrm{Beta}(a,b).
+$$
+Es razonable: la fracción vale, en media, $a/(a+b)$, la proporción de «personas en el banco» sobre el total, y el ritmo $\lambda$ no influye, porque al dividir se cancela. Además, sorprendentemente, esa fracción es **independiente** del tiempo total $X+Y$. Detrás de este resultado está el mismo cambio de variables $s = x+y$, $t = x/(x+y)$ que usamos para demostrar que $B(a,b) = \Gamma(a)\Gamma(b)/\Gamma(a+b)$; lo veremos con calma en el capítulo de variables conjuntas. Aquí lo comprobamos simulando con $a = 2$ y $b = 3$:
+
+```{r}
+#| label: fig-banco-correos
+#| fig-cap: "Fracción del tiempo pasada en el banco, $X/(X+Y)$ con $X$ Gamma(2, 1) e $Y$ Gamma(3, 1) independientes (10 000 simulaciones), frente a la densidad de la Beta(2, 3)."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(42)
+a <- 2; b <- 3
+X <- rgamma(10000, shape = a, rate = 1)
+Y <- rgamma(10000, shape = b, rate = 1)
+fr <- X / (X + Y)
+hist(fr, breaks = 40, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "fracción del tiempo en el banco", ylab = "densidad")
+curve(dbeta(x, a, b), add = TRUE, lwd = 2, col = col2)
+c(media_sim = mean(fr), media_teo = a / (a + b), correlacion_con_total = cor(fr, X + Y))
+```
+
+La media simulada, `r f(mean(fr))`, está muy cerca de $2/5 = 0.4$, y la correlación entre la fracción y el tiempo total es prácticamente nula (`r f(cor(fr, X + Y))`), como corresponde a dos variables independientes. Esta relación da otra forma de simular betas a partir de gammas, y es la base de la distribución de Dirichlet.
+
+### La beta prima
+
+**La idea.** Si $X$ es una proporción, el cociente $X/(1-X)$ compara «lo que hay a favor» con «lo que hay en contra»; es el *cociente de posibilidades* (las *odds* de las apuestas). Si $X\sim\mathrm{Beta}(a,b)$, entonces
+$$
+Y = \frac{X}{1-X} \in (0,\infty)
+$$
+sigue la distribución **beta prima** (o beta de segunda especie), $Y\sim\mathrm{Beta}'(a,b)$, con densidad
+$$
+f(y) = \frac{1}{B(a,b)}\,\frac{y^{a-1}}{(1+y)^{a+b}}, \qquad y>0 .
+$$
+Aquí solo hay **una** variable, así que la densidad sale con un cambio de variable de una dimensión (recuadro plegado). Su función de distribución se obtiene de la beta: $P(Y\le y) = P\big(X\le y/(1+y)\big)$, que en R es `pbeta(y / (1 + y), a, b)`. Sus momentos son
+$$
+E(Y) = \frac{a}{b-1}\ \ (b>1), \qquad \operatorname{Var}(Y) = \frac{a(a+b-1)}{(b-2)(b-1)^2}\ \ (b>2).
+$$
+
+**Una cola pesada.** Para $y$ grande, la densidad se comporta como $y^{a-1}/y^{a+b} = y^{-(b+1)}$: decrece como una **potencia**, no como una exponencial. Por eso la beta prima tiene **cola pesada**: los valores muy grandes son mucho más probables que, por ejemplo, en una exponencial, y los momentos de orden $k \ge b$ ni siquiera existen (la integral de $y^k\,y^{-(b+1)}$ diverge). Si $b\le 1$, ¡ni siquiera tiene esperanza finita!
+
+::: {.callout-note collapse="true"}
+## La densidad de la beta prima, por cambio de variable
+La función $y = x/(1-x)$ es creciente, con inversa $x = y/(1+y)$ y $dx/dy = 1/(1+y)^2$. Como $1-x = 1/(1+y)$,
+$$
+f_Y(y) = f_X\!\left(\frac{y}{1+y}\right)\frac{1}{(1+y)^2} = \frac{1}{B(a,b)}\,\frac{y^{a-1}}{(1+y)^{a-1}}\,\frac{1}{(1+y)^{b-1}}\,\frac{1}{(1+y)^2} = \frac{1}{B(a,b)}\,\frac{y^{a-1}}{(1+y)^{a+b}} .
+$$
+:::
+
+R no trae la beta prima, pero es muy fácil programarla:
+
+```{r}
+#| label: fig-beta-prima
+#| fig-cap: "Izquierda: simulación de $X/(1-X)$ con $X$ Beta(2, 3) frente a la densidad beta prima. Derecha: la cola de la beta prima, $P(Y > y)$, comparada con la de una exponencial con la misma media, en escala logarítmica: la beta prima decrece mucho más despacio."
+#| fig-width: 9
+#| fig-height: 4
+#| layout-ncol: 2
+#| fig-subcap:
+#|   - "Histograma y densidad"
+#|   - "Colas en escala logarítmica"
+dbetap <- function(y, a, b) y^(a - 1) / (1 + y)^(a + b) / beta(a, b)
+pbetap <- function(y, a, b) pbeta(y / (1 + y), a, b)
+set.seed(5)
+a <- 2; b <- 3
+xb <- rbeta(10000, a, b); yp <- xb / (1 - xb)
+hist(yp[yp < 6], breaks = 60, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "y", ylab = "densidad")
+# el histograma solo usa los valores < 6, así que reescalamos la densidad
+curve(dbetap(x, a, b) / pbetap(6, a, b), add = TRUE, lwd = 2, col = col2, n = 400)
+media_bp <- a / (b - 1)
+curve(1 - pbetap(x, a, b), 0.01, 60, n = 400, log = "y", lwd = 2, col = col2,
+      xlab = "y", ylab = "P(Y > y)", ylim = c(1e-8, 1))
+curve(exp(-x / media_bp), add = TRUE, lwd = 2, lty = 2, col = col1, n = 400)
+legend("topright", c("beta prima (2, 3)", "exponencial, misma media"),
+       col = c(col2, col1), lty = 1:2, lwd = 2, bty = "n")
+```
+
+Por ejemplo, con $a = 2$ y $b = 3$, $E(Y) = 2/2 = 1$, y la probabilidad de superar $10$ veces la media es $P(Y>10) =$ `r f(1 - pbetap(10, a, b), 4)`, mientras que para una exponencial de media $1$ sería $e^{-10}\approx$ `r formatC(exp(-10), format = "e", digits = 1)`. En la simulación, la proporción de valores mayores que $10$ ha sido `r f(mean(yp > 10), 4)`.
+
+### La F de Snedecor
+
+**La idea.** En Estadística querremos comparar la variabilidad de dos grupos dividiendo sus varianzas muestrales. Ese cociente, cuando los dos grupos tienen la misma varianza, sigue una **distribución F de Snedecor**. Lo que nos interesa aquí es que la F no es más que una beta prima con un cambio de escala. Si $B\sim\mathrm{Beta}(d_1/2,\, d_2/2)$, entonces
+$$
+F = \frac{d_2}{d_1}\,\frac{B}{1-B} \sim F(d_1,d_2),
+$$
+donde $d_1$ y $d_2$ se llaman **grados de libertad**. La definición clásica, que es equivalente, es el **cociente de dos ji cuadrado independientes, cada una dividida por sus grados de libertad**:
+$$
+F = \frac{\chi^2_{d_1}/d_1}{\chi^2_{d_2}/d_2} .
+$$
+Toma valores en $(0,\infty)$, su densidad es
+$$
+f(x) = \frac{1}{B\!\left(\frac{d_1}{2},\frac{d_2}{2}\right)}\left(\frac{d_1}{d_2}\right)^{d_1/2} \frac{x^{d_1/2-1}}{\left(1+\frac{d_1}{d_2}x\right)^{(d_1+d_2)/2}}, \qquad x>0,
+$$
+y sus momentos son
+$$
+E(F) = \frac{d_2}{d_2-2}\ \ (d_2>2), \qquad \operatorname{Var}(F) = \frac{2d_2^2(d_1+d_2-2)}{d_1(d_2-2)^2(d_2-4)}\ \ (d_2>4).
+$$
+La media no depende de $d_1$ y está muy cerca de $1$ cuando $d_2$ es grande: es razonable, porque cada $\chi^2_k/k$ tiene media $1$. En R: `df(x, d1, d2)`, `pf`, `qf` y `rf`. Su función de distribución se lee directamente de la beta:
+$$
+P(F\le x) = P\!\left(B \le \frac{d_1x}{d_1x+d_2}\right).
+$$
+
+```{r}
+#| label: fig-f-densidades
+#| fig-cap: "Densidades de la F de Snedecor para varios grados de libertad."
+#| fig-width: 7
+#| fig-height: 4
+gl <- rbind(c(1, 5), c(2, 10), c(5, 10), c(10, 30), c(50, 50))
+cols <- hcl.colors(nrow(gl), "Dark 3")
+curve(df(x, gl[1, 1], gl[1, 2]), 0.01, 4, n = 500, lwd = 2, col = cols[1], ylim = c(0, 1.6),
+      xlab = "x", ylab = "densidad")
+for (i in 2:nrow(gl)) curve(df(x, gl[i, 1], gl[i, 2]), add = TRUE, n = 500, lwd = 2, col = cols[i])
+legend("topright", paste0("F(", gl[, 1], ", ", gl[, 2], ")"), col = cols, lwd = 2, bty = "n")
+```
+
+Comprobemos las dos construcciones con $d_1 = 5$ y $d_2 = 10$:
+
+```{r}
+#| label: fig-f-simulacion
+#| fig-cap: "Dos formas de simular una F(5, 10): a partir de una beta (izquierda) y como cociente de ji cuadrado (derecha). En rojo, la densidad `df(x, 5, 10)`."
+#| fig-width: 9
+#| fig-height: 4
+#| layout-ncol: 2
+#| fig-subcap:
+#|   - "A partir de la Beta(5/2, 5)"
+#|   - "Cociente de ji cuadrado"
+set.seed(99)
+d1 <- 5; d2 <- 10
+B <- rbeta(10000, d1 / 2, d2 / 2)
+F1 <- (d2 / d1) * B / (1 - B)
+F2 <- (rchisq(10000, d1) / d1) / (rchisq(10000, d2) / d2)
+for (Fs in list(F1, F2)) {
+  hist(Fs[Fs < 6], breaks = 50, freq = FALSE, col = "grey85", border = "white",
+       main = "", xlab = "x", ylab = "densidad")
+  curve(df(x, d1, d2) / pf(6, d1, d2), add = TRUE, lwd = 2, col = col2, n = 400)
+}
+c(pf = pf(2, d1, d2), pbeta = pbeta(d1 * 2 / (d1 * 2 + d2), d1 / 2, d2 / 2),
+  sim_beta = mean(F1 <= 2), sim_chi2 = mean(F2 <= 2))
+```
+
+Por ejemplo, $P\big(F(5,10)\le 2\big) =$ `r f(pf(2, 5, 10), 4)`, que coincide con el valor calculado con `pbeta` y con las dos simulaciones (`r f(mean(F1 <= 2), 4)` y `r f(mean(F2 <= 2), 4)`).
+
+### La t de Student
+
+**La idea.** Cuando estimamos la media de una población normal y **no conocemos** su varianza, tenemos que estimarla también, y esa incertidumbre adicional hace que los valores extremos sean algo más probables que en la normal. La distribución que lo describe es la **t de Student**, introducida en 1908 por W. S. Gosset, que firmaba «Student» porque trabajaba para la cervecera Guinness. Su definición clásica es
+$$
+T = \frac{Z}{\sqrt{V/\nu}}, \qquad Z\sim N(0,1),\ V\sim\chi^2_\nu \text{ independientes},
+$$
+donde $\nu$ son los grados de libertad. Su densidad es
+$$
+f(t) = \frac{\Gamma\!\left(\frac{\nu+1}{2}\right)}{\sqrt{\nu\pi}\;\Gamma\!\left(\frac{\nu}{2}\right)}\left(1+\frac{t^2}{\nu}\right)^{-(\nu+1)/2}, \qquad t\in\mathbb{R} .
+$$
+Es simétrica respecto de $0$, con forma de campana, y
+$$
+E(T) = 0\ \ (\nu>1), \qquad \operatorname{Var}(T) = \frac{\nu}{\nu-2}\ \ (\nu>2).
+$$
+Con $\nu = 1$ es la **distribución de Cauchy**, que ni siquiera tiene esperanza. En R: `dt(x, nu)`, `pt`, `qt` y `rt`.
+
+**Relación con la F y con la beta.** Al elevar $T$ al cuadrado, el numerador $Z^2$ es una $\chi^2_1$, así que $T^2$ es un cociente de ji cuadrado como el de la F:
+$$
+T^2 \sim F(1,\nu), \qquad\text{y por tanto}\qquad \frac{T^2}{\nu + T^2}\sim\mathrm{Beta}\!\left(\tfrac12,\tfrac\nu2\right).
+$$
+Así, las probabilidades de la t también se calculan con la beta: $P(|T|>t) = P\!\left(B > \frac{t^2}{\nu+t^2}\right)$ con $B\sim\mathrm{Beta}(1/2,\nu/2)$.
+
+**Colas pesadas y convergencia a la normal.** La densidad de la t decrece como $|t|^{-(\nu+1)}$, una potencia: tiene colas más pesadas que la normal, que decrece como $e^{-t^2/2}$. Cuando $\nu$ crece, $\left(1+t^2/\nu\right)^{-(\nu+1)/2} \to e^{-t^2/2}$ (es el límite $(1+x/n)^n\to e^x$ de Cálculo) y la t se convierte en la normal estándar. Intuitivamente, $V/\nu$ es una media de $\nu$ variables $Z_i^2$ de media $1$ y, por la ley de los grandes números, se acerca a $1$.
+
+```{r}
+#| label: fig-t-densidades
+#| fig-cap: "Densidades de la t de Student con 1, 3, 10 y 30 grados de libertad, comparadas con la normal estándar (negro, discontinua). Al aumentar los grados de libertad, la t se acerca a la normal."
+#| fig-width: 7
+#| fig-height: 4
+nus <- c(1, 3, 10, 30)
+cols <- hcl.colors(length(nus), "Dark 3")
+curve(dnorm(x), -5, 5, n = 500, lwd = 2, lty = 2, xlab = "t", ylab = "densidad", ylim = c(0, 0.42))
+for (i in seq_along(nus)) curve(dt(x, nus[i]), add = TRUE, n = 500, lwd = 2, col = cols[i])
+legend("topright", c("N(0, 1)", paste("nu =", nus)), col = c("black", cols),
+       lty = c(2, 1, 1, 1, 1), lwd = 2, bty = "n")
+```
+
+```{r}
+#| label: tbl-t-colas
+#| tbl-cap: "Probabilidad de que $|T| > 3$ para varios grados de libertad, calculada con `pt` y con `pbeta`; la última fila es la normal estándar."
+nus <- c(1, 3, 5, 10, 30, 100)
+colas <- data.frame(nu = nus,
+                    con_pt = 2 * pt(3, nus, lower.tail = FALSE),
+                    con_pbeta = pbeta(9 / (nus + 9), 1 / 2, nus / 2, lower.tail = FALSE))
+colas <- rbind(colas, data.frame(nu = Inf, con_pt = 2 * pnorm(-3), con_pbeta = NA))
+knitr::kable(colas, digits = 5, col.names = c("grados de libertad", "P(|T| > 3) con pt", "con pbeta"))
+```
+
+Con 3 grados de libertad, un valor más extremo que $\pm 3$ tiene probabilidad `r f(2 * pt(-3, 3), 4)`, unas `r round(2 * pt(-3, 3) / (2 * pnorm(-3)))` veces más que en la normal (`r f(2 * pnorm(-3), 4)`). Con 100 grados de libertad la diferencia ya es pequeña. Finalmente, simulamos la t a partir de su definición:
+
+```{r}
+#| label: fig-t-simulacion
+#| fig-cap: "Histograma de $Z/\\sqrt{V/5}$ con $Z$ normal estándar y $V$ ji cuadrado con 5 grados de libertad, independientes (10 000 simulaciones), frente a la densidad de la t con 5 grados de libertad."
+#| fig-width: 7
+#| fig-height: 4
+set.seed(1908)
+nu <- 5
+Tsim <- rnorm(10000) / sqrt(rchisq(10000, nu) / nu)
+hist(Tsim[abs(Tsim) < 6], breaks = 60, freq = FALSE, col = "grey85", border = "white",
+     main = "", xlab = "t", ylab = "densidad")
+curve(dt(x, nu) / (1 - 2 * pt(-6, nu)), add = TRUE, lwd = 2, col = col2, n = 400)
+c(var_sim = var(Tsim), var_teo = nu / (nu - 2))
+```
+
+En inferencia, la t servirá para construir intervalos de confianza y contrastes para la media de una población cuando la varianza se estima a partir de los datos.
+
+### La distribución de Dirichlet
+
+**La idea.** La beta describe **una** proporción $X$ (y su complementaria $1-X$). Si queremos describir **varias** proporciones que suman $1$ (los porcentajes de voto de tres partidos, o la composición en arena, limo y arcilla de una muestra de suelo), la generalización natural es la **distribución de Dirichlet**. Un vector $(X_1,\dots,X_K)$ con $X_i>0$ y $X_1+\cdots+X_K = 1$ sigue una $\mathrm{Dir}(\alpha_1,\dots,\alpha_K)$ si su densidad sobre el *símplex* es proporcional a
+$$
+x_1^{\alpha_1-1}x_2^{\alpha_2-1}\cdots x_K^{\alpha_K-1} .
+$$
+Con $K=2$ es exactamente la beta. Llamando $\alpha_0 = \alpha_1+\cdots+\alpha_K$, cada componente es una beta,
+$$
+X_i\sim\mathrm{Beta}(\alpha_i,\,\alpha_0-\alpha_i), \qquad E(X_i) = \frac{\alpha_i}{\alpha_0},
+$$
+y la forma más sencilla de simularla generaliza el banco y la oficina de correos: se generan gammas independientes $G_i\sim\mathrm{Gamma}(\alpha_i,1)$ y se divide cada una por la suma de todas, $X_i = G_i/(G_1+\cdots+G_K)$. Los vectores de proporciones que suman $1$ se llaman **datos composicionales**, y su análisis (*CODA*, del inglés *compositional data analysis*) es un área de investigación activa en estadística, también en la UIB.
+
+```{r}
+#| label: fig-dirichlet
+#| fig-cap: "Mil simulaciones de tres distribuciones de Dirichlet con $K = 3$, dibujadas en el triángulo (símplex) de las proporciones $(x_1, x_2, x_3)$. Cada vértice corresponde a una composición pura."
+#| fig-width: 9
+#| fig-height: 3.4
+rdir <- function(n, alfa) {
+  G <- matrix(rgamma(n * length(alfa), shape = alfa), ncol = length(alfa), byrow = TRUE)
+  G / rowSums(G)
+}
+triangulo <- function(P, titulo) {   # coordenadas planas de cada punto del símplex
+  xx <- P[, 2] + P[, 3] / 2; yy <- P[, 3] * sqrt(3) / 2
+  plot(NA, xlim = c(0, 1), ylim = c(0, sqrt(3) / 2), asp = 1, axes = FALSE,
+       xlab = "", ylab = "", main = titulo)
+  polygon(c(0, 1, 0.5), c(0, 0, sqrt(3) / 2), border = "grey40")
+  points(xx, yy, pch = 16, cex = 0.4, col = adjustcolor(col1, 0.5))
+  text(c(0, 1, 0.5), c(0, 0, sqrt(3) / 2), c("x1", "x2", "x3"), pos = c(1, 1, 3), xpd = TRUE)
+}
+set.seed(2026)
+op <- par(mfrow = c(1, 3), mar = c(1, 1, 3, 1))
+triangulo(rdir(1000, c(1, 1, 1)), "Dir(1, 1, 1): uniforme")
+triangulo(rdir(1000, c(5, 5, 5)), "Dir(5, 5, 5): centrada")
+triangulo(rdir(1000, c(2, 5, 10)), "Dir(2, 5, 10)")
+par(op)
+```
+
+```{r}
+#| label: dirichlet-marginal
+set.seed(3)
+P <- rdir(10000, c(2, 5, 10))
+rbind(media_simulada = colMeans(P), media_teorica = c(2, 5, 10) / 17)
+# la primera componente es Beta(2, 15): comparamos algunos cuantiles
+rbind(simulados = quantile(P[, 1], c(0.1, 0.5, 0.9)), teoricos = qbeta(c(0.1, 0.5, 0.9), 2, 15))
+```
+
+## Resumen y mapa de relaciones {#sec-beta-resumen}
+
+| Distribución | Parámetros | Relación con la beta | Media | Varianza | R |
+|:--|:--|:--|:--|:--|:--|
+| Beta | $a,b>0$ | — | $\frac{a}{a+b}$ | $\frac{ab}{(a+b)^2(a+b+1)}$ | `dbeta` |
+| Uniforme $U(0,1)$ | — | $\mathrm{Beta}(1,1)$ | $\frac12$ | $\frac1{12}$ | `dunif` |
+| Arcoseno | — | $\mathrm{Beta}(\frac12,\frac12)$ | $\frac12$ | $\frac18$ | `dbeta(x, 0.5, 0.5)` |
+| Potencia | $a>0$ | $\mathrm{Beta}(a,1)$; $F(x)=x^a$ | $\frac{a}{a+1}$ | $\frac{a}{(a+1)^2(a+2)}$ | `dbeta(x, a, 1)` |
+| Estadístico de orden $U_{(k)}$ | $1\le k\le n$ | $\mathrm{Beta}(k,n-k+1)$ | $\frac{k}{n+1}$ | $\frac{k(n-k+1)}{(n+1)^2(n+2)}$ | `dbeta(x, k, n-k+1)` |
+| Gamma\* | $\alpha,\lambda>0$ | $\frac{X}{X+Y}\sim\mathrm{Beta}(a,b)$ | $\frac{\alpha}{\lambda}$ | $\frac{\alpha}{\lambda^2}$ | `dgamma` |
+| Beta prima\* | $a,b>0$ | $\frac{X}{1-X}$, $X\sim\mathrm{Beta}(a,b)$ | $\frac{a}{b-1}$ ($b>1$) | $\frac{a(a+b-1)}{(b-2)(b-1)^2}$ ($b>2$) | no está en R base |
+| F de Snedecor\* | $d_1,d_2$ | $\frac{d_2}{d_1}\frac{B}{1-B}$, $B\sim\mathrm{Beta}(\frac{d_1}2,\frac{d_2}2)$ | $\frac{d_2}{d_2-2}$ ($d_2>2$) | $\frac{2d_2^2(d_1+d_2-2)}{d_1(d_2-2)^2(d_2-4)}$ ($d_2>4$) | `df` |
+| t de Student\* | $\nu$ | $\frac{T^2}{\nu+T^2}\sim\mathrm{Beta}(\frac12,\frac\nu2)$ | $0$ ($\nu>1$) | $\frac{\nu}{\nu-2}$ ($\nu>2$) | `dt` |
+| Dirichlet\* | $\alpha_1,\dots,\alpha_K$ | $X_i\sim\mathrm{Beta}(\alpha_i,\alpha_0-\alpha_i)$ | $\frac{\alpha_i}{\alpha_0}$ | $\frac{\alpha_i(\alpha_0-\alpha_i)}{\alpha_0^2(\alpha_0+1)}$ | vía `rgamma` |
+
+: Resumen de la familia beta y sus parientes. Las filas con asterisco corresponden a la parte de lectura opcional; en la gamma, $X\sim\mathrm{Gamma}(a,\lambda)$ e $Y\sim\mathrm{Gamma}(b,\lambda)$ son independientes. {#tbl-resumen-beta tbl-colwidths="[16,10,30,12,20,12]"}
+
+El siguiente esquema resume cómo se conectan todas las distribuciones del capítulo. Las flechas indican cómo se obtiene una distribución a partir de otra.
+
+::: {.content-visible when-format="html"}
+```{mermaid}
+%%| label: fig-mapa-beta-html
+%%| fig-cap: "Mapa de relaciones entre la beta y sus parientes."
+flowchart TD
+  U["Uniforme U(0,1) = Beta(1,1)"] -->|"k-ésimo menor de n"| O["Estadístico de orden: Beta(k, n-k+1)"]
+  U -->|"suma de dos"| TR["Triangular (no es beta)"]
+  O -->|"máximo"| POT["Potencia Beta(a,1)"]
+  O -->|"P(Beta ≤ p) = P(Bin ≥ k)"| BIN["Binomial"]
+  O --> BE["Beta(a,b)"]
+  BE -->|"a = b = 1/2"| ARC["Arcoseno"]
+  EXP["Exponencial"] -->|"suma"| GA["Gamma"]
+  CHI["Ji cuadrado"] -->|"caso particular"| GA
+  GA -->|"X/(X+Y)"| BE
+  GA -->|"normalizar"| DIR["Dirichlet"]
+  BE -->|"K = 2"| DIR
+  BE -->|"X/(1-X)"| BP["Beta prima"]
+  BP -->|"cambio de escala"| F["F de Snedecor"]
+  CHI -->|"cociente"| F
+  F -->|"T² ~ F(1,ν)"| T["t de Student"]
+  T -->|"ν → ∞"| N["Normal"]
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+```{r}
+#| label: fig-mapa-beta-pdf
+#| fig-cap: "Mapa de relaciones entre la beta y sus parientes."
+#| fig-width: 8
+#| fig-height: 7
+#| echo: false
+nodos <- data.frame(
+  id = c("U", "ORD", "TRI", "POT", "BIN", "BETA", "ARC", "EXP", "GAM", "CHI", "DIR", "BP", "F", "T", "N"),
+  lab = c("Uniforme\nBeta(1,1)", "Estad. de orden\nBeta(k,n-k+1)", "Triangular\n(no es beta)",
+          "Potencia\nBeta(a,1)", "Binomial", "Beta(a,b)", "Arcoseno\nBeta(1/2,1/2)", "Exponencial",
+          "Gamma", "Ji cuadrado", "Dirichlet", "Beta prima", "F de Snedecor", "t de Student", "Normal"),
+  x = c(1, 1, 3.6, 3.3, 1, 5.5, 8, 6.3, 8.8, 11, 11, 3.6, 6.5, 9, 11.8),
+  y = c(9, 6.5, 9, 4.5, 4.5, 6.5, 9, 4.5, 4.5, 2.5, 8, 2.5, 0.5, 0.5, 0.5))
+aristas <- rbind(c("U", "ORD", "k-ésimo"), c("U", "TRI", "suma"), c("ORD", "POT", "máximo"),
+                 c("ORD", "BIN", "P(Bin>=k)"), c("ORD", "BETA", ""), c("BETA", "ARC", "a=b=1/2"),
+                 c("EXP", "GAM", "suma"), c("CHI", "GAM", "caso"), c("GAM", "BETA", "X/(X+Y)"),
+                 c("GAM", "DIR", "normalizar"), c("BETA", "DIR", "K=2"), c("BETA", "BP", "X/(1-X)"),
+                 c("BP", "F", "escala"), c("CHI", "F", "cociente"), c("F", "T", "T^2"), c("T", "N", "nu -> Inf"))
+pos <- function(id) unlist(nodos[nodos$id == id, c("x", "y")])
+op <- par(mar = c(0, 0, 0, 0))
+plot(NA, xlim = c(0, 12.8), ylim = c(-0.2, 9.6), axes = FALSE, xlab = "", ylab = "")
+for (i in seq_len(nrow(aristas))) {
+  p0 <- pos(aristas[i, 1]); p1 <- pos(aristas[i, 2])
+  d <- p1 - p0; l <- sqrt(sum(d^2))
+  s <- min(0.95 / abs(d[1]), 0.45 / abs(d[2]))   # fracción hasta el borde de la caja
+  a0 <- p0 + d * s + d / l * 0.05; a1 <- p1 - d * s - d / l * 0.08
+  arrows(a0[1], a0[2], a1[1], a1[2], length = 0.08, col = "grey40")
+  text(mean(c(a0[1], a1[1])), mean(c(a0[2], a1[2])) + 0.2, aristas[i, 3], cex = 0.7, col = col2)
+}
+for (i in seq_len(nrow(nodos))) {
+  rect(nodos$x[i] - 0.95, nodos$y[i] - 0.45, nodos$x[i] + 0.95, nodos$y[i] + 0.45,
+       col = if (nodos$id[i] == "BETA") "lightyellow" else "aliceblue", border = col1)
+  text(nodos$x[i], nodos$y[i], nodos$lab[i], cex = 0.72)
+}
+par(op)
+```
+:::
+
+## Ejercicios {#sec-beta-ejercicios}
+
+Los ejercicios marcados con (\*) corresponden a la parte de lectura opcional.
+
+1. **Una beta a mano.** Sea $X\sim\mathrm{Beta}(3,2)$. Escribe su densidad (calcula $B(3,2)$ con factoriales), su función de distribución (aquí es un polinomio), su esperanza, su varianza y su moda. Calcula $P(X > 1/2)$ a mano y comprueba todos los resultados con `dbeta`, `pbeta` e `integrate`.
+2. **La función gamma.** Calcula $\Gamma(5/2)$ y $\Gamma(7/2)$ a partir de $\Gamma(1/2) = \sqrt\pi$ y compruébalo con `gamma()`. Usa la función gamma para calcular $\int_0^\infty x^4 e^{-2x}\,dx$ sin integrar por partes (pista: haz el cambio $u = 2x$).
+3. **Distribución de potencia.** Sea $X\sim\mathrm{Beta}(a,1)$. Comprueba que $F(x) = x^a$, calcula la mediana y el cuantil $0.9$ en función de $a$, y simula $10\,000$ valores de $U^{1/a}$ con $a = 4$ para comparar los cuantiles simulados con los teóricos (`quantile` frente a `qbeta`).
+4. **El máximo y el mínimo de $n$ uniformes.** A partir de $F_{\max}(x) = x^n$, calcula la densidad y la esperanza del máximo de $n$ uniformes en $(0,1)$; haz lo mismo con el mínimo a partir de $F_{\min}(x) = 1-(1-x)^n$. Comprueba por simulación, con $n = 5$, que $E(U_{(5)}) = 5/6$ y $E(U_{(1)}) = 1/6$. ¿Cuánto vale, en media, la distancia entre el mínimo y el máximo?
+5. **Simetría.** Demuestra, mediante el cambio de variable $y = 1-x$, que si $X\sim\mathrm{Beta}(a,b)$ entonces $1-X\sim\mathrm{Beta}(b,a)$. Deduce que la mediana de una $\mathrm{Beta}(a,a)$ es $1/2$. Comprueba con `qbeta` que la mediana de la $\mathrm{Beta}(2,5)$ y la de la $\mathrm{Beta}(5,2)$ suman $1$.
+6. **Binomial y beta.** Un examen tipo test tiene $20$ preguntas y un alumno que responde al azar acierta cada una con probabilidad $0.15$. Calcula la probabilidad de que acierte al menos $4$ preguntas de dos formas: con `pbinom` y con `pbeta`. Explica con estadísticos de orden por qué coinciden.
+7. **La ley del arcoseno.** Adapta la simulación del paseo aleatorio a partidas de $500$ lanzamientos y estima la probabilidad de que el jugador A vaya por delante al menos el 95 % del tiempo. Compárala con $1 - \frac{2}{\pi}\arcsin\sqrt{0.95}$.
+8. (\*) **El banco y la oficina de correos.** Con $a = 3$ personas delante en el banco y $b = 5$ en correos, simula $X\sim\mathrm{Gamma}(3,1)$ e $Y\sim\mathrm{Gamma}(5,1)$ y estima la probabilidad de pasar más de la mitad del tiempo en el banco. Compárala con `pbeta`. Repite la simulación con razón $\lambda = 4$: ¿cambia el resultado? ¿Por qué?
+9. (\*) **La F al revés.** Usando la relación entre la F y la beta y la simetría de la beta, explica por qué si $F\sim F(d_1,d_2)$ entonces $1/F\sim F(d_2,d_1)$. Deduce que el cuantil $\alpha$ de una $F(d_1,d_2)$ es el inverso del cuantil $1-\alpha$ de una $F(d_2,d_1)$, y compruébalo con `qf` para $d_1 = 4$, $d_2 = 12$ y $\alpha = 0.05$.
+10. (\*) **La t y la Dirichlet.** *a)* Calcula, con `pt` y con `pnorm`, $P(|T|>2)$ para $\nu = 3, 10, 30$ y $100$, y di a partir de cuántos grados de libertad la diferencia con la normal es menor que $0.005$. *b)* Simula $10\,000$ vectores $\mathrm{Dir}(1,2,3)$ con gammas normalizadas y comprueba que la segunda componente sigue una $\mathrm{Beta}(2,4)$, comparando su histograma con `dbeta`.
+
+## Para saber más {#sec-beta-saber-mas}
+
+- @blitzstein2019 es la referencia más cercana al espíritu de este capítulo: dedica secciones a las distribuciones beta y gamma, con muchas «historias» que explican de dónde salen (entre ellas, la del banco y la oficina de correos que hemos contado en la @sec-parientes-lejanos), y a los estadísticos de orden.
+- @leemis2008 es un artículo corto con un gran diagrama de relaciones entre decenas de distribuciones univariantes; el esquema de la sección anterior es un pequeño fragmento de ese mapa.
+- @johnson1995 es la enciclopedia clásica de las distribuciones continuas. El volumen 2 contiene, entre otros, los capítulos dedicados a la distribución beta, la F y la t; es una obra de consulta, no para leer de principio a fin.
