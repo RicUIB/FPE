@@ -98,7 +98,7 @@ $$
 - **Generada por una partición:** si distinguimos tres bloques $\{1\}$, $\{2,3\}$ y $\{4\}$, la familia de sucesos está formada por todas las uniones de algunos bloques: $2^3=8$ sucesos.
 - **Conjunto de partes:** $2^\Omega$, con $2^4=16$ sucesos, la familia completa.
 
-Una forma sencilla de verlo es pensar en **qué resultados sabe distinguir** quien observa el experimento. Los resultados que no distingue forman un mismo bloque, y los sucesos de la familia son exactamente las uniones de bloques. La @fig-familias-bloques muestra los bloques de cada ejemplo, y la @fig-familias enumera todos los sucesos.
+Una forma sencilla de verlo es pensar en **qué resultados sabe distinguir** quien observa el experimento. Los resultados que no distingue forman un mismo bloque, y los sucesos de la familia son exactamente las uniones de bloques. La @fig-familias-bloques muestra los bloques de cada ejemplo.
 
 ```{r}
 #| label: fig-familias-bloques
@@ -125,43 +125,6 @@ dibujar_bloques(list(1:4), "Trivial: 1 bloque, 2 sucesos")
 dibujar_bloques(list(1:2, 3:4), "Generada por {1,2}: 2 bloques, 4 sucesos")
 dibujar_bloques(list(1, 2:3, 4), "Partición {1}, {2,3}, {4}: 3 bloques, 8 sucesos")
 dibujar_bloques(list(1, 2, 3, 4), "Conjunto de partes: 4 bloques, 16 sucesos")
-par(op)
-```
-
-La @fig-familias dibuja las cuatro familias completas. Cada fila es un suceso, con su nombre a la izquierda; cada columna es un resultado de $\Omega$, y la casilla es azul si el resultado pertenece al suceso. Cuanto más observamos, más filas tiene la familia.
-
-```{r}
-#| label: fig-familias
-#| fig-cap: "Cuatro familias de sucesos (σ-álgebras) en Ω = {1, 2, 3, 4}. Cada fila es un suceso y las casillas azules son los resultados que contiene."
-#| fig-width: 9
-#| fig-height: 5.2
-# Todos los subconjuntos de {1,2,3,4}, ordenados por tamaño
-partes <- lapply(0:15, function(k) which(as.logical(intToBits(k)[1:4])))
-partes <- partes[order(lengths(partes), sapply(partes, function(S) sum(10^-S)) * -1)]
-nombre <- function(S) {
-  if (length(S) == 0) return("∅")
-  if (length(S) == 4) return("Ω")
-  paste0("{", paste(S, collapse = ","), "}")
-}
-dibujar_familia <- function(sucesos, titulo, filas = 16) {
-  plot(NULL, xlim = c(-1.6, 4.5), ylim = c(filas + 0.5, -1.2), axes = FALSE,
-       xlab = "", ylab = "", main = titulo, xaxs = "i", yaxs = "i")
-  text(1:4, -0.4, 1:4, font = 2)                       # resultados de Ω
-  for (i in seq_along(sucesos)) {
-    dentro <- 1:4 %in% sucesos[[i]]
-    rect(0.55:3.55, i - 0.45, 1.45:4.45, i + 0.45,
-         col = ifelse(dentro, "steelblue", "grey92"), border = "white")
-    text(0.4, i, nombre(sucesos[[i]]), adj = 1, cex = 0.9)
-  }
-}
-op <- par(mfrow = c(1, 4), mar = c(0.5, 0.5, 3, 0.5))
-dibujar_familia(list(integer(0), 1:4), "Trivial\n(2 sucesos)")
-dibujar_familia(list(integer(0), c(1, 2), c(3, 4), 1:4), "Generada por {1,2}\n(4 sucesos)")
-bloques <- list(1, c(2, 3), 4)
-uniones <- lapply(0:7, function(k) sort(unlist(bloques[as.logical(intToBits(k)[1:3])])))
-uniones <- uniones[order(lengths(uniones))]
-dibujar_familia(uniones, "Partición {1}, {2,3}, {4}\n(8 sucesos)")
-dibujar_familia(partes, "Conjunto de partes\n(16 sucesos)")
 par(op)
 ```
 
