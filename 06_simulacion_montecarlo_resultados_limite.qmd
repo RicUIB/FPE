@@ -1,6 +1,5 @@
 # Simulación, Monte Carlo e introducción a resultados límite
 
-<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/teoria/Old_Rmd/Tema_7_TCL.Rmd; media muestral: PARTE2/Teoria_2026/Tema_1_Muestreo_2026.qmd; app interactiva: PARTE2/teoria/interactivo/TLC_shiny_app -->
 
 Desde el capítulo 1 hemos comprobado casi todos los cálculos con una simulación: repetimos un experimento muchas veces y comparamos la frecuencia con la probabilidad. En este capítulo justificamos ese método. Las dos herramientas son la **ley de los grandes números**, que dice que la frecuencia converge a la probabilidad (y la media a la esperanza), y el **teorema central del límite**, que dice cuánto se equivoca la media y con qué distribución. Con ellas, una simulación deja de ser una ilustración y pasa a ser un **método de cálculo con un error controlado**.
 

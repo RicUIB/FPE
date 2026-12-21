@@ -1,10 +1,9 @@
 # Variables aleatorias y distribuciones
 
-<!-- Fuente principal: apuntes_base_MAT3/Notas_clase_probabilidad/PARTE1/Teoria_2026/Tema_2_VA_2026.qmd; momentos: PARTE1/teoria/Old_Rmd/Tema_4_Momentos.Rmd. Problemas: PARTE1/Problemas_2026/Tema2_Variables_Aleatorias, PARTE1/Propuestos/Tema-2---Variables-Aleatorias_v1_0.Rmd, Tema 4 - Momentos*.Rmd -->
 
 En el capítulo 1 una variable era una función que asigna un número a cada objeto observado. En el capítulo 2 construimos el marco general de la probabilidad, $(\Omega,\mathcal{F},P)$. Una **variable aleatoria** junta las dos ideas: es una función sobre el espacio muestral, y su comportamiento se describe con probabilidades en lugar de con frecuencias.
 
-Seguimos el mismo orden que en el capítulo 2: primero la definición general (variable aleatoria como aplicación medible, distribución, función de distribución) y después los dos casos que usaremos en la práctica, las variables discretas y las continuas. Los ejemplos proceden de los apuntes de MAT3 [@alberich_mat3, tema 2], y las demostraciones técnicas se remiten a @garcianogales2008 [cap. 2].
+Seguimos el mismo orden que en el capítulo 2: primero la definición general (variable aleatoria como aplicación medible, distribución, función de distribución) y después los dos casos que usaremos en la práctica, las variables discretas y las continuas. Los ejemplos proceden de las notas de clase de Probabilidad y Estadística del profesor [@alberich_mat3, tema 2], y las demostraciones técnicas se remiten a @garcianogales2008 [cap. 2].
 
 ## Variable aleatoria como función sobre el espacio muestral
 <!-- Fuente: PARTE1/Teoria_2026/Tema_2_VA_2026.qmd -->

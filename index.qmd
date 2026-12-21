@@ -16,6 +16,11 @@ Todos los capítulos tienen ya un primer borrador completo. El material del curs
 [R](https://ricuib.github.io/FPE/manual-r/) y de [Python](https://ricuib.github.io/FPE/manual-python/).
 :::
 
+::: {.callout-tip}
+## Qué entra y qué es ampliación
+Las secciones y los ejercicios marcados **(ampliación)** son para quien quiera profundizar: no hacen falta para seguir el curso y **no entran en los exámenes**. Todo lo demás entra.
+:::
+
 ## La asignatura en la guía docente
 
 La asignatura introduce el lenguaje y los conceptos básicos para describir datos,
