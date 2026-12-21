@@ -98,20 +98,70 @@ $$
 - **Generada por una partición:** si distinguimos tres bloques $\{1\}$, $\{2,3\}$ y $\{4\}$, el catálogo son todas las uniones de algunos bloques: $2^3=8$ sucesos.
 - **Conjunto de partes:** $2^\Omega$, con $2^4=16$ sucesos, el catálogo completo.
 
-```{r cap2-sigma-finita, fig.width=8, fig.height=2.4}
-# Catálogos de sucesos en Ω = {1,2,3,4}: cada fila es un suceso; un cuadro oscuro indica que el resultado pertenece al suceso
-dibujar_catalogo <- function(sucesos, titulo) {
-  m <- sapply(sucesos, function(S) as.integer(1:4 %in% S))
-  image(1:4, seq_along(sucesos), m, col = c("grey92", "steelblue"), axes = FALSE,
-        xlab = "", ylab = "", main = titulo)
-  axis(1, at = 1:4, labels = 1:4, tick = FALSE)
-  box()
+Una forma sencilla de verlo es pensar en **qué resultados sabe distinguir** quien observa el experimento. Los resultados que no distingue forman un mismo bloque, y los sucesos del catálogo son exactamente las uniones de bloques. La @fig-catalogos-bloques muestra los bloques de cada ejemplo, y la @fig-catalogos enumera todos los sucesos.
+
+```{r}
+#| label: fig-catalogos-bloques
+#| fig-cap: "Lo que distingue el observador en cada ejemplo. El rectángulo es Ω = {1, 2, 3, 4} y cada óvalo de color es un bloque de resultados que no se pueden distinguir entre sí. Los sucesos del catálogo son las uniones de bloques: con k bloques hay 2^k sucesos."
+#| fig-width: 9
+#| fig-height: 4
+ovalo <- function(x1, x2, col) {                # óvalo que rodea los puntos x1..x2
+  t <- seq(0, 2 * pi, length.out = 200)
+  polygon((x1 + x2) / 2 + ((x2 - x1) / 2 + 0.38) * cos(t), 0.42 * sin(t),
+          col = adjustcolor(col, 0.35), border = col, lwd = 2)
 }
-op <- par(mfrow = c(1, 3), mar = c(2, 1, 3, 1))
-dibujar_catalogo(list(integer(0), 1:4), "Trivial (2 sucesos)")
-dibujar_catalogo(list(integer(0), c(1, 2), c(3, 4), 1:4), "Generada por {1,2} (4)")
-dibujar_catalogo(as.list(0:15) |> lapply(function(k) which(as.logical(intToBits(k)[1:4]))),
-                 "Conjunto de partes (16)")
+dibujar_bloques <- function(bloques, titulo) {
+  plot(NULL, xlim = c(0.3, 4.7), ylim = c(-0.8, 0.8), asp = 1, axes = FALSE,
+       xlab = "", ylab = "", main = titulo)
+  rect(0.35, -0.65, 4.65, 0.65, lwd = 1.5)      # Ω
+  text(0.45, 0.55, "Ω", adj = c(0, 1), font = 3)
+  cols <- c("steelblue", "darkorange", "forestgreen", "firebrick")
+  for (b in seq_along(bloques)) ovalo(min(bloques[[b]]), max(bloques[[b]]), cols[b])
+  points(1:4, rep(0.08, 4), pch = 19)
+  text(1:4, rep(-0.17, 4), 1:4, cex = 1.2)
+}
+op <- par(mfrow = c(2, 2), mar = c(0.3, 0.3, 2.6, 0.3))
+dibujar_bloques(list(1:4), "Trivial: 1 bloque, 2 sucesos")
+dibujar_bloques(list(1:2, 3:4), "Generada por {1,2}: 2 bloques, 4 sucesos")
+dibujar_bloques(list(1, 2:3, 4), "Partición {1}, {2,3}, {4}: 3 bloques, 8 sucesos")
+dibujar_bloques(list(1, 2, 3, 4), "Conjunto de partes: 4 bloques, 16 sucesos")
+par(op)
+```
+
+La @fig-catalogos dibuja los cuatro catálogos completos. Cada fila es un suceso, con su nombre a la izquierda; cada columna es un resultado de $\Omega$, y la casilla es azul si el resultado pertenece al suceso. Cuanto más observamos, más filas tiene el catálogo.
+
+```{r}
+#| label: fig-catalogos
+#| fig-cap: "Cuatro catálogos de sucesos (σ-álgebras) en Ω = {1, 2, 3, 4}. Cada fila es un suceso y las casillas azules son los resultados que contiene."
+#| fig-width: 9
+#| fig-height: 5.2
+# Todos los subconjuntos de {1,2,3,4}, ordenados por tamaño
+partes <- lapply(0:15, function(k) which(as.logical(intToBits(k)[1:4])))
+partes <- partes[order(lengths(partes), sapply(partes, function(S) sum(10^-S)) * -1)]
+nombre <- function(S) {
+  if (length(S) == 0) return("∅")
+  if (length(S) == 4) return("Ω")
+  paste0("{", paste(S, collapse = ","), "}")
+}
+dibujar_catalogo <- function(sucesos, titulo, filas = 16) {
+  plot(NULL, xlim = c(-1.6, 4.5), ylim = c(filas + 0.5, -1.2), axes = FALSE,
+       xlab = "", ylab = "", main = titulo, xaxs = "i", yaxs = "i")
+  text(1:4, -0.4, 1:4, font = 2)                       # resultados de Ω
+  for (i in seq_along(sucesos)) {
+    dentro <- 1:4 %in% sucesos[[i]]
+    rect(0.55:3.55, i - 0.45, 1.45:4.45, i + 0.45,
+         col = ifelse(dentro, "steelblue", "grey92"), border = "white")
+    text(0.4, i, nombre(sucesos[[i]]), adj = 1, cex = 0.9)
+  }
+}
+op <- par(mfrow = c(1, 4), mar = c(0.5, 0.5, 3, 0.5))
+dibujar_catalogo(list(integer(0), 1:4), "Trivial\n(2 sucesos)")
+dibujar_catalogo(list(integer(0), c(1, 2), c(3, 4), 1:4), "Generada por {1,2}\n(4 sucesos)")
+bloques <- list(1, c(2, 3), 4)
+uniones <- lapply(0:7, function(k) sort(unlist(bloques[as.logical(intToBits(k)[1:3])])))
+uniones <- uniones[order(lengths(uniones))]
+dibujar_catalogo(uniones, "Partición {1}, {2,3}, {4}\n(8 sucesos)")
+dibujar_catalogo(partes, "Conjunto de partes\n(16 sucesos)")
 par(op)
 ```
 
