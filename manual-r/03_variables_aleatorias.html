@@ -338,7 +338,7 @@ Cuidado con los parámetros
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="03_variables_aleatorias_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Función de probabilidad y función de distribución de una binomial(10; 0,3).</figcaption>
+<figcaption>Función de probabilidad y función de distribución de una binomial(10; 0.3).</figcaption>
 </figure>
 </div>
 </div>
@@ -346,14 +346,14 @@ Cuidado con los parámetros
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="03_variables_aleatorias_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Función de probabilidad y función de distribución de una binomial(10; 0,3).</figcaption>
+<figcaption>Función de probabilidad y función de distribución de una binomial(10; 0.3).</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">xlim</span>(<span class="dv">0</span>, <span class="dv">5</span>) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_function</span>(<span class="at">fun =</span> dexp, <span class="at">args =</span> <span class="fu">list</span>(<span class="at">rate =</span> <span class="fl">0.5</span>), <span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"0,5"</span>)) <span class="sc">+</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_function</span>(<span class="at">fun =</span> dexp, <span class="at">args =</span> <span class="fu">list</span>(<span class="at">rate =</span> <span class="fl">0.5</span>), <span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"0.5"</span>)) <span class="sc">+</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_function</span>(<span class="at">fun =</span> dexp, <span class="at">args =</span> <span class="fu">list</span>(<span class="at">rate =</span> <span class="dv">1</span>), <span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"1"</span>)) <span class="sc">+</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_function</span>(<span class="at">fun =</span> dexp, <span class="at">args =</span> <span class="fu">list</span>(<span class="at">rate =</span> <span class="dv">2</span>), <span class="fu">aes</span>(<span class="at">color =</span> <span class="st">"2"</span>)) <span class="sc">+</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"f(x)"</span>, <span class="at">color =</span> <span class="st">"λ"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -431,7 +431,7 @@ Cuidado con los parámetros
 <ol type="1">
 <li>Con <code>dgeom</code>, calcula <span class="math inline">\(P(X=3)\)</span> para el número de <strong>lanzamientos</strong> hasta la primera cara (no de fracasos). Comprueba con una simulación.</li>
 <li>Dibuja juntas la función de distribución de una Poisson(3) y la empírica de 500 simulaciones.</li>
-<li><strong>Revisa a la IA.</strong> Un asistente simula una exponencial de media 5 con <code>rexp(1000, 5)</code> y obtiene media <span class="math inline">\(0{,}2\)</span>. ¿Qué ha pasado?</li>
+<li><strong>Revisa a la IA.</strong> Un asistente simula una exponencial de media 5 con <code>rexp(1000, 5)</code> y obtiene media <span class="math inline">\(0.2\)</span>. ¿Qué ha pasado?</li>
 </ol>
 
 

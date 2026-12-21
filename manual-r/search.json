@@ -144,7 +144,7 @@
     "href": "02_probabilidad.html#probabilidad-condicionada-por-simulación",
     "title": "2  Probabilidad: conteo y simulación",
     "section": "2.4 Probabilidad condicionada por simulación",
-    "text": "2.4 Probabilidad condicionada por simulación\nSe simula el experimento completo y se calcula la proporción solo entre los casos en que ocurre la condición:\n\n# Prueba diagnóstica: prevalencia 0,02, sensibilidad 0,95, especificidad 0,90\npob &lt;- tibble(enfermo = runif(1e5) &lt; 0.02) |&gt;\n  mutate(positivo = if_else(enfermo, runif(n()) &lt; 0.95, runif(n()) &lt; 0.10))\npob |&gt; filter(positivo) |&gt; summarise(P_enf_si_pos = mean(enfermo))\n\n# A tibble: 1 × 1\n  P_enf_si_pos\n         &lt;dbl&gt;\n1        0.157\n\n0.02 * 0.95 / (0.02 * 0.95 + 0.98 * 0.10)   # Bayes\n\n[1] 0.1623932",
+    "text": "2.4 Probabilidad condicionada por simulación\nSe simula el experimento completo y se calcula la proporción solo entre los casos en que ocurre la condición:\n\n# Prueba diagnóstica: prevalencia 0,02, sensibilidad 0,95, especificidad 0.90\npob &lt;- tibble(enfermo = runif(1e5) &lt; 0.02) |&gt;\n  mutate(positivo = if_else(enfermo, runif(n()) &lt; 0.95, runif(n()) &lt; 0.10))\npob |&gt; filter(positivo) |&gt; summarise(P_enf_si_pos = mean(enfermo))\n\n# A tibble: 1 × 1\n  P_enf_si_pos\n         &lt;dbl&gt;\n1        0.157\n\n0.02 * 0.95 / (0.02 * 0.95 + 0.98 * 0.10)   # Bayes\n\n[1] 0.1623932",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
     ]
@@ -154,7 +154,7 @@
     "href": "02_probabilidad.html#ejercicios",
     "title": "2  Probabilidad: conteo y simulación",
     "section": "2.5 Ejercicios",
-    "text": "2.5 Ejercicios\n\nSimula el problema de Monty Hall con tibble y mutate (una fila por partida) y estima la probabilidad de ganar cambiando.\nComprueba por enumeración con expand_grid que, para un número al azar entre 1 y 210, «divisible por 2» y «divisible por 3» son independientes.\nRevisa a la IA. Un asistente estima \\(P(\\text{suma}=7)\\) con mean(sample(2:12, 10000, replace = TRUE) == 7) y obtiene \\(0{,}09\\). ¿Dónde está el error?",
+    "text": "2.5 Ejercicios\n\nSimula el problema de Monty Hall con tibble y mutate (una fila por partida) y estima la probabilidad de ganar cambiando.\nComprueba por enumeración con expand_grid que, para un número al azar entre 1 y 210, «divisible por 2» y «divisible por 3» son independientes.\nRevisa a la IA. Un asistente estima \\(P(\\text{suma}=7)\\) con mean(sample(2:12, 10000, replace = TRUE) == 7) y obtiene \\(0.09\\). ¿Dónde está el error?",
     "crumbs": [
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Probabilidad: conteo y simulación</span>"
     ]
@@ -184,7 +184,7 @@
     "href": "03_variables_aleatorias.html#dibujar-una-distribución",
     "title": "3  Variables aleatorias: las funciones d, p, q, r",
     "section": "3.2 Dibujar una distribución",
-    "text": "3.2 Dibujar una distribución\n\nbinom &lt;- tibble(x = 0:10, p = dbinom(x, 10, 0.3), F = pbinom(x, 10, 0.3))\np1 &lt;- ggplot(binom, aes(x, p)) + geom_col(width = 0.1) + labs(y = \"P(X = x)\")\np2 &lt;- ggplot(binom, aes(x, F)) + geom_step() + labs(y = \"F(x)\")\np1; p2\n\n\n\n\nFunción de probabilidad y función de distribución de una binomial(10; 0,3).\n\n\n\n\n\n\n\nFunción de probabilidad y función de distribución de una binomial(10; 0,3).\n\n\n\n\n\nggplot() + xlim(0, 5) +\n  geom_function(fun = dexp, args = list(rate = 0.5), aes(color = \"0,5\")) +\n  geom_function(fun = dexp, args = list(rate = 1), aes(color = \"1\")) +\n  geom_function(fun = dexp, args = list(rate = 2), aes(color = \"2\")) +\n  labs(x = \"x\", y = \"f(x)\", color = \"λ\")\n\n\n\n\nDensidades de la exponencial con tasas 0,5, 1 y 2.",
+    "text": "3.2 Dibujar una distribución\n\nbinom &lt;- tibble(x = 0:10, p = dbinom(x, 10, 0.3), F = pbinom(x, 10, 0.3))\np1 &lt;- ggplot(binom, aes(x, p)) + geom_col(width = 0.1) + labs(y = \"P(X = x)\")\np2 &lt;- ggplot(binom, aes(x, F)) + geom_step() + labs(y = \"F(x)\")\np1; p2\n\n\n\n\nFunción de probabilidad y función de distribución de una binomial(10; 0.3).\n\n\n\n\n\n\n\nFunción de probabilidad y función de distribución de una binomial(10; 0.3).\n\n\n\n\n\nggplot() + xlim(0, 5) +\n  geom_function(fun = dexp, args = list(rate = 0.5), aes(color = \"0.5\")) +\n  geom_function(fun = dexp, args = list(rate = 1), aes(color = \"1\")) +\n  geom_function(fun = dexp, args = list(rate = 2), aes(color = \"2\")) +\n  labs(x = \"x\", y = \"f(x)\", color = \"λ\")\n\n\n\n\nDensidades de la exponencial con tasas 0,5, 1 y 2.",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
     ]
@@ -224,7 +224,7 @@
     "href": "03_variables_aleatorias.html#ejercicios",
     "title": "3  Variables aleatorias: las funciones d, p, q, r",
     "section": "3.6 Ejercicios",
-    "text": "3.6 Ejercicios\n\nCon dgeom, calcula \\(P(X=3)\\) para el número de lanzamientos hasta la primera cara (no de fracasos). Comprueba con una simulación.\nDibuja juntas la función de distribución de una Poisson(3) y la empírica de 500 simulaciones.\nRevisa a la IA. Un asistente simula una exponencial de media 5 con rexp(1000, 5) y obtiene media \\(0{,}2\\). ¿Qué ha pasado?",
+    "text": "3.6 Ejercicios\n\nCon dgeom, calcula \\(P(X=3)\\) para el número de lanzamientos hasta la primera cara (no de fracasos). Comprueba con una simulación.\nDibuja juntas la función de distribución de una Poisson(3) y la empírica de 500 simulaciones.\nRevisa a la IA. Un asistente simula una exponencial de media 5 con rexp(1000, 5) y obtiene media \\(0.2\\). ¿Qué ha pasado?",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: las funciones d, p, q, r</span>"
     ]
@@ -254,7 +254,7 @@
     "href": "04_modelos.html#comprobar-la-tabla-por-simulación",
     "title": "4  Modelos probabilísticos básicos",
     "section": "4.2 Comprobar la tabla por simulación",
-    "text": "4.2 Comprobar la tabla por simulación\nUna forma rápida de verificar fórmulas (o de detectar un error de parámetros):\n\nn &lt;- 1e5\ntibble(\n  modelo = c(\"binom(20; 0,3)\", \"geom(0,25)\", \"pois(4)\", \"unif(2, 5)\", \"exp(0,5)\", \"norm(10, 3)\"),\n  simulada = list(rbinom(n, 20, 0.3), rgeom(n, 0.25), rpois(n, 4),\n                  runif(n, 2, 5), rexp(n, 0.5), rnorm(n, 10, 3)),\n  media_teor = c(6, 3, 4, 3.5, 2, 10),\n  var_teor = c(4.2, 12, 4, 0.75, 4, 9)\n) |&gt;\n  mutate(media = map_dbl(simulada, mean), var = map_dbl(simulada, var)) |&gt;\n  select(-simulada)\n\n# A tibble: 6 × 5\n  modelo         media_teor var_teor media    var\n  &lt;chr&gt;               &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n1 binom(20; 0,3)        6       4.2   6.00  4.21 \n2 geom(0,25)            3      12     2.99 11.8  \n3 pois(4)               4       4     4.01  4.01 \n4 unif(2, 5)            3.5     0.75  3.50  0.749\n5 exp(0,5)              2       4     2.00  3.94 \n6 norm(10, 3)          10       9    10.0   9.06",
+    "text": "4.2 Comprobar la tabla por simulación\nUna forma rápida de verificar fórmulas (o de detectar un error de parámetros):\n\nn &lt;- 1e5\ntibble(\n  modelo = c(\"binom(20; 0.3)\", \"geom(0,25)\", \"pois(4)\", \"unif(2, 5)\", \"exp(0,5)\", \"norm(10, 3)\"),\n  simulada = list(rbinom(n, 20, 0.3), rgeom(n, 0.25), rpois(n, 4),\n                  runif(n, 2, 5), rexp(n, 0.5), rnorm(n, 10, 3)),\n  media_teor = c(6, 3, 4, 3.5, 2, 10),\n  var_teor = c(4.2, 12, 4, 0.75, 4, 9)\n) |&gt;\n  mutate(media = map_dbl(simulada, mean), var = map_dbl(simulada, var)) |&gt;\n  select(-simulada)\n\n# A tibble: 6 × 5\n  modelo         media_teor var_teor media    var\n  &lt;chr&gt;               &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;\n1 binom(20; 0.3)        6       4.2   6.00  4.21 \n2 geom(0,25)            3      12     2.99 11.8  \n3 pois(4)               4       4     4.01  4.01 \n4 unif(2, 5)            3.5     0.75  3.50  0.749\n5 exp(0,5)              2       4     2.00  3.94 \n6 norm(10, 3)          10       9    10.0   9.06",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
     ]
@@ -264,7 +264,7 @@
     "href": "04_modelos.html#la-binomial-se-parece-a-la-poisson-y-a-la-normal",
     "title": "4  Modelos probabilísticos básicos",
     "section": "4.3 La binomial se parece a la Poisson y a la normal",
-    "text": "4.3 La binomial se parece a la Poisson y a la normal\n\ntibble(x = 0:12, binomial = dbinom(x, 100, 0.03), Poisson = dpois(x, 3)) |&gt;\n  pivot_longer(-x) |&gt;\n  ggplot(aes(x, value, fill = name)) + geom_col(position = \"dodge\") +\n  labs(y = \"P(X = x)\", fill = NULL)\n\n\n\n\nBinomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza.\n\n\n\ntibble(x = 25:55, p = dbinom(x, 100, 0.4)) |&gt;\n  ggplot(aes(x, p)) + geom_col(width = 0.3) +\n  geom_function(fun = dnorm, args = list(mean = 40, sd = sqrt(24)), color = \"red\")\n\n\n\n\nBinomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza.",
+    "text": "4.3 La binomial se parece a la Poisson y a la normal\n\ntibble(x = 0:12, binomial = dbinom(x, 100, 0.03), Poisson = dpois(x, 3)) |&gt;\n  pivot_longer(-x) |&gt;\n  ggplot(aes(x, value, fill = name)) + geom_col(position = \"dodge\") +\n  labs(y = \"P(X = x)\", fill = NULL)\n\n\n\n\nBinomial(100; 0.03) frente a Poisson(3), y binomial(100; 0.4) frente a la normal con la misma media y varianza.\n\n\n\ntibble(x = 25:55, p = dbinom(x, 100, 0.4)) |&gt;\n  ggplot(aes(x, p)) + geom_col(width = 0.3) +\n  geom_function(fun = dnorm, args = list(mean = 40, sd = sqrt(24)), color = \"red\")\n\n\n\n\nBinomial(100; 0.03) frente a Poisson(3), y binomial(100; 0.4) frente a la normal con la misma media y varianza.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
     ]
@@ -284,7 +284,7 @@
     "href": "04_modelos.html#ejercicios",
     "title": "4  Modelos probabilísticos básicos",
     "section": "4.5 Ejercicios",
-    "text": "4.5 Ejercicios\n\nComprueba la fórmula de la varianza de la hipergeométrica por simulación con rhyper.\nDibuja la densidad de la normal estándar y marca el área \\(P(-1{,}96\\le Z\\le1{,}96)\\) con geom_area. Calcula el área con pnorm.\nRevisa a la IA. Un asistente dice que, para una normal de media 10 y varianza 9, \\(P(X&gt;16)\\) es 1 - pnorm(16, 10, 9). Corrige el código y explica cuánto cambia el resultado.",
+    "text": "4.5 Ejercicios\n\nComprueba la fórmula de la varianza de la hipergeométrica por simulación con rhyper.\nDibuja la densidad de la normal estándar y marca el área \\(P(-1.96\\le Z\\le1.96)\\) con geom_area. Calcula el área con pnorm.\nRevisa a la IA. Un asistente dice que, para una normal de media 10 y varianza 9, \\(P(X&gt;16)\\) es 1 - pnorm(16, 10, 9). Corrige el código y explica cuánto cambia el resultado.",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
     ]
@@ -314,7 +314,7 @@
     "href": "05_conjuntas.html#normal-bivariante",
     "title": "5  Variables conjuntas, covarianza y correlación",
     "section": "5.3 Normal bivariante",
-    "text": "5.3 Normal bivariante\nSi \\(Z_1, Z_2\\) son normales estándar independientes, \\(X=Z_1\\) e \\(Y=\\rho Z_1+\\sqrt{1-\\rho^2}\\,Z_2\\) forman una normal bivariante con correlación \\(\\rho\\).\n\nnormbiv &lt;- function(n, rho) {\n  z1 &lt;- rnorm(n); z2 &lt;- rnorm(n)\n  tibble(x = z1, y = rho * z1 + sqrt(1 - rho^2) * z2, rho = rho)\n}\nbind_rows(map(c(-0.8, 0, 0.8), \\(r) normbiv(500, r))) |&gt;\n  ggplot(aes(x, y)) + geom_point(alpha = 0.4, size = 0.8) +\n  facet_wrap(~ rho, labeller = label_both) + coord_equal()\n\n\n\n\nNormales bivariantes con correlaciones −0,8, 0 y 0,8.",
+    "text": "5.3 Normal bivariante\nSi \\(Z_1, Z_2\\) son normales estándar independientes, \\(X=Z_1\\) e \\(Y=\\rho Z_1+\\sqrt{1-\\rho^2}\\,Z_2\\) forman una normal bivariante con correlación \\(\\rho\\).\n\nnormbiv &lt;- function(n, rho) {\n  z1 &lt;- rnorm(n); z2 &lt;- rnorm(n)\n  tibble(x = z1, y = rho * z1 + sqrt(1 - rho^2) * z2, rho = rho)\n}\nbind_rows(map(c(-0.8, 0, 0.8), \\(r) normbiv(500, r))) |&gt;\n  ggplot(aes(x, y)) + geom_point(alpha = 0.4, size = 0.8) +\n  facet_wrap(~ rho, labeller = label_both) + coord_equal()\n\n\n\n\nNormales bivariantes con correlaciones −0,8, 0 y 0.8.",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
     ]
@@ -344,7 +344,7 @@
     "href": "05_conjuntas.html#ejercicios",
     "title": "5  Variables conjuntas, covarianza y correlación",
     "section": "5.6 Ejercicios",
-    "text": "5.6 Ejercicios\n\nCalcula la covarianza de \\(X=\\) máximo e \\(Y=\\) mínimo de dos dados con la tabla conjunta y compárala con la simulación.\nSimula una normal bivariante con \\(\\rho=0{,}5\\) y comprueba que \\(\\operatorname{Var}(X+Y)=2+2\\rho\\).\nRevisa a la IA. Un asistente concluye que, como cor(x, y) es \\(0{,}01\\) en unos datos, \\(X\\) e \\(Y\\) son independientes. Da un contraejemplo con código.",
+    "text": "5.6 Ejercicios\n\nCalcula la covarianza de \\(X=\\) máximo e \\(Y=\\) mínimo de dos dados con la tabla conjunta y compárala con la simulación.\nSimula una normal bivariante con \\(\\rho=0.5\\) y comprueba que \\(\\operatorname{Var}(X+Y)=2+2\\rho\\).\nRevisa a la IA. Un asistente concluye que, como cor(x, y) es \\(0.01\\) en unos datos, \\(X\\) e \\(Y\\) son independientes. Da un contraejemplo con código.",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
     ]
@@ -444,7 +444,7 @@
     "href": "07_inferencia.html#ejercicios",
     "title": "7  Inferencia básica",
     "section": "7.5 Ejercicios",
-    "text": "7.5 Ejercicios\n\nCalcula a mano (con qt, pt) el estadístico y el p-valor del contraste sobre la masa de los Gentoo y comprueba el resultado de t.test.\nRepite la simulación de los 100 intervalos con datos exponenciales y \\(n=5\\). ¿Sigue la cobertura cerca del 95 %? ¿Y con \\(n=50\\)?\nRevisa a la IA. Un asistente concluye: «el p-valor es 0,07, así que la hipótesis nula es cierta con probabilidad 0,93». Explica los dos errores y di qué recomienda la regla de la asignatura.",
+    "text": "7.5 Ejercicios\n\nCalcula a mano (con qt, pt) el estadístico y el p-valor del contraste sobre la masa de los Gentoo y comprueba el resultado de t.test.\nRepite la simulación de los 100 intervalos con datos exponenciales y \\(n=5\\). ¿Sigue la cobertura cerca del 95 %? ¿Y con \\(n=50\\)?\nRevisa a la IA. Un asistente concluye: «el p-valor es 0,07, así que la hipótesis nula es cierta con probabilidad 0.93». Explica los dos errores y di qué recomienda la regla de la asignatura.",
     "crumbs": [
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
     ]

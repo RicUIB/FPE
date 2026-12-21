@@ -267,8 +267,8 @@ window.Quarto = {
 </header>
 
 
-<p>Lo mismo que el <a href="https://ricuib.github.io/FPE/manual-r/07_inferencia.html">capítulo 7 del manual de R</a>. La regla del p-valor es la de la asignatura: <span class="math inline">\(p&lt;0{,}05\)</span> se rechaza; <span class="math inline">\(0{,}05\le p&lt;0{,}1\)</span>, penumbra (ampliar el estudio); <span class="math inline">\(p\ge0{,}1\)</span> no se rechaza.</p>
-<div id="45bbd593" class="cell" data-execution_count="1">
+<p>Lo mismo que el <a href="https://ricuib.github.io/FPE/manual-r/07_inferencia.html">capítulo 7 del manual de R</a>. La regla del p-valor es la de la asignatura: <span class="math inline">\(p&lt;0.05\)</span> se rechaza; <span class="math inline">\(0.05\le p&lt;0.1\)</span>, penumbra (ampliar el estudio); <span class="math inline">\(p\ge0.1\)</span> no se rechaza.</p>
+<div id="c0ab9664" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
@@ -279,7 +279,7 @@ window.Quarto = {
 </div>
 <section id="estimador-se-e-intervalo-para-la-media" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="estimador-se-e-intervalo-para-la-media"><span class="header-section-number">7.1</span> Estimador, SE e intervalo para la media</h2>
-<div id="e2ed17cc" class="cell" data-execution_count="2">
+<div id="b420318c" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>m, s <span class="op">=</span> gentoo.mean(), gentoo.std(ddof<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>SE <span class="op">=</span> s <span class="op">/</span> np.sqrt(n)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> stats.t.ppf(<span class="fl">0.975</span>, n <span class="op">-</span> <span class="dv">1</span>)</span>
@@ -295,7 +295,7 @@ ConfidenceInterval(low=np.float64(4986.034279556633), high=np.float64(5165.99824
 </section>
 <section id="cobertura-por-simulación" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="cobertura-por-simulación"><span class="header-section-number">7.2</span> Cobertura por simulación</h2>
-<div id="888a65ea" class="cell" data-execution_count="3">
+<div id="68a36046" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cubre <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="dv">3</span>, <span class="dv">20</span>)</span>
@@ -309,7 +309,7 @@ ConfidenceInterval(low=np.float64(4986.034279556633), high=np.float64(5165.99824
 </section>
 <section id="proporción" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="proporción"><span class="header-section-number">7.3</span> Proporción</h2>
-<div id="758ba283" class="cell" data-execution_count="4">
+<div id="b0184525" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sexo <span class="op">=</span> ping.sex.dropna()</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>x, n2 <span class="op">=</span> (sexo <span class="op">==</span> <span class="st">"female"</span>).<span class="bu">sum</span>(), <span class="bu">len</span>(sexo)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> stats.binomtest(x, n2, p<span class="op">=</span><span class="fl">0.5</span>)</span>
@@ -321,7 +321,7 @@ ConfidenceInterval(low=np.float64(4986.034279556633), high=np.float64(5165.99824
 </section>
 <section id="contrastes" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="contrastes"><span class="header-section-number">7.4</span> Contrastes</h2>
-<div id="de81e1fe" class="cell" data-execution_count="5">
+<div id="66929e25" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.ttest_1samp(gentoo, <span class="dv">5000</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ad <span class="op">=</span> ping.query(<span class="st">"species == 'Adelie'"</span>).dropna(subset<span class="op">=</span>[<span class="st">"sex"</span>, <span class="st">"body_mass_g"</span>])</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.ttest_ind(ad.body_mass_g[ad.sex <span class="op">==</span> <span class="st">"female"</span>],</span>

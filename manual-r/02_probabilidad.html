@@ -384,7 +384,7 @@ window.Quarto = {
 <h2 data-number="2.4" class="anchored" data-anchor-id="probabilidad-condicionada-por-simulación"><span class="header-section-number">2.4</span> Probabilidad condicionada por simulación</h2>
 <p>Se simula el experimento completo y se calcula la proporción <strong>solo entre los casos en que ocurre la condición</strong>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prueba diagnóstica: prevalencia 0,02, sensibilidad 0,95, especificidad 0,90</span></span>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prueba diagnóstica: prevalencia 0,02, sensibilidad 0,95, especificidad 0.90</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>pob <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">enfermo =</span> <span class="fu">runif</span>(<span class="fl">1e5</span>) <span class="sc">&lt;</span> <span class="fl">0.02</span>) <span class="sc">|&gt;</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">positivo =</span> <span class="fu">if_else</span>(enfermo, <span class="fu">runif</span>(<span class="fu">n</span>()) <span class="sc">&lt;</span> <span class="fl">0.95</span>, <span class="fu">runif</span>(<span class="fu">n</span>()) <span class="sc">&lt;</span> <span class="fl">0.10</span>))</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>pob <span class="sc">|&gt;</span> <span class="fu">filter</span>(positivo) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">P_enf_si_pos =</span> <span class="fu">mean</span>(enfermo))</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -405,7 +405,7 @@ window.Quarto = {
 <ol type="1">
 <li>Simula el problema de Monty Hall con <code>tibble</code> y <code>mutate</code> (una fila por partida) y estima la probabilidad de ganar cambiando.</li>
 <li>Comprueba por enumeración con <code>expand_grid</code> que, para un número al azar entre 1 y 210, «divisible por 2» y «divisible por 3» son independientes.</li>
-<li><strong>Revisa a la IA.</strong> Un asistente estima <span class="math inline">\(P(\text{suma}=7)\)</span> con <code>mean(sample(2:12, 10000, replace = TRUE) == 7)</code> y obtiene <span class="math inline">\(0{,}09\)</span>. ¿Dónde está el error?</li>
+<li><strong>Revisa a la IA.</strong> Un asistente estima <span class="math inline">\(P(\text{suma}=7)\)</span> con <code>mean(sample(2:12, 10000, replace = TRUE) == 7)</code> y obtiene <span class="math inline">\(0.09\)</span>. ¿Dónde está el error?</li>
 </ol>
 
 

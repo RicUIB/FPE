@@ -347,7 +347,7 @@ window.Quarto = {
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fl">1e5</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">modelo =</span> <span class="fu">c</span>(<span class="st">"binom(20; 0,3)"</span>, <span class="st">"geom(0,25)"</span>, <span class="st">"pois(4)"</span>, <span class="st">"unif(2, 5)"</span>, <span class="st">"exp(0,5)"</span>, <span class="st">"norm(10, 3)"</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">modelo =</span> <span class="fu">c</span>(<span class="st">"binom(20; 0.3)"</span>, <span class="st">"geom(0,25)"</span>, <span class="st">"pois(4)"</span>, <span class="st">"unif(2, 5)"</span>, <span class="st">"exp(0,5)"</span>, <span class="st">"norm(10, 3)"</span>),</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">simulada =</span> <span class="fu">list</span>(<span class="fu">rbinom</span>(n, <span class="dv">20</span>, <span class="fl">0.3</span>), <span class="fu">rgeom</span>(n, <span class="fl">0.25</span>), <span class="fu">rpois</span>(n, <span class="dv">4</span>),</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">runif</span>(n, <span class="dv">2</span>, <span class="dv">5</span>), <span class="fu">rexp</span>(n, <span class="fl">0.5</span>), <span class="fu">rnorm</span>(n, <span class="dv">10</span>, <span class="dv">3</span>)),</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">media_teor =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="fl">3.5</span>, <span class="dv">2</span>, <span class="dv">10</span>),</span>
@@ -359,7 +359,7 @@ window.Quarto = {
 <pre><code># A tibble: 6 × 5
   modelo         media_teor var_teor media    var
   &lt;chr&gt;               &lt;dbl&gt;    &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
-1 binom(20; 0,3)        6       4.2   6.00  4.21 
+1 binom(20; 0.3)        6       4.2   6.00  4.21 
 2 geom(0,25)            3      12     2.99 11.8  
 3 pois(4)               4       4     4.01  4.01 
 4 unif(2, 5)            3.5     0.75  3.50  0.749
@@ -379,7 +379,7 @@ window.Quarto = {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="04_modelos_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Binomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza.</figcaption>
+<figcaption>Binomial(100; 0.03) frente a Poisson(3), y binomial(100; 0.4) frente a la normal con la misma media y varianza.</figcaption>
 </figure>
 </div>
 </div>
@@ -390,7 +390,7 @@ window.Quarto = {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="04_modelos_files/figure-html/unnamed-chunk-3-2.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Binomial(100; 0,03) frente a Poisson(3), y binomial(100; 0,4) frente a la normal con la misma media y varianza.</figcaption>
+<figcaption>Binomial(100; 0.03) frente a Poisson(3), y binomial(100; 0.4) frente a la normal con la misma media y varianza.</figcaption>
 </figure>
 </div>
 </div>
@@ -453,7 +453,7 @@ window.Quarto = {
 <h2 data-number="4.5" class="anchored" data-anchor-id="ejercicios"><span class="header-section-number">4.5</span> Ejercicios</h2>
 <ol type="1">
 <li>Comprueba la fórmula de la varianza de la hipergeométrica por simulación con <code>rhyper</code>.</li>
-<li>Dibuja la densidad de la normal estándar y marca el área <span class="math inline">\(P(-1{,}96\le Z\le1{,}96)\)</span> con <code>geom_area</code>. Calcula el área con <code>pnorm</code>.</li>
+<li>Dibuja la densidad de la normal estándar y marca el área <span class="math inline">\(P(-1.96\le Z\le1.96)\)</span> con <code>geom_area</code>. Calcula el área con <code>pnorm</code>.</li>
 <li><strong>Revisa a la IA.</strong> Un asistente dice que, para una normal de media 10 y varianza 9, <span class="math inline">\(P(X&gt;16)\)</span> es <code>1 - pnorm(16, 10, 9)</code>. Corrige el código y explica cuánto cambia el resultado.</li>
 </ol>
 

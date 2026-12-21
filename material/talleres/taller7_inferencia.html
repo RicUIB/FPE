@@ -124,25 +124,25 @@ window.Quarto = {
 
 
 <p><strong>Duración:</strong> 50 minutos, en grupos de dos o tres. <strong>Entrega:</strong> el <code>.qmd</code> compilado al final de la sesión. <strong>Material:</strong> capítulo 7. <strong>Objetivo:</strong> aplicar los cinco pasos y la regla del p-valor de la asignatura, e interpretar correctamente intervalos y p-valores.</p>
-<p><strong>Regla:</strong> <span class="math inline">\(p&lt;0{,}05\)</span> se rechaza <span class="math inline">\(H_0\)</span>; <span class="math inline">\(0{,}05\le p&lt;0{,}1\)</span>, zona de penumbra (ampliar el estudio); <span class="math inline">\(p\ge0{,}1\)</span> no se rechaza.</p>
+<p><strong>Regla:</strong> <span class="math inline">\(p&lt;0.05\)</span> se rechaza <span class="math inline">\(H_0\)</span>; <span class="math inline">\(0.05\le p&lt;0.1\)</span>, zona de penumbra (ampliar el estudio); <span class="math inline">\(p\ge0.1\)</span> no se rechaza.</p>
 <section id="parte-1.-los-routers-15-minutos" class="level2">
 <h2 class="anchored" data-anchor-id="parte-1.-los-routers-15-minutos">Parte 1. Los routers (15 minutos)</h2>
 <ol type="1">
-<li>La vida de un router es normal con <span class="math inline">\(\sigma=0{,}89\)</span> años. Una muestra de <span class="math inline">\(100\)</span> da <span class="math inline">\(\bar x=7{,}18\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 4.1)</span>. Con los cinco pasos, contrastad <span class="math inline">\(H_0:\mu=7\)</span> frente a <span class="math inline">\(H_1:\mu&gt;7\)</span>. Calculad también el intervalo del <span class="math inline">\(95\,\%\)</span> para <span class="math inline">\(\mu\)</span>.</li>
+<li>La vida de un router es normal con <span class="math inline">\(\sigma=0.89\)</span> años. Una muestra de <span class="math inline">\(100\)</span> da <span class="math inline">\(\bar x=7.18\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 4.1)</span>. Con los cinco pasos, contrastad <span class="math inline">\(H_0:\mu=7\)</span> frente a <span class="math inline">\(H_1:\mu&gt;7\)</span>. Calculad también el intervalo del <span class="math inline">\(95\,\%\)</span> para <span class="math inline">\(\mu\)</span>.</li>
 <li>¿Para qué valores de <span class="math inline">\(\bar x\)</span> (con <span class="math inline">\(n=100\)</span>) el p-valor cae en la zona de penumbra?</li>
 </ol>
 </section>
 <section id="parte-2.-una-moneda-sospechosa-15-minutos" class="level2">
 <h2 class="anchored" data-anchor-id="parte-2.-una-moneda-sospechosa-15-minutos">Parte 2. Una moneda sospechosa (15 minutos)</h2>
 <ol start="3" type="1">
-<li>Lanzad una moneda (real o simulada con <code>rbinom</code>) <span class="math inline">\(50\)</span> veces cada grupo y contrastad si es equilibrada con <code>binom.test</code>. Juntad los p-valores de toda la clase: ¿qué proporción es menor que <span class="math inline">\(0{,}05\)</span>? ¿Qué proporción esperabais?</li>
+<li>Lanzad una moneda (real o simulada con <code>rbinom</code>) <span class="math inline">\(50\)</span> veces cada grupo y contrastad si es equilibrada con <code>binom.test</code>. Juntad los p-valores de toda la clase: ¿qué proporción es menor que <span class="math inline">\(0.05\)</span>? ¿Qué proporción esperabais?</li>
 </ol>
 </section>
 <section id="parte-3.-revisa-a-la-ia-20-minutos" class="level2">
 <h2 class="anchored" data-anchor-id="parte-3.-revisa-a-la-ia-20-minutos">Parte 3. Revisa a la IA (20 minutos)</h2>
 <ol start="4" type="1">
-<li>Corregid cada frase de un asistente: (a) «el intervalo del 95 % es <span class="math inline">\([4986, 5166]\)</span>, así que hay un 95 % de probabilidad de que la media esté ahí»; (b) «como <span class="math inline">\(p=0{,}2\)</span>, hemos demostrado que <span class="math inline">\(H_0\)</span> es cierta»; (c) «como <span class="math inline">\(p=0{,}001\)</span>, el efecto es muy grande»; (d) «con <span class="math inline">\(p=0{,}07\)</span> rechazamos <span class="math inline">\(H_0\)</span> al 10 %, así que hay efecto».</li>
-<li>Para la frase (c), construid con una simulación un ejemplo con <span class="math inline">\(p&lt;0{,}001\)</span> y un efecto minúsculo (pista: <span class="math inline">\(n\)</span> muy grande).</li>
+<li>Corregid cada frase de un asistente: (a) «el intervalo del 95 % es <span class="math inline">\([4986, 5166]\)</span>, así que hay un 95 % de probabilidad de que la media esté ahí»; (b) «como <span class="math inline">\(p=0.2\)</span>, hemos demostrado que <span class="math inline">\(H_0\)</span> es cierta»; (c) «como <span class="math inline">\(p=0.001\)</span>, el efecto es muy grande»; (d) «con <span class="math inline">\(p=0.07\)</span> rechazamos <span class="math inline">\(H_0\)</span> al 10 %, así que hay efecto».</li>
+<li>Para la frase (c), construid con una simulación un ejemplo con <span class="math inline">\(p&lt;0.001\)</span> y un efecto minúsculo (pista: <span class="math inline">\(n\)</span> muy grande).</li>
 </ol>
 </section>
 <section id="declaración-de-uso-de-ia" class="level2">

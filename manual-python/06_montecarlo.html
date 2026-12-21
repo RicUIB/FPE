@@ -268,7 +268,7 @@ window.Quarto = {
 
 
 <p>Lo mismo que el <a href="https://ricuib.github.io/FPE/manual-r/06_montecarlo.html">capítulo 6 del manual de R</a>.</p>
-<div id="20acff6f" class="cell" data-execution_count="1">
+<div id="0aecddad" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
@@ -277,7 +277,7 @@ window.Quarto = {
 </div>
 <section id="integral-por-monte-carlo" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="integral-por-monte-carlo"><span class="header-section-number">6.1</span> Integral por Monte Carlo</h2>
-<div id="dba2cfb3" class="cell" data-execution_count="2">
+<div id="6ebc840f" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> <span class="kw">lambda</span> x: np.exp(<span class="op">-</span>x<span class="op">**</span><span class="dv">2</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> rng.random(<span class="dv">100_000</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>est, SE <span class="op">=</span> g(u).mean(), g(u).std(ddof<span class="op">=</span><span class="dv">1</span>) <span class="op">/</span> np.sqrt(<span class="bu">len</span>(u))</span>
@@ -289,7 +289,7 @@ window.Quarto = {
 </section>
 <section id="ley-de-los-grandes-números" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="ley-de-los-grandes-números"><span class="header-section-number">6.2</span> Ley de los grandes números</h2>
-<div id="a156d2c1" class="cell" data-execution_count="3">
+<div id="118c46a4" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> np.arange(<span class="dv">1</span>, <span class="dv">5001</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    plt.plot(n, np.cumsum(rng.integers(<span class="dv">1</span>, <span class="dv">7</span>, <span class="dv">5000</span>)) <span class="op">/</span> n, alpha<span class="op">=</span><span class="fl">0.6</span>)</span>
@@ -306,7 +306,7 @@ window.Quarto = {
 </section>
 <section id="teorema-central-del-límite" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="teorema-central-del-límite"><span class="header-section-number">6.3</span> Teorema central del límite</h2>
-<div id="02ccdbfd" class="cell" data-execution_count="4">
+<div id="4e210f9f" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">3</span>))</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, k <span class="kw">in</span> <span class="bu">zip</span>(axs, [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">30</span>]):</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    m <span class="op">=</span> rng.exponential(<span class="dv">1</span>, size<span class="op">=</span>(<span class="dv">10_000</span>, k)).mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
@@ -334,7 +334,7 @@ window.Quarto = {
 </section>
 <section id="la-cauchy-no-cumple-la-ley" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="la-cauchy-no-cumple-la-ley"><span class="header-section-number">6.4</span> La Cauchy no cumple la ley</h2>
-<div id="dd91933f" class="cell" data-execution_count="5">
+<div id="6b0fedd6" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> rng.standard_cauchy(<span class="dv">10_000</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>plt.plot(np.cumsum(c) <span class="op">/</span> np.arange(<span class="dv">1</span>, <span class="dv">10_001</span>))<span class="op">;</span> plt.show()</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">

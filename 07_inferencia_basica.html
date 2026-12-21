@@ -481,13 +481,13 @@ Wilson          0.4421534 0.5489403
 Clopper_Pearson 0.4405416 0.5505302</code></pre>
 </div>
 </div>
-<p>Con <span class="math inline">\(n=333\)</span> y <span class="math inline">\(\hat p\approx0{,}5\)</span> los tres coinciden casi exactamente. La diferencia aparece con muestras pequeñas o proporciones extremas, y se puede medir con una simulación de la cobertura real (ejercicio 4).</p>
+<p>Con <span class="math inline">\(n=333\)</span> y <span class="math inline">\(\hat p\approx0.5\)</span> los tres coinciden casi exactamente. La diferencia aparece con muestras pequeñas o proporciones extremas, y se puede medir con una simulación de la cobertura real (ejercicio 4).</p>
 </section>
 <section id="tamaño-de-la-muestra" class="level3" data-number="7.3.3">
 <h3 data-number="7.3.3" class="anchored" data-anchor-id="tamaño-de-la-muestra"><span class="header-section-number">7.3.3</span> Tamaño de la muestra</h3>
-<p>Para estimar una proporción con un error máximo <span class="math inline">\(E\)</span> al <span class="math inline">\(95\,\%\)</span> hace falta <span class="math inline">\(1{,}96\sqrt{p(1-p)/n}\le E\)</span>. Como <span class="math inline">\(p(1-p)\le1/4\)</span> (capítulo 4), basta <span class="math display">\[
-n\ge\left(\frac{1{,}96}{2E}\right)^2,
-\]</span> que para <span class="math inline">\(E=0{,}03\)</span> da <span class="math inline">\(n\ge1068\)</span>: el tamaño habitual de las encuestas electorales.</p>
+<p>Para estimar una proporción con un error máximo <span class="math inline">\(E\)</span> al <span class="math inline">\(95\,\%\)</span> hace falta <span class="math inline">\(1.96\sqrt{p(1-p)/n}\le E\)</span>. Como <span class="math inline">\(p(1-p)\le1/4\)</span> (capítulo 4), basta <span class="math display">\[
+n\ge\left(\frac{1.96}{2E}\right)^2,
+\]</span> que para <span class="math inline">\(E=0.03\)</span> da <span class="math inline">\(n\ge1068\)</span>: el tamaño habitual de las encuestas electorales.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ceiling</span>((<span class="fu">qnorm</span>(<span class="fl">0.975</span>) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.03</span>))<span class="sc">^</span><span class="dv">2</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -549,9 +549,9 @@ Regla del p-valor
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><span class="math inline">\(p&lt;0{,}05\)</span>: se <strong>rechaza</strong> <span class="math inline">\(H_0\)</span> en favor de <span class="math inline">\(H_1\)</span>.</li>
-<li><span class="math inline">\(0{,}05\le p&lt;0{,}1\)</span>: <strong>zona de penumbra</strong>; no hay una conclusión clara y conviene ampliar el estudio (más datos).</li>
-<li><span class="math inline">\(p\ge0{,}1\)</span>: <strong>no se rechaza</strong> <span class="math inline">\(H_0\)</span>.</li>
+<li><span class="math inline">\(p&lt;0.05\)</span>: se <strong>rechaza</strong> <span class="math inline">\(H_0\)</span> en favor de <span class="math inline">\(H_1\)</span>.</li>
+<li><span class="math inline">\(0.05\le p&lt;0.1\)</span>: <strong>zona de penumbra</strong>; no hay una conclusión clara y conviene ampliar el estudio (más datos).</li>
+<li><span class="math inline">\(p\ge0.1\)</span>: <strong>no se rechaza</strong> <span class="math inline">\(H_0\)</span>.</li>
 </ul>
 </div>
 </div>
@@ -572,12 +572,12 @@ Lo que el p-valor no es
 <section id="contraste-para-una-media" class="level3" data-number="7.4.2">
 <h3 data-number="7.4.2" class="anchored" data-anchor-id="contraste-para-una-media"><span class="header-section-number">7.4.2</span> Contraste para una media</h3>
 <p>Para <span class="math inline">\(H_0:\mu=\mu_0\)</span>, el estadístico es <span class="math inline">\(T=\frac{\bar X-\mu_0}{S/\sqrt n}\)</span>, que bajo <span class="math inline">\(H_0\)</span> es una <span class="math inline">\(t\)</span> de Student con <span class="math inline">\(n-1\)</span> grados de libertad si la población es normal, y aproximadamente <span class="math inline">\(N(0,1)\)</span> si <span class="math inline">\(n\)</span> es grande (con <span class="math inline">\(\sigma\)</span> conocida se usa <span class="math inline">\(Z=\frac{\bar X-\mu_0}{\sigma/\sqrt n}\)</span>, exactamente normal).</p>
-<p><strong>Ejemplo (los routers).</strong> La vida de un router es aproximadamente normal con <span class="math inline">\(\sigma=0{,}89\)</span> años; una muestra de <span class="math inline">\(100\)</span> aparatos da una vida media de <span class="math inline">\(7{,}18\)</span> años. ¿Es la vida media superior a <span class="math inline">\(7\)</span> años? <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 4.1)</span></p>
+<p><strong>Ejemplo (los routers).</strong> La vida de un router es aproximadamente normal con <span class="math inline">\(\sigma=0.89\)</span> años; una muestra de <span class="math inline">\(100\)</span> aparatos da una vida media de <span class="math inline">\(7.18\)</span> años. ¿Es la vida media superior a <span class="math inline">\(7\)</span> años? <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026, pt. 2</a>, tema 4.1)</span></p>
 <ol type="1">
 <li><span class="math inline">\(H_0:\mu=7\)</span>, <span class="math inline">\(H_1:\mu&gt;7\)</span>.</li>
-<li><span class="math inline">\(Z=\frac{\bar X-7}{0{,}89/\sqrt{100}}\)</span>, normal estándar bajo <span class="math inline">\(H_0\)</span>.</li>
-<li><span class="math inline">\(z=\frac{7{,}18-7}{0{,}089}\approx2{,}02\)</span>.</li>
-<li><span class="math inline">\(p=P(Z\ge2{,}02)\)</span>:</li>
+<li><span class="math inline">\(Z=\frac{\bar X-7}{0.89/\sqrt{100}}\)</span>, normal estándar bajo <span class="math inline">\(H_0\)</span>.</li>
+<li><span class="math inline">\(z=\frac{7.18-7}{0.089}\approx2.02\)</span>.</li>
+<li><span class="math inline">\(p=P(Z\ge2.02)\)</span>:</li>
 </ol>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> (<span class="fl">7.18</span> <span class="sc">-</span> <span class="dv">7</span>) <span class="sc">/</span> (<span class="fl">0.89</span> <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">100</span>))</span>
@@ -588,7 +588,7 @@ Lo que el p-valor no es
 </div>
 </div>
 <ol start="5" type="1">
-<li><span class="math inline">\(p\approx0{,}022&lt;0{,}05\)</span>: rechazamos <span class="math inline">\(H_0\)</span>; hay evidencia de que la vida media supera los <span class="math inline">\(7\)</span> años.</li>
+<li><span class="math inline">\(p\approx0.022&lt;0.05\)</span>: rechazamos <span class="math inline">\(H_0\)</span>; hay evidencia de que la vida media supera los <span class="math inline">\(7\)</span> años.</li>
 </ol>
 <p><strong>Ejemplo (pingüinos).</strong> ¿Es la masa media de los Gentoo de <span class="math inline">\(5000\)</span> g?</p>
 <div class="cell">
@@ -607,7 +607,7 @@ mean of x
  5076.016 </code></pre>
 </div>
 </div>
-<p>El p-valor es <span class="math inline">\(0{,}097\)</span>: <strong>zona de penumbra</strong>. Con estos <span class="math inline">\(123\)</span> pingüinos no hay una conclusión clara, y la regla recomienda ampliar el estudio. Fíjate en que el intervalo del <span class="math inline">\(95\,\%\)</span> contiene a <span class="math inline">\(5000\)</span>, pero por poco.</p>
+<p>El p-valor es <span class="math inline">\(0.097\)</span>: <strong>zona de penumbra</strong>. Con estos <span class="math inline">\(123\)</span> pingüinos no hay una conclusión clara, y la regla recomienda ampliar el estudio. Fíjate en que el intervalo del <span class="math inline">\(95\,\%\)</span> contiene a <span class="math inline">\(5000\)</span>, pero por poco.</p>
 <p><strong>Intervalos y contrastes.</strong> Un contraste bilateral de nivel <span class="math inline">\(\alpha\)</span> rechaza <span class="math inline">\(H_0:\mu=\mu_0\)</span> exactamente cuando <span class="math inline">\(\mu_0\)</span> queda fuera del intervalo de confianza de nivel <span class="math inline">\(1-\alpha\)</span>. El intervalo da más información: todos los valores de <span class="math inline">\(\mu\)</span> compatibles con los datos.</p>
 </section>
 <section id="contraste-para-una-proporción" class="level3" data-number="7.4.3">
@@ -628,7 +628,7 @@ mean of x
 <pre><code>[1] 0.602293</code></pre>
 </div>
 </div>
-<p>Hay más primos de la forma <span class="math inline">\(4k+3\)</span>, pero el p-valor es <span class="math inline">\(0{,}60\)</span>: <strong>no se rechaza</strong> <span class="math inline">\(p=1/2\)</span>. El sesgo existe, pero es demasiado pequeño para que un contraste lo detecte con estos datos. «No rechazar» no es «demostrar que no hay efecto». El ejemplo tiene además una trampa: los primos no son una muestra aleatoria de nada, así que el contraste solo mide si la diferencia observada es mayor que la que produciría el azar en <span class="math inline">\(78\,497\)</span> monedas equilibradas (ejercicio 9).</p>
+<p>Hay más primos de la forma <span class="math inline">\(4k+3\)</span>, pero el p-valor es <span class="math inline">\(0.60\)</span>: <strong>no se rechaza</strong> <span class="math inline">\(p=1/2\)</span>. El sesgo existe, pero es demasiado pequeño para que un contraste lo detecte con estos datos. «No rechazar» no es «demostrar que no hay efecto». El ejemplo tiene además una trampa: los primos no son una muestra aleatoria de nada, así que el contraste solo mide si la diferencia observada es mayor que la que produciría el azar en <span class="math inline">\(78\,497\)</span> monedas equilibradas (ejercicio 9).</p>
 </section>
 <section id="dos-muestras-independientes" class="level3" data-number="7.4.4">
 <h3 data-number="7.4.4" class="anchored" data-anchor-id="dos-muestras-independientes"><span class="header-section-number">7.4.4</span> Dos muestras independientes</h3>
@@ -658,7 +658,7 @@ attr(,"conf.level")
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (n <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>)) {</span>
 <span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  pv <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="fl">1e4</span>, <span class="fu">t.test</span>(<span class="fu">rexp</span>(n), <span class="at">mu =</span> <span class="dv">1</span>)<span class="sc">$</span>p.value)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(pv, <span class="at">breaks =</span> <span class="dv">20</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, n, <span class="st">": P(p &lt; 0,05) = "</span>, <span class="fu">mean</span>(pv <span class="sc">&lt;</span> <span class="fl">0.05</span>)),</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(pv, <span class="at">breaks =</span> <span class="dv">20</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">main =</span> <span class="fu">paste0</span>(<span class="st">"n = "</span>, n, <span class="st">": P(p &lt; 0.05) = "</span>, <span class="fu">mean</span>(pv <span class="sc">&lt;</span> <span class="fl">0.05</span>)),</span>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"p-valor"</span>, <span class="at">col =</span> <span class="st">"grey85"</span>, <span class="at">border =</span> <span class="st">"white"</span>)</span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">1</span>, <span class="at">col =</span> <span class="st">"red"</span>)</span>
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -696,12 +696,12 @@ attr(,"conf.level")
 <ol type="1">
 <li>Demuestra que <span class="math inline">\(\mathrm{ECM}(\hat\theta)=\operatorname{Var}(\hat\theta)+\text{sesgo}^2\)</span>. Calcula el sesgo y el ECM de <span class="math inline">\(\tilde S^2\)</span> y de <span class="math inline">\(S^2\)</span> para una población normal, sabiendo que <span class="math inline">\(\operatorname{Var}(S^2)=2\sigma^4/(n-1)\)</span>.</li>
 <li>Calcula el intervalo del <span class="math inline">\(95\,\%\)</span> para la masa media de cada especie de pingüino. ¿Se solapan? ¿Qué puedes concluir?</li>
-<li>Con <span class="math inline">\(\sigma=0{,}89\)</span> (routers), ¿qué tamaño de muestra hace falta para estimar la vida media con un error máximo de <span class="math inline">\(0{,}1\)</span> años al <span class="math inline">\(95\,\%\)</span>?</li>
-<li>(★) Simula la cobertura real de los intervalos de Laplace, Wilson y Clopper–Pearson para <span class="math inline">\(p=0{,}05\)</span> y <span class="math inline">\(n=20,50,200\)</span>. ¿Cuál recomendarías?</li>
+<li>Con <span class="math inline">\(\sigma=0.89\)</span> (routers), ¿qué tamaño de muestra hace falta para estimar la vida media con un error máximo de <span class="math inline">\(0.1\)</span> años al <span class="math inline">\(95\,\%\)</span>?</li>
+<li>(★) Simula la cobertura real de los intervalos de Laplace, Wilson y Clopper–Pearson para <span class="math inline">\(p=0.05\)</span> y <span class="math inline">\(n=20,50,200\)</span>. ¿Cuál recomendarías?</li>
 <li>Una moneda da <span class="math inline">\(60\)</span> caras en <span class="math inline">\(100\)</span> lanzamientos. Contrasta si es equilibrada con <code>binom.test</code> y con <code>prop.test</code>, y aplica la regla de la asignatura. ¿Y si hubiera dado <span class="math inline">\(58\)</span>?</li>
 <li>Contrasta si la longitud media de la aleta de los Chinstrap y de los Adelie es la misma.</li>
 <li>(★) Demuestra que, si el estadístico <span class="math inline">\(T\)</span> tiene función de distribución continua <span class="math inline">\(F\)</span> bajo <span class="math inline">\(H_0\)</span>, el p-valor unilateral <span class="math inline">\(1-F(T)\)</span> es uniforme en <span class="math inline">\((0,1)\)</span> bajo <span class="math inline">\(H_0\)</span> (usa la transformada inversa del capítulo 3).</li>
-<li><strong>Revisa a la IA.</strong> Un asistente concluye: «El p-valor es <span class="math inline">\(0{,}07\)</span>, así que <span class="math inline">\(H_0\)</span> es cierta con probabilidad <span class="math inline">\(0{,}93\)</span> y la aceptamos». Encuentra los dos errores y di qué recomienda la regla de la asignatura.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente concluye: «El p-valor es <span class="math inline">\(0.07\)</span>, así que <span class="math inline">\(H_0\)</span> es cierta con probabilidad <span class="math inline">\(0.93\)</span> y la aceptamos». Encuentra los dos errores y di qué recomienda la regla de la asignatura.</li>
 <li><strong>Revisa a la IA.</strong> Un asistente usa el contraste del sesgo de Chebyshev para afirmar que «está demostrado que los primos de la forma <span class="math inline">\(4k+1\)</span> y <span class="math inline">\(4k+3\)</span> aparecen con la misma frecuencia». Explica por qué la conclusión es incorrecta por dos motivos distintos.</li>
 <li><strong>Revisa a la IA.</strong> Pide a un asistente un intervalo de confianza del <span class="math inline">\(95\,\%\)</span> para la masa media de los Gentoo. Compara su resultado con <code>t.test()</code> y comprueba si ha usado <code>qnorm</code> o <code>qt</code>, y si ha dividido la varianza por <span class="math inline">\(n\)</span> o por <span class="math inline">\(n-1\)</span>. Declara el uso de la IA.</li>
 </ol>

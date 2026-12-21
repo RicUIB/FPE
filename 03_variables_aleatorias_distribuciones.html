@@ -356,7 +356,7 @@ Demostración
 <section id="interpretación-de-la-condición-de-medibilidad" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="interpretación-de-la-condición-de-medibilidad"><span class="header-section-number">3.3</span> Interpretación de la condición de medibilidad</h2>
 <!-- Fuente: nuevo / Tema_2_VA_2026.qmd -->
-<p>En el capítulo 2 interpretamos una <span class="math inline">\(\sigma\)</span>-álgebra como el <strong>catálogo de preguntas que podemos responder</strong>. La medibilidad dice que toda pregunta sobre el valor de <span class="math inline">\(X\)</span> («¿está <span class="math inline">\(X\)</span> en <span class="math inline">\(B\)</span>?») es una pregunta del catálogo. Si solo observamos la información de <span class="math inline">\(\mathcal{F}\)</span>, podemos saber cuánto vale <span class="math inline">\(X\)</span>.</p>
+<p>En el capítulo 2 interpretamos una <span class="math inline">\(\sigma\)</span>-álgebra como la <strong>familia de sucesos</strong> del experimento: las preguntas que podemos responder. La medibilidad dice que toda pregunta sobre el valor de <span class="math inline">\(X\)</span> («¿está <span class="math inline">\(X\)</span> en <span class="math inline">\(B\)</span>?») corresponde a un suceso de esa familia. Si solo observamos la información de <span class="math inline">\(\mathcal{F}\)</span>, podemos saber cuánto vale <span class="math inline">\(X\)</span>.</p>
 <p><strong>Ejemplo.</strong> Lanzamos un dado y solo observamos si sale par o impar: <span class="math inline">\(\mathcal{F}=\{\emptyset,\{2,4,6\},\{1,3,5\},\Omega\}\)</span>. La función <span class="math inline">\(Y=\)</span> «<span class="math inline">\(1\)</span> si par, <span class="math inline">\(0\)</span> si impar» es medible respecto de <span class="math inline">\(\mathcal{F}\)</span>, pero <span class="math inline">\(X=\)</span> «resultado del dado» no: <span class="math inline">\(\{X=2\}=\{2\}\notin\mathcal{F}\)</span>. Con esa información no podemos saber el resultado.</p>
 <p>La medibilidad es, pues, una condición sobre la <strong>información</strong>: <span class="math inline">\(X\)</span> es <span class="math inline">\(\mathcal{F}\)</span>-medible si su valor está determinado por la información contenida en <span class="math inline">\(\mathcal{F}\)</span>. La menor <span class="math inline">\(\sigma\)</span>-álgebra que hace medible a <span class="math inline">\(X\)</span>, <span class="math inline">\(\sigma(X)=\{X^{-1}(B):B\in\mathcal{B}(\mathbb{R})\}\)</span>, es la información que proporciona <span class="math inline">\(X\)</span>. Esta interpretación será central en la asignatura de Probabilidad, al estudiar la esperanza condicionada.</p>
 </section>
@@ -453,7 +453,7 @@ Desigualdades estrictas
 <p><span class="theorem-title"><strong>Definición 3.4 (Variable discreta)</strong></span> <span class="math inline">\(X\)</span> es <strong>discreta</strong> si existe un conjunto finito o numerable <span class="math inline">\(D\subseteq\mathbb{R}\)</span> con <span class="math inline">\(P(X\in D)=1\)</span>. El menor de esos conjuntos, <span class="math inline">\(D_X=\{x:P(X=x)&gt;0\}\)</span>, es su <strong>soporte</strong>, y <span class="math inline">\(p_X(x)=P(X=x)\)</span> es su <strong>función de probabilidad</strong>.</p>
 </div>
 <p>Por la <a href="02_experimentos_aleatorios_probabilidad.html#prp-probabilidad-discreta" class="quarto-xref">Proposición&nbsp;<span>2.5</span></a> del capítulo 2, la distribución de una variable discreta queda determinada por su función de probabilidad: <span class="math inline">\(P(X\in B)=\sum_{x\in B\cap D_X}p_X(x)\)</span>. Una función <span class="math inline">\(p:D\to[0,1]\)</span> es la función de probabilidad de alguna variable si y solo si <span class="math inline">\(\sum_{x\in D}p(x)=1\)</span>. La función de distribución es escalonada: <span class="math inline">\(F_X(x)=\sum_{y\le x}p_X(y)\)</span>, con saltos de altura <span class="math inline">\(p_X(y)\)</span> en cada punto del soporte.</p>
-<p><strong>Ejemplo (erratas).</strong> Sea <span class="math inline">\(X\)</span> el número de erratas de una página elegida al azar, con <span class="math inline">\(p_X(0)=0{,}42\)</span>, <span class="math inline">\(p_X(1)=0{,}40\)</span>, <span class="math inline">\(p_X(2)=0{,}18\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<p><strong>Ejemplo (erratas).</strong> Sea <span class="math inline">\(X\)</span> el número de erratas de una página elegida al azar, con <span class="math inline">\(p_X(0)=0.42\)</span>, <span class="math inline">\(p_X(1)=0.40\)</span>, <span class="math inline">\(p_X(2)=0.18\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>; p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.42</span>, <span class="fl">0.40</span>, <span class="fl">0.18</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>op <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">1</span>, <span class="dv">1</span>))</span>
@@ -572,7 +572,7 @@ La densidad no es una probabilidad
 <p>En ambos casos se exige que la serie o la integral converjan <strong>absolutamente</strong>, <span class="math inline">\(\sum|x|p_X(x)&lt;\infty\)</span> o <span class="math inline">\(\int|x|f_X(x)\,dx&lt;\infty\)</span>; si no, decimos que <span class="math inline">\(X\)</span> no tiene esperanza.</p>
 </div>
 <p>Las dos fórmulas son casos particulares de una única definición, la integral de Lebesgue de <span class="math inline">\(X\)</span> respecto de <span class="math inline">\(P\)</span>, <span class="math inline">\(\mathrm{E}(X)=\int_\Omega X\,dP\)</span>, que se construye con las franjas horizontales del capítulo 2 <span class="citation" data-cites="garcianogales2008">(<a href="references.html#ref-garcianogales2008" role="doc-biblioref">García Nogales 2008, cap. 4</a>)</span>.</p>
-<p><strong>Ejemplos.</strong> En las erratas, <span class="math inline">\(\mathrm{E}(X)=0\cdot0{,}42+1\cdot0{,}40+2\cdot0{,}18=0{,}76\)</span>. En la uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(\mathrm{E}(X)=\int_0^2x/2\,dx=1\)</span>. En la paleta, <span class="math inline">\(\mathrm{E}(X)=\sum_{x\ge0}x(1/2)^{x+1}=1\)</span>. Y si <span class="math inline">\(X\)</span> es la distancia de un primo <span class="math inline">\(p\le10^7\)</span> elegido al azar al siguiente primo, <span class="math inline">\(\mathrm{E}(X)\)</span> es la media de las distancias del capítulo 1, unos <span class="math inline">\(15{,}05\)</span>.</p>
+<p><strong>Ejemplos.</strong> En las erratas, <span class="math inline">\(\mathrm{E}(X)=0\cdot0.42+1\cdot0.40+2\cdot0.18=0.76\)</span>. En la uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(\mathrm{E}(X)=\int_0^2x/2\,dx=1\)</span>. En la paleta, <span class="math inline">\(\mathrm{E}(X)=\sum_{x\ge0}x(1/2)^{x+1}=1\)</span>. Y si <span class="math inline">\(X\)</span> es la distancia de un primo <span class="math inline">\(p\le10^7\)</span> elegido al azar al siguiente primo, <span class="math inline">\(\mathrm{E}(X)\)</span> es la media de las distancias del capítulo 1, unos <span class="math inline">\(15.05\)</span>.</p>
 <p><strong>Una variable sin esperanza.</strong> Si <span class="math inline">\(p_X(n)=\frac{6}{\pi^2n^2}\)</span>, <span class="math inline">\(n\ge1\)</span> (la constante del capítulo 2), entonces <span class="math inline">\(\sum_nn\,p_X(n)=\frac{6}{\pi^2}\sum_n\frac1n=\infty\)</span>. La variable está bien definida, pero su media no existe: en una simulación, la media de los valores observados no se estabiliza.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">23206</span>)</span>
@@ -625,7 +625,7 @@ Demostración (caso discreto)
 </div>
 </div>
 </div>
-<p><strong>Ejemplo (pago por erratas).</strong> Si el editor paga <span class="math inline">\(2\)</span> euros por cada página con una errata y <span class="math inline">\(3\)</span> euros por cada página con dos, el pago medio es <span class="math inline">\(\mathrm{E}[g(X)]=0\cdot0{,}42+2\cdot0{,}40+3\cdot0{,}18=1{,}34\)</span> euros <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<p><strong>Ejemplo (pago por erratas).</strong> Si el editor paga <span class="math inline">\(2\)</span> euros por cada página con una errata y <span class="math inline">\(3\)</span> euros por cada página con dos, el pago medio es <span class="math inline">\(\mathrm{E}[g(X)]=0\cdot0.42+2\cdot0.40+3\cdot0.18=1.34\)</span> euros <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
 <p><strong>Ejemplo (contar con indicadoras).</strong> En el problema de los sombreros del capítulo 2, sea <span class="math inline">\(X\)</span> el número de personas que recuperan su sombrero. Entonces <span class="math inline">\(X=\sum_{i=1}^n\mathbf{1}_{A_i}\)</span> y, por linealidad, <span class="math inline">\(\mathrm{E}(X)=\sum_iP(A_i)=n\cdot\frac1n=1\)</span>, sea cual sea <span class="math inline">\(n\)</span>. No hace falta conocer la distribución de <span class="math inline">\(X\)</span>, que es complicada. Esta técnica, escribir una variable como suma de indicadoras, es una de las más útiles del curso.</p>
 </section>
 <section id="varianza-y-desviación-típica" class="level2" data-number="3.10">
@@ -662,7 +662,7 @@ Demostración
 </div>
 </div>
 <p>La propiedad 4 es la versión teórica de la <a href="01_datos_descriptiva_visualizacion.html#prp-media-mediana-optimas" class="quarto-xref">Proposición&nbsp;<span>1.1</span></a> del capítulo 1: la esperanza es la constante que mejor aproxima a <span class="math inline">\(X\)</span> en media cuadrática, y la varianza es el error que se comete. Todas las fórmulas del capítulo 1 para datos son las de este capítulo aplicadas a la distribución empírica.</p>
-<p><strong>Ejemplos.</strong> En las erratas, <span class="math inline">\(\mathrm{E}(X^2)=0{,}40+4\cdot0{,}18=1{,}12\)</span> y <span class="math inline">\(\mathrm{Var}(X)=1{,}12-0{,}76^2=0{,}5424\)</span>. En la uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(\mathrm{E}(X^2)=\int_0^2x^2/2\,dx=4/3\)</span> y <span class="math inline">\(\mathrm{Var}(X)=4/3-1=1/3\)</span>. Si los litros de vino vendidos al año, <span class="math inline">\(X\)</span>, tienen <span class="math inline">\(\mathrm{E}(X)=10\,000\)</span> y <span class="math inline">\(\mathrm{Var}(X)=100\)</span>, el beneficio <span class="math inline">\(T=10X-50\,000\)</span> tiene <span class="math inline">\(\mathrm{E}(T)=50\,000\)</span> euros y <span class="math inline">\(\mathrm{Var}(T)=10^2\cdot100=10\,000\)</span> euros<span class="math inline">\(^2\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
+<p><strong>Ejemplos.</strong> En las erratas, <span class="math inline">\(\mathrm{E}(X^2)=0.40+4\cdot0.18=1.12\)</span> y <span class="math inline">\(\mathrm{Var}(X)=1.12-0.76^2=0.5424\)</span>. En la uniforme en <span class="math inline">\([0,2]\)</span>, <span class="math inline">\(\mathrm{E}(X^2)=\int_0^2x^2/2\,dx=4/3\)</span> y <span class="math inline">\(\mathrm{Var}(X)=4/3-1=1/3\)</span>. Si los litros de vino vendidos al año, <span class="math inline">\(X\)</span>, tienen <span class="math inline">\(\mathrm{E}(X)=10\,000\)</span> y <span class="math inline">\(\mathrm{Var}(X)=100\)</span>, el beneficio <span class="math inline">\(T=10X-50\,000\)</span> tiene <span class="math inline">\(\mathrm{E}(T)=50\,000\)</span> euros y <span class="math inline">\(\mathrm{Var}(T)=10^2\cdot100=10\,000\)</span> euros<span class="math inline">\(^2\)</span> <span class="citation" data-cites="alberich_mat3">(<a href="references.html#ref-alberich_mat3" role="doc-biblioref">Alberich 2026</a>, tema 2)</span>.</p>
 <p><strong>Desigualdades de Markov y Chebyshev.</strong> La varianza controla la probabilidad de alejarse de la media, sea cual sea la distribución.</p>
 <div id="thm-markov-chebyshev" class="theorem">
 <p><span class="theorem-title"><strong>Teorema 3.3 (Desigualdades de Markov y de Chebyshev)</strong></span> &nbsp;</p>
@@ -820,11 +820,6 @@ Demostración
 <!-- Fuente: PARTE1/Teoria_2026/Tema_3_1_Discretas_2026.Rmd, Tema_3_2_Notables_continuas_2026.Rmd -->
 <p>R tiene, para cada distribución con nombre, cuatro funciones con un prefijo común:</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Prefijo</th>
@@ -836,17 +831,17 @@ Demostración
 <tr class="odd">
 <td><code>d</code></td>
 <td>función de probabilidad o densidad</td>
-<td><code>dunif(0.5, 0, 2)</code> <span class="math inline">\(=0{,}5\)</span></td>
+<td><code>dunif(0.5, 0, 2)</code> <span class="math inline">\(=0.5\)</span></td>
 </tr>
 <tr class="even">
 <td><code>p</code></td>
 <td>función de distribución <span class="math inline">\(F\)</span></td>
-<td><code>punif(0.5, 0, 2)</code> <span class="math inline">\(=0{,}25\)</span></td>
+<td><code>punif(0.5, 0, 2)</code> <span class="math inline">\(=0.25\)</span></td>
 </tr>
 <tr class="odd">
 <td><code>q</code></td>
 <td>función cuantil <span class="math inline">\(Q\)</span></td>
-<td><code>qunif(0.25, 0, 2)</code> <span class="math inline">\(=0{,}5\)</span></td>
+<td><code>qunif(0.25, 0, 2)</code> <span class="math inline">\(=0.5\)</span></td>
 </tr>
 <tr class="even">
 <td><code>r</code></td>
@@ -897,7 +892,7 @@ Demostración
 <li>(★) Demuestra que si <span class="math inline">\(X\ge0\)</span> es continua, <span class="math inline">\(\mathrm{E}(X)=\int_0^\infty P(X&gt;x)\,dx\)</span>. (Indicación: escribe <span class="math inline">\(x=\int_0^x dt\)</span> e intercambia las integrales.)</li>
 <li>Si <span class="math inline">\(X\)</span> es uniforme en <span class="math inline">\((0,1)\)</span>, calcula la densidad de <span class="math inline">\(-\log X\)</span>, de <span class="math inline">\(X^2\)</span> y de <span class="math inline">\(1/X\)</span>. ¿Tiene esperanza <span class="math inline">\(1/X\)</span>?</li>
 <li>Simula <span class="math inline">\(10\,000\)</span> valores de la variable con <span class="math inline">\(P(X=n)=6/(\pi^2n^2)\)</span> con el método de la transformada inversa y estima <span class="math inline">\(P(X\ge10)\)</span>. Compáralo con el valor exacto.</li>
-<li><strong>Revisa a la IA.</strong> Un asistente afirma: «Como la densidad de <span class="math inline">\(X\)</span> en el punto <span class="math inline">\(0{,}1\)</span> vale <span class="math inline">\(5\)</span>, la probabilidad de que <span class="math inline">\(X=0{,}1\)</span> es <span class="math inline">\(5\)</span>, lo cual es imposible, así que la densidad está mal». Explica los dos errores.</li>
+<li><strong>Revisa a la IA.</strong> Un asistente afirma: «Como la densidad de <span class="math inline">\(X\)</span> en el punto <span class="math inline">\(0.1\)</span> vale <span class="math inline">\(5\)</span>, la probabilidad de que <span class="math inline">\(X=0.1\)</span> es <span class="math inline">\(5\)</span>, lo cual es imposible, así que la densidad está mal». Explica los dos errores.</li>
 <li><strong>Revisa a la IA.</strong> Un asistente calcula la densidad de <span class="math inline">\(Y=X^2\)</span>, con <span class="math inline">\(X\)</span> uniforme en <span class="math inline">\([-1,1]\)</span>, aplicando la fórmula del cambio de variable con <span class="math inline">\(h^{-1}(y)=\sqrt y\)</span>, y obtiene <span class="math inline">\(f_Y(y)=\frac{1}{4\sqrt y}\)</span>. Comprueba con una simulación que es incorrecto y explica qué hipótesis del teorema falla.</li>
 </ol>
 </section>

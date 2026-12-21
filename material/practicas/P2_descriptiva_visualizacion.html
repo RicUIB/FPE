@@ -227,7 +227,7 @@ window.Quarto = {
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitud de la aleta (mm)"</span>, <span class="at">y =</span> <span class="st">"Frecuencia"</span>, <span class="at">fill =</span> <span class="st">"Especie"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <ol start="5" type="1">
-<li>Haced un diagrama de caja de la masa por especie (<code>geom_boxplot</code>). ¿Hay valores atípicos? Identificadlos con <code>filter()</code> usando la regla <span class="math inline">\(Q_1-1{,}5\,\mathrm{IQR}\)</span>, <span class="math inline">\(Q_3+1{,}5\,\mathrm{IQR}\)</span>.</li>
+<li>Haced un diagrama de caja de la masa por especie (<code>geom_boxplot</code>). ¿Hay valores atípicos? Identificadlos con <code>filter()</code> usando la regla <span class="math inline">\(Q_1-1.5\,\mathrm{IQR}\)</span>, <span class="math inline">\(Q_3+1.5\,\mathrm{IQR}\)</span>.</li>
 <li>Haced un diagrama de dispersión de la longitud frente a la profundidad del pico (<code>geom_point</code>), primero sin color y después coloreando por especie. Calculad la correlación global y la correlación dentro de cada especie:</li>
 </ol>
 <div class="cell">

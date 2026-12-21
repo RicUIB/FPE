@@ -267,7 +267,7 @@ window.Quarto = {
 
 
 <p>Lo mismo que el <a href="https://ricuib.github.io/FPE/manual-r/02_probabilidad.html">capítulo 2 del manual de R</a>.</p>
-<div id="83bed944" class="cell" data-execution_count="1">
+<div id="42debe47" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> comb, factorial, prod</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> itertools <span class="im">import</span> product, combinations</span>
@@ -275,7 +275,7 @@ window.Quarto = {
 </div>
 <section id="contar" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="contar"><span class="header-section-number">2.1</span> Contar</h2>
-<div id="8a4a80a2" class="cell" data-execution_count="2">
+<div id="ccb120aa" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(comb(<span class="dv">52</span>, <span class="dv">5</span>), factorial(<span class="dv">10</span>))</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sumas <span class="op">=</span> [a <span class="op">+</span> b <span class="cf">for</span> a, b <span class="kw">in</span> product(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">7</span>), repeat<span class="op">=</span><span class="dv">2</span>)]</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({s: sumas.count(s) <span class="op">/</span> <span class="dv">36</span> <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">7</span>)})</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -288,7 +288,7 @@ window.Quarto = {
 <section id="simular" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="simular"><span class="header-section-number">2.2</span> Simular</h2>
 <p>En NumPy se simula todo de golpe, con vectores: <code>rng.integers(1, 7, size=n)</code> lanza <span class="math inline">\(n\)</span> dados (el extremo superior no se incluye).</p>
-<div id="d80e9161" class="cell" data-execution_count="3">
+<div id="d446c202" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">10_000</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>d1 <span class="op">=</span> rng.integers(<span class="dv">1</span>, <span class="dv">7</span>, n)<span class="op">;</span> d2 <span class="op">=</span> rng.integers(<span class="dv">1</span>, <span class="dv">7</span>, n)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(np.mean(d1 <span class="op">+</span> d2 <span class="op">==</span> <span class="dv">7</span>), <span class="dv">1</span> <span class="op">/</span> <span class="dv">6</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -296,7 +296,7 @@ window.Quarto = {
 <pre><code>0.1661 0.16666666666666666</code></pre>
 </div>
 </div>
-<div id="7808c4e7" class="cell" data-execution_count="4">
+<div id="2e1f2201" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> coincide(k, rep):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    dias <span class="op">=</span> rng.integers(<span class="dv">0</span>, <span class="dv">365</span>, size<span class="op">=</span>(rep, k))</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    dias.sort(axis<span class="op">=</span><span class="dv">1</span>)</span>
@@ -319,7 +319,7 @@ window.Quarto = {
 </section>
 <section id="probabilidad-condicionada" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="probabilidad-condicionada"><span class="header-section-number">2.3</span> Probabilidad condicionada</h2>
-<div id="316576a1" class="cell" data-execution_count="5">
+<div id="a985628e" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">100_000</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>enfermo <span class="op">=</span> rng.random(N) <span class="op">&lt;</span> <span class="fl">0.02</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>positivo <span class="op">=</span> np.where(enfermo, rng.random(N) <span class="op">&lt;</span> <span class="fl">0.95</span>, rng.random(N) <span class="op">&lt;</span> <span class="fl">0.10</span>)</span>

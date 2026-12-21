@@ -174,7 +174,7 @@
     "href": "03_variables_aleatorias.html#dibujar",
     "title": "3  Variables aleatorias: scipy.stats",
     "section": "3.2 Dibujar",
-    "text": "3.2 Dibujar\n\nx = np.arange(11)\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))\na1.vlines(x, 0, X.pmf(x)); a1.set_ylabel(\"P(X = x)\")\na2.step(x, X.cdf(x), where=\"post\"); a2.set_ylabel(\"F(x)\")\nplt.show()\n\n\n\n\nFunción de probabilidad y de distribución de una binomial(10; 0,3).",
+    "text": "3.2 Dibujar\n\nx = np.arange(11)\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(8, 3))\na1.vlines(x, 0, X.pmf(x)); a1.set_ylabel(\"P(X = x)\")\na2.step(x, X.cdf(x), where=\"post\"); a2.set_ylabel(\"F(x)\")\nplt.show()\n\n\n\n\nFunción de probabilidad y de distribución de una binomial(10; 0.3).",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Variables aleatorias: `scipy.stats`</span>"
     ]
@@ -214,7 +214,7 @@
     "href": "04_modelos.html",
     "title": "4  Modelos probabilísticos básicos",
     "section": "",
-    "text": "4.1 Comprobar medias y varianzas por simulación\nLo mismo que el capítulo 4 del manual de R.\nn = 100_000\nmodelos = {\n    \"binom(20; 0,3)\": (rng.binomial(20, 0.3, n), 6, 4.2),\n    \"geom(0,25), intentos\": (rng.geometric(0.25, n), 4, 12),\n    \"pois(4)\": (rng.poisson(4, n), 4, 4),\n    \"unif(2, 5)\": (rng.uniform(2, 5, n), 3.5, 0.75),\n    \"exp(tasa 0,5)\": (rng.exponential(2, n), 2, 4),\n    \"norm(10, 3)\": (rng.normal(10, 3, n), 10, 9),\n}\npd.DataFrame({k: {\"media\": v[0].mean(), \"media_teor\": v[1],\n                  \"var\": v[0].var(ddof=1), \"var_teor\": v[2]}\n              for k, v in modelos.items()}).T.round(3)\n\n\n\n\n\n\n\n\nmedia\nmedia_teor\nvar\nvar_teor\n\n\n\n\nbinom(20; 0,3)\n6.001\n6.0\n4.187\n4.20\n\n\ngeom(0,25), intentos\n4.008\n4.0\n11.982\n12.00\n\n\npois(4)\n3.997\n4.0\n3.998\n4.00\n\n\nunif(2, 5)\n3.499\n3.5\n0.749\n0.75\n\n\nexp(tasa 0,5)\n1.995\n2.0\n3.969\n4.00\n\n\nnorm(10, 3)\n9.991\n10.0\n8.981\n9.00\nObserva que rng.geometric cuenta intentos (media \\(1/p=4\\)), no fracasos como rgeom de R (media \\(3\\)).",
+    "text": "4.1 Comprobar medias y varianzas por simulación\nLo mismo que el capítulo 4 del manual de R.\nn = 100_000\nmodelos = {\n    \"binom(20; 0.3)\": (rng.binomial(20, 0.3, n), 6, 4.2),\n    \"geom(0,25), intentos\": (rng.geometric(0.25, n), 4, 12),\n    \"pois(4)\": (rng.poisson(4, n), 4, 4),\n    \"unif(2, 5)\": (rng.uniform(2, 5, n), 3.5, 0.75),\n    \"exp(tasa 0.5)\": (rng.exponential(2, n), 2, 4),\n    \"norm(10, 3)\": (rng.normal(10, 3, n), 10, 9),\n}\npd.DataFrame({k: {\"media\": v[0].mean(), \"media_teor\": v[1],\n                  \"var\": v[0].var(ddof=1), \"var_teor\": v[2]}\n              for k, v in modelos.items()}).T.round(3)\n\n\n\n\n\n\n\n\nmedia\nmedia_teor\nvar\nvar_teor\n\n\n\n\nbinom(20; 0.3)\n6.001\n6.0\n4.187\n4.20\n\n\ngeom(0,25), intentos\n4.008\n4.0\n11.982\n12.00\n\n\npois(4)\n3.997\n4.0\n3.998\n4.00\n\n\nunif(2, 5)\n3.499\n3.5\n0.749\n0.75\n\n\nexp(tasa 0.5)\n1.995\n2.0\n3.969\n4.00\n\n\nnorm(10, 3)\n9.991\n10.0\n8.981\n9.00\nObserva que rng.geometric cuenta intentos (media \\(1/p=4\\)), no fracasos como rgeom de R (media \\(3\\)).",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
     ]
@@ -224,7 +224,7 @@
     "href": "04_modelos.html#aproximaciones",
     "title": "4  Modelos probabilísticos básicos",
     "section": "4.2 Aproximaciones",
-    "text": "4.2 Aproximaciones\n\nx = np.arange(13)\nplt.bar(x - 0.2, stats.binom.pmf(x, 100, 0.03), 0.4, label=\"binomial\")\nplt.bar(x + 0.2, stats.poisson.pmf(x, 3), 0.4, label=\"Poisson\")\nplt.legend(); plt.show()\n\n\n\n\nBinomial(100; 0,03) frente a Poisson(3).",
+    "text": "4.2 Aproximaciones\n\nx = np.arange(13)\nplt.bar(x - 0.2, stats.binom.pmf(x, 100, 0.03), 0.4, label=\"binomial\")\nplt.bar(x + 0.2, stats.poisson.pmf(x, 3), 0.4, label=\"Poisson\")\nplt.legend(); plt.show()\n\n\n\n\nBinomial(100; 0.03) frente a Poisson(3).",
     "crumbs": [
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Modelos probabilísticos básicos</span>"
     ]
@@ -274,7 +274,7 @@
     "href": "05_conjuntas.html#simulación-y-normal-bivariante",
     "title": "5  Variables conjuntas, covarianza y correlación",
     "section": "5.2 Simulación y normal bivariante",
-    "text": "5.2 Simulación y normal bivariante\n\nfig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True)\nfor ax, rho in zip(axs, [-0.8, 0, 0.8]):\n    xy = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=500)\n    ax.scatter(xy[:, 0], xy[:, 1], s=4); ax.set_title(f\"rho = {rho}\")\n    ax.set_aspect(\"equal\")\nplt.show()\n\n\n\n\nNormales bivariantes con correlaciones −0,8, 0 y 0,8.",
+    "text": "5.2 Simulación y normal bivariante\n\nfig, axs = plt.subplots(1, 3, figsize=(9, 3), sharey=True)\nfor ax, rho in zip(axs, [-0.8, 0, 0.8]):\n    xy = rng.multivariate_normal([0, 0], [[1, rho], [rho, 1]], size=500)\n    ax.scatter(xy[:, 0], xy[:, 1], s=4); ax.set_title(f\"rho = {rho}\")\n    ax.set_aspect(\"equal\")\nplt.show()\n\n\n\n\nNormales bivariantes con correlaciones −0,8, 0 y 0.8.",
     "crumbs": [
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Variables conjuntas, covarianza y correlación</span>"
     ]
@@ -364,7 +364,7 @@
     "href": "07_inferencia.html",
     "title": "7  Inferencia básica",
     "section": "",
-    "text": "7.1 Estimador, SE e intervalo para la media\nLo mismo que el capítulo 7 del manual de R. La regla del p-valor es la de la asignatura: \\(p&lt;0{,}05\\) se rechaza; \\(0{,}05\\le p&lt;0{,}1\\), penumbra (ampliar el estudio); \\(p\\ge0{,}1\\) no se rechaza.\nm, s = gentoo.mean(), gentoo.std(ddof=1)\nSE = s / np.sqrt(n)\nt = stats.t.ppf(0.975, n - 1)\nprint(n, m, s, SE)\nprint(m - t * SE, m + t * SE)\nprint(stats.ttest_1samp(gentoo, 5000).confidence_interval())\n\n123 5076.016260162602 504.11623665709163 45.454630293652066\n4986.034279556633 5165.99824076857\nConfidenceInterval(low=np.float64(4986.034279556633), high=np.float64(5165.99824076857))",
+    "text": "7.1 Estimador, SE e intervalo para la media\nLo mismo que el capítulo 7 del manual de R. La regla del p-valor es la de la asignatura: \\(p&lt;0.05\\) se rechaza; \\(0.05\\le p&lt;0.1\\), penumbra (ampliar el estudio); \\(p\\ge0.1\\) no se rechaza.\nm, s = gentoo.mean(), gentoo.std(ddof=1)\nSE = s / np.sqrt(n)\nt = stats.t.ppf(0.975, n - 1)\nprint(n, m, s, SE)\nprint(m - t * SE, m + t * SE)\nprint(stats.ttest_1samp(gentoo, 5000).confidence_interval())\n\n123 5076.016260162602 504.11623665709163 45.454630293652066\n4986.034279556633 5165.99824076857\nConfidenceInterval(low=np.float64(4986.034279556633), high=np.float64(5165.99824076857))",
     "crumbs": [
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Inferencia básica</span>"
     ]
