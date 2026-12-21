@@ -174,7 +174,7 @@ En $\Omega=\{1,2,3\}$, $\mathcal{F}_1=\{\emptyset,\{1\},\{2,3\},\Omega\}$ y $\ma
 $$
 \mathcal{F}_{\mathrm{nc}}=\{A\subseteq\mathbb{R} : A \text{ es numerable o } A^c \text{ es numerable}\}
 $$
-es una $\sigma$-álgebra (la de los conjuntos **numerables o conumerables**): contiene a $\mathbb{R}$, es cerrada por complementarios por definición, y si todos los $A_n$ son numerables su unión es numerable, mientras que si algún $A_m^c$ es numerable, $\bigl(\bigcup_n A_n\bigr)^c\subseteq A_m^c$ también lo es. Es la $\sigma$-álgebra generada por los puntos, $\sigma(\{\{x\}:x\in\mathbb{R}\})$. Es una familia demasiado pobre para la probabilidad en $\mathbb{R}$: el intervalo $[0,1]$ no es numerable ni tiene complementario numerable, así que no pertenece a ella. Necesitamos una familia que contenga los intervalos.
+es una $\sigma$-álgebra (la de los conjuntos **numerables o conumerables**; un conjunto $A\subseteq\mathbb{R}$ es *conumerable* si su complementario $A^c$ es numerable, como $\mathbb{R}\setminus\{0\}$): contiene a $\mathbb{R}$, es cerrada por complementarios por definición, y si todos los $A_n$ son numerables su unión es numerable, mientras que si algún $A_m^c$ es numerable, $\bigl(\bigcup_n A_n\bigr)^c\subseteq A_m^c$ también lo es. Es la $\sigma$-álgebra generada por los puntos, $\sigma(\{\{x\}:x\in\mathbb{R}\})$. Es una familia demasiado pobre para la probabilidad en $\mathbb{R}$: el intervalo $[0,1]$ no es numerable ni tiene complementario numerable, así que no pertenece a ella. Necesitamos una familia que contenga los intervalos.
 
 ### La $\sigma$-álgebra de Borel
 
